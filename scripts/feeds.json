@@ -65,15 +65,30 @@
     "platform": "general"
   },
   {
+    "name": "Hugging Face trending papers",
+    "url": "https://huggingface.co/api/daily_papers?limit=50",
+    "platform": "research",
+    "kind": "paper",
+    "format": "hf-papers"
+  },
+  {
     "name": "arXiv cs.CL",
     "url": "https://rss.arxiv.org/rss/cs.CL",
     "platform": "research",
-    "filter": "agent|retrieval|RAG|tool|evaluation|benchmark|prompt injection|long context|reasoning"
+    "filter": "agent|retrieval|RAG|tool|evaluation|benchmark|prompt injection|long context|reasoning",
+    "kind": "paper"
   },
   {
     "name": "arXiv cs.AI",
     "url": "https://rss.arxiv.org/rss/cs.AI",
     "platform": "research",
-    "filter": "agent|tool use|MCP|evaluation|LLM-as-a-judge|multi-agent"
+    "filter": "agent|tool use|MCP|evaluation|LLM-as-a-judge|multi-agent",
+    "kind": "paper"
+  },
+  {
+    "name": "arXiv (agents, RAG, tools)",
+    "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CL%20OR%20cat%3Acs.AI%29%20AND%20%28abs%3Aagent%20OR%20abs%3Aretrieval%20OR%20abs%3A%22tool%20use%22%20OR%20abs%3A%22prompt%20injection%22%29&sortBy=submittedDate&sortOrder=descending&max_results=30",
+    "platform": "research",
+    "kind": "paper"
   }
 ]

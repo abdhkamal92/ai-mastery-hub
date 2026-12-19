@@ -53,6 +53,9 @@ body { @apply bg-[#f3f7ff] text-slate-900 antialiased dark:bg-ink dark:text-slat
 mark.hl { @apply rounded bg-amber-200 px-0.5 dark:bg-amber-500/40 dark:text-white; }
 input[type="range"] { accent-color: var(--color-brand-600); }
 
+/* Safe areas: env() for browsers, plus the CSS variables Capacitor's SystemBars plugin injects in the Android app. */
+:root { --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); --sab: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)); }
+
 /* Animated aurora behind the whole app. Transform-only animation, so it composites on the GPU. */
 .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .aurora::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(37,99,235,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.06) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); }

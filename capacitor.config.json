@@ -1,5 +1,12 @@
 {
   "appId": "io.github.abdhkamal92.aimasteryhub",
   "appName": "AI Mastery Hub",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }
