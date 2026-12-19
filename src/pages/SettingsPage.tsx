@@ -1,0 +1,62 @@
+import { useState } from 'react';
+import { useSettings } from '../lib/settings';
+import { exportAll, importAll } from '../lib/store';
+import { listModels } from '../lib/gemini';
+
+export default function SettingsPage() {
+  const [s, setS] = useSettings();
+  const [models, setModels] = useState<string[]>([]);
+  const [msg, setMsg] = useState('');
+  const [show, setShow] = useState(false);
+  return (
+    <div className="max-w-2xl space-y-6">
+      <h1 className="text-2xl font-bold">Settings</h1>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">Appearance</h2>
+        <div className="flex gap-2" role="radiogroup" aria-label="Theme">
+          {(['system', 'light', 'dark'] as const).map((t) => (
+            <button key={t} role="radio" aria-checked={s.theme === t} className={s.theme === t ? 'btn-primary' : 'btn-ghost'} onClick={() => setS({ theme: t })}>{t[0].toUpperCase() + t.slice(1)}</button>
+          ))}
+        </div>
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">Gemini API (free tier)</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Powers document chat, indexing and the prompt sandbox. Create a key in <a className="text-brand-600 underline" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. The key stays in this device's storage and is sent only to Google. Your chat subscriptions do not include API access, which is why a separate key is needed.</p>
+        <div className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">On Google's unpaid tier, content you send may be used to improve Google products. Do not send employer-confidential documents.</div>
+        <div>
+          <label className="label" htmlFor="key">API key</label>
+          <div className="flex gap-2">
+            <input id="key" className="input font-mono" type={show ? 'text' : 'password'} autoComplete="off" value={s.geminiKey} onChange={(e) => setS({ geminiKey: e.target.value.trim() })} placeholder="AIza…" />
+            <button className="btn-ghost" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div><label className="label" htmlFor="cm">Chat model</label><input id="cm" className="input font-mono" value={s.chatModel} onChange={(e) => setS({ chatModel: e.target.value.trim() })} /></div>
+          <div><label className="label" htmlFor="em">Embedding model</label><input id="em" className="input font-mono" value={s.embedModel} onChange={(e) => setS({ embedModel: e.target.value.trim() })} /></div>
+        </div>
+        <button className="btn-ghost" onClick={async () => { try { setModels(await listModels(s.geminiKey)); } catch (e) { setMsg((e as Error).message); } }}>List models available to my key</button>
+        {models.length > 0 && <pre className="max-h-48 overflow-auto rounded-lg bg-slate-100 p-2 text-[11px] dark:bg-slate-800">{models.join('\n')}</pre>}
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">Plan</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div><label className="label" htmlFor="sd">Start date</label><input id="sd" type="date" className="input" value={s.startDate} onChange={(e) => setS({ startDate: e.target.value })} /></div>
+          <div><label className="label" htmlFor="hw">Hours per week</label><input id="hw" type="number" min={1} max={20} className="input" value={s.hoursPerWeek} onChange={(e) => setS({ hoursPerWeek: Number(e.target.value) })} /></div>
+        </div>
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">Backup and move devices</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Progress, notes and flashcards live on this device. Export a backup to move them between web and phone. The API key is never exported. Library files are not included.</p>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn-ghost" onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportAll()], { type: 'application/json' })); a.download = `ai-mastery-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }}>Export backup</button>
+          <label className="btn-ghost cursor-pointer">Import backup<input type="file" accept="application/json" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setMsg(`Imported ${importAll(await f.text())} items. Reloading…`); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
+        </div>
+      </section>
+      {msg && <p className="text-sm" role="status">{msg}</p>}
+    </div>
+  );
+}

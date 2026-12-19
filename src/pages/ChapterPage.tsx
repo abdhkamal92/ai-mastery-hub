@@ -1,0 +1,127 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { CHAPTERS, chapterById } from '../content';
+import { TRACKS } from '../content/types';
+import ChapterBlocks from '../components/ChapterBlocks';
+import Quiz from '../components/Quiz';
+import OpenIn from '../components/OpenIn';
+import { useActivity, useHighlights, useLabs, useStatus } from '../lib/progress';
+import type { ItemStatus } from '../lib/plan';
+import { todayIso } from '../lib/srs';
+
+export default function ChapterPage() {
+  const { id = '' } = useParams();
+  const ch = chapterById(id);
+  const [status, setStatus] = useStatus();
+  const [labs, setLabs] = useLabs();
+  const [hls, setHls] = useHighlights();
+  const [, setActivity] = useActivity();
+  const [sel, setSel] = useState<{ text: string; x: number; y: number } | null>(null);
+  const body = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!ch) return;
+    const t = todayIso();
+    setActivity((a) => (a.includes(t) ? a : [...a, t].slice(-400)));
+    setStatus((s) => (s[ch.id] ? s : { ...s, [ch.id]: 'in-progress' }));
+  }, [ch, setActivity, setStatus]);
+
+  useEffect(() => {
+    const onUp = () => {
+      const s = window.getSelection();
+      const text = s?.toString().trim() ?? '';
+      if (!s || !text || text.length < 3 || text.length > 400 || !body.current?.contains(s.anchorNode)) { setSel(null); return; }
+      const r = s.getRangeAt(0).getBoundingClientRect();
+      setSel({ text, x: r.left + r.width / 2, y: r.top + window.scrollY - 44 });
+    };
+    document.addEventListener('mouseup', onUp);
+    document.addEventListener('touchend', onUp);
+    return () => { document.removeEventListener('mouseup', onUp); document.removeEventListener('touchend', onUp); };
+  }, []);
+
+  if (!ch) return <div className="card">Chapter not found. <Link className="text-brand-600 underline" to="/learn">Back to all chapters</Link></div>;
+  const idx = CHAPTERS.findIndex((c) => c.id === ch.id);
+  const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
+  const lab = labs[ch.id] ?? { done: false, notes: '' };
+  const marks = hls.filter((h) => h.chapter === ch.id).map((h) => h.text);
+  const addHighlight = (note: string) => {
+    if (!sel) return;
+    setHls([...hls, { id: crypto.randomUUID(), chapter: ch.id, text: sel.text, note, createdAt: new Date().toISOString() }]);
+    setSel(null);
+    window.getSelection()?.removeAllRanges();
+  };
+
+  return (
+    <article>
+      <nav className="mb-3 text-xs text-slate-500" aria-label="Breadcrumb"><Link to="/learn" className="hover:underline">Learn</Link> / Track {ch.track}: {TRACKS[ch.track].name}</nav>
+      <header className="mb-6">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <span className="chip">Week {ch.week}</span>
+          <span className="chip">{ch.id.toUpperCase()}</span>
+          <span className="chip">~{ch.minutes} min</span>
+          {ch.asOf && <span className="chip !bg-sky-100 !text-sky-800 dark:!bg-sky-500/20 dark:!text-sky-200">Snapshot {ch.asOf}</span>}
+        </div>
+        <h1 className="text-2xl font-bold sm:text-3xl">{ch.title}</h1>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">{ch.summary}</p>
+        <div className="mt-3 flex items-center gap-2">
+          <label htmlFor="ch-status" className="text-xs font-medium">Status</label>
+          <select id="ch-status" className="input !w-40 !py-1" value={status[ch.id] ?? 'not-started'} onChange={(e) => setStatus({ ...status, [ch.id]: e.target.value as ItemStatus })}>
+            <option value="not-started">Not started</option>
+            <option value="in-progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </header>
+
+      <section className="card mb-6">
+        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">You will be able to</h2>
+        <ul className="list-disc space-y-1 pl-5 text-sm">{ch.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
+        <p className="mt-3 text-xs text-slate-500">Tip: select any text to highlight it or attach a note. Highlights appear in Notes.</p>
+      </section>
+
+      <div ref={body}><ChapterBlocks blocks={ch.blocks} marks={marks} /></div>
+
+      {sel && (
+        <div className="absolute z-30 flex -translate-x-1/2 gap-1 rounded-xl bg-slate-900 p-1 shadow-lg" style={{ left: sel.x, top: sel.y }}>
+          <button className="rounded-lg px-2 py-1 text-xs text-white hover:bg-slate-700" onMouseDown={(e) => e.preventDefault()} onClick={() => addHighlight('')}>Highlight</button>
+          <button className="rounded-lg px-2 py-1 text-xs text-white hover:bg-slate-700" onMouseDown={(e) => e.preventDefault()} onClick={() => { const n = window.prompt('Note for this highlight'); if (n !== null) addHighlight(n); }}>Add note</button>
+        </div>
+      )}
+
+      <div className="mt-10 space-y-6">
+        <Quiz chapterId={ch.id} questions={ch.quiz} />
+
+        <section className="card" aria-labelledby="lab-h">
+          <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Lab on your own work</div>
+          <h2 id="lab-h" className="text-lg font-semibold">{ch.lab.title}</h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{ch.lab.goal}</p>
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{ch.lab.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          <div className="mt-4">
+            <div className="label">Starter prompt</div>
+            <pre className="whitespace-pre-wrap rounded-xl bg-slate-100 p-3 text-xs dark:bg-slate-800">{ch.lab.prompt}</pre>
+            <div className="mt-2"><OpenIn prompt={ch.lab.prompt} /></div>
+          </div>
+          <p className="mt-2 text-sm"><strong>Deliverable:</strong> {ch.lab.deliverable}</p>
+          <label className="label mt-4" htmlFor="lab-notes">Your lab notes</label>
+          <textarea id="lab-notes" className="input h-28" value={lab.notes} onChange={(e) => setLabs({ ...labs, [ch.id]: { ...lab, notes: e.target.value } })} placeholder="Results, numbers, what surprised you…" />
+          <label className="mt-2 flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={lab.done} onChange={(e) => setLabs({ ...labs, [ch.id]: { ...lab, done: e.target.checked, doneAt: e.target.checked ? new Date().toISOString() : undefined } })} />
+            Lab completed
+          </label>
+        </section>
+
+        <section className="card">
+          <h2 className="mb-2 text-lg font-semibold">Sources and further reading</h2>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {ch.sources.map((s) => <li key={s.url}><a className="text-brand-600 underline dark:text-brand-100" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
+          </ul>
+        </section>
+
+        <nav className="flex justify-between gap-2" aria-label="Chapter navigation">
+          {prev ? <Link className="btn-ghost" to={`/learn/${prev.id}`}>← {prev.title}</Link> : <span />}
+          {next && <Link className="btn-primary" to={`/learn/${next.id}`}>{next.title} →</Link>}
+        </nav>
+      </div>
+    </article>
+  );
+}
