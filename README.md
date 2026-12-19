@@ -18,7 +18,7 @@ An interactive learning hub for mastering **AI system architecture** (RAG, agent
 | AI chat over documents | Done | Client-side RAG: pdf.js text → chunks → Gemini embeddings → hybrid cosine + keyword retrieval → cited answer. Without a key: keyword search + hand-off to your subscriptions |
 | News feed | Done | Daily GitHub Action fetches 13 feeds, dedupes, tags by platform and topic, redeploys the site |
 | Hand-off to subscriptions | Done | "Open in Claude / ChatGPT / Gemini / Copilot" on every lab and answer |
-| Android APK | Done (debug build) | Built by GitHub Actions with Capacitor; sideload from the workflow artifact or a release |
+| Android APK | Done (debug build) | Built by GitHub Actions with Capacitor; sideload from the rolling `latest-apk` release |
 
 ### Deliberately not built (yet)
 
@@ -51,7 +51,7 @@ In-app AI (document chat, indexing, sandbox "Run") uses a **free Gemini API key*
 1. **Enable Pages:** repo Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Merge to `main`. CI runs tests, then deploys the site.
 3. **News:** runs daily at 05:17 UTC; trigger it now from Actions → News feed → Run workflow.
-4. **Android:** Actions → Android APK → latest run → download the `ai-mastery-hub-apk` artifact, unzip, install on your phone (allow installs from unknown sources). Push a tag like `v0.1.0` to publish a release with the APK attached.
+4. **Android:** open https://github.com/abdhkamal92/ai-mastery-hub/releases/latest/download/ai-mastery-hub.apk on your phone and install it (allow installs from unknown sources). Every push to `main` rebuilds that release. Push a tag like `v0.1.0` to publish a versioned release too.
 5. **Gemini key (optional):** create one at Google AI Studio, paste it into Settings in the app. It is stored only on that device.
 
 ## Develop
