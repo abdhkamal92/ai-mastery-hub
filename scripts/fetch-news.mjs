@@ -1,0 +1,27 @@
+// Fetch AI news feeds, dedupe, tag and write public/news.json. Run daily by GitHub Actions.
+import { readFile, writeFile } from 'node:fs/promises';
+import { XMLParser } from 'fast-xml-parser';
+import { filterItems, itemsFromParsed, mergeItems } from './news-lib.mjs';
+
+const feeds = JSON.parse(await readFile(new URL('./feeds.json', import.meta.url), 'utf8'));
+const outPath = new URL('../public/news.json', import.meta.url);
+let existing = [];
+try { existing = JSON.parse(await readFile(outPath, 'utf8')).items ?? []; } catch { /* first run */ }
+
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' });
+const status = [];
+const incoming = [];
+for (const feed of feeds) {
+  try {
+    const res = await fetch(feed.url, { headers: { 'User-Agent': 'ai-mastery-hub-news/1.0 (+github actions)' }, signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const items = filterItems(itemsFromParsed(parser.parse(await res.text()), feed), feed).slice(0, 40);
+    incoming.push(...items);
+    status.push({ source: feed.name, ok: true, count: items.length });
+  } catch (e) {
+    status.push({ source: feed.name, ok: false, error: String(e.message ?? e) });
+  }
+}
+const items = mergeItems(existing, incoming);
+await writeFile(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), sources: status, items }, null, 1));
+console.log(`news.json: ${items.length} items; ` + status.map((s) => `${s.source}: ${s.ok ? s.count : 'FAIL ' + s.error}`).join(' | '));

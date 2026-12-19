@@ -1,0 +1,75 @@
+import { useCallback, useSyncExternalStore } from 'react';
+
+/** Tiny typed localStorage store with cross-component subscriptions. */
+const listeners = new Map<string, Set<() => void>>();
+const PREFIX = 'aimh:';
+
+export function readKey<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(PREFIX + key);
+    return raw == null ? fallback : (JSON.parse(raw) as T);
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeKey<T>(key: string, value: T): void {
+  localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  listeners.get(key)?.forEach((l) => l());
+}
+
+const cache = new Map<string, { raw: string | null; value: unknown }>();
+
+export function useStored<T>(key: string, fallback: T): [T, (v: T | ((prev: T) => T)) => void] {
+  const subscribe = useCallback(
+    (cb: () => void) => {
+      if (!listeners.has(key)) listeners.set(key, new Set());
+      listeners.get(key)!.add(cb);
+      return () => listeners.get(key)!.delete(cb);
+    },
+    [key],
+  );
+  const getSnapshot = useCallback(() => {
+    const raw = localStorage.getItem(PREFIX + key);
+    const hit = cache.get(key);
+    if (hit && hit.raw === raw) return hit.value as T;
+    const value = raw == null ? fallback : (JSON.parse(raw) as T);
+    cache.set(key, { raw, value });
+    return value;
+    // fallback is intentionally excluded: callers pass literals
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  const value = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+  const set = useCallback(
+    (v: T | ((prev: T) => T)) => {
+      const prev = readKey<T>(key, fallback);
+      const next = typeof v === 'function' ? (v as (p: T) => T)(prev) : v;
+      writeKey(key, next);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [key],
+  );
+  return [value, set];
+}
+
+/** Export every hub key as one JSON object (backup / move to another device). */
+export function exportAll(): string {
+  const out: Record<string, unknown> = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i)!;
+    if (k.startsWith(PREFIX)) out[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k)!);
+  }
+  return JSON.stringify({ app: 'ai-mastery-hub', version: 1, exportedAt: new Date().toISOString(), data: out }, null, 2);
+}
+
+export function importAll(json: string): number {
+  const parsed = JSON.parse(json) as { app?: string; data?: Record<string, unknown> };
+  if (parsed.app !== 'ai-mastery-hub' || !parsed.data) throw new Error('Not an AI Mastery Hub backup file');
+  let n = 0;
+  for (const [k, v] of Object.entries(parsed.data)) {
+    if (k === 'settings') continue; // never overwrite API keys from a file
+    writeKey(k, v);
+    n++;
+  }
+  return n;
+}
