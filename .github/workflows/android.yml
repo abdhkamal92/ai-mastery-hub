@@ -30,6 +30,8 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+      - name: Apply app icon (branding/android-res overrides Capacitor's default)
+        run: cp -r branding/android-res/. android/app/src/main/res/
       - name: Build debug APK
         working-directory: android
         # Maven Central sometimes answers 429 (rate limit); retry once after a pause.

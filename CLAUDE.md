@@ -6,5 +6,6 @@
 - New interactive: add component in `src/interactives/`, register in `registry.tsx` with its type number (1-10), add the id to `InteractiveId` in `src/content/types.ts`.
 - Pure logic goes in `src/lib/` with a unit test.
 - Never invent platform facts or prices. Track B facts carry `asOf` and official source links.
-- drei `<Html>`: keep the `HtmlWarmup` first child in each Canvas (React 19 first-Html render bug).
+- Do not use drei `<Html>`: its per-label React roots crash React 19 on unmount. Use `LabelProjector` + `LabelLayer` in `src/interactives/three.tsx`.
+- Effects must use block bodies (`useEffect(() => { ... })`); `tests/effects.test.ts` enforces it.
 - Uses HashRouter and `base: './'` so the build works on GitHub Pages and in the Android WebView.
