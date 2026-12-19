@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#000208"/>
+      <stop offset="0.28" stop-color="#06123d"/>
+      <stop offset="0.55" stop-color="#1035b8"/>
+      <stop offset="0.8" stop-color="#2f8cff"/>
+      <stop offset="1" stop-color="#d9f1ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7cc4ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#e3f3ff"/>
+      <stop offset="1" stop-color="#8fd0ff"/>
+    </linearGradient>
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="88" y2="88">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter><clipPath id="r"><rect width="108" height="108" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)"><rect width="108" height="108" fill="url(#bg)"/>
+    <circle cx="54.0" cy="54.0" r="45.36" fill="url(#glow)"/><g transform="translate(54 54) scale(1.32) translate(-54 -54)"><g stroke="url(#wire)" stroke-width="1.5" stroke-linecap="round" fill="none"><line x1="54.00" y1="27.00" x2="77.38" y2="40.50"/><line x1="54.00" y1="27.00" x2="77.38" y2="67.50" stroke-opacity="0.35"/><line x1="77.38" y1="40.50" x2="77.38" y2="67.50"/><line x1="77.38" y1="67.50" x2="54.00" y2="81.00"/><line x1="77.38" y1="67.50" x2="30.62" y2="67.50" stroke-opacity="0.35"/><line x1="54.00" y1="81.00" x2="30.62" y2="67.50"/><line x1="30.62" y1="67.50" x2="30.62" y2="40.50"/><line x1="30.62" y1="67.50" x2="54.00" y2="27.00" stroke-opacity="0.35"/><line x1="30.62" y1="40.50" x2="54.00" y2="27.00"/></g>
+    <g fill="#e0f2fe" filter="url(#soft)"><circle cx="54.00" cy="27.00" r="3.1"/><circle cx="77.38" cy="40.50" r="2.4"/><circle cx="77.38" cy="67.50" r="3.1"/><circle cx="54.00" cy="81.00" r="2.4"/><circle cx="30.62" cy="67.50" r="3.1"/><circle cx="30.62" cy="40.50" r="2.4"/></g>
+    <path d="M54,35 C56.508,48.148 59.852,51.492 73,54 C59.852,56.508 56.508,59.852 54,73 C51.492,59.852 48.148,56.508 35,54 C48.148,51.492 51.492,48.148 54,35 Z" fill="url(#spark)" filter="url(#soft)"/>
+    <path d="M69.5,33.3 C70.28,36.68 71.32,37.72 74.7,38.5 C71.32,39.28 70.28,40.32 69.5,43.7 C68.72,40.32 67.68,39.28 64.3,38.5 C67.68,37.72 68.72,36.68 69.5,33.3 Z" fill="#ffffff"/></g></g>
+</svg>

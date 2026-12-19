@@ -26,7 +26,11 @@ function Icon({ d }: { d: string }) {
 
 export default function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [loc.pathname]);
+  // Block body on purpose: newer Chromium returns a Promise from scrollTo, and an effect
+  // that returns anything but a cleanup function crashes React on the next navigation.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [loc.pathname]);
   return (
     <div className="flex min-h-full">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">Skip to content</a>
