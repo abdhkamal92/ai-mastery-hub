@@ -1,20 +1,20 @@
 {
- "updatedAt": "2026-12-19T11:36:19.898Z",
+ "updatedAt": "2026-12-19T11:58:33.655Z",
  "sources": [
   {
    "source": "OpenAI News",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "count": 40
   },
   {
    "source": "Google AI blog",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "count": 20
   },
   {
    "source": "Google Developers Blog",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "count": 20
   },
   {
    "source": "Microsoft 365 Blog",
@@ -48,26 +48,249 @@
   },
   {
    "source": "Simon Willison",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "count": 30
   },
   {
    "source": "Hugging Face blog",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "count": 40
   },
   {
    "source": "arXiv cs.CL",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "count": 0
   },
   {
    "source": "arXiv cs.AI",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "count": 0
   }
  ],
  "items": [
+  {
+   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+   "link": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
+   "summary": "Learn how upgrading from TensorFlow Lite to LiteRT unlocks faster GPU inference via ML Drift, dedicated NPU acceleration, and seamless cross-platform deployment for mobile and edge devices. This migration guide covers keeping your existing Interpreter code while adopting modern APIs like CompiledModel and LiteRT-LM for high-performance generative AI models. Explore sample implementations and Andro",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "link": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage t",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "link": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+   "summary": "This post examines recursive self-improving AI (RSI) architectural patterns across six enterprise domains, including agent harness evolution, system optimization, cybersecurity defenses, and content workflows. It details closed-loop evaluation architectures, safety gates, and engineering trade-offs for deploying governed, self-evolving agents on the Gemini Agent Platform. Developers learn how to b",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents",
+    "research",
+    "security"
+   ]
+  },
+  {
+   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+   "link": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/",
+   "summary": "We expand Google Antigravity's robotics support across domains, from planning and control, simulation, hardware design and human-robot interaction to help developers build faster with Gemini Helium.",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "link": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+   "summary": "Learn how to invoke custom ADK, A2A, Dialogflow, and Workflow Builder chat agents registered in Gemini Enterprise from external apps, custom portals, and multi-agent orchestrators without standing up a standalone A2A server. This guide covers the managed A2A 0.3.0 (HTTP+JSON) proxy architecture, when to pick A2A versus streamAssist, least-privilege IAM, and runnable curl, Python, and ADK code.",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+   "link": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+   "summary": "LiteRT is expanding Gemma 4 acceleration on desktop across three vendor-native backends: NVIDIA TensorRT RTX, Apple Core AI, and OpenVINO™. Desktop-grade models are now available on Hugging Face and runnable with the Google AI Edge stack. Read on for hardware benchmarks and demos in the Antigravity SDK, Foresight, and Eloquent.",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "link": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
+   "summary": "Agent Development Kit (ADK) for Java 2.0 brings graph-based workflow orchestration to Java with a fluent builder DSL, strongly typed function and tool nodes, ClassifierNode routing, declarative retries, and human-in-the-loop pause and resume. Alongside workflow graphs, the release builds on recent enterprise additions including Spring AI and Spring Boot integration that works both ways (use Spring",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+   "link": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+   "summary": "When an agent modifies files, databases, or services, checking only its final reply or trajectory cannot prove the resulting state is right. Managed Harbor sandbox evaluation, now in Public Preview in Gemini platform's evaluation service, runs open-source Harbor tasks inside gVisor sandboxes in your Google Cloud project and pairs deterministic test scripts with trajectory metrics, versioned datase",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Google AI Studio: Publish more, see your data, track usage",
+   "link": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
+   "summary": "Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic with automatic Published App Analytics.",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "link": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+   "summary": "Built-in AutoRaters give you zero-setup triage across simulated and production agent traces, but hill-climbing prompt, tool, and harness fixes needs metrics tuned to your domain rules. This walkthrough shows how to inspect failing sessions with an open-source coding-agent skill, implement deterministic trace checks and multi-step judges in Gemini platform Evaluation Service, calibrate against huma",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+   "link": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/",
+   "summary": "Learn how to use ARD and AI Catalog to federate agent discovery with verifiable trust across domains.",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "link": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
+   "summary": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Gateway, and a Task), runs it on a local Kubernetes cluster, checks what its sandbox can see, and copies the same manifests to GKE. It follows the previous post, ",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "link": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+   "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside workflow graphs, the release includes bidirectional live streaming (Runner.runLive), first-party Claude, OpenAI, and Spring AI adapters, EnvironmentToolset, OpenT",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "What's new in TensorFlow 2.22",
+   "link": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
+   "summary": "TensorFlow 2.22 has been released! Highlights include Python 3.14 support, NVIDIA tensorflow-cuda13 ...",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Securing machine-to-machine access to Gemini Enterprise agents",
+   "link": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
+   "summary": "This post explains how to secure machine-to-machine access to Gemini Enterprise agents using a two-layer Cloud IAM architecture to enforce least-privilege isolation. It outlines three keyless authentication patterns—Direct Google Identity, Direct Workload Identity Federation (WIF), and WIF with Service Account impersonation—allowing developers to restrict programmatic callers without relying on st",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)",
+   "link": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/",
+   "summary": "This post explores how to optimize Splash Attention on Ironwood (TPU v7x) using standard JAX primitives and targeted XLA compiler co-design instead of custom low-level kernels. By leveraging declarative layout constraints, user-guided fusions, and multi-buffering, we achieved up to a 1.10x speedup over specialized kernels on benchmark MHA configurations and a 1.15x geomean speedup across 20 attent",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "research"
+   ]
+  },
+  {
+   "title": "Bringing Health AI to the Edge with MedGemma 2",
+   "link": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/",
+   "summary": "MedGemma 2 E4B is now available for Google AI Edge, enabling developers to run multimodal, tool-enabled health AI models 100% offline with mixed-precision INT4 quantization (~4–5 GB active RAM). Developers can quickly prototype using pre-converted .litertlm checkpoints via LiteRT-LM or fine-tune and convert custom weights across mobile, desktop, and web environments. Additionally, a new Biosafety ",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "On-device structured decisions in Google AI Edge Gallery",
+   "link": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/",
+   "summary": "Discover how to run single-pass, on-device structured decisions (Boolean, Choice, and Score) in milliseconds using ML Kit and MediaPipe Tasks. Explore real-time AI Dino Run and Photo Check interactive showcases in Google AI Edge Gallery to evaluate decisions offline without per-token cloud costs. Build fast, calibrated local AI logic into your Android, iOS, web, and desktop applications today.",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Longitudinal simulations for evaluating AI health agents",
+   "link": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/",
+   "summary": "This post explores an evaluation framework for personal AI health agents that runs unmodified production code across simulated weeks and months using virtual clocks and stateful simulated users. Developers can leverage code-blind agentic judges guided by product guidelines to audit multi-week agent behavior, catch complex regressions, and link findings directly to saved timeline snapshots.",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Catch token misuse with Agent Anomaly Detection",
+   "link": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/",
+   "summary": "This post introduces the Token Misuse detector in Agent Anomaly Detection, designed to identify runaway AI agent token waste without flagging legitimate power users. It details three common abuse patterns—token spikes, recursive meta-summaries, and infinite loops—and explains how a two-stage statistical and LLM-based analysis pipeline separates intent from total token volume. Evaluation on simulat",
+   "date": "2026-12-19T11:58:31.507Z",
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
+   "link": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
+   "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports. Y",
+   "date": "2026-12-18T21:31:00.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
   {
    "title": "v2.1.353",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
@@ -79,6 +302,24 @@
     "release",
     "agents"
    ]
+  },
+  {
+   "title": "datasette-import-from-url 0.1a1",
+   "link": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/",
+   "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video . Tags: datasette",
+   "date": "2026-12-18T19:58:31.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "datasette-open-data-search 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/18/datasette-open-data-search/",
+   "summary": "Release: datasette-open-data-search 0.1a0 One of the two new plugins demonstrated in today's advent video . Tags: datasette",
+   "date": "2026-12-18T19:54:46.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
   },
   {
    "title": "v2.23.0",
@@ -94,6 +335,157 @@
    ]
   },
   {
+   "title": "ijson-pyodide 3.6.0.post1",
+   "link": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
+   "summary": "Release: ijson-pyodide 3.6.0.post1 See alse re2-pyodide the other day - the ijson Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until they have their own. You can use it in pyproject.toml like this: dependencies = [ \"ijson; sys_platform != 'emscripten'\", \"ijson-pyodide; sys_platform == 'emscripten'\", ] Now that D",
+   "date": "2026-12-18T17:30:39.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+   "summary": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
+   "date": "2026-12-18T16:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "datasette-unsafe-root-for-all 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+   "summary": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @ hookimpl def actor_from_request (): return { \"id\" : \"root\" } I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins: uvx --with datasette-unsafe-root-for-all dat",
+   "date": "2026-12-18T15:33:37.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "link": "https://openai.com/index/human-oversight-of-ai-research",
+   "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+   "date": "2026-12-18T11:30:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Quoting Hang Xu",
+   "link": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+   "summary": "Unlike previous methods of building products from simple MVPs to big and complex products, Al design tools go broad and complex first, thus requiring the designer to actively scale it back down. [...] Instead of deciding what to build, designers will make decisions on which features generated by the Al tool to remove. Designers ironically will become de-constructors instead of 'builders'. &mdash; ",
+   "date": "2026-12-18T08:03:51.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "How we built Intelligent UI in ChatGPT",
+   "link": "https://openai.com/index/how-we-built-intelligent-ui",
+   "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+   "date": "2026-12-18T08:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
+   "link": "https://openai.com/index/introducing-gpt-live-1-2",
+   "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+   "date": "2026-12-18T08:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "llm-openai-via-codex 0.1a1",
+   "link": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+   "summary": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai , llm",
+   "date": "2026-12-18T07:10:13.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "pricing",
+    "agents"
+   ]
+  },
+  {
+   "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+   "link": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+   "summary": "",
+   "date": "2026-12-18T05:00:13.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Quoting Gilad Edelman",
+   "link": "https://simonwillison.net/2026/Dec/18/gilad-edelman/",
+   "summary": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow p",
+   "date": "2026-12-18T00:27:27.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+   "link": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+   "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+   "date": "2026-12-18T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+   "link": "https://openai.com/business/customer-stories/qodo",
+   "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+   "date": "2026-12-18T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Market beyond your means",
+   "link": "https://openai.com/index/market-beyond-your-means",
+   "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+   "date": "2026-12-18T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "From better models to faster inference with Etched",
+   "link": "https://openai.com/index/faster-inference-with-etched",
+   "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+   "date": "2026-12-18T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+   "link": "https://huggingface.co/blog/qwen4-harness-adapters",
+   "summary": "",
+   "date": "2026-12-18T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": [
+    "model",
+    "agents"
+   ]
+  },
+  {
    "title": "0.179.0",
    "link": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
    "summary": "New Features Press Ctrl+X then o to hide both sidebars and focus on the conversation without losing your draft. ( #68006 ) Use Vim-style motions to copy transcript text and press Enter to open links in select mode. ( #67780 , #67667 ) Pin Cloud tasks in the agents overview, with device-local pins available when shared sections are unavailable. ( #68016 , #68029 ) Open files and reveal them in your",
@@ -102,6 +494,28 @@
    "platform": "openai",
    "topics": [
     "release"
+   ]
+  },
+  {
+   "title": "UK mountains in the Grand Canyon",
+   "link": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
+   "summary": "Tool: UK mountains in the Grand Canyon When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the Brecon Beacons in Wales - the largest mountain range near where I grew up in Gloucestershire - would fit into the hole. Thanks to GPT-6.3 Astra and a whole lot of prompting I now have an answer! It does... if you flip it ",
+   "date": "2026-12-17T22:32:19.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)",
+   "link": "https://simonwillison.net/2026/Dec/17/datasette-paper/",
+   "summary": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17) Today's Datasette Advent video is the first by a guest presenter: frequent collaborator Alex Garcia demonstrates his collaborative document editing plugin for Datasette, Datasette Paper . This is a really neat plugin! You can edit markdown documents (with multiple authors active at the same time), and y",
+   "date": "2026-12-17T21:14:21.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "research"
    ]
   },
   {
@@ -116,6 +530,15 @@
    ]
   },
   {
+   "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+   "link": "https://huggingface.co/blog/allenai/molmo3-vllm",
+   "summary": "",
+   "date": "2026-12-17T19:24:18.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
    "title": "v2.1.352",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
    "summary": "What's changed Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*) Added pluginRedirects managed setting: organizations can m",
@@ -124,6 +547,113 @@
    "platform": "anthropic",
    "topics": [
     "release",
+    "agents"
+   ]
+  },
+  {
+   "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+   "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+   "summary": "",
+   "date": "2026-12-17T17:52:43.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Global post-election report",
+   "link": "https://openai.com/index/global-post-election-report",
+   "summary": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+   "date": "2026-12-17T17:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "Introducing EmbeddingGemma for Biomedicine",
+   "link": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+   "summary": "Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.",
+   "date": "2026-12-17T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+   "link": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+   "summary": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+   "date": "2026-12-17T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "What artists taught us about creative tools in 2026",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+   "summary": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.",
+   "date": "2026-12-17T14:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "datasette-enrichments-re2 0.2a0",
+   "link": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/",
+   "summary": "Release: datasette-enrichments-re2 0.2a0 Enrichment plugin for running regular expression transformations against data stored in SQLite, using Google's re2 library. This version adds hints for Datasette Agent (see recent video ), a preview of the expected edits, and uses my new re2-pyodide library when running in Pyodide/WebAssembly, which means I can link to this demo of the plugin running in Dat",
+   "date": "2026-12-17T01:02:01.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "re2-pyodide v1.1.20261208",
+   "link": "https://simonwillison.net/2026/Dec/17/re2-pyodide/",
+   "summary": "Release: re2-pyodide v1.1.20261208 Google's re2 library provides a fast and safe regular expression implementation, designed to handle regular expressions from untrusted sources (user-provided expressions, for example) without risk of catastrophic performance edge-cases. It's published as wheels on PyPI for almost every platform, but was missing the Emscripten/Pyodide/WebAssembly build. I shipped ",
+   "date": "2026-12-17T00:42:42.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "PerfectTed is making AI everyone’s advantage",
+   "link": "https://openai.com/business/customer-stories/perfectted",
+   "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+   "date": "2026-12-17T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+   "link": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+   "summary": "",
+   "date": "2026-12-17T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": [
+    "research"
+   ]
+  },
+  {
+   "title": "SmolSwarm: learning to collaborate through self-distillation",
+   "link": "https://huggingface.co/blog/smolswarm",
+   "summary": "",
+   "date": "2026-12-17T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Datasette Enrichments (Datasette Advent Day 16)",
+   "link": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+   "summary": "Datasette Enrichments (Datasette Advent Day 16) Datasette Enrichments provides a way to apply row-by-row transformations to a table, for things like Geocoding or extracting data using regular expressions. The latest release adds support for Datasette Agent, so your agent can now suggest and configure enrichments for you to run against your data. Tags: youtube , datasette , enrichments , datasette-",
+   "date": "2026-12-16T23:54:15.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
     "agents"
    ]
   },
@@ -137,6 +667,15 @@
    "topics": [
     "release"
    ]
+  },
+  {
+   "title": "xkcd 3338: Internet Friends",
+   "link": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
+   "summary": "xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history , xkcd , ai , generative-ai , llms",
+   "date": "2026-12-16T22:17:40.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
   },
   {
    "title": "v2.1.350",
@@ -173,6 +712,115 @@
    ]
   },
   {
+   "title": "California Brown Pelican",
+   "link": "https://simonwillison.net/2026/Dec/16/sighting-420517649/",
+   "summary": "California Brown Pelican, in Pillar Point Harbor, CA, US It's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding season. International Bird Rescue wrote about this in A Tough Winter for Brown Pelicans Amid an Already Difficult Year for ",
+   "date": "2026-12-16T16:35:00.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Advancing frontier cyber defense with Gemini Titanium",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "summary": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
+   "date": "2026-12-16T16:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Hugging Face Memo Series",
+   "link": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+   "summary": "",
+   "date": "2026-12-16T12:20:44.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "datasette 1.0a49",
+   "link": "https://simonwillison.net/2026/Dec/16/datasette/",
+   "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also features a new API explorer - try that out here - as well as an improved system for tracking and then debugging permission chec",
+   "date": "2026-12-16T05:30:37.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "How Deutsche Telekom turns conversation into connection",
+   "link": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+   "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
+   "date": "2026-12-16T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "How Brex is testing Daybreak to speed up security reviews",
+   "link": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+   "summary": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
+   "date": "2026-12-16T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "security"
+   ]
+  },
+  {
+   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+   "link": "https://huggingface.co/blog/tokenizers-v1-release",
+   "summary": "",
+   "date": "2026-12-16T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+   "link": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+   "summary": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed code execution to Datasette Agent , to support things like importing arbitrary data and running data cleanup operations th",
+   "date": "2026-12-15T23:54:07.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "datasette-agent-sandbox-sprites 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+   "summary": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datasette-agent , datasette , fly , sandboxing",
+   "date": "2026-12-15T22:58:14.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "datasette-agent-sandbox 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+   "summary": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites . Tags: datasette-agent , sandboxing , datasette",
+   "date": "2026-12-15T22:50:58.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "datasette-secrets 0.3a1",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+   "summary": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes one minor bug and upgrades the UI. Tags: datasette",
+   "date": "2026-12-15T22:27:05.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
    "title": "Release v0.74.0",
    "link": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0",
    "summary": "What's Changed fix(core): add a time limit to web search and stop retries on abort by @sanvisasanapuri in #30415 refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in #30601 chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in #30594 chore(gcp): tag superseded sandbox images with update-available lifecycle tags by @DavidAPier",
@@ -195,6 +843,166 @@
    ]
   },
   {
+   "title": "Dynamic Weird Machine Programming",
+   "link": "https://openai.com/index/dynamic-weird-machine-programming",
+   "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+   "date": "2026-12-15T18:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "The judgement bubble",
+   "link": "https://openai.com/index/the-judgement-bubble",
+   "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+   "date": "2026-12-15T18:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "A more helpful creative agent in Google Flow",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+   "summary": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
+   "date": "2026-12-15T18:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "How Gemini 4 is helping scientists accelerate their research",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+   "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+   "date": "2026-12-15T17:30:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Ask HN: How do I stop getting dumber",
+   "link": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
+   "summary": "My comment on Ask HN: How do I stop getting dumber &mdash; Hacker News. Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\" book he said (paraphrasing) that he kept on finding that learning new, lower layers of the stack paid off. At LiveJournal ",
+   "date": "2026-12-15T15:58:40.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+   "link": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+   "summary": "",
+   "date": "2026-12-15T15:47:52.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+   "link": "https://huggingface.co/blog/ibm-research/rad-tfm",
+   "summary": "",
+   "date": "2026-12-15T15:13:08.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "How scientists really use AI, according to new data",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+   "summary": "New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.",
+   "date": "2026-12-15T15:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "3 things we learned from 60 million AI interactions",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+   "summary": "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.",
+   "date": "2026-12-15T14:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "How Meesho lets AI clear low-risk pull requests",
+   "link": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+   "summary": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
+   "date": "2026-12-15T08:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "AI use is accelerating. So is the gap between companies.",
+   "link": "https://openai.com/index/enterprise-ai-in-2027",
+   "summary": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+   "date": "2026-12-15T06:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+   "link": "https://huggingface.co/blog/diffusersjs",
+   "summary": "",
+   "date": "2026-12-15T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+   "link": "https://huggingface.co/blog/phonon-small",
+   "summary": "",
+   "date": "2026-12-15T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
+   "link": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+   "summary": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14) Today's demo is a feature that I just landed but have not yet released in an alpha - \"extract columns\" ( PR here ), which adds a UI to Datasette for refactoring a denormalized table by extracting one or several columns into a separate foreign key relationship table. I'm evolving Datasette to add more features for clea",
+   "date": "2026-12-14T23:52:55.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Quoting Sarah Drasner",
+   "link": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
+   "summary": "AI has changed things : it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...] You don't need a Google-sized platform team to care anymore. If you're building plugin systems, edge compute, multi-client shared logic, or sandboxes for agent-generated code, the math on WASM has changed.",
+   "date": "2026-12-14T23:01:10.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "sqlite-utils 4.4",
+   "link": "https://simonwillison.net/2026/Dec/14/sqlite-utils/",
+   "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. ( #1064 ) That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementation of column extraction for Datasette . Tags: sqlite-utils ",
+   "date": "2026-12-14T22:41:58.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "model"
+   ]
+  },
+  {
    "title": "v2.21.0",
    "link": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
    "summary": "Features api: add skill_id , message_batch_id and similar fields to delete responses and deprecate their id api: add allow_on_chats_and_sessions to Project tag keys api: add chat and session tags to the usage and cost reports api: add Claude Meetings to the product filter of the usage and cost reports api: add named resource IDs such as session_id to webhook event data and deprecate data.id api: a",
@@ -205,6 +1013,15 @@
     "release",
     "pricing"
    ]
+  },
+  {
+   "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+   "link": "https://openai.com/index/norad-tracks-santa-2026",
+   "summary": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+   "date": "2026-12-14T20:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
   },
   {
    "title": "v2.1.347",
@@ -218,6 +1035,117 @@
    ]
   },
   {
+   "title": "Meet Skydive",
+   "link": "https://openai.com/index/meet-skydive",
+   "summary": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+   "date": "2026-12-14T18:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "Is insurance the answer?",
+   "link": "https://openai.com/index/is-insurance-the-answer",
+   "summary": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+   "date": "2026-12-14T18:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "Preserving human understanding in the age of superintelligence",
+   "link": "https://openai.com/index/preserving-human-understanding",
+   "summary": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+   "date": "2026-12-14T12:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "How teams across MIXI build software with Codex",
+   "link": "https://openai.com/business/customer-stories/mixi-codex",
+   "summary": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+   "date": "2026-12-14T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+   "link": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+   "summary": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
+   "date": "2026-12-14T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+   "link": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+   "summary": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+   "date": "2026-12-14T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+   "link": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+   "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web pages from the terminal. shot-scraper video uses a YAML format to describe a sequence of actions to be taken against a website while recording a video. The format is designed to be",
+   "date": "2026-12-13T23:45:15.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+   "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+   "summary": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video",
+   "date": "2026-12-13T22:16:51.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+   "link": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
+   "summary": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) This video introduces the brand new datasette-auth-atproto plugin for Datasette, which adds the ability to \"Sign in with Bluesky\", or any other AT Protocol identity, to your Datasette instance. Unlike datasette-auth-github , this plugin does not require you to first configure an OAuth provider with a ",
+   "date": "2026-12-12T23:54:53.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "datasette-auth-atproto 0.1",
+   "link": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
+   "summary": "Release: datasette-auth-atproto 0.1 A new authentication plugin for Datasette, and the subject of today's advent video . It lets you sign in to any Datasette instance using a Bluesky account or other compatible AT Protocol identifier. The experience feels a lot like OpenAI, even to the point of using a URL-like identifier (my Bluesky/AT Protocol handle is simonwillison.net ) as the identity to kic",
+   "date": "2026-12-12T23:35:39.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+   "link": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+   "summary": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite. The latest release of that plugin adds support for Datasette Agent , so you can get AI assistance constructing your GraphQL queries. This video demonstrates datasette-graphql a",
+   "date": "2026-12-11T23:52:35.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
    "title": "v2.1.346",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
    "summary": "What's changed Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next Added OTEL_LOG_SYSTEM_PROMPTS , which puts custom and appended system prompts on OpenTelemetry trace spans ",
@@ -227,6 +1155,44 @@
    "topics": [
     "release"
    ]
+  },
+  {
+   "title": "Introducing GPT‑6.3 Astra",
+   "link": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+   "date": "2026-12-11T19:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+   "link": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+   "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+   "date": "2026-12-11T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+   "link": "https://huggingface.co/blog/training-swarms-part-2",
+   "summary": "",
+   "date": "2026-12-11T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+   "link": "https://huggingface.co/blog/hf-s3ream",
+   "summary": "",
+   "date": "2026-12-11T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
   },
   {
    "title": "v2.1.345",
@@ -253,6 +1219,133 @@
    ]
   },
   {
+   "title": "New updates to SynthID Detector",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+   "summary": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.",
+   "date": "2026-12-10T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Playground is expanding to more countries and languages around the world.",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+   "summary": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.",
+   "date": "2026-12-10T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Search Live adds new visual responses for your voice conversations.",
+   "link": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+   "summary": "Google Search Live now delivers visual responses to support voice conversations. Get the details.",
+   "date": "2026-12-10T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Our work with the Farm Bureau to support U.S. farmers",
+   "link": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+   "summary": "We’re working with the American Farm Bureau Federation to back rural startups, offer no-cost training, and hear directly from farmers.",
+   "date": "2026-12-10T16:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "Investing in San Francisco",
+   "link": "https://openai.com/index/investing-in-san-francisco-housing",
+   "summary": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
+   "date": "2026-12-10T15:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "Honoring human rights defenders",
+   "link": "https://openai.com/index/honoring-human-rights-defenders",
+   "summary": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
+   "date": "2026-12-10T14:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "Additional privacy information for Australian users",
+   "link": "https://openai.com/policies/au-privacy-information",
+   "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+   "date": "2026-12-10T12:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "security"
+   ]
+  },
+  {
+   "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+   "link": "https://huggingface.co/blog/qvac/transcribepsy2",
+   "summary": "",
+   "date": "2026-12-10T09:18:08.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Reconstructing molecular structures with AI",
+   "link": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+   "summary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
+   "date": "2026-12-10T08:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Phonon TTS now speaks 15 languages",
+   "link": "https://huggingface.co/blog/phonon-15-languages",
+   "summary": "",
+   "date": "2026-12-10T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Accelerating Color’s beta development with open models",
+   "link": "https://huggingface.co/blog/color-speech",
+   "summary": "",
+   "date": "2026-12-10T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+   "link": "https://huggingface.co/blog/evaleval-eu-ai-office",
+   "summary": "",
+   "date": "2026-12-10T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Try your Google AI Ultra plan in eligible coding agents",
+   "link": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+   "summary": "Use your Google AI Ultra plan with Gemini 4 in Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.",
+   "date": "2026-12-09T22:30:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": [
+    "model",
+    "pricing",
+    "agents"
+   ]
+  },
+  {
    "title": "v2.1.341",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
    "summary": "What's changed Added customHeadersHelper , a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT",
@@ -262,6 +1355,15 @@
    "topics": [
     "release"
    ]
+  },
+  {
+   "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+   "link": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+   "summary": "",
+   "date": "2026-12-09T19:14:53.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
   },
   {
    "title": "v2.19.0",
@@ -275,6 +1377,118 @@
    ]
   },
   {
+   "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+   "link": "https://openai.com/index/violence-interventions-in-chatgpt",
+   "summary": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.",
+   "date": "2026-12-09T18:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "We’re co-designing an AI research assistant for policymakers.",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+   "summary": "Google is co-designing Policy Compass, an AI assistant to help policymakers test draft policies in South Africa. Get the details.",
+   "date": "2026-12-09T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+   "link": "https://openai.com/index/mazda-openai-automotive-design-astra",
+   "summary": "Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.",
+   "date": "2026-12-09T16:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "How much water and electricity does AI use?",
+   "link": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+   "summary": "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits.",
+   "date": "2026-12-09T09:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+   "link": "https://huggingface.co/blog/recall-eval",
+   "summary": "",
+   "date": "2026-12-09T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Scaling a coordinated response to critical vulnerabilities",
+   "link": "https://openai.com/index/vulnerability-response-with-ai",
+   "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+   "date": "2026-12-08T18:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+   "link": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+   "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.",
+   "date": "2026-12-08T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+   "link": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+   "summary": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.",
+   "date": "2026-12-08T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+   "link": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+   "summary": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
+   "date": "2026-12-08T08:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "model",
+    "agents"
+   ]
+  },
+  {
+   "title": "Millennium expands access to OpenAI models and expertise",
+   "link": "https://openai.com/index/millennium-expands-openai-access",
+   "summary": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+   "date": "2026-12-08T05:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Post-quantum SSH on the Hub",
+   "link": "https://huggingface.co/blog/ssh-post-quantum",
+   "summary": "",
+   "date": "2026-12-08T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
    "title": "v2.18.0",
    "link": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0",
    "summary": "Features api: add plugin_id to organization skills analytics api: add policy attestations and eligibility lists to beta user profiles The beta user profiles resource no longer sends a beta value by default and has the same fields as the generally available resource, plus policy_attestations. It keeps the enrollment URL method. Added: policy_attestations, eligibility list methods (list, retrieve, d",
@@ -283,6 +1497,66 @@
    "platform": "anthropic",
    "topics": [
     "release"
+   ]
+  },
+  {
+   "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+   "link": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+   "summary": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
+   "date": "2026-12-07T18:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": [
+    "research"
+   ]
+  },
+  {
+   "title": "Harness Adapters for All, Now!",
+   "link": "https://huggingface.co/blog/harness-adapters-for-all",
+   "summary": "",
+   "date": "2026-12-07T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+   "link": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+   "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+   "date": "2026-12-05T09:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "Expanding AI access for California’s public servants",
+   "link": "https://openai.com/index/expanding-ai-access-california-government",
+   "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+   "date": "2026-12-04T16:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "Sierra completes 3 months of work in 2 days with Codex",
+   "link": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+   "date": "2026-12-04T00:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+   "link": "https://huggingface.co/blog/qwen4",
+   "summary": "",
+   "date": "2026-12-04T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": [
+    "model"
    ]
   },
   {
@@ -297,6 +1571,69 @@
    ]
   },
   {
+   "title": "Introducing mid-conversation instructions in the Gemini API",
+   "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "summary": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
+   "date": "2026-12-03T18:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "The latest AI news we announced in November 2026",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+   "summary": "Here are Google’s latest AI updates from November 2026",
+   "date": "2026-12-03T17:00:00.000Z",
+   "source": "Google AI blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+   "link": "https://openai.com/business/customer-stories/intuit",
+   "summary": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+   "date": "2026-12-03T14:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "How we measure alignment",
+   "link": "https://openai.com/index/how-we-measure-alignment",
+   "summary": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
+   "date": "2026-12-03T12:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "Pillsbury is rethinking access to its collective legal knowledge",
+   "link": "https://openai.com/business/customer-stories/pillsbury",
+   "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
+   "date": "2026-12-03T08:00:00.000Z",
+   "source": "OpenAI News",
+   "platform": "openai",
+   "topics": []
+  },
+  {
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "link": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "summary": "",
+   "date": "2026-12-02T15:06:47.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Voice Code Bench joins the Open ASR Leaderboard",
+   "link": "https://huggingface.co/blog/voice-code-bench",
+   "summary": "",
+   "date": "2026-12-02T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
    "title": "v2.16.0",
    "link": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0",
    "summary": "Features api: add support for Claude Managed Agents on Amazon Bedrock api: add the storage_not_ready error code tools: add max_concurrent_calls to the session tool runner and the environment worker With a value above 1, or None for no limit, the calls of different session threads run concurrently. Calls still run one at a time by default. Bug Fixes environments: claim a work item before serving it",
@@ -306,6 +1643,15 @@
    "topics": [
     "release"
    ]
+  },
+  {
+   "title": "State of Open Source on Hugging Face: Fall 2026",
+   "link": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+   "summary": "",
+   "date": "2026-11-30T22:15:02.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
   },
   {
    "title": "v2.15.0",
@@ -320,6 +1666,73 @@
    ]
   },
   {
+   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "link": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "summary": "",
+   "date": "2026-11-30T15:10:01.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Edge AI in wonderland",
+   "link": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+   "summary": "",
+   "date": "2026-11-30T11:16:32.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Evaluating agents entirely on the Hub",
+   "link": "https://huggingface.co/blog/agent-evals-on-the-hub",
+   "summary": "",
+   "date": "2026-11-28T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+   "link": "https://huggingface.co/blog/video-trainium3",
+   "summary": "",
+   "date": "2026-11-27T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+   "link": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+   "summary": "",
+   "date": "2026-11-26T11:37:17.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": [
+    "research"
+   ]
+  },
+  {
+   "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+   "link": "https://huggingface.co/blog/training-swarms",
+   "summary": "",
+   "date": "2026-11-26T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
+   "link": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+   "summary": "",
+   "date": "2026-11-25T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
    "title": "v2.14.0",
    "link": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.14.0",
    "summary": "Features api: add Google-managed data controls for Google Cloud projects api: add Google-managed data controls for user profiles api: add support for compliance review cases, notices, and items Bug Fixes client: honor proxy and trust_env when proxy variables are set DefaultHttpxClient and DefaultAsyncHttpxClient read HTTP_PROXY , HTTPS_PROXY , ALL_PROXY and NO_PROXY even when the caller passed pro",
@@ -331,10 +1744,125 @@
    ]
   },
   {
+   "title": "How to build and maintain an agentic evaluation",
+   "link": "https://huggingface.co/blog/agentic-evals",
+   "summary": "",
+   "date": "2026-11-23T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": [
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup",
+   "link": "https://huggingface.co/blog/inkling2mini",
+   "summary": "",
+   "date": "2026-11-20T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost",
+   "link": "https://huggingface.co/blog/harness-adapters-at-scale",
+   "summary": "",
+   "date": "2026-11-20T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency",
+   "link": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
+   "summary": "",
+   "date": "2026-11-18T19:54:56.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Why your fine-tuning job takes longer than the FLOPs say",
+   "link": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
+   "summary": "",
+   "date": "2026-11-18T18:53:43.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers",
+   "link": "https://huggingface.co/blog/moe-expert-streaming",
+   "summary": "",
+   "date": "2026-11-18T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Rumble-2-Flash: an open 0.5B speech model for 40+ languages",
+   "link": "https://huggingface.co/blog/rumble-2-flash",
+   "summary": "",
+   "date": "2026-11-18T00:00:00.000Z",
+   "source": "Hugging Face blog",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Copilot at Microsoft Ignite: Expanding what’s possible with intelligence built for work",
+   "link": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/",
+   "summary": "Explore new Microsoft Copilot experiences and capabilities announced at Microsoft Ignite 2026, including Home, Autopilot, Workspaces, and Code. The post Copilot at Microsoft Ignite: Expanding what’s possible with intelligence built for work appeared first on Microsoft Copilot Blog .",
+   "date": "2026-11-17T18:05:00.000Z",
+   "source": "Microsoft 365 Blog",
+   "platform": "microsoft",
+   "topics": []
+  },
+  {
+   "title": "What AI at work really costs",
+   "link": "https://www.microsoft.com/en-us/copilot/blog/2026/11/16/what-ai-at-work-really-costs/",
+   "summary": "What does AI at work really cost? New research compares the total cost of leading enterprise AI options and explores the factors that can shape the cost of everyday and advanced AI work. The post What AI at work really costs appeared first on Microsoft Copilot Blog .",
+   "date": "2026-11-16T16:00:00.000Z",
+   "source": "Microsoft 365 Blog",
+   "platform": "microsoft",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "Bringing Claude models in Microsoft Copilot into the EU Data Boundary",
+   "link": "https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/",
+   "summary": "Greater model choice, consistent protection. Claude models are coming to the EU Data Boundary in Microsoft Copilot. The post Bringing Claude models in Microsoft Copilot into the EU Data Boundary appeared first on Microsoft Copilot Blog .",
+   "date": "2026-11-05T16:00:00.000Z",
+   "source": "Microsoft 365 Blog",
+   "platform": "microsoft",
+   "topics": []
+  },
+  {
+   "title": "Microsoft Copilot for finance: Purpose-built for the way finance teams work",
+   "link": "https://www.microsoft.com/en-us/copilot/blog/2026/10/29/microsoft-copilot-for-finance-purpose-built-for-the-way-finance-teams-work/",
+   "summary": "Discover Microsoft Copilot for finance, purpose-built skills for accounting, capital markets, and broader finance work. The post Microsoft Copilot for finance: Purpose-built for the way finance teams work appeared first on Microsoft Copilot Blog .",
+   "date": "2026-10-29T15:00:00.000Z",
+   "source": "Microsoft 365 Blog",
+   "platform": "microsoft",
+   "topics": []
+  },
+  {
    "title": "The AI advantage your company can keep",
    "link": "https://www.microsoft.com/en-us/copilot/blog/2026/10/27/the-ai-advantage-your-company-can-keep/",
    "summary": "New research across more than 200 enterprises looks at how shared knowledge can help companies coordinate their agents—and turn lessons from their work into an operational edge. The post The AI advantage your company can keep appeared first on Microsoft Copilot Blog .",
    "date": "2026-10-27T16:00:00.000Z",
+   "source": "Microsoft 365 Blog",
+   "platform": "microsoft",
+   "topics": []
+  },
+  {
+   "title": "Introducing Microsoft Copilot for legal",
+   "link": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-microsoft-copilot-for-legal/4564246",
+   "summary": "In legal work, the answer rarely sits neatly in one place. It may depend on precedent, organizational standards, or a regulatory consideration that changes the whole analysis. The post Introducing Microsoft Copilot for legal appeared first on Microsoft Copilot Blog .",
+   "date": "2026-10-23T15:00:00.000Z",
    "source": "Microsoft 365 Blog",
    "platform": "microsoft",
    "topics": []
