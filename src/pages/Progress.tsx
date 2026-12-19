@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { usePlan } from '../lib/usePlan';
-import { nextItem, percentDone } from '../lib/plan';
+import { usePlan, useProgress } from '../lib/usePlan';
+import { nextItem } from '../lib/plan';
 import { useSettings } from '../lib/settings';
 import { useStatus } from '../lib/progress';
 import { todayIso } from '../lib/srs';
@@ -16,6 +16,7 @@ const MILESTONES = [
 
 export default function Progress() {
   const items = usePlan();
+  const { overall: pct } = useProgress();
   const [s, setS] = useSettings();
   const [status, setStatus] = useStatus();
   const today = todayIso();
@@ -23,25 +24,62 @@ export default function Progress() {
   const X = (iso: string) => ((Date.parse(iso) - t0) / (t1 - t0)) * 100;
   const nx = nextItem(items);
   const todayPct = X(today);
+  const weeks = Math.max(1, Math.ceil((t1 - t0) / (7 * 864e5)));
+  const byWeek = Array.from({ length: weeks }, (_, w) => {
+    const ws = t0 + w * 7 * 864e5, we = ws + 7 * 864e5;
+    return { w, start: new Date(ws).toISOString().slice(0, 10), items: items.filter((it) => Date.parse(it.start) < we && Date.parse(it.end) + 864e5 > ws) };
+  });
+  const thisWeek = Math.floor((Date.parse(today) - t0) / (7 * 864e5));
+  const finish = items[items.length - 1].end;
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Progress</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">{percentDone(items)}% complete. Next: {nx ? <Link className="text-brand-600 underline" to={`/learn/${nx.chapter.id}`}>{nx.chapter.title}</Link> : 'all done'}.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{pct}% complete. Next: {nx ? <Link className="text-brand-600 underline" to={`/learn/${nx.chapter.id}`}>{nx.chapter.title}</Link> : 'all done'}.</p>
         </div>
-        <div>
-          <label htmlFor="start" className="label">Plan start date</label>
-          <input id="start" type="date" className="input" value={s.startDate || today} onChange={(e) => setS({ startDate: e.target.value })} />
+        <div className="flex flex-wrap gap-3">
+          <div>
+            <label htmlFor="start" className="label">Plan start date</label>
+            <input id="start" type="date" className="input" value={s.startDate || today} onChange={(e) => setS({ startDate: e.target.value })} />
+          </div>
+          <div>
+            <label htmlFor="hpw" className="label">Hours per week</label>
+            <input id="hpw" type="number" min={1} max={40} className="input !w-24" value={s.hoursPerWeek} onChange={(e) => setS({ hoursPerWeek: Math.min(40, Math.max(1, Number(e.target.value) || 1)) })} />
+          </div>
         </div>
+        <p className="w-full text-sm text-slate-600 dark:text-slate-400">At {s.hoursPerWeek} h/week the plan runs {weeks} weeks and finishes on <strong>{finish}</strong>.</p>
       </div>
 
-      <section className="card overflow-x-auto">
+      <section className="card sm:hidden" aria-labelledby="weeks-h">
+        <h2 id="weeks-h" className="mb-3 font-semibold">Week by week</h2>
+        <ol className="space-y-2">
+          {byWeek.map((wk) => (
+            <li key={wk.w} className={`rounded-xl border p-3 ${wk.w === thisWeek ? 'border-brand-500 bg-brand-50 dark:bg-brand-600/15' : 'border-slate-200 dark:border-white/10'}`}>
+              <div className="mb-1 flex items-center justify-between text-xs font-semibold">
+                <span>Week {wk.w + 1}{wk.w === thisWeek ? ' · this week' : ''}</span>
+                <span className="text-slate-500">{wk.start}</span>
+              </div>
+              <ul className="space-y-1">
+                {wk.items.map((it) => (
+                  <li key={it.chapter.id} className="flex items-center gap-2 text-sm">
+                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${it.status === 'done' ? 'bg-emerald-500' : it.status === 'in-progress' ? 'bg-amber-400' : 'bg-slate-300 dark:bg-slate-600'}`} />
+                    <Link className="truncate hover:underline" to={`/learn/${it.chapter.id}`}>{it.chapter.id.toUpperCase()} {it.chapter.title}</Link>
+                  </li>
+                ))}
+                {MILESTONES.filter((m) => wk.items.some((it) => it.chapter.id === m.after && Date.parse(it.end) < Date.parse(wk.start) + 7 * 864e5)).map((m) => <li key={m.label} className="text-xs text-amber-600">◆ {m.label}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="card hidden overflow-x-auto sm:block">
         <h2 className="mb-3 font-semibold">Timeline</h2>
         <div className="min-w-[640px]">
           <div className="relative ml-44 h-6 text-[10px] text-slate-500">
-            {Array.from({ length: 12 }, (_, w) => (
-              <span key={w} className="absolute" style={{ left: `${(w / 12) * 100}%` }}>W{w + 1}</span>
+            {Array.from({ length: weeks }, (_, w) => (
+              <span key={w} className="absolute" style={{ left: `${((w * 7 * 864e5) / (t1 - t0)) * 100}%` }}>{weeks > 16 && w % 2 ? '' : `W${w + 1}`}</span>
             ))}
           </div>
           <div className="relative">
@@ -57,10 +95,10 @@ export default function Progress() {
                   <div
                     title={`${it.start} to ${it.end}`}
                     className={`absolute h-5 rounded ${it.status === 'done' ? 'bg-emerald-500' : it.status === 'in-progress' ? 'bg-amber-400' : it.chapter.track === 'A' ? 'bg-brand-500/60' : it.chapter.track === 'B' ? 'bg-sky-500/60' : 'bg-violet-500/60'}`}
-                    style={{ left: `${X(it.start)}%`, width: `${Math.max(1.5, X(it.end) - X(it.start) + 100 / 84)}%` }}
+                    style={{ left: `${X(it.start)}%`, width: `${Math.max(1.5, X(it.end) - X(it.start) + 100 / ((t1 - t0) / 864e5))}%` }}
                   />
                   {MILESTONES.filter((m) => m.after === it.chapter.id).map((m) => (
-                    <span key={m.label} className="absolute -top-0.5 text-amber-600" style={{ left: `calc(${X(it.end) + 100 / 84}% + 4px)` }} title={m.label}>◆ <span className="text-[10px] text-slate-600 dark:text-slate-300">{m.label}</span></span>
+                    <span key={m.label} className="absolute -top-0.5 text-amber-600" style={{ left: `calc(${X(it.end) + 100 / ((t1 - t0) / 864e5)}% + 4px)` }} title={m.label}>◆ <span className="text-[10px] text-slate-600 dark:text-slate-300">{m.label}</span></span>
                   ))}
                 </div>
               </div>

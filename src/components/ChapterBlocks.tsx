@@ -1,44 +1,53 @@
-import { Fragment } from 'react';
+import { Fragment, useMemo } from 'react';
 import type { Block } from '../content/types';
 import { Inline, parseInline } from '../lib/inline';
+import { adoptLegacy, plainText, rangesFor, segments, type Anchor, type Range } from '../lib/highlight';
 import Equation from './Equation';
 import { Interactive } from '../interactives/registry';
 import { slugify } from '../lib/search';
 
-/** Render paragraph text with the user's highlights marked. */
-function Marked({ text, marks }: { text: string; marks: string[] }) {
-  if (!marks.length) return <Inline text={text} />;
+/** Render a block's text with the user's highlights marked by position (block + offset), so a phrase is never marked elsewhere. */
+function Marked({ text, ranges }: { text: string; ranges: Range[] }) {
+  if (!ranges.length) return <Inline text={text} />;
   const parts = parseInline(text);
+  let off = 0;
   return (
     <>
       {parts.map((p, i) => {
-        if (p.kind !== 'text') return <Inline key={i} text={p.kind === 'b' ? `**${p.value}**` : p.kind === 'code' ? `\`${p.value}\`` : p.kind === 'i' ? `*${p.value}*` : `[${p.value}](${p.href})`} />;
-        let segs: (string | { m: string })[] = [p.value];
-        for (const m of marks) {
-          segs = segs.flatMap((s) => {
-            if (typeof s !== 'string') return [s];
-            const idx = s.indexOf(m);
-            if (idx < 0) return [s];
-            return [s.slice(0, idx), { m }, s.slice(idx + m.length)];
-          });
+        const from = off;
+        off += p.value.length;
+        const inner = segments(from, off, ranges).map((sg, j) => {
+          const t = p.value.slice(sg.text[0] - from, sg.text[1] - from);
+          return sg.marked ? <mark key={j} className="hl">{t}</mark> : <Fragment key={j}>{t}</Fragment>;
+        });
+        switch (p.kind) {
+          case 'b': return <strong key={i}>{inner}</strong>;
+          case 'i': return <em key={i}>{inner}</em>;
+          case 'code': return <code key={i}>{inner}</code>;
+          case 'link': return <a key={i} href={p.href} target={p.href!.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{inner}</a>;
+          default: return <Fragment key={i}>{inner}</Fragment>;
         }
-        return <Fragment key={i}>{segs.map((s, j) => (typeof s === 'string' ? s : <mark key={j} className="hl">{s.m}</mark>))}</Fragment>;
       })}
     </>
   );
 }
 
-export default function ChapterBlocks({ blocks, marks }: { blocks: Block[]; marks: string[] }) {
+export default function ChapterBlocks({ blocks, marks }: { blocks: Block[]; marks: Anchor[] }) {
+  // Index the visible text of every highlightable block once, then resolve highlights to ranges per block.
+  const plains = useMemo(() => blocks.flatMap((b, i) => (b.type === 'p' ? [{ key: `b${i}`, plain: plainText(b.text) }] : b.type === 'list' ? b.items.map((it, j) => ({ key: `b${i}-${j}`, plain: plainText(it) })) : [])), [blocks]);
+  const anchors = useMemo(() => adoptLegacy(plains, marks), [plains, marks]);
+  const plainOf = useMemo(() => new Map(plains.map((p) => [p.key, p.plain])), [plains]);
+  const R = (key: string) => (anchors.length ? rangesFor(key, plainOf.get(key) ?? '', anchors) : []);
   return (
     <div className="prose-hub">
       {blocks.map((b, i) => {
         switch (b.type) {
           case 'p':
-            return <p key={i}><Marked text={b.text} marks={marks} /></p>;
+            return <p key={i} data-hl={`b${i}`}><Marked text={b.text} ranges={R(`b${i}`)} /></p>;
           case 'h':
             return <h2 key={i} id={`s-${slugify(b.text)}`} className="scroll-mt-24">{b.text}</h2>;
           case 'list':
-            return <ul key={i}>{b.items.map((it, j) => <li key={j}><Marked text={it} marks={marks} /></li>)}</ul>;
+            return <ul key={i}>{b.items.map((it, j) => <li key={j} data-hl={`b${i}-${j}`}><Marked text={it} ranges={R(`b${i}-${j}`)} /></li>)}</ul>;
           case 'eq':
             return <Equation key={i} tex={b.tex} caption={b.caption} />;
           case 'callout': {

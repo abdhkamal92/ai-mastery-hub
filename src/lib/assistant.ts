@@ -1,5 +1,41 @@
 import type { Chapter } from '../content/types';
 import type { ChatTurn } from './gemini';
+import { keywordScore } from './rag';
+
+/** Split a chapter into sections (heading + all its text, equations and code included). */
+export function chapterSections(ch: Chapter): { heading: string; text: string }[] {
+  const out: { heading: string; text: string }[] = [{ heading: 'Introduction', text: '' }];
+  for (const b of ch.blocks) {
+    const cur = out[out.length - 1];
+    if (b.type === 'h') out.push({ heading: b.text, text: '' });
+    else if (b.type === 'p' || b.type === 'callout') cur.text += b.text + '\n';
+    else if (b.type === 'list') cur.text += b.items.map((i) => `- ${i}`).join('\n') + '\n';
+    else if (b.type === 'example') cur.text += `${b.title}: ${b.steps.join(' ')}\n`;
+    else if (b.type === 'eq') cur.text += `Equation: ${b.tex}${b.caption ? ` (${b.caption})` : ''}\n`;
+    else if (b.type === 'code') cur.text += `Code (${b.lang}):\n${b.code}\n`;
+  }
+  return out.filter((x) => x.text.trim());
+}
+
+/**
+ * Context for the tutor: chapter header plus the sections most related to the question
+ * (keyword-ranked), in reading order, within a character budget.
+ */
+export function relevantContext(ch: Chapter, question: string, maxChars = 6000): string {
+  const head = `Chapter ${ch.id.toUpperCase()}: ${ch.title}\n${ch.summary}\nObjectives: ${ch.objectives.join('; ')}`;
+  const secs = chapterSections(ch).map((sec, i) => ({ ...sec, i, score: keywordScore(question, sec.heading + ' ' + sec.text) }));
+  const ranked = [...secs].sort((a, b) => b.score - a.score || a.i - b.i);
+  const picked: typeof secs = [];
+  let used = head.length;
+  for (const sec of ranked) {
+    const len = sec.heading.length + sec.text.length + 8;
+    if (used + len > maxChars) continue;
+    picked.push(sec);
+    used += len;
+  }
+  picked.sort((a, b) => a.i - b.i);
+  return [head, ...picked.map((p) => `## ${p.heading}\n${p.text.trim()}`)].join('\n\n');
+}
 
 /** Plain-text digest of a chapter for the assistant's context, capped so a free-tier call stays cheap. */
 export function chapterContext(ch: Chapter, maxChars = 6000): string {

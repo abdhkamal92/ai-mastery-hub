@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { chapterById } from '../content';
 import { useHighlights, useLabs } from '../lib/progress';
+import DebouncedTextarea from '../components/DebouncedTextarea';
+import { UndoToast, useUndo } from '../components/Undo';
 
 function download(name: string, text: string) {
   const a = document.createElement('a');
@@ -13,6 +15,18 @@ function download(name: string, text: string) {
 export default function Notes() {
   const [hls, setHls] = useHighlights();
   const [labs] = useLabs();
+  const { pending, schedule, undo } = useUndo();
+  const remove = (id: string) => {
+    const idx = hls.findIndex((x) => x.id === id);
+    const item = hls[idx];
+    if (!item) return;
+    setHls((all) => all.filter((x) => x.id !== id));
+    schedule({
+      label: 'Highlight removed',
+      commit: () => {},
+      undo: () => setHls((all) => (all.some((x) => x.id === id) ? all : [...all.slice(0, idx), item, ...all.slice(idx)])),
+    });
+  };
   const chapters = [...new Set([...hls.map((h) => h.chapter), ...Object.keys(labs).filter((k) => labs[k].notes)])];
   const toMd = () =>
     chapters.map((c) => {
@@ -38,8 +52,8 @@ export default function Notes() {
               {hls.filter((h) => h.chapter === c).map((h) => (
                 <li key={h.id} className="rounded-lg bg-amber-50 p-3 text-sm dark:bg-amber-500/10">
                   <blockquote className="italic">“{h.text}”</blockquote>
-                  <textarea aria-label="Note" className="input mt-2 h-14 text-xs" placeholder="Add a note" value={h.note} onChange={(e) => setHls(hls.map((x) => (x.id === h.id ? { ...x, note: e.target.value } : x)))} />
-                  <button className="mt-1 text-xs text-rose-600" onClick={() => setHls(hls.filter((x) => x.id !== h.id))}>Remove</button>
+                  <DebouncedTextarea aria-label="Note" className="input mt-2 h-14 text-xs" placeholder="Add a note" value={h.note} onSave={(v) => setHls((all) => all.map((x) => (x.id === h.id ? { ...x, note: v } : x)))} />
+                  <button className="mt-1 text-xs text-rose-600" onClick={() => remove(h.id)}>Remove</button>
                 </li>
               ))}
             </ul>
@@ -47,6 +61,7 @@ export default function Notes() {
           </section>
         ))}
       </div>
+      <UndoToast pending={pending} undo={undo} />
     </div>
   );
 }

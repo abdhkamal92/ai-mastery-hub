@@ -1,14 +1,36 @@
 import { motion } from 'framer-motion';
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 
 export function Frame({ title, kind, children, note }: { title: string; kind: string; children: ReactNode; note?: string }) {
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    if (!full) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFull(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [full]);
   return (
     <motion.section initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="relative my-6 overflow-hidden rounded-2xl border border-brand-200/70 bg-white/90 shadow-[0_18px_40px_-20px_rgba(37,99,235,.45)] dark:border-brand-500/25 dark:bg-[#0a1533]/85" aria-label={title}>
+      style={full ? { transform: 'none' } : undefined}
+      className={`${full ? 'sim-full' : ''} relative my-6 overflow-hidden rounded-2xl border border-brand-200/70 bg-white/90 shadow-[0_18px_40px_-20px_rgba(37,99,235,.45)] dark:border-brand-500/25 dark:bg-[#0a1533]/85 ${full ? '!bg-white dark:!bg-[#050b1d]' : ''}`} aria-label={title}>
       <div className="absolute inset-x-0 top-0 h-[2px] animate-shimmer bg-gradient-to-r from-brand-600 via-cyan-400 to-violet-500 bg-[length:200%_auto]" />
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-brand-100 bg-gradient-to-r from-brand-50 to-sky-50/40 px-4 py-2.5 dark:border-white/10 dark:from-brand-600/15 dark:to-transparent">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white"><span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />{title}</h3>
-        <span className="chip">{kind}</span>
+        <div className="flex items-center gap-1.5">
+          <span className="chip">{kind}</span>
+          <button type="button" onClick={() => setFull(!full)} aria-pressed={full} aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen (Esc)' : 'Full screen'} className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-brand-100 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-white/10">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d={full ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} />
+            </svg>
+          </button>
+        </div>
       </header>
       <div className="p-4">{children}</div>
       {note && <p className="border-t border-slate-100 px-4 py-2 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">{note}</p>}

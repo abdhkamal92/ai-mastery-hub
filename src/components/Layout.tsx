@@ -3,6 +3,9 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Assistant from './Assistant';
+import { useSettings } from '../lib/settings';
+import { useStored } from '../lib/store';
+import { useOnline } from '../lib/useOnline';
 
 const SearchDialog = lazy(() => import('./SearchDialog'));
 
@@ -19,6 +22,7 @@ const NAV = [
   { to: '/progress', label: 'Progress plan', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
   { to: '/settings', label: 'Settings', icon: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 1-2-1V5h-4v2l-2 1-2-1-2 4 2 1v2l-2 1 2 4 2-1 2 1v2h4v-2l2-1 2 1 2-4-2-1z' },
 ];
+const OFFLINE_MSG = 'Offline. Chapters, quizzes, flashcards and notes still work; news, the tutor and document chat need a connection.';
 const SEARCH_ICON = 'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-3.5-3.5';
 
 function Icon({ d, className = 'h-5 w-5' }: { d: string; className?: string }) {
@@ -33,6 +37,20 @@ export default function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [settings] = useSettings();
+  const [focus, setFocus] = useStored<boolean>('focus-mode', false);
+  const online = useOnline();
+  const inChapter = /^\/learn\/[^/]+/.test(loc.pathname);
+  const focused = focus && inChapter;
+  useEffect(() => {
+    document.documentElement.classList.toggle('reading-focus', focused);
+    document.documentElement.classList.toggle('is-offline', !online);
+  }, [focused, online]);
+  useEffect(() => {
+    const r = document.documentElement.style;
+    r.setProperty('--read-scale', String(settings.fontScale));
+    r.setProperty('--read-lh', String(settings.lineHeight));
+  }, [settings.fontScale, settings.lineHeight]);
   // Block body on purpose: newer Chromium returns a Promise from scrollTo, and an effect
   // that returns anything but a cleanup function crashes React on the next navigation.
   useEffect(() => {
@@ -58,14 +76,14 @@ export default function Layout({ children }: { children: ReactNode }) {
       <div className="aurora" aria-hidden><span /><span /><span /></div>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">Skip to content</a>
 
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-gradient-to-b from-[#040b1f] via-[#071a4d] to-[#0b2a7a] px-3 py-5 text-blue-100 lg:flex">
-        <div className="mb-5 flex items-center gap-2.5 px-2">
+      <aside className={`sticky top-0 hidden h-screen ${focused ? '!hidden' : ''} w-64 shrink-0 flex-col bg-gradient-to-b from-[#040b1f] via-[#071a4d] to-[#0b2a7a] px-3 py-5 text-blue-100 lg:flex`}>
+        <NavLink to="/" aria-label="AI Mastery Hub, go to Home" className="mb-5 flex items-center gap-2.5 rounded-xl px-2 py-1 transition hover:bg-white/5">
           <img src="./favicon.svg" alt="" className="h-9 w-9 animate-float drop-shadow-[0_6px_14px_rgba(56,189,248,.6)]" />
           <div>
             <div className="text-sm font-bold text-white">AI Mastery Hub</div>
             <div className="text-xs text-blue-300">Architect · Operator · Multiplier</div>
           </div>
-        </div>
+        </NavLink>
         <button onClick={() => setSearchOpen(true)} className="mb-4 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-left text-sm text-blue-200 ring-1 ring-white/10 transition hover:bg-white/15">
           <Icon d={SEARCH_ICON} className="h-4 w-4" /> <span className="flex-1">Search</span><kbd className="rounded bg-white/10 px-1.5 text-[10px]">Ctrl K</kbd>
         </button>
@@ -88,20 +106,29 @@ export default function Layout({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 bg-gradient-to-r from-[#040b1f] via-[#0b2a7a] to-brand-600 pt-[var(--sat)] text-white shadow-[0_6px_20px_-10px_rgba(4,11,31,.8)] lg:hidden">
+        {!online && (
+          <div role="status" className="sticky top-0 z-40 hidden bg-amber-500 px-4 py-1.5 text-center text-xs font-semibold text-amber-950 lg:block">{OFFLINE_MSG}</div>
+        )}
+        <header className={`sticky top-0 z-30 ${focused ? 'hidden' : ''} bg-gradient-to-r from-[#040b1f] via-[#0b2a7a] to-brand-600 pt-[var(--sat)] text-white shadow-[0_6px_20px_-10px_rgba(4,11,31,.8)] lg:hidden`}>
           <div className="flex h-14 items-center gap-1 px-2">
-            <img src="./favicon.svg" alt="" className="ml-1 h-8 w-8 drop-shadow-[0_4px_10px_rgba(56,189,248,.6)]" />
-            <span className="ml-1 flex-1 truncate text-base font-bold">AI Mastery Hub</span>
+            <NavLink to="/" aria-label="AI Mastery Hub, go to Home" className="flex min-w-0 flex-1 items-center rounded-xl py-1 active:bg-white/10">
+              <img src="./favicon.svg" alt="" className="ml-1 h-8 w-8 drop-shadow-[0_4px_10px_rgba(56,189,248,.6)]" />
+              <span className="ml-2 truncate text-base font-bold">AI Mastery Hub</span>
+            </NavLink>
             <button aria-label="Search" onClick={() => setSearchOpen(true)} className="grid h-11 w-11 place-items-center rounded-xl active:bg-white/15"><Icon d={SEARCH_ICON} className="h-6 w-6" /></button>
             <button aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)} className="grid h-11 w-11 place-items-center rounded-xl active:bg-white/15"><Icon d="M4 7h16M4 12h16M4 17h16" className="h-6 w-6" /></button>
           </div>
+          {!online && <div role="status" className="bg-amber-500 px-3 py-1 text-center text-[11px] font-semibold leading-4 text-amber-950">{OFFLINE_MSG}</div>}
         </header>
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-[calc(var(--sab)+7rem)] pt-5 sm:px-6 lg:pb-12 lg:pt-8">
+        <main id="main" className={`mx-auto w-full max-w-5xl flex-1 px-4 ${focused ? 'pb-[calc(var(--sab)+2rem)] pt-[calc(var(--sat)+3.5rem)] lg:pt-8' : 'pb-[calc(var(--sab)+7rem)] pt-5'} sm:px-6 lg:pb-12 ${focused ? '' : 'lg:pt-8'}`}>
           <motion.div key={loc.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: 'easeOut' }}>
             {children}
           </motion.div>
         </main>
-        <nav className="fixed inset-x-2 bottom-[calc(var(--sab)+0.5rem)] z-20 grid grid-cols-5 rounded-2xl border border-white/10 bg-[#071027]/95 text-blue-200 shadow-[0_10px_30px_-10px_rgba(4,11,31,.7)] lg:hidden" aria-label="Mobile">
+        {focused && (
+          <button onClick={() => setFocus(false)} className="fixed right-3 top-[calc(var(--sat)+0.75rem)] z-40 rounded-full bg-[#071027]/90 px-3 py-1.5 text-xs font-semibold text-white shadow-lg">Exit focus</button>
+        )}
+        <nav className={`fixed inset-x-2 bottom-[calc(var(--sab)+0.5rem)] z-20 ${focused ? 'hidden' : 'grid'} grid-cols-5 rounded-2xl border border-white/10 bg-[#071027]/95 text-blue-200 shadow-[0_10px_30px_-10px_rgba(4,11,31,.7)] lg:hidden`} aria-label="Mobile">
           {NAV.filter((n) => n.mobile).map((n) => {
             const active = isActive(n.to);
             return (

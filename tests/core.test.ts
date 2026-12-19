@@ -7,7 +7,7 @@ import { toJsonSchema, validate, type Field } from '../src/lib/schema';
 import { analyse } from '../src/lib/workflow';
 import { templateVars, render, lintPrompt } from '../src/lib/prompt';
 import { parseInline } from '../src/lib/inline';
-import { planSchedule, nextItem, percentDone, weekStart, scheduleSlip } from '../src/lib/plan';
+import { planSchedule, nextItem, percentDone, chapterProgress, weekStart, scheduleSlip } from '../src/lib/plan';
 import { streak } from '../src/lib/progress';
 import { CHAPTERS } from '../src/content';
 
@@ -159,10 +159,25 @@ describe('plan and progress', () => {
     const items = planSchedule(CHAPTERS, '2026-12-14', { a1: 'done', a2: 'in-progress' });
     expect(items).toHaveLength(CHAPTERS.length);
     expect(items[0].start).toBe('2026-12-14');
-    expect(items[items.length - 1].end).toBe('2027-03-07');
+    const days = (Date.parse(items[items.length - 1].end) - Date.parse('2026-12-14')) / 864e5;
+    expect(days).toBeGreaterThanOrEqual(80);
+    expect(days).toBeLessThanOrEqual(86); // about 12 weeks at the default 5 h/week
     expect(nextItem(items)!.chapter.id).toBe('a2');
-    expect(percentDone(items)).toBe(Math.round((1.5 / CHAPTERS.length) * 100));
     expect(scheduleSlip(items, '2026-12-30')).toBeGreaterThan(0);
+  });
+  it('recomputes the plan length from hours per week', () => {
+    const at5 = planSchedule(CHAPTERS, '2026-12-14', {}, 5);
+    const at10 = planSchedule(CHAPTERS, '2026-12-14', {}, 10);
+    const len = (p: typeof at5) => (Date.parse(p[p.length - 1].end) - Date.parse('2026-12-14')) / 864e5;
+    expect(len(at10)).toBeLessThan(len(at5) * 0.55);
+    for (let i = 1; i < at5.length; i++) expect(at5[i].start >= at5[i - 1].start).toBe(true);
+  });
+  it('bases progress on reading, quiz and lab, not on opening chapters', () => {
+    expect(chapterProgress({ read: 0 })).toBe(0);
+    expect(chapterProgress({ read: 1, quiz: { best: 4, total: 4 }, lab: true })).toBeCloseTo(1);
+    expect(chapterProgress({ read: 0.5, quiz: { best: 2, total: 4 } })).toBeCloseTo(0.35);
+    expect(percentDone(['a', 'b'], (id) => (id === 'a' ? { read: 1, quiz: { best: 1, total: 1 }, lab: true } : { read: 0 }))).toBe(50);
+    expect(percentDone(['a', 'b'], () => ({ read: 0 }))).toBe(0);
   });
   it('counts study streaks', () => {
     expect(streak(['2026-12-17', '2026-12-18', '2026-12-19'], '2026-12-19')).toBe(3);

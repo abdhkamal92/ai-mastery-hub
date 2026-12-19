@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterContext, mdLines, suggestions, systemPrompt, trimTurns } from '../src/lib/assistant';
+import { chapterContext, chapterSections, mdLines, relevantContext, suggestions, systemPrompt, trimTurns } from '../src/lib/assistant';
 import { CHAPTERS } from '../src/content';
 
 describe('assistant helpers', () => {
@@ -42,5 +42,13 @@ describe('assistant helpers', () => {
     const r = mdLines('## Title\n- one\n* two\n1. first\n\nplain\n```\ncode x\n```');
     expect(r.map((x) => x.kind)).toEqual(['h', 'li', 'li', 'ol', 'p', 'code']);
     expect(r[5].text).toBe('code x');
+  });
+  it('retrieves the sections related to the question, including equations and code', () => {
+    const withEq = CHAPTERS.find((c) => c.blocks.some((b) => b.type === 'eq'))!;
+    expect(chapterSections(withEq).some((x) => x.text.includes('Equation:'))).toBe(true);
+    const ch = CHAPTERS.find((c) => c.id === 'a11')!;
+    const ctx = relevantContext(ch, 'How many parameters does LoRA train?', 2500);
+    expect(ctx.length).toBeLessThanOrEqual(2600);
+    expect(ctx.toLowerCase()).toContain('lora');
   });
 });

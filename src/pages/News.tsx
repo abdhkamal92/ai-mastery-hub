@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useStored } from '../lib/store';
-import { useNewsFeed } from '../lib/newsFeed';
+import { useNewsFeed, usePullToRefresh } from '../lib/newsFeed';
+import { migrateSaved, toggleSaved } from '../lib/savedNews';
+import RefreshButton, { PullIndicator } from '../components/RefreshButton';
 import { kindOf, rankTrending, timeAgo, type NewsItem, type NewsKind } from '../lib/trending';
 
 type Tab = 'trending' | NewsKind | 'saved';
@@ -24,12 +26,21 @@ const OFFICIAL = [
 ];
 
 export default function News() {
-  const { feed, error } = useNewsFeed();
+  const { feed, error, loading, refresh } = useNewsFeed();
+  const pull = usePullToRefresh(refresh);
   const [tab, setTab] = useStored<Tab>('news-tab', 'trending');
   const [vendor, setVendor] = useState('all');
   const [q, setQ] = useState('');
-  const [saved, setSaved] = useStored<string[]>('news-saved', []);
+  const [legacy, setLegacy] = useStored<string[]>('news-saved', []);
+  const [savedItems, setSavedItems] = useStored<NewsItem[]>('news-saved-items', []);
   const all = feed?.items ?? [];
+  useEffect(() => {
+    if (!legacy.length || !feed) return;
+    setSavedItems((prev) => migrateSaved(legacy, feed.items, prev));
+    setLegacy([]);
+  }, [legacy, feed, setSavedItems, setLegacy]);
+  const savedLinks = useMemo(() => new Set(savedItems.map((s) => s.link)), [savedItems]);
+  const isSaved = (i: NewsItem) => savedLinks.has(i.link);
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
     for (const i of all) c[kindOf(i)] = (c[kindOf(i)] ?? 0) + 1;
@@ -38,27 +49,29 @@ export default function News() {
   const ranked = useMemo(() => rankTrending(all), [all]);
   const items = useMemo(() => {
     const ql = q.toLowerCase();
-    let list: NewsItem[] = all.filter((i) => !ql || (i.title + ' ' + i.summary + ' ' + i.source).toLowerCase().includes(ql));
-    if (tab === 'saved') list = list.filter((i) => saved.includes(i.link));
-    else if (tab === 'trending') {
-      const top = new Set(ranked.slice(0, 30));
-      list = ranked.filter((i) => top.has(i) && list.includes(i));
+    const match = (i: NewsItem) => !ql || (i.title + ' ' + i.summary + ' ' + i.source).toLowerCase().includes(ql);
+    if (tab === 'saved') return savedItems.filter(match);
+    let list: NewsItem[] = all.filter(match);
+    if (tab === 'trending') {
+      const ok = new Set(list);
+      list = ranked.slice(0, 30).filter((i) => ok.has(i));
     } else list = list.filter((i) => kindOf(i) === tab);
     if ((tab === 'vendor' || tab === 'release') && vendor !== 'all') list = list.filter((i) => i.platform === vendor);
     return list;
-  }, [all, ranked, tab, vendor, q, saved]);
+  }, [all, ranked, tab, vendor, q, savedItems]);
   return (
     <div className="space-y-4">
-      <div>
+      <PullIndicator pull={pull} loading={loading && pull > 0} />
+      <div className="flex items-start justify-between gap-3"><div>
         <h1 className="text-2xl font-extrabold tracking-tight">AI News</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Vendor updates, papers, articles and releases from official feeds, refreshed every morning. {feed?.updatedAt ? `Updated ${timeAgo(feed.updatedAt)}.` : ''}</p>
-      </div>
+      </div><RefreshButton loading={loading} onClick={() => void refresh()} /></div>
       <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <div className="flex w-max gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-white/5" role="tablist">
           {TABS.map((t) => (
             <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`relative isolate rounded-xl px-3 py-2 text-sm font-semibold transition ${tab === t.id ? 'text-white' : 'text-slate-600 dark:text-slate-300'}`}>
               {tab === t.id && <motion.span layoutId="news-tab" className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-brand-700 to-sky-500 shadow" transition={{ type: 'spring', stiffness: 450, damping: 34 }} />}
-              {t.label}{t.id !== 'trending' && t.id !== 'saved' && counts[t.id] ? <span className="ml-1 opacity-70">{counts[t.id]}</span> : t.id === 'saved' && saved.length ? <span className="ml-1 opacity-70">{saved.length}</span> : null}
+              {t.label}{t.id !== 'trending' && t.id !== 'saved' && counts[t.id] ? <span className="ml-1 opacity-70">{counts[t.id]}</span> : t.id === 'saved' && savedItems.length ? <span className="ml-1 opacity-70">{savedItems.length}</span> : null}
             </button>
           ))}
         </div>
@@ -74,15 +87,15 @@ export default function News() {
           <li key={i.link} className="card card-hover !p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-brand-600 dark:text-sky-300">{i.source} · {timeAgo(i.date)}{i.upvotes ? ` · ▲ ${i.upvotes}` : ''}</div>
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-brand-600 dark:text-sky-300">{i.source}{i.date ? ` · ${timeAgo(i.date)}` : ""}{i.upvotes ? ` · ▲ ${i.upvotes}` : ''}</div>
                 <a href={i.link} target="_blank" rel="noopener noreferrer" className="mt-0.5 block font-semibold leading-snug hover:underline">{i.title}</a>
                 {i.summary && <p className="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{i.summary}</p>}
               </div>
-              <button aria-label={saved.includes(i.link) ? 'Unsave' : 'Save'} className={`p-1 text-xl ${saved.includes(i.link) ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600'}`} onClick={() => setSaved(saved.includes(i.link) ? saved.filter((s) => s !== i.link) : [...saved, i.link])}>★</button>
+              <button aria-label={isSaved(i) ? 'Unsave' : 'Save'} aria-pressed={isSaved(i)} className={`p-1 text-xl ${isSaved(i) ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600'}`} onClick={() => setSavedItems((prev) => toggleSaved(prev, i))}>★</button>
             </div>
           </li>
         ))}
-        {feed && !items.length && <li className="card text-sm text-slate-500">{tab === 'paper' ? 'No papers yet. arXiv publishes on weekdays; the feed fills on the next weekday run.' : 'Nothing here yet.'}</li>}
+        {feed && !items.length && <li className="card text-sm text-slate-500">{tab === 'saved' ? 'Tap ★ on any story to keep it here, even after it leaves the daily feed.' : tab === 'paper' ? 'No papers yet. arXiv publishes on weekdays; the feed fills on the next weekday run.' : 'Nothing here yet.'}</li>}
       </ul>
       <section className="card">
         <h2 className="mb-2 font-semibold">Official pages without feeds</h2>
