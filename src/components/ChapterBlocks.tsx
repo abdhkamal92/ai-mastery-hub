@@ -3,6 +3,7 @@ import type { Block } from '../content/types';
 import { Inline, parseInline } from '../lib/inline';
 import Equation from './Equation';
 import { Interactive } from '../interactives/registry';
+import { slugify } from '../lib/search';
 
 /** Render paragraph text with the user's highlights marked. */
 function Marked({ text, marks }: { text: string; marks: string[] }) {
@@ -35,7 +36,7 @@ export default function ChapterBlocks({ blocks, marks }: { blocks: Block[]; mark
           case 'p':
             return <p key={i}><Marked text={b.text} marks={marks} /></p>;
           case 'h':
-            return <h2 key={i}>{b.text}</h2>;
+            return <h2 key={i} id={`s-${slugify(b.text)}`} className="scroll-mt-24">{b.text}</h2>;
           case 'list':
             return <ul key={i}>{b.items.map((it, j) => <li key={j}><Marked text={it} marks={marks} /></li>)}</ul>;
           case 'eq':
@@ -59,7 +60,7 @@ export default function ChapterBlocks({ blocks, marks }: { blocks: Block[]; mark
           case 'code':
             return <pre key={i} className="my-4 overflow-auto rounded-xl bg-slate-950 p-3 text-xs text-slate-100">{b.code}</pre>;
           case 'interactive':
-            return <Interactive key={i} id={b.id} />;
+            return <div key={i} id={`s-i-${b.id}`} className="scroll-mt-24"><Interactive id={b.id} /></div>;
         }
       })}
     </div>

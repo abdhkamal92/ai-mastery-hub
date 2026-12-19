@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { CHAPTERS, chapterById } from '../content';
 import { TRACKS } from '../content/types';
 import ChapterBlocks from '../components/ChapterBlocks';
@@ -11,6 +11,16 @@ import { todayIso } from '../lib/srs';
 
 export default function ChapterPage() {
   const { id = '' } = useParams();
+  const [params] = useSearchParams();
+  const target = params.get('s');
+  // Deep link from search: scroll to a section or interactive once the page (and lazy widgets) have laid out.
+  useEffect(() => {
+    if (!target) return;
+    const t = window.setTimeout(() => {
+      document.getElementById(`s-${target}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 350);
+    return () => window.clearTimeout(t);
+  }, [target, id]);
   const ch = chapterById(id);
   const [status, setStatus] = useStatus();
   const [labs, setLabs] = useLabs();

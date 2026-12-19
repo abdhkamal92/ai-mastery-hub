@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { ChatTurn } from '../lib/gemini';
 
@@ -12,10 +12,25 @@ export default function Assistant() {
   const loc = useLocation();
   const chapterId = /^\/learn\/([a-z]\d+)/.exec(loc.pathname)?.[1];
   const close = useCallback(() => setOpen(false), []);
+  // Tuck the button away while the page scrolls so it never sits on top of what you are reading or tapping.
+  const [scrolling, setScrolling] = useState(false);
+  useEffect(() => {
+    let t = 0;
+    const onScroll = () => {
+      setScrolling(true);
+      window.clearTimeout(t);
+      t = window.setTimeout(() => setScrolling(false), 900);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(t);
+    };
+  }, []);
   return (
     <>
       <AnimatePresence>
-        {!open && (
+        {!open && !scrolling && (
           <motion.button
             key="fab"
             initial={{ scale: 0, opacity: 0 }}
@@ -24,7 +39,7 @@ export default function Assistant() {
             whileTap={{ scale: 0.92 }}
             onClick={() => setOpen(true)}
             aria-label="Open AI assistant"
-            className="group fixed bottom-24 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#040b1f] via-brand-600 to-cyan-400 text-white shadow-[0_12px_30px_-8px_rgba(37,99,235,.8)] ring-2 ring-white/40 lg:bottom-6 lg:right-6 dark:ring-white/15"
+            className="group fixed bottom-[calc(var(--sab)+6rem)] right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#040b1f] via-brand-600 to-cyan-400 text-white shadow-[0_12px_30px_-8px_rgba(37,99,235,.8)] ring-2 ring-white/40 lg:bottom-6 lg:right-6 dark:ring-white/15"
           >
             <span className="absolute inset-0 animate-ping rounded-full bg-sky-400/30 [animation-duration:2.6s]" />
             <svg viewBox="0 0 24 24" className="relative h-7 w-7" fill="currentColor" aria-hidden>

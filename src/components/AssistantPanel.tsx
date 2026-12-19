@@ -72,7 +72,7 @@ export default function AssistantPanel({ chapterId, onClose, turns, setTurns }: 
       transition={{ type: 'spring', stiffness: 380, damping: 38 }}
       className="fixed inset-0 z-40 flex flex-col border-l border-white/10 bg-white shadow-2xl sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[420px] dark:bg-[#071027]"
     >
-      <header className="relative overflow-hidden bg-gradient-to-r from-[#040b1f] via-brand-700 to-sky-500 px-4 py-3 text-white">
+      <header className="relative overflow-hidden bg-gradient-to-r from-[#040b1f] via-brand-700 to-sky-500 px-4 pb-3 pt-[calc(var(--sat)+0.75rem)] text-white sm:pt-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-75" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-300" /></span>

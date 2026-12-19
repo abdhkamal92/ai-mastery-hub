@@ -41,8 +41,34 @@ export function itemsFromParsed(parsed, feed) {
     const title = stripHtml(text(e.title));
     const summary = stripHtml(text(e.description ?? e.summary ?? e.content)).slice(0, 400);
     const dateRaw = text(e.pubDate ?? e.published ?? e.updated ?? e['dc:date']);
-    const date = dateRaw && !Number.isNaN(Date.parse(dateRaw)) ? new Date(dateRaw).toISOString() : new Date().toISOString();
-    return { title, link, summary, date, source: feed.name, platform: feed.platform };
+    const dated = Boolean(dateRaw) && !Number.isNaN(Date.parse(dateRaw));
+    const date = dated ? new Date(dateRaw).toISOString() : new Date().toISOString();
+    return { title, link, summary, date, ...(dated ? {} : { undated: true }), source: feed.name, platform: feed.platform };
+  }).filter((i) => i.title && i.link);
+}
+
+/**
+ * Hugging Face "Daily Papers" (community-upvoted papers): https://huggingface.co/api/daily_papers
+ * Parsed defensively; upvotes are kept so the app can rank trending papers.
+ */
+export function itemsFromHfPapers(json, feed) {
+  const arr = Array.isArray(json) ? json : [];
+  return arr.map((e) => {
+    const p = e?.paper ?? e ?? {};
+    const id = p.id ?? e?.id;
+    const title = stripHtml(p.title ?? e?.title ?? '');
+    const dateRaw = e?.publishedAt ?? p.publishedAt;
+    const dated = Boolean(dateRaw) && !Number.isNaN(Date.parse(dateRaw));
+    return {
+      title,
+      link: id ? `https://huggingface.co/papers/${id}` : '',
+      summary: stripHtml(p.summary ?? p.ai_summary ?? '').slice(0, 400),
+      date: dated ? new Date(dateRaw).toISOString() : new Date().toISOString(),
+      ...(dated ? {} : { undated: true }),
+      source: feed.name,
+      platform: feed.platform,
+      upvotes: Number(p.upvotes ?? e?.upvotes ?? 0) || 0,
+    };
   }).filter((i) => i.title && i.link);
 }
 
@@ -65,6 +91,9 @@ export function mergeItems(existing, incoming, { max = 400, days = 90, now = Dat
   const seenLink = new Set();
   const seenTitle = new Set();
   const out = [];
+  // A feed entry without a date gets "now"; keep the date we first saw it instead, so it doesn't look fresh every day.
+  const firstSeen = new Map(existing.map((e) => [e.link, e.date]));
+  incoming = incoming.map((i) => (i.undated && firstSeen.has(i.link) ? { ...i, date: firstSeen.get(i.link) } : i));
   for (const it of [...incoming, ...existing].sort((a, b) => b.date.localeCompare(a.date))) {
     const nt = normTitle(it.title);
     if (seenLink.has(it.link) || seenTitle.has(nt)) continue;

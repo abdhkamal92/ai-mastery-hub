@@ -15,10 +15,11 @@ An interactive learning hub for mastering **AI system architecture** (RAG, agent
 | Progress tracker | Done | Timeline/Gantt, milestones, next item, streak, schedule slip |
 | Notes and highlights | Done | Select text in any chapter; export to Markdown |
 | Document library | Done (local) | PDFs, links and text in IndexedDB on the device; categories, tags, reading status, notes |
+| Global search | Done | One box (Ctrl K, or the search icon on mobile) over chapters, sections, interactives and glossary terms |
 | AI tutor side panel | Done | Floating button on every page; Gemini answers with the open chapter as context. Without a key: hand-off to your subscriptions |
 | Topic map + crash-course coverage | Done | "Find a topic" on Learn links memory, tokens, skills, plugins, harness, integrations etc. to the chapters that teach them |
 | AI chat over documents | Done | Client-side RAG: pdf.js text → chunks → Gemini embeddings → hybrid cosine + keyword retrieval → cited answer. Without a key: keyword search + hand-off to your subscriptions |
-| News feed | Done | Daily GitHub Action fetches 13 feeds, dedupes, tags by platform and topic, redeploys the site |
+| News feed | Done | Daily GitHub Action fetches 15 feeds (vendor blogs, releases, arXiv, Hugging Face trending papers), dedupes and tags them. Home shows the top 4 trending stories (freshness x cross-source coverage); the News tab groups vendor updates, papers, articles and releases. The Android app reads the live feed |
 | Hand-off to subscriptions | Done | "Open in Claude / ChatGPT / Gemini / Copilot" on every lab and answer |
 | Android APK | Done (debug build) | Built by GitHub Actions with Capacitor; sideload from the rolling `latest-apk` release |
 

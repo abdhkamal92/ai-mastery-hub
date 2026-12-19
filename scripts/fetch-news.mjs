@@ -1,7 +1,7 @@
 // Fetch AI news feeds, dedupe, tag and write public/news.json. Run daily by GitHub Actions.
 import { readFile, writeFile } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
-import { filterItems, itemsFromParsed, mergeItems } from './news-lib.mjs';
+import { filterItems, itemsFromHfPapers, itemsFromParsed, mergeItems } from './news-lib.mjs';
 
 const feeds = JSON.parse(await readFile(new URL('./feeds.json', import.meta.url), 'utf8'));
 const outPath = new URL('../public/news.json', import.meta.url);
@@ -15,7 +15,8 @@ for (const feed of feeds) {
   try {
     const res = await fetch(feed.url, { headers: { 'User-Agent': 'ai-mastery-hub-news/1.0 (+github actions)' }, signal: AbortSignal.timeout(20000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const items = filterItems(itemsFromParsed(parser.parse(await res.text()), feed), feed).slice(0, 40);
+    const parsed = feed.format === 'hf-papers' ? itemsFromHfPapers(await res.json(), feed) : itemsFromParsed(parser.parse(await res.text()), feed);
+    const items = filterItems(parsed, feed).slice(0, 40);
     incoming.push(...items);
     status.push({ source: feed.name, ok: true, count: items.length });
   } catch (e) {
