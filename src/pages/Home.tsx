@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { usePlan } from '../lib/usePlan';
-import { nextItem, percentDone } from '../lib/plan';
+import { usePlan, useProgress } from '../lib/usePlan';
+import { nextItem } from '../lib/plan';
 import { todayIso } from '../lib/srs';
 import { useSettings } from '../lib/settings';
 import NeuralField from '../components/NeuralField';
@@ -13,7 +13,7 @@ export default function Home() {
   const items = usePlan();
   const [s, setS] = useSettings();
   const nx = nextItem(items);
-  const pct = percentDone(items);
+  const { overall: pct } = useProgress();
   return (
     <div className="space-y-6">
       <section className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_120%_at_0%_100%,#000208_0%,#06123d_35%,#1035b8_70%,#2f8cff_100%)] p-6 text-white shadow-[0_30px_60px_-30px_rgba(16,53,184,.8)] sm:p-8">

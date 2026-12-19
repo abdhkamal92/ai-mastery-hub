@@ -45,7 +45,9 @@ body { @apply bg-[#f3f7ff] text-slate-900 antialiased dark:bg-ink dark:text-slat
 @utility chip { @apply inline-flex items-center rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-800 ring-1 ring-brand-200/70 dark:bg-white/5 dark:text-brand-100 dark:ring-white/10; }
 @utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-white/15 dark:bg-[#0a1533] dark:text-slate-100; }
 @utility label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400; }
-.prose-hub p { @apply my-3 leading-7 text-slate-700 dark:text-slate-300; }
+.prose-hub { font-size: calc(1rem * var(--read-scale, 1)); }
+.prose-hub p { @apply my-3 text-slate-700 dark:text-slate-300; line-height: var(--read-lh, 1.75); }
+.prose-hub li { line-height: var(--read-lh, 1.75); }
 .prose-hub h2 { @apply mt-8 mb-2 text-xl font-semibold text-slate-900 dark:text-white; }
 .prose-hub ul { @apply my-3 list-disc space-y-1 pl-6 text-slate-700 dark:text-slate-300; }
 .prose-hub code { @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-slate-800; }
@@ -79,4 +81,16 @@ input[type="range"] { accent-color: var(--color-brand-600); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Full-screen interactive: fills the viewport (works in the Android WebView, unlike the Fullscreen API). */
+.sim-full { position: fixed !important; inset: 0 !important; z-index: 60 !important; margin: 0 !important; max-width: none !important; border-radius: 0 !important; overflow: auto !important; padding-top: calc(var(--sat, 0px) + 1rem) !important; padding-bottom: calc(var(--sab, 0px) + 1rem) !important; }
+
+/* Where sticky chapter UI sits: below the mobile app bar, at the top on desktop or in focus mode. */
+:root { --chapter-bar-top: calc(var(--sat, 0px) + 3.5rem); }
+:root.is-offline { --chapter-bar-top: calc(var(--sat, 0px) + 3.5rem + 2.25rem); }
+:root.reading-focus { --chapter-bar-top: var(--sat, 0px); }
+@media (min-width: 1024px) {
+  :root, :root.is-offline, :root.reading-focus { --chapter-bar-top: 0px; }
+  :root.is-offline:not(.reading-focus) { --chapter-bar-top: 1.75rem; }
 }

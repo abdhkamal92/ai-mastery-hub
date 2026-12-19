@@ -6,14 +6,18 @@ import { useSettings } from './lib/settings';
 import Home from './pages/Home';
 import Learn from './pages/Learn';
 
-const ChapterPage = lazy(() => import('./pages/ChapterPage'));
+const loadChapter = () => import('./pages/ChapterPage');
+const loadNews = () => import('./pages/News');
+const loadCards = () => import('./pages/Flashcards');
+const loadChat = () => import('./pages/Chat');
+const ChapterPage = lazy(loadChapter);
 const Progress = lazy(() => import('./pages/Progress'));
-const Flashcards = lazy(() => import('./pages/Flashcards'));
+const Flashcards = lazy(loadCards);
 const Glossary = lazy(() => import('./pages/Glossary'));
 const Notes = lazy(() => import('./pages/Notes'));
 const Library = lazy(() => import('./pages/Library'));
-const Chat = lazy(() => import('./pages/Chat'));
-const News = lazy(() => import('./pages/News'));
+const Chat = lazy(loadChat);
+const News = lazy(loadNews);
 const Lab = lazy(() => import('./pages/Lab'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 
@@ -26,6 +30,18 @@ function ChapterRoute() {
 export default function App() {
   const [s] = useSettings();
   const loc = useLocation();
+  // Warm the bottom-bar pages once the app is idle, so the first tap doesn't wait for a download and parse.
+  useEffect(() => {
+    const warm = () => {
+      for (const f of [loadNews, loadChapter, loadCards, loadChat]) void f().catch(() => undefined);
+    };
+    const idle = 'requestIdleCallback' in window;
+    const id = idle ? window.requestIdleCallback(warm, { timeout: 4000 }) : window.setTimeout(warm, 2500);
+    return () => {
+      if (idle) window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, []);
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () => {

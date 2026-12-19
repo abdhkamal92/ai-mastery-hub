@@ -2,8 +2,8 @@ import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapterById } from '../content';
-import { chapterContext, mdLines, suggestions, systemPrompt, trimTurns } from '../lib/assistant';
-import { generate, type ChatTurn } from '../lib/gemini';
+import { mdLines, relevantContext, suggestions, systemPrompt, trimTurns } from '../lib/assistant';
+import { generateStream, type ChatTurn } from '../lib/gemini';
 import { Inline } from '../lib/inline';
 import { useSettings } from '../lib/settings';
 import OpenIn from './OpenIn';
@@ -50,8 +50,8 @@ export default function AssistantPanel({ chapterId, onClose, turns, setTurns }: 
     setBusy(true);
     abortRef.current = new AbortController();
     try {
-      const a = await generate(s.geminiKey, s.chatModel, trimTurns(next), { system: systemPrompt(ch ? chapterContext(ch) : undefined), temperature: 0.5, signal: abortRef.current.signal });
-      setTurns([...next, { role: 'model', text: a }]);
+      // Stream the answer in, so the first words appear in about a second instead of after the whole reply.
+      await generateStream(s.geminiKey, s.chatModel, trimTurns(next), (soFar) => setTurns([...next, { role: 'model', text: soFar }]), { system: systemPrompt(ch ? relevantContext(ch, question) : undefined), temperature: 0.5, signal: abortRef.current.signal });
     } catch (e) {
       if ((e as Error).name !== 'AbortError') setErr((e as Error).message);
     } finally {
@@ -107,7 +107,7 @@ export default function AssistantPanel({ chapterId, onClose, turns, setTurns }: 
             {t.role === 'user' ? <div className="whitespace-pre-wrap" dir="auto">{t.text}</div> : <Answer text={t.text} />}
           </motion.div>
         ))}
-        {busy && (
+        {busy && turns[turns.length - 1]?.role === 'user' && (
           <div className="mr-4 flex w-16 gap-1 rounded-2xl bg-slate-100 px-3 py-3 dark:bg-white/5" aria-label="Thinking">
             {[0, 1, 2].map((d) => <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-brand-500" style={{ animationDelay: `${d * 0.15}s` }} />)}
           </div>

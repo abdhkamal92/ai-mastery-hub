@@ -46,7 +46,7 @@ export function topK<T>(query: ArrayLike<number>, items: { vec: ArrayLike<number
 
 /** Keyword score (BM25-lite) for hybrid search when no embeddings are available. */
 export function keywordScore(query: string, text: string): number {
-  const terms = query.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [];
+  const terms = query.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? [];
   if (!terms.length) return 0;
   const lower = text.toLowerCase();
   let score = 0;
@@ -69,4 +69,20 @@ export function groundedPrompt(question: string, hits: { title: string; page: nu
     '',
     `QUESTION: ${question}`,
   ].join('\n');
+}
+
+/**
+ * Hybrid retrieval with reciprocal-rank fusion: chunks with embeddings are ranked by cosine similarity,
+ * every chunk (indexed or not) is ranked by keywords, and the two rankings are fused. Documents that are
+ * not indexed yet still show up through the keyword ranking.
+ */
+export function hybridRank<T extends { text: string; vec?: ArrayLike<number> }>(chunks: T[], query: string, qvec: ArrayLike<number> | null, k = 6, c = 60): { item: T; score: number }[] {
+  const fused = new Map<T, number>();
+  const kw = chunks.map((item) => ({ item, s: keywordScore(query, item.text) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
+  kw.forEach((x, r) => fused.set(x.item, (fused.get(x.item) ?? 0) + 1 / (c + r + 1)));
+  if (qvec) {
+    const vs = chunks.filter((x) => x.vec).map((item) => ({ item, s: cosine(qvec, item.vec!) })).sort((a, b) => b.s - a.s).slice(0, 50);
+    vs.forEach((x, r) => fused.set(x.item, (fused.get(x.item) ?? 0) + 1 / (c + r + 1)));
+  }
+  return [...fused.entries()].map(([item, score]) => ({ item, score })).sort((a, b) => b.score - a.score).slice(0, k);
 }

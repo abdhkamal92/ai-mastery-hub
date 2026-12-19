@@ -19,7 +19,12 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
   const nav = useNavigate();
   const input = useRef<HTMLInputElement>(null);
   const docs = useMemo(() => searchDocs(), []);
-  const hits = useMemo(() => search(docs, q), [docs, q]);
+  const [dq, setDq] = useState('');
+  useEffect(() => {
+    const t = window.setTimeout(() => setDq(q), q ? 120 : 0);
+    return () => window.clearTimeout(t);
+  }, [q]);
+  const hits = useMemo(() => search(docs, dq), [docs, dq]);
   useEffect(() => {
     input.current?.focus();
   }, []);
@@ -69,7 +74,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
               <div className="mt-2 flex flex-wrap gap-1.5">{POPULAR.map((p) => <button key={p} className="chip hover:!bg-brand-600 hover:!text-white" onClick={() => setQ(p)}>{p}</button>)}</div>
             </div>
           )}
-          {q.trim() && !hits.length && <p className="p-4 text-sm text-slate-500">No results for “{q}”. Try a shorter word, or ask the AI tutor.</p>}
+          {dq.trim() && dq === q && !hits.length && <p className="p-4 text-sm text-slate-500">No results for “{q}”. Try a shorter word, or ask the AI tutor.</p>}
           <ul>
             {hits.map((h, i) => (
               <li key={h.kind + h.to + h.title}>

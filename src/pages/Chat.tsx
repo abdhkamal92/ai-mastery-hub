@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { lib, type LibDoc, type StoredChunk } from '../lib/idb';
-import { cosine, groundedPrompt, keywordScore } from '../lib/rag';
-import { embedBatch, generate } from '../lib/gemini';
+import { groundedPrompt, hybridRank } from '../lib/rag';
+import { embedBatch, generateStream } from '../lib/gemini';
 import { useSettings } from '../lib/settings';
 import OpenIn from '../components/OpenIn';
 import { Inline } from '../lib/inline';
@@ -13,39 +13,40 @@ interface Turn { q: string; a: string; hits: Hit[]; prompt: string; mode: 'gemin
 export default function Chat() {
   const [s] = useSettings();
   const [docs, setDocs] = useState<LibDoc[]>([]);
-  const [chunks, setChunks] = useState<StoredChunk[]>([]);
   const [q, setQ] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [k, setK] = useState(6);
-  useEffect(() => { (async () => { setDocs(await lib.allDocs()); setChunks(await lib.allChunks()); })(); }, []);
+  // Chunks (and their embeddings) are loaded on the first question, not when the page opens.
+  const chunksRef = useRef<StoredChunk[] | null>(null);
+  useEffect(() => {
+    void lib.allDocs().then(setDocs);
+  }, []);
   const byId = new Map(docs.map((d) => [d.id, d]));
-  const vecCount = chunks.filter((c) => c.vec).length;
+  const indexedDocs = docs.filter((d) => d.indexed).length;
 
   const ask = async () => {
-    if (!q.trim()) return;
+    const question = q.trim();
+    if (!question) return;
     setBusy(true);
     try {
-      let scored: Hit[];
-      const kw = chunks.map((c) => ({ c, kw: keywordScore(q, c.text) }));
-      if (s.geminiKey && vecCount) {
-        const [qv] = await embedBatch(s.geminiKey, s.embedModel, [q]);
-        // Hybrid: cosine similarity plus a small keyword bonus for exact terms.
-        scored = kw.filter((x) => x.c.vec).map((x) => ({ chunk: x.c, doc: byId.get(x.c.docId)!, score: cosine(qv, x.c.vec!) + 0.15 * Math.min(1, x.kw) }));
-      } else {
-        scored = kw.map((x) => ({ chunk: x.c, doc: byId.get(x.c.docId)!, score: x.kw }));
-      }
-      const hits = scored.filter((h) => h.doc && h.score > 0).sort((a, b) => b.score - a.score).slice(0, k);
-      const prompt = groundedPrompt(q, hits.map((h) => ({ title: h.doc.title, page: h.chunk.page, text: h.chunk.text })));
-      if (s.geminiKey && hits.length) {
-        const a = await generate(s.geminiKey, s.chatModel, [{ role: 'user', text: prompt }], { temperature: 0.2, system: 'You answer strictly from provided sources and cite them as [n].' });
-        setTurns([{ q, a, hits, prompt, mode: 'gemini' }, ...turns]);
-      } else {
-        setTurns([{ q, a: hits.length ? 'No Gemini key set, so here are the best-matching passages. Use the buttons to ask Claude or ChatGPT with these sources.' : 'No matching passages. Add documents to the Library first.', hits, prompt, mode: 'handoff' }, ...turns]);
-      }
+      chunksRef.current ??= await lib.allChunks();
+      const chunks = chunksRef.current;
+      const hasVec = chunks.some((c) => c.vec);
+      const qv = s.geminiKey && hasVec ? (await embedBatch(s.geminiKey, s.embedModel, [question]))[0] : null;
+      // Hybrid: meaning-based ranking for indexed chunks fused with keyword ranking for every chunk.
+      const hits: Hit[] = hybridRank(chunks, question, qv, k).map((h) => ({ chunk: h.item, doc: byId.get(h.item.docId)!, score: h.score })).filter((h) => h.doc);
+      const prompt = groundedPrompt(question, hits.map((h) => ({ title: h.doc.title, page: h.chunk.page, text: h.chunk.text })));
       setQ('');
+      if (s.geminiKey && hits.length) {
+        const base: Turn = { q: question, a: '', hits, prompt, mode: 'gemini' };
+        setTurns((t) => [base, ...t]);
+        await generateStream(s.geminiKey, s.chatModel, [{ role: 'user', text: prompt }], (soFar) => setTurns((t) => [{ ...base, a: soFar }, ...t.slice(1)]), { temperature: 0.2, system: 'You answer strictly from provided sources and cite them as [n].' });
+      } else {
+        setTurns((t) => [{ q: question, a: hits.length ? 'No Gemini key set, so here are the best-matching passages. Use the buttons to ask Claude or ChatGPT with these sources.' : 'No matching passages. Add documents to the Library first.', hits, prompt, mode: 'handoff' }, ...t]);
+      }
     } catch (e) {
-      setTurns([{ q, a: `⚠ ${(e as Error).message}`, hits: [], prompt: '', mode: 'gemini' }, ...turns]);
+      setTurns((t) => [{ q: question, a: `⚠ ${(e as Error).message}`, hits: [], prompt: '', mode: 'gemini' }, ...t]);
     } finally {
       setBusy(false);
     }
@@ -55,7 +56,7 @@ export default function Chat() {
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-bold">Document chat</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Retrieval over your <Link className="underline" to="/library">Library</Link>: {docs.length} documents, {chunks.length} passages, {vecCount} with embeddings. {s.geminiKey ? `Answers by ${s.chatModel} with citations.` : 'No Gemini key: keyword search plus hand-off to your subscriptions.'}</p>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Retrieval over your <Link className="underline" to="/library">Library</Link>: {docs.length} documents, {indexedDocs} indexed for meaning-based search, all searchable by keywords. {s.geminiKey ? `Answers by ${s.chatModel} with citations.` : 'No Gemini key: keyword search plus hand-off to your subscriptions.'}</p>
       </div>
       <div className="card">
         <label htmlFor="q" className="label">Question</label>

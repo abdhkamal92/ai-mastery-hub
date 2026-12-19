@@ -1,9 +1,44 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Line, OrbitControls } from '@react-three/drei';
-import { useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { Canvas, useFrame, type CanvasProps } from '@react-three/fiber';
+import { Line, OrbitControls, PerformanceMonitor } from '@react-three/drei';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Vector3 } from 'three';
 import { Frame, Slider } from './ui';
 import { cosine } from '../lib/rag';
+
+/**
+ * Canvas that only renders while on screen and the app is visible, and lowers its pixel ratio
+ * when the device can't keep up (adaptive quality for mid-range phones).
+ */
+function Scene({ children, ...props }: CanvasProps) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(false);
+  const [shown, setShown] = useState(() => typeof document === 'undefined' || document.visibilityState === 'visible');
+  const max = typeof window === 'undefined' ? 1.5 : Math.min(1.75, window.devicePixelRatio || 1);
+  const [dpr, setDpr] = useState(max);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setOnScreen(true);
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: '120px' });
+    io.observe(el);
+    const vis = () => setShown(document.visibilityState === 'visible');
+    document.addEventListener('visibilitychange', vis);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', vis);
+    };
+  }, []);
+  return (
+    <div ref={wrap} className="absolute inset-0">
+      <Canvas {...props} dpr={dpr} frameloop={onScreen && shown ? 'always' : 'never'}>
+        <PerformanceMonitor onIncline={() => setDpr(max)} onDecline={() => setDpr(1)} onFallback={() => setDpr(1)} flipflops={3} />
+        {children}
+      </Canvas>
+    </div>
+  );
+}
 
 /**
  * 3D labels as a plain DOM overlay, positioned every frame from the camera projection.
@@ -88,7 +123,7 @@ export function Embedding3D() {
         <span className="text-xs text-slate-500">Drag to rotate, pinch or scroll to zoom.</span>
       </div>
       <div className="relative h-80 overflow-hidden rounded-xl bg-slate-950">
-        <Canvas camera={{ position: [4.8, 3, 6.2], fov: 55 }} dpr={[1, 1.75]}>
+        <Scene camera={{ position: [4.8, 3, 6.2], fov: 55 }}>
           <ambientLight intensity={0.8} />
           <LabelProjector anchors={pts.map((p) => ({ key: p.w, pos: p.v }))} els={els} scaleAt={7} />
           <axesHelper args={[4]} />
@@ -101,7 +136,7 @@ export function Embedding3D() {
           {near.map((n) => <Line key={n.p.w} points={[qp.v, n.p.v]} color="#fbbf24" lineWidth={2} />)}
           <Line points={[[0, 0, 0], qp.v]} color="#ffffff" lineWidth={1} dashed dashSize={0.1} gapSize={0.08} />
           <OrbitControls enablePan={false} autoRotate autoRotateSpeed={0.6} />
-        </Canvas>
+        </Scene>
         <LabelLayer
           els={els}
           items={pts.map((p) => ({
@@ -147,7 +182,7 @@ export function Mcp3D() {
     <Frame title="MCP architecture, exploded" kind="3D model" note="Tap a layer for its role. Layering follows the Model Context Protocol specification (modelcontextprotocol.io).">
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative h-80 overflow-hidden rounded-xl bg-slate-950">
-          <Canvas camera={{ position: [6.5, 5, 8], fov: 45 }} dpr={[1, 1.75]}>
+          <Scene camera={{ position: [6.5, 5, 8], fov: 45 }}>
             <ambientLight intensity={0.7} />
             <LabelProjector anchors={anchors} els={els} scaleAt={11} />
             <directionalLight position={[5, 10, 5]} intensity={0.8} />
@@ -164,7 +199,7 @@ export function Mcp3D() {
               </mesh>
             ))}
             <OrbitControls enablePan={false} target={[0, 2.2, 0]} />
-          </Canvas>
+          </Scene>
           <LabelLayer
             els={els}
             items={[
@@ -222,7 +257,7 @@ export function Memory3D() {
     <Frame title="Where an AI system's memory really lives" kind="3D model" note="Memory kinds and lifetimes follow the crash course's Module 4 table. An application remembers without retraining by writing text somewhere and putting it back into the context later: that is the whole mechanism.">
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative h-80 overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_center,#0b1e4a_0%,#020617_70%)]">
-          <Canvas camera={{ position: [0, 3.2, 6.4], fov: 50 }} dpr={[1, 1.75]}>
+          <Scene camera={{ position: [0, 3.2, 6.4], fov: 50 }}>
             <ambientLight intensity={0.5} />
             <pointLight position={[0, 4, 3]} intensity={30} color="#93c5fd" />
             <LabelProjector anchors={geo.map((g) => ({ key: g.key, pos: [g.r + 0.12, g.y, 0] as [number, number, number] }))} els={els} scaleAt={7} />
@@ -232,7 +267,7 @@ export function Memory3D() {
               <meshStandardMaterial color="#e0f2fe" emissive="#7dd3fc" emissiveIntensity={1.2} />
             </mesh>
             <OrbitControls enablePan={false} autoRotate autoRotateSpeed={0.4} target={[0, 0, 0]} />
-          </Canvas>
+          </Scene>
           <LabelLayer els={els} items={geo.map((g) => ({ key: g.key, node: <span className={`text-[11px] font-semibold ${g.life >= t ? 'text-white' : 'text-slate-500 line-through'}`}>{g.label}</span> }))} />
         </div>
         <div className="space-y-3">

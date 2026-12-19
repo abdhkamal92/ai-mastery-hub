@@ -14,6 +14,7 @@ export interface LibDoc {
   addedAt: string;
   pages: number;
   indexed: boolean; // embeddings computed
+  chars?: number; // non-space characters of extracted text; 0 means nothing to search
 }
 
 export interface StoredChunk {

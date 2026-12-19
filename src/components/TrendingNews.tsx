@@ -1,17 +1,20 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useMemo } from 'react';
-import { useNewsFeed } from '../lib/newsFeed';
+import { useNewsFeed, usePullToRefresh } from '../lib/newsFeed';
+import RefreshButton, { PullIndicator } from './RefreshButton';
 import { kindOf, timeAgo, topTrending } from '../lib/trending';
 
 const KIND_LABEL = { paper: 'Paper', release: 'Release', vendor: 'Vendor update', article: 'Article' } as const;
 
 /** Top 4 stories people are talking about, for the Home page. */
 export default function TrendingNews() {
-  const { feed, error } = useNewsFeed();
+  const { feed, error, loading, refresh } = useNewsFeed();
+  const pull = usePullToRefresh(refresh);
   const top = useMemo(() => topTrending(feed?.items ?? [], 4), [feed]);
   return (
     <section aria-labelledby="trending-h">
+      <PullIndicator pull={pull} loading={loading && pull > 0} />
       <div className="mb-3 flex items-end justify-between">
         <div>
           <h2 id="trending-h" className="flex items-center gap-2 text-lg font-bold">
@@ -20,7 +23,8 @@ export default function TrendingNews() {
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Ranked by freshness and how many sources cover it{feed?.updatedAt ? ` · updated ${timeAgo(feed.updatedAt)}` : ''}</p>
         </div>
-        <Link to="/news" className="shrink-0 whitespace-nowrap text-sm font-semibold text-brand-600 hover:underline dark:text-sky-300">All news →</Link>
+        <div className="flex shrink-0 items-center gap-1"><RefreshButton loading={loading} onClick={() => void refresh()} />
+        <Link to="/news" className="shrink-0 whitespace-nowrap text-sm font-semibold text-brand-600 hover:underline dark:text-sky-300">All news →</Link></div>
       </div>
       {error && <p className="card text-sm text-rose-600">Could not load news: {error}</p>}
       {!feed && !error && <div className="grid gap-3 sm:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className="card h-36 animate-pulse !bg-slate-100 dark:!bg-white/5" />)}</div>}

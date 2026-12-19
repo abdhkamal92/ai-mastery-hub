@@ -7,6 +7,8 @@ export interface Settings {
   embedModel: string;
   startDate: string; // ISO date the 12-week plan starts
   hoursPerWeek: number;
+  fontScale: number; // reading text size multiplier, 0.9..1.4
+  lineHeight: number; // reading line height, 1.5..2.1
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -18,6 +20,8 @@ export const DEFAULT_SETTINGS: Settings = {
   embedModel: 'gemini-embedding-001',
   startDate: '',
   hoursPerWeek: 5,
+  fontScale: 1,
+  lineHeight: 1.75,
 };
 
 export function useSettings() {

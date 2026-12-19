@@ -17,35 +17,40 @@ export function weekStart(iso: string): string {
   return addDays(iso, -dow);
 }
 
+/** Lab, quiz and review time per chapter on top of its reading minutes (calibrated so 5 h/week is about 12 weeks). */
+export const EXTRA_MINUTES = 70;
+
 /**
- * Lay chapters on the calendar: each week's chapters share that week, split evenly.
- * Dependencies are sequential within a track; Track B and C build on Track A.
+ * Lay chapters on the calendar in order, each taking (reading minutes + lab/quiz time) at the
+ * learner's weekly hours. Changing hours per week stretches or compresses the whole plan.
  */
-export function planSchedule(chapters: Chapter[], startIso: string, status: Record<string, ItemStatus>): PlannedItem[] {
-  const start = startIso;
-  const byWeek = new Map<number, Chapter[]>();
-  chapters.forEach((c) => byWeek.set(c.week, [...(byWeek.get(c.week) ?? []), c]));
-  const out: PlannedItem[] = [];
-  for (const [week, list] of [...byWeek.entries()].sort((a, b) => a[0] - b[0])) {
-    const ws = addDays(start, (week - 1) * 7);
-    const span = Math.floor(7 / list.length);
-    list.forEach((c, i) => {
-      const s = addDays(ws, i * span);
-      const e = i === list.length - 1 ? addDays(ws, 6) : addDays(s, span - 1);
-      out.push({ chapter: c, start: s, end: e, status: status[c.id] ?? 'not-started' });
-    });
-  }
-  return out;
+export function planSchedule(chapters: Chapter[], startIso: string, status: Record<string, ItemStatus>, hoursPerWeek = 5): PlannedItem[] {
+  const perDay = (Math.max(0.5, hoursPerWeek) * 60) / 7;
+  const ordered = [...chapters].sort((a, b) => a.week - b.week);
+  let cursor = 0;
+  return ordered.map((c) => {
+    const days = (c.minutes + EXTRA_MINUTES) / perDay;
+    const s = Math.floor(cursor);
+    const e = Math.max(s, Math.ceil(cursor + days) - 1);
+    cursor += days;
+    return { chapter: c, start: addDays(startIso, s), end: addDays(startIso, e), status: status[c.id] ?? 'not-started' };
+  });
 }
 
 export function nextItem(items: PlannedItem[]): PlannedItem | undefined {
   return items.find((i) => i.status === 'in-progress') ?? items.find((i) => i.status === 'not-started');
 }
 
-export function percentDone(items: PlannedItem[]): number {
-  if (!items.length) return 0;
-  const score = items.reduce((a, i) => a + (i.status === 'done' ? 1 : i.status === 'in-progress' ? 0.5 : 0), 0);
-  return Math.round((score / items.length) * 100);
+/** Chapter progress from evidence, not from opening it: 40% reading, 30% best quiz score, 30% lab. */
+export interface Evidence { read: number; quiz?: { best: number; total: number }; lab?: boolean }
+export function chapterProgress(e: Evidence): number {
+  const read = Math.min(1, Math.max(0, e.read));
+  const quiz = e.quiz && e.quiz.total ? e.quiz.best / e.quiz.total : 0;
+  return 0.4 * read + 0.3 * quiz + 0.3 * (e.lab ? 1 : 0);
+}
+export function percentDone(ids: string[], evidence: (id: string) => Evidence): number {
+  if (!ids.length) return 0;
+  return Math.round((ids.reduce((a, id) => a + chapterProgress(evidence(id)), 0) / ids.length) * 100);
 }
 
 /** Days behind (positive) or ahead (negative) of plan for the next unfinished item. */

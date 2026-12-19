@@ -59,6 +59,8 @@ export function exportAll(): string {
     const k = localStorage.key(i)!;
     if (k.startsWith(PREFIX)) out[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k)!);
   }
+  // Secrets never leave the device: drop the API key (and anything that looks like one) from settings.
+  if (out.settings && typeof out.settings === 'object') out.settings = stripSecrets(out.settings as Record<string, unknown>);
   return JSON.stringify({ app: 'ai-mastery-hub', version: 1, exportedAt: new Date().toISOString(), data: out }, null, 2);
 }
 
@@ -67,9 +69,19 @@ export function importAll(json: string): number {
   if (parsed.app !== 'ai-mastery-hub' || !parsed.data) throw new Error('Not an AI Mastery Hub backup file');
   let n = 0;
   for (const [k, v] of Object.entries(parsed.data)) {
-    if (k === 'settings') continue; // never overwrite API keys from a file
+    if (k === 'settings') {
+      // Keep this device's key; take the other preferences from the file.
+      const cur = readKey<Record<string, unknown>>('settings', {});
+      writeKey('settings', { ...cur, ...stripSecrets((v ?? {}) as Record<string, unknown>), geminiKey: cur.geminiKey ?? '' });
+      n++;
+      continue;
+    }
     writeKey(k, v);
     n++;
   }
   return n;
+}
+
+export function stripSecrets(o: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(o).filter(([k]) => !/key|token|secret|password/i.test(k)));
 }

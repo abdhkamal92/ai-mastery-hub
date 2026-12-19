@@ -23,14 +23,24 @@ const KIND_WEIGHT: Record<HitKind, number> = { chapter: 1.3, interactive: 1.1, t
  * Every query word must match (as a word prefix) in the title or text. Title matches count triple,
  * an exact title or phrase match gets a bonus. Results are capped per kind so one kind can't flood the list.
  */
+/** Pre-tokenized fields, built once per doc and reused for every keystroke. */
+const prepared = new WeakMap<Doc, { tw: string[]; xw: string[]; nt: string; nx: string }>();
+function prep(d: Doc) {
+  let p = prepared.get(d);
+  if (!p) {
+    p = { tw: [...new Set(words(d.title))], xw: [...new Set(words(d.text))], nt: norm(d.title).trim(), nx: norm(d.text) };
+    prepared.set(d, p);
+  }
+  return p;
+}
+
 export function search(docs: Doc[], query: string, limit = 24): Hit[] {
   const q = words(query);
   if (!q.length) return [];
   const phrase = norm(query).trim();
   const hits: Hit[] = [];
   for (const d of docs) {
-    const tw = words(d.title);
-    const xw = words(d.text);
+    const { tw, xw, nt, nx } = prep(d);
     let score = 0;
     let all = true;
     for (const w of q) {
@@ -43,10 +53,9 @@ export function search(docs: Doc[], query: string, limit = 24): Hit[] {
       score += inTitle ? 3 : 1;
     }
     if (!all) continue;
-    const nt = norm(d.title).trim();
     if (nt === phrase) score += 6;
     else if (nt.includes(phrase)) score += 3;
-    else if (phrase.includes(' ') && norm(d.text).includes(phrase)) score += 2;
+    else if (phrase.includes(' ') && nx.includes(phrase)) score += 2;
     hits.push({ ...d, score: score * KIND_WEIGHT[d.kind] });
   }
   hits.sort((a, b) => b.score - a.score || a.title.length - b.title.length);

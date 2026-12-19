@@ -5,7 +5,9 @@ import { TRACKS } from '../content/types';
 import ChapterBlocks from '../components/ChapterBlocks';
 import Quiz from '../components/Quiz';
 import OpenIn from '../components/OpenIn';
-import { useActivity, useHighlights, useLabs, useStatus } from '../lib/progress';
+import DebouncedTextarea from '../components/DebouncedTextarea';
+import { ChapterToolbar, ReadingBar } from '../components/ChapterTools';
+import { useActivity, useHighlights, useLabs, useReading, useStatus } from '../lib/progress';
 import type { ItemStatus } from '../lib/plan';
 import { todayIso } from '../lib/srs';
 
@@ -26,7 +28,10 @@ export default function ChapterPage() {
   const [labs, setLabs] = useLabs();
   const [hls, setHls] = useHighlights();
   const [, setActivity] = useActivity();
-  const [sel, setSel] = useState<{ text: string; x: number; y: number } | null>(null);
+  const [sel, setSel] = useState<{ text: string; x: number; y: number; block?: string; start?: number } | null>(null);
+  const [reading, setReading] = useReading();
+  const [resumeAt] = useState(() => (target ? 0 : (reading[id]?.pos ?? 0)));
+  const [showResume, setShowResume] = useState(resumeAt > 600);
   const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,13 +41,61 @@ export default function ChapterPage() {
     setStatus((s) => (s[ch.id] ? s : { ...s, [ch.id]: 'in-progress' }));
   }, [ch, setActivity, setStatus]);
 
+  // Honest progress: remember the furthest point read in the chapter body, and where you were (for resume).
+  useEffect(() => {
+    if (!ch) return;
+    let best = 0;
+    let pos = 0;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const el = body.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const frac = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / Math.max(1, rect.height)));
+      best = Math.max(best, frac);
+      pos = window.scrollY;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    const save = () => {
+      if (!best && !pos) return;
+      setReading((r) => ({ ...r, [ch.id]: { max: Math.max(r[ch.id]?.max ?? 0, Math.round(best * 100) / 100), pos, at: new Date().toISOString() } }));
+    };
+    const iv = window.setInterval(save, 5000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', save);
+    return () => {
+      window.clearInterval(iv);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pagehide', save);
+      if (raf) cancelAnimationFrame(raf);
+      save();
+    };
+  }, [ch, setReading]);
+
   useEffect(() => {
     const onUp = () => {
       const s = window.getSelection();
       const text = s?.toString().trim() ?? '';
       if (!s || !text || text.length < 3 || text.length > 400 || !body.current?.contains(s.anchorNode)) { setSel(null); return; }
-      const r = s.getRangeAt(0).getBoundingClientRect();
-      setSel({ text, x: r.left + r.width / 2, y: r.top + window.scrollY - 44 });
+      const range = s.getRangeAt(0);
+      const r = range.getBoundingClientRect();
+      // Anchor to the block and the character offset where the selection starts.
+      const el = (range.startContainer.nodeType === 1 ? (range.startContainer as Element) : range.startContainer.parentElement)?.closest('[data-hl]');
+      let block: string | undefined;
+      let start: number | undefined;
+      if (el) {
+        const pre = document.createRange();
+        pre.setStart(el, 0);
+        pre.setEnd(range.startContainer, range.startOffset);
+        block = el.getAttribute('data-hl') ?? undefined;
+        start = pre.toString().length;
+        const raw = range.toString();
+        start += raw.length - raw.trimStart().length;
+      }
+      setSel({ text, x: r.left + r.width / 2, y: r.top + window.scrollY - 44, block, start });
     };
     document.addEventListener('mouseup', onUp);
     document.addEventListener('touchend', onUp);
@@ -53,10 +106,10 @@ export default function ChapterPage() {
   const idx = CHAPTERS.findIndex((c) => c.id === ch.id);
   const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
   const lab = labs[ch.id] ?? { done: false, notes: '' };
-  const marks = hls.filter((h) => h.chapter === ch.id).map((h) => h.text);
+  const marks = hls.filter((h) => h.chapter === ch.id);
   const addHighlight = (note: string) => {
     if (!sel) return;
-    setHls([...hls, { id: crypto.randomUUID(), chapter: ch.id, text: sel.text, note, createdAt: new Date().toISOString() }]);
+    setHls([...hls, { id: crypto.randomUUID(), chapter: ch.id, text: sel.text, note, createdAt: new Date().toISOString(), block: sel.block, start: sel.start }]);
     setSel(null);
     window.getSelection()?.removeAllRanges();
   };
@@ -90,6 +143,15 @@ export default function ChapterPage() {
         <p className="mt-3 text-xs text-slate-500">Tip: select any text to highlight it or attach a note. Highlights appear in Notes.</p>
       </section>
 
+      <ReadingBar target={body} />
+      <ChapterToolbar ch={ch} />
+      {showResume && (
+        <div className="fixed inset-x-3 bottom-[calc(var(--sab)+5.5rem)] z-30 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-[#071027] p-2 pl-4 text-sm text-white shadow-xl lg:bottom-6">
+          <span className="flex-1">Continue where you stopped?</span>
+          <button className="btn-primary !px-3 !py-1.5 text-xs" onClick={() => { window.scrollTo({ top: resumeAt, behavior: 'smooth' }); setShowResume(false); }}>Resume</button>
+          <button className="rounded-lg px-2 py-1.5 text-xs text-blue-200" onClick={() => setShowResume(false)}>Dismiss</button>
+        </div>
+      )}
       <div ref={body}><ChapterBlocks blocks={ch.blocks} marks={marks} /></div>
 
       {sel && (
@@ -114,9 +176,9 @@ export default function ChapterPage() {
           </div>
           <p className="mt-2 text-sm"><strong>Deliverable:</strong> {ch.lab.deliverable}</p>
           <label className="label mt-4" htmlFor="lab-notes">Your lab notes</label>
-          <textarea id="lab-notes" className="input h-28" value={lab.notes} onChange={(e) => setLabs({ ...labs, [ch.id]: { ...lab, notes: e.target.value } })} placeholder="Results, numbers, what surprised you…" />
+          <DebouncedTextarea key={ch.id} id="lab-notes" className="input h-28" value={lab.notes} onSave={(v) => setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), notes: v } }))} placeholder="Results, numbers, what surprised you…" />
           <label className="mt-2 flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={lab.done} onChange={(e) => setLabs({ ...labs, [ch.id]: { ...lab, done: e.target.checked, doneAt: e.target.checked ? new Date().toISOString() : undefined } })} />
+            <input type="checkbox" checked={lab.done} onChange={(e) => { const done = e.target.checked; setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), done, doneAt: done ? new Date().toISOString() : undefined } })); }} />
             Lab completed
           </label>
         </section>

@@ -1,9 +1,13 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { QuizQuestion } from '../content/types';
 import { useQuiz } from '../lib/progress';
+import { shuffleQuiz } from '../lib/quiz';
 
-export default function Quiz({ chapterId, questions }: { chapterId: string; questions: QuizQuestion[] }) {
+export default function Quiz({ chapterId, questions: source }: { chapterId: string; questions: QuizQuestion[] }) {
+  // New option order on every attempt, so the answer position never gives it away.
+  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
+  const questions = useMemo(() => shuffleQuiz(source, seed), [source, seed]);
   const [answers, setAnswers] = useState<(number | null)[]>(questions.map(() => null));
   const [submitted, setSubmitted] = useState(false);
   const [records, setRecords] = useQuiz();
@@ -53,7 +57,7 @@ export default function Quiz({ chapterId, questions }: { chapterId: string; ques
         ) : (
           <>
             <span className="text-sm font-semibold" role="status">Score: {score}/{questions.length}</span>
-            <button className="btn-ghost" onClick={() => { setAnswers(questions.map(() => null)); setSubmitted(false); }}>Try again</button>
+            <button className="btn-ghost" onClick={() => { setAnswers(questions.map(() => null)); setSubmitted(false); setSeed(Math.floor(Math.random() * 2 ** 31)); }}>Try again</button>
           </>
         )}
       </div>
