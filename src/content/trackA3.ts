@@ -108,15 +108,26 @@ export const trackA3: Chapter[] = [
     ],
   },
   {
-    id: 'a11', track: 'A', week: 6, minutes: 70,
-    title: 'Model selection: prompt, RAG or fine-tune',
-    summary: 'Choosing models and techniques with evidence instead of hype.',
+    id: 'a11', track: 'A', week: 6, minutes: 110,
+    title: "Choosing the lever: prompt, RAG, tools or training",
+    summary: "How models are trained and customised (loss, gradients, SFT, RLHF, LoRA), and why changing the weights is the most expensive lever and rarely the first.",
     objectives: [
+      "Explain the training loop (loss, gradient, learning rate) and why it can diverge",
+      "Describe how a modern LLM is made: pre-training, SFT, preference stages, RL with checkable rewards",
+      "Size a LoRA adapter and the GPU memory a model needs",
       'Pick a model family and size for a task using evals, not leaderboards',
       'Decide between prompting, RAG, fine-tuning and bigger models',
       'Write a design decision record',
     ],
     blocks: [
+      {"type": "h", "text": "The training loop"},
+      {"type": "p", "text": "Training searches for weight values that make outputs match examples. A **loss function** gives one number that is large when predictions are wrong. **Backpropagation** computes the gradient (how the loss changes with each weight) and **gradient descent** moves every weight a small step downhill; the **learning rate** sets the step size. Data is split three ways: the training set adjusts weights, the validation set chooses hyperparameters and when to stop, and the test set is touched once at the end. **Overfitting** is training loss falling while validation loss rises, like a circuit tuned to one corner that fails at the others."},
+      {"type": "interactive", "id": "gradient-descent"},
+      {"type": "h", "text": "How a modern LLM is made"},
+      {"type": "list", "items": ["**Pre-training**: self-supervised next-token prediction on trillions of tokens. Where most knowledge comes from.", "**Continued pre-training**: more next-token training on a domain corpus to shift vocabulary.", "**SFT / instruction tuning**: supervised examples of good responses, so the model follows instructions.", "**Preference stages**: RLHF (people rank answers, a reward model learns, RL steers), RLAIF (an AI judge with written principles), DPO (optimise directly on preferred/rejected pairs).", "**RL with verifiable rewards**: reward from an automatic check (tests pass, answer correct); central to reasoning models.", "**Distillation**: a small student imitates a large teacher."]},
+      {"type": "p", "text": "Fine-tuning a finished model mostly changes **behaviour and format**; it is an unreliable way to add facts. **Parameter-efficient fine-tuning** freezes the base and trains a few new weights: **LoRA** adds a low-rank update BA to selected matrices (rank 8 on a 4096×4096 matrix trains 65,536 weights, 0.39%), producing a small swappable adapter. **QLoRA** keeps the frozen base in 4-bit to cut memory further."},
+      {"type": "interactive", "id": "lora-calc"},
+      {"type": "callout", "kind": "fact", "text": "LoRA decides **which** weights you train; quantization decides **how many bits** store each weight. QLoRA combines them."},
       { type: 'p', text: 'Public leaderboards measure someone else\'s task. The only benchmark that matters is your eval set on your data. Model selection is a loop: shortlist two or three candidates, run your evals, compare quality, cost and latency, decide, and re-run when new models ship.' },
       { type: 'h', text: 'The escalation ladder' },
       { type: 'list', items: [
@@ -139,6 +150,8 @@ export const trackA3: Chapter[] = [
       { q: 'The model lacks your company\'s latest specs. First technique to try?', options: ['Fine-tuning', 'Retrieval (RAG)', 'Higher temperature', 'A leaderboard model'], answer: 1, why: 'Missing facts call for retrieval; fine-tuning is poor at injecting facts.' },
       { q: 'When is fine-tuning a good fit?', options: ['Teaching new facts', 'Consistent narrow format or style, or shrinking a narrow task to a small model', 'Any time quality is low', 'Replacing evals'], answer: 1, why: 'Fine-tuning shapes behaviour and format; facts belong in retrieval.' },
       { q: 'Best evidence for model choice?', options: ['Public leaderboard rank', 'Your own eval set on your data', 'Social media opinion', 'Model size'], answer: 1, why: 'Only your eval measures your task.' },
+      {"q": "Training diverges as you raise the learning rate. Why?", "options": ["The data is wrong", "The per-step loop gain exceeds 1 in magnitude", "The model is too small", "Batch size is too large"], "answer": 1, "why": "Each step multiplies the error by (1 − η·curvature). Past 2/curvature the loop is unstable."},
+      {"q": "You want the model to know next month's PDK revision. Best lever?", "options": ["Fine-tune on it", "Retrieve it with RAG and cite the revision", "Continued pre-training", "Train from scratch"], "answer": 1, "why": "Fine-tuning is unreliable for facts and goes stale; RAG gives current, cited, access-controlled knowledge."},
     ],
     lab: {
       title: 'Write a design decision record',
@@ -155,6 +168,11 @@ export const trackA3: Chapter[] = [
     sources: [
       { label: 'OpenAI: Model optimization (prompting, RAG, fine-tuning)', url: 'https://platform.openai.com/docs/guides/model-optimization' },
       { label: 'Anthropic: Choosing a model', url: 'https://docs.anthropic.com/en/docs/about-claude/models/choosing-a-model' },
+      {"label": "Hu et al. 2021, LoRA", "url": "https://arxiv.org/abs/2106.09685"},
+      {"label": "Dettmers et al. 2023, QLoRA", "url": "https://arxiv.org/abs/2305.14314"},
+      {"label": "Ouyang et al. 2022, Training language models to follow instructions (RLHF)", "url": "https://arxiv.org/abs/2203.02155"},
+      {"label": "Rafailov et al. 2023, Direct Preference Optimization", "url": "https://arxiv.org/abs/2305.18290"},
+      {"label": "Hugging Face PEFT documentation", "url": "https://huggingface.co/docs/peft"},
     ],
   },
   {

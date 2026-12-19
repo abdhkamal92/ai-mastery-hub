@@ -515,5 +515,105 @@ export const GLOSSARY: GlossaryTerm[] = [
     "term": "EU AI Act",
     "def": "EU regulation (2024/1689) setting risk-based obligations for AI systems.",
     "chapter": "c3"
+  },
+  {
+    "term": "Rule-based automation",
+    "def": "Software whose rules engineers wrote by hand. Exact and auditable; only knows the rules someone wrote.",
+    "chapter": "a1"
+  },
+  {
+    "term": "Weights (parameters)",
+    "def": "The learned numbers inside a model, frozen at run time. Training changes them; prompts never do.",
+    "chapter": "a1"
+  },
+  {
+    "term": "Agent harness",
+    "def": "The runtime around an agent: loop, tools, context, state, sandbox, permissions, hooks, budgets and logging. Claude Code and Codex are harnesses.",
+    "chapter": "a5"
+  },
+  {
+    "term": "Headless agent",
+    "def": "An agent started by a script or CI job that returns output and exits, e.g. claude -p or codex exec.",
+    "chapter": "a5"
+  },
+  {
+    "term": "Background agent",
+    "def": "An agent running unattended in its own cloud environment that returns a diff or pull request.",
+    "chapter": "a5"
+  },
+  {
+    "term": "Compaction",
+    "def": "Summarising older conversation history so a long task fits the context window. Keeps the gist, loses detail.",
+    "chapter": "a2"
+  },
+  {
+    "term": "Context pollution",
+    "def": "Irrelevant, stale or contradictory material in the context that costs tokens and misleads the model.",
+    "chapter": "a2"
+  },
+  {
+    "term": "Instruction hierarchy",
+    "def": "Intended priority of system over user instructions, and both over text inside documents or tool output.",
+    "chapter": "a2"
+  },
+  {
+    "term": "Scratchpad / progress file",
+    "def": "Notes an agent writes to itself during a task, so progress survives compaction.",
+    "chapter": "a2"
+  },
+  {
+    "term": "Skill (SKILL.md)",
+    "def": "A folder of packaged know-how (instructions, scripts, references) loaded when a task matches. Open spec at agentskills.io.",
+    "chapter": "a6"
+  },
+  {
+    "term": "Progressive disclosure",
+    "def": "Keeping only short skill descriptions in context and loading full instructions when a task matches.",
+    "chapter": "a6"
+  },
+  {
+    "term": "Hook",
+    "def": "Deterministic code a harness runs on lifecycle events; a pre-tool hook can block a call whatever the model intended.",
+    "chapter": "a6"
+  },
+  {
+    "term": "Plugin",
+    "def": "An installable bundle of skills, commands, subagents, hooks and MCP server definitions.",
+    "chapter": "a6"
+  },
+  {
+    "term": "AGENTS.md",
+    "def": "An open-format instructions file for coding agents, loaded every session; Claude Code uses CLAUDE.md for the same role.",
+    "chapter": "a6"
+  },
+  {
+    "term": "Computer use",
+    "def": "An agent operating a GUI through screenshots and mouse/keyboard actions. Last resort; run in an isolated VM.",
+    "chapter": "a7"
+  },
+  {
+    "term": "Browser use",
+    "def": "An agent operating web pages, often through page structure rather than pixels.",
+    "chapter": "a7"
+  },
+  {
+    "term": "Gradient descent",
+    "def": "Moving every weight a small step against the gradient of the loss; the learning rate sets the step.",
+    "chapter": "a11"
+  },
+  {
+    "term": "Overfitting",
+    "def": "Training loss keeps falling while validation loss rises: memorising samples instead of learning the pattern.",
+    "chapter": "a11"
+  },
+  {
+    "term": "QLoRA",
+    "def": "LoRA training with the frozen base model stored in 4-bit, cutting GPU memory.",
+    "chapter": "a11"
+  },
+  {
+    "term": "DPO",
+    "def": "Direct Preference Optimization: training on preferred/rejected answer pairs without a separate reward model.",
+    "chapter": "a11"
   }
 ];

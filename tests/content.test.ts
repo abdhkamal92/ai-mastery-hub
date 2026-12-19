@@ -36,3 +36,15 @@ describe('content integrity', () => {
     for (const g of GLOSSARY) expect(ids.has(g.chapter), g.term).toBe(true);
   });
 });
+
+import { CRASH_MAP, TOPICS } from '../src/content/topics';
+import { CHAPTERS as ALL } from '../src/content';
+describe('topic and crash-course maps', () => {
+  it('point only at existing chapters', () => {
+    const ids = new Set(ALL.map((c) => c.id));
+    for (const t of [...TOPICS, ...CRASH_MAP]) for (const c of t.chapters) expect(ids.has(c), c).toBe(true);
+  });
+  it('cover all 12 crash-course modules', () => {
+    expect(CRASH_MAP.map((m) => m.module)).toEqual(Array.from({ length: 12 }, (_, i) => `M${i + 1}`));
+  });
+});
