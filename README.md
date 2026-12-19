@@ -9,12 +9,14 @@ An interactive learning hub for mastering **AI system architecture** (RAG, agent
 | Module | Status | Notes |
 | --- | --- | --- |
 | 22 interactive chapters (3 tracks, 12 weeks) | Done | Equations (KaTeX), worked examples, sources, a lab on your own work per chapter |
-| 23 interactives covering all 10 types | Done | Animated scenarios, parameter sims, calculators, 3D models, attack sim, walkthroughs, drag-and-drop builders, data playground, prompt sandbox, decision matrices |
+| 34 interactives covering all 10 types | Done | Animated scenarios, parameter sims, calculators, 3D models, attack sim, walkthroughs, drag-and-drop builders, data playground, prompt sandbox, decision matrices |
 | Quizzes | Done | Per chapter, best score tracked |
 | Flashcards + glossary | Done | 103 terms, SM-2 spaced repetition |
 | Progress tracker | Done | Timeline/Gantt, milestones, next item, streak, schedule slip |
 | Notes and highlights | Done | Select text in any chapter; export to Markdown |
 | Document library | Done (local) | PDFs, links and text in IndexedDB on the device; categories, tags, reading status, notes |
+| AI tutor side panel | Done | Floating button on every page; Gemini answers with the open chapter as context. Without a key: hand-off to your subscriptions |
+| Topic map + crash-course coverage | Done | "Find a topic" on Learn links memory, tokens, skills, plugins, harness, integrations etc. to the chapters that teach them |
 | AI chat over documents | Done | Client-side RAG: pdf.js text → chunks → Gemini embeddings → hybrid cosine + keyword retrieval → cited answer. Without a key: keyword search + hand-off to your subscriptions |
 | News feed | Done | Daily GitHub Action fetches 13 feeds, dedupes, tags by platform and topic, redeploys the site |
 | Hand-off to subscriptions | Done | "Open in Claude / ChatGPT / Gemini / Copilot" on every lab and answer |
@@ -34,7 +36,7 @@ Consumer plans (Claude, ChatGPT, Gemini, Microsoft 365) **do not include API acc
 - opens ChatGPT with `?q=` (works, but community-documented only, so it may break);
 - copies the prompt and opens Gemini / Copilot / Gemini Notebook (no documented prefill or public API).
 
-In-app AI (document chat, indexing, sandbox "Run") uses a **free Gemini API key** you paste in Settings. On Google's unpaid tier, content sent may be used to improve Google products: do not upload employer-confidential documents.
+In-app AI (tutor panel, document chat, indexing, sandbox "Run") uses a **free Gemini API key** you paste in Settings. On Google's unpaid tier, content sent may be used to improve Google products: do not upload employer-confidential documents.
 
 ## Costs
 

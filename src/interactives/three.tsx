@@ -189,3 +189,63 @@ export function Mcp3D() {
     </Frame>
   );
 }
+
+const MEM = [
+  { key: 'ctx', label: 'Context window', life: 0, color: '#38bdf8', info: 'Tokens in this one call. The desk: everything the model can see right now, cleared after the call.' },
+  { key: 'hist', label: 'Conversation history', life: 1, color: '#60a5fa', info: 'Earlier turns, stored by the app and re-sent (or summarised by compaction) on every call. Lives for one conversation.' },
+  { key: 'state', label: 'Session state', life: 2, color: '#818cf8', info: 'Structured variables: current task, files touched, run IDs. Lives for one session.' },
+  { key: 'scratch', label: 'Scratchpad / progress file', life: 3, color: '#a78bfa', info: 'Notes the agent writes to itself (progress.md). Survives compaction, lives for the task.' },
+  { key: 'persist', label: 'Persistent memory', life: 4, color: '#c084fc', info: 'Facts saved across sessions in files or a database, re-inserted when relevant. CLAUDE.md, saved memories, project instructions.' },
+  { key: 'kb', label: 'Knowledge store (RAG)', life: 5, color: '#2dd4bf', info: 'A searchable document index, managed separately and retrieved per question (Chapter A4).' },
+  { key: 'weights', label: 'Model weights', life: 6, color: '#f59e0b', info: 'What the model learned in training. Changes only with a new model or fine-tuning; chatting never updates it.' },
+];
+const LIFETIMES = ['one call', 'one conversation', 'one session', 'one task', 'across sessions', 'managed separately', 'until a new model'];
+
+function Ring({ r, y, color, alive, selected, onSelect }: { r: number; y: number; color: string; alive: boolean; selected: boolean; onSelect: () => void }) {
+  const ref = useRef<import('three').Mesh>(null);
+  useFrame((_, dt) => { if (ref.current) ref.current.rotation.z += dt * (0.15 + 0.6 / (r + 0.5)); });
+  return (
+    <mesh ref={ref} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} onClick={(e) => { e.stopPropagation(); onSelect(); }}>
+      <torusGeometry args={[r, selected ? 0.09 : 0.055, 12, 96]} />
+      <meshStandardMaterial color={color} emissive={color} emissiveIntensity={alive ? (selected ? 1.4 : 0.7) : 0.05} transparent opacity={alive ? 0.95 : 0.18} />
+    </mesh>
+  );
+}
+
+export function Memory3D() {
+  const [t, setT] = useState(0);
+  const [sel, setSel] = useState('ctx');
+  const els = useRef(new Map<string, HTMLDivElement>());
+  const geo = MEM.map((m, i) => ({ ...m, r: 0.6 + i * 0.42, y: i * 0.32 - 1 }));
+  const info = MEM.find((m) => m.key === sel)!;
+  return (
+    <Frame title="Where an AI system's memory really lives" kind="3D model" note="Memory kinds and lifetimes follow the crash course's Module 4 table. An application remembers without retraining by writing text somewhere and putting it back into the context later: that is the whole mechanism.">
+      <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+        <div className="relative h-80 overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_center,#0b1e4a_0%,#020617_70%)]">
+          <Canvas camera={{ position: [0, 3.2, 6.4], fov: 50 }} dpr={[1, 1.75]}>
+            <ambientLight intensity={0.5} />
+            <pointLight position={[0, 4, 3]} intensity={30} color="#93c5fd" />
+            <LabelProjector anchors={geo.map((g) => ({ key: g.key, pos: [g.r + 0.12, g.y, 0] as [number, number, number] }))} els={els} scaleAt={7} />
+            {geo.map((g) => <Ring key={g.key} r={g.r} y={g.y} color={g.color} alive={g.life >= t} selected={sel === g.key} onSelect={() => setSel(g.key)} />)}
+            <mesh position={[0, -1, 0]}>
+              <sphereGeometry args={[0.28, 24, 24]} />
+              <meshStandardMaterial color="#e0f2fe" emissive="#7dd3fc" emissiveIntensity={1.2} />
+            </mesh>
+            <OrbitControls enablePan={false} autoRotate autoRotateSpeed={0.4} target={[0, 0, 0]} />
+          </Canvas>
+          <LabelLayer els={els} items={geo.map((g) => ({ key: g.key, node: <span className={`text-[11px] font-semibold ${g.life >= t ? 'text-white' : 'text-slate-500 line-through'}`}>{g.label}</span> }))} />
+        </div>
+        <div className="space-y-3">
+          <Slider label="Time passes" value={t} min={0} max={6} onChange={setT} fmt={(v) => `after ${LIFETIMES[v]}`} />
+          <p className="text-xs text-slate-600 dark:text-slate-400">Drag the slider: rings that dim have been forgotten by then. Only what is written outside the model survives.</p>
+          <div className="flex flex-wrap gap-1.5">{MEM.map((m) => <button key={m.key} onClick={() => setSel(m.key)} className={`chip ${sel === m.key ? '!bg-brand-600 !text-white' : ''}`}>{m.label}</button>)}</div>
+          <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60" aria-live="polite">
+            <div className="flex items-center gap-2 font-semibold"><span className="h-3 w-3 rounded-full" style={{ background: info.color }} />{info.label}</div>
+            <div className="text-xs text-slate-500">Lifetime: {LIFETIMES[info.life]}</div>
+            <p className="mt-1 text-slate-700 dark:text-slate-300">{info.info}</p>
+          </div>
+        </div>
+      </div>
+    </Frame>
+  );
+}

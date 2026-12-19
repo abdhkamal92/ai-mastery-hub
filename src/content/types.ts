@@ -21,7 +21,18 @@ export type InteractiveId =
   | 'model-matrix'
   | 'platform-matrix'
   | 'subscription-value'
-  | 'unit-economics';
+  | 'unit-economics'
+  | 'memory-3d'
+  | 'approach-matrix'
+  | 'interfaces-walkthrough'
+  | 'context-budget'
+  | 'compaction-sim'
+  | 'extension-sorter'
+  | 'skill-disclosure'
+  | 'harness-sim'
+  | 'integration-ladder'
+  | 'gradient-descent'
+  | 'lora-calc';
 
 export type Block =
   | { type: 'p'; text: string }

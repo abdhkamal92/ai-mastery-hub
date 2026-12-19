@@ -54,18 +54,19 @@ export default function ChapterPage() {
   return (
     <article>
       <nav className="mb-3 text-xs text-slate-500" aria-label="Breadcrumb"><Link to="/learn" className="hover:underline">Learn</Link> / Track {ch.track}: {TRACKS[ch.track].name}</nav>
-      <header className="mb-6">
-        <div className="mb-2 flex flex-wrap items-center gap-2">
+      <header className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#1035b8_60%,#2f8cff_100%)] p-6 text-white shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)]">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 animate-drift rounded-full bg-[radial-gradient(circle,rgba(125,211,252,.45),transparent_68%)]" />
+        <div className="relative mb-2 flex flex-wrap items-center gap-2 [&_.chip]:!bg-white/15 [&_.chip]:!text-white [&_.chip]:!ring-white/25">
           <span className="chip">Week {ch.week}</span>
           <span className="chip">{ch.id.toUpperCase()}</span>
           <span className="chip">~{ch.minutes} min</span>
           {ch.asOf && <span className="chip !bg-sky-100 !text-sky-800 dark:!bg-sky-500/20 dark:!text-sky-200">Snapshot {ch.asOf}</span>}
         </div>
-        <h1 className="text-2xl font-bold sm:text-3xl">{ch.title}</h1>
-        <p className="mt-2 text-slate-600 dark:text-slate-400">{ch.summary}</p>
-        <div className="mt-3 flex items-center gap-2">
+        <h1 className="relative text-2xl font-extrabold tracking-tight sm:text-3xl">{ch.title}</h1>
+        <p className="relative mt-2 text-blue-100">{ch.summary}</p>
+        <div className="relative mt-3 flex items-center gap-2">
           <label htmlFor="ch-status" className="text-xs font-medium">Status</label>
-          <select id="ch-status" className="input !w-40 !py-1" value={status[ch.id] ?? 'not-started'} onChange={(e) => setStatus({ ...status, [ch.id]: e.target.value as ItemStatus })}>
+          <select id="ch-status" className="input !w-40 !border-white/30 !bg-white/15 !py-1 !text-white [&>option]:text-slate-900" value={status[ch.id] ?? 'not-started'} onChange={(e) => setStatus({ ...status, [ch.id]: e.target.value as ItemStatus })}>
             <option value="not-started">Not started</option>
             <option value="in-progress">In progress</option>
             <option value="done">Done</option>

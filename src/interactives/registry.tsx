@@ -27,6 +27,17 @@ export const INTERACTIVES: Record<InteractiveId, { name: string; type: number; C
   'pattern-matrix': { name: 'Agent architecture matrix', type: 10, C: L(() => pick(import('./matrices'), 'PatternMatrix')) },
   'model-matrix': { name: 'Prompt vs RAG vs fine-tune', type: 10, C: L(() => pick(import('./matrices'), 'ModelMatrix')) },
   'platform-matrix': { name: 'Platform router matrix', type: 10, C: L(() => pick(import('./matrices'), 'PlatformMatrix')) },
+  'memory-3d': { name: 'Memory layers in 3D', type: 4, C: L(() => pick(import('./three'), 'Memory3D')) },
+  'approach-matrix': { name: 'Automation, ML, GenAI or agent?', type: 10, C: L(() => pick(import('./stack'), 'ApproachMatrix')) },
+  'interfaces-walkthrough': { name: 'One task, five interfaces', type: 6, C: L(() => pick(import('./stack'), 'InterfacesWalkthrough')) },
+  'context-budget': { name: 'Context budget and caching', type: 2, C: L(() => pick(import('./stack'), 'ContextBudget')) },
+  'compaction-sim': { name: 'Compaction drops a constraint', type: 5, C: L(() => pick(import('./stack'), 'CompactionSim')) },
+  'extension-sorter': { name: 'Sort the agent toolbox', type: 7, C: L(() => pick(import('./stack'), 'ExtensionSorter')) },
+  'skill-disclosure': { name: 'How skills load', type: 1, C: L(() => pick(import('./stack'), 'SkillDisclosure')) },
+  'harness-sim': { name: 'Same model, different harness', type: 5, C: L(() => pick(import('./stack'), 'HarnessSim')) },
+  'integration-ladder': { name: 'Integration ladder', type: 10, C: L(() => pick(import('./stack'), 'IntegrationLadder')) },
+  'gradient-descent': { name: 'Training one weight', type: 2, C: L(() => pick(import('./stack'), 'GradientDescent')) },
+  'lora-calc': { name: 'LoRA and VRAM calculator', type: 3, C: L(() => pick(import('./stack'), 'LoraCalc')) },
   'prompt-sandbox': { name: 'Prompt sandbox', type: 9, C: L(() => import('./PromptSandbox')) },
 };
 
