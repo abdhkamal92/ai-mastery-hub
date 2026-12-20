@@ -11,6 +11,7 @@ export type InteractiveId =
   | 'rag-pipeline'
   | 'agent-story'
   | 'workflow-builder'
+  | 'architecture-lab'
   | 'mcp-3d'
   | 'mcp-handshake'
   | 'pattern-matrix'

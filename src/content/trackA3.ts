@@ -190,7 +190,7 @@ export const trackA3: Chapter[] = [
         '**Eval report**: test set description, metrics per component, results with confidence intervals.',
         '**Cost sheet**: per request and per month at expected and 10× load, with the optimisation levers you applied.',
       ] },
-      { type: 'interactive', id: 'workflow-builder' },
+      { type: 'interactive', id: 'architecture-lab' },
       { type: 'h', text: 'Review checklist' },
       { type: 'list', items: [
         'Is this the simplest design that meets the requirement?',

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useWidgetState } from './widgetState';
 import { Frame, Stat } from './ui';
-import { lintPrompt, render, templateVars } from '../lib/prompt';
+import { lintPromptAny as lintPrompt, render, templateVars } from '../lib/prompt';
 import { estimateTokens } from '../lib/tokens';
 import { generate } from '../lib/gemini';
 import { useSettings } from '../lib/settings';
