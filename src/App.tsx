@@ -19,6 +19,8 @@ const Library = lazy(() => import('./pages/Library'));
 const Chat = lazy(loadChat);
 const News = lazy(loadNews);
 const Lab = lazy(() => import('./pages/Lab'));
+const Review = lazy(() => import('./pages/Review'));
+const KnowledgeMap = lazy(() => import('./pages/KnowledgeMap'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 
 /** Remount the chapter page per chapter so quiz answers, notes and widgets never carry over. */
@@ -62,6 +64,8 @@ export default function App() {
             <Route path="/learn" element={<Learn />} />
             <Route path="/learn/:id" element={<ChapterRoute />} />
             <Route path="/lab" element={<Lab />} />
+            <Route path="/review" element={<Review />} />
+            <Route path="/map" element={<KnowledgeMap />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/flashcards" element={<Flashcards />} />
             <Route path="/glossary" element={<Glossary />} />

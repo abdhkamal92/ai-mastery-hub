@@ -94,3 +94,8 @@ input[type="range"] { accent-color: var(--color-brand-600); }
   :root, :root.is-offline, :root.reading-focus { --chapter-bar-top: 0px; }
   :root.is-offline:not(.reading-focus) { --chapter-bar-top: 1.75rem; }
 }
+
+/* Knowledge map: dashes flow along edges into chapters you are ready for. */
+@keyframes km-flow { to { stroke-dashoffset: -20; } }
+.km-flow { animation: km-flow 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .km-flow { animation: none; } }

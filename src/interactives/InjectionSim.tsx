@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useWidgetState } from './widgetState';
 import { useState } from 'react';
 import { Frame } from './ui';
 
@@ -36,7 +37,7 @@ const REDUCES: Record<Attack, Defense[]> = {
 };
 
 export default function InjectionSim() {
-  const [attack, setAttack] = useState<Attack>('email');
+  const [attack, setAttack] = useWidgetState<Attack>('attack', 'email');
   const [on, setOn] = useState<Set<Defense>>(new Set(['sysprompt']));
   const [run, setRun] = useState(0);
   const blocked = STOPS[attack].some((d) => on.has(d));

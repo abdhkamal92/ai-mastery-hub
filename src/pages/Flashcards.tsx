@@ -3,10 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { GLOSSARY } from '../content';
 import { useStored } from '../lib/store';
 import { isDue, NEW_CARD, review, todayIso, type CardState } from '../lib/srs';
+import { useLogActivity } from '../lib/useLogActivity';
 
 export default function Flashcards() {
   const [states, setStates] = useStored<Record<string, CardState>>('srs', {});
   const [flipped, setFlipped] = useState(false);
+  const log = useLogActivity();
   const [filter, setFilter] = useState('all');
   const today = todayIso();
   const deck = useMemo(() => GLOSSARY.filter((g) => filter === 'all' || g.chapter.startsWith(filter)), [filter]);
@@ -16,6 +18,7 @@ export default function Flashcards() {
     const prev = states[card.term] ?? NEW_CARD(today);
     setStates({ ...states, [card.term]: review(prev, g, today) });
     setFlipped(false);
+    log(1);
   };
   const learned = deck.filter((g) => (states[g.term]?.reps ?? 0) >= 2).length;
   return (

@@ -1,4 +1,5 @@
-import { useMemo, useState, type DragEvent } from 'react';
+import { useMemo, type DragEvent } from 'react';
+import { useWidgetState } from './widgetState';
 import { motion, Reorder } from 'framer-motion';
 import { Code, Frame, Stat } from './ui';
 import { toJsonSchema, validate, type Field, type FieldType } from '../lib/schema';
@@ -7,12 +8,12 @@ import { analyse, NODE_INFO, type NodeKind } from '../lib/workflow';
 const PALETTE: FieldType[] = ['string', 'number', 'boolean', 'enum', 'string[]'];
 
 export function SchemaBuilder() {
-  const [fields, setFields] = useState<Field[]>([
+  const [fields, setFields] = useWidgetState<Field[]>('fields', [
     { name: 'part_number', type: 'string', required: true, description: 'Exact part number as printed' },
     { name: 'max_data_rate_gbps', type: 'number', required: true, description: '' },
     { name: 'package', type: 'enum', required: false, description: '', options: ['BGA', 'QFN', 'WLCSP'] },
   ]);
-  const [sample, setSample] = useState('{\n  "part_number": "TX-112G-A3",\n  "max_data_rate_gbps": "112",\n  "package": "BGA"\n}');
+  const [sample, setSample] = useWidgetState('sample', '{\n  "part_number": "TX-112G-A3",\n  "max_data_rate_gbps": "112",\n  "package": "BGA"\n}');
   const schema = useMemo(() => toJsonSchema(fields), [fields]);
   let errs: string[];
   try { errs = validate(fields, JSON.parse(sample)); } catch { errs = ['Sample is not valid JSON']; }
@@ -62,7 +63,7 @@ const KINDS = Object.keys(NODE_INFO) as NodeKind[];
 let uid = 0;
 
 export function WorkflowBuilder() {
-  const [nodes, setNodes] = useState<{ id: number; kind: NodeKind }[]>(
+  const [nodes, setNodes] = useWidgetState<{ id: number; kind: NodeKind }[]>('nodes', 
     (['trigger', 'llm', 'tool', 'llm', 'action', 'output'] as NodeKind[]).map((kind) => ({ id: uid++, kind })),
   );
   const a = analyse(nodes.map((n) => n.kind));

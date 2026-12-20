@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useWidgetState } from './widgetState';
 import { useEffect, useId, useState, type ReactNode } from 'react';
 
 export function Frame({ title, kind, children, note }: { title: string; kind: string; children: ReactNode; note?: string }) {
@@ -65,7 +66,8 @@ export function NumField({ label, value, onChange, step = 'any', suffix }: { lab
 }
 
 export function Stepper({ steps, render }: { steps: { title: string; body: string }[]; render?: (i: number) => ReactNode }) {
-  const [i, setI] = useState(0);
+  const [raw, setI] = useWidgetState('i', 0);
+  const i = Math.min(Math.max(0, raw), steps.length - 1);
   return (
     <div>
       <ol className="mb-4 flex flex-wrap gap-1.5" aria-label="Steps">

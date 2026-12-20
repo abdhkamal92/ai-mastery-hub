@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useWidgetState } from './widgetState';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bars, Frame, Slider, Stat, rng } from './ui';
 import { entropyBits, sampleIndex, softmaxT, truncate } from '../lib/sim';
@@ -7,10 +8,10 @@ const TOKENS = ['electromigration', 'latch-up', 'ESD', 'IR drop', 'crosstalk', '
 const LOGITS = [3.1, 2.6, 2.4, 2.0, 1.6, 1.3, 0.2, -1.2];
 
 export default function SamplingSim() {
-  const [t, setT] = useState(1);
-  const [p, setP] = useState(0.95);
-  const [k, setK] = useState(8);
-  const [seed, setSeed] = useState(1);
+  const [t, setT] = useWidgetState('t', 1);
+  const [p, setP] = useWidgetState('p', 0.95);
+  const [k, setK] = useWidgetState('k', 8);
+  const [seed, setSeed] = useWidgetState('seed', 1);
   const probs = useMemo(() => truncate(softmaxT(LOGITS, t), p, k), [t, p, k]);
   const samples = useMemo(() => {
     const r = rng(seed * 997);

@@ -1,14 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useWidgetState } from './widgetState';
 import { Frame, LineChart, Slider, Stat, rng } from './ui';
 import { chunkRecall, judgeMeasured, mcnemarP, wilson } from '../lib/sim';
 
 export function EvalPlayground() {
-  const [n, setN] = useState(30);
-  const [pa, setPa] = useState(0.7);
-  const [pb, setPb] = useState(0.8);
-  const [corr, setCorr] = useState(0.6);
-  const [seed, setSeed] = useState(3);
-  const [csv, setCsv] = useState('');
+  const [n, setN] = useWidgetState('n', 30);
+  const [pa, setPa] = useWidgetState('pa', 0.7);
+  const [pb, setPb] = useWidgetState('pb', 0.8);
+  const [corr, setCorr] = useWidgetState('corr', 0.6);
+  const [seed, setSeed] = useWidgetState('seed', 3);
+  const [csv, setCsv] = useWidgetState('csv', '');
   const results = useMemo(() => {
     if (csv.trim()) {
       return csv.trim().split(/\n/).slice(1).map((l) => l.split(',').map((x) => x.trim())).filter((r) => r.length >= 3).map((r) => ({ a: r[1] === '1', b: r[2] === '1' }));
@@ -72,9 +73,9 @@ export function EvalPlayground() {
 }
 
 export function JudgeBias() {
-  const [q, setQ] = useState(0.5);
-  const [pos, setPos] = useState(0.1);
-  const [verb, setVerb] = useState(0.08);
+  const [q, setQ] = useWidgetState('q', 0.5);
+  const [pos, setPos] = useWidgetState('pos', 0.1);
+  const [verb, setVerb] = useWidgetState('verb', 0.08);
   const r = judgeMeasured(q, pos, verb, true);
   return (
     <Frame title="LLM-as-judge bias" kind="Parameter simulation" note="Simple additive bias model. Position and verbosity (length) preference in LLM judges are documented, for example in Zheng et al. 2023, “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena”.">
@@ -97,9 +98,9 @@ export function JudgeBias() {
 }
 
 export function ChunkRecall() {
-  const [size, setSize] = useState(800);
-  const [overlap, setOverlap] = useState(100);
-  const [k, setK] = useState(4);
+  const [size, setSize] = useWidgetState('size', 800);
+  const [overlap, setOverlap] = useWidgetState('overlap', 100);
+  const [k, setK] = useWidgetState('k', 4);
   const facts = useMemo(() => {
     const r = rng(11);
     return Array.from({ length: 40 }, () => { const s = Math.floor(r() * 19000); return [s, s + 120 + Math.floor(r() * 380)] as [number, number]; });

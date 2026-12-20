@@ -35,6 +35,8 @@ async function call<T>(path: string, key: string, body?: unknown, signal?: Abort
 export interface ChatTurn {
   role: 'user' | 'model';
   text: string;
+  /** Short text shown in the chat instead of a long prepared prompt (not sent). */
+  label?: string;
 }
 
 export async function generate(

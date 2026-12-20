@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { useWidgetState } from './widgetState';
 import { useEffect, useMemo, useState } from 'react';
 import { Code, Frame, LineChart, NumField, Slider, Stat, Stepper } from './ui';
 import { APPROACH_LABEL, recommendApproach, type Approach, type TaskTraits } from '../lib/approach';
@@ -39,7 +40,7 @@ const PRESETS: { name: string; t: TaskTraits }[] = [
   { name: 'Fix antenna violations end to end', t: { rulesKnown: false, exactness: true, unstructured: true, labelledHistory: false, multiStep: true, firstDraftOk: true } },
 ];
 export function ApproachMatrix() {
-  const [t, setT] = useState<TaskTraits>(PRESETS[2].t);
+  const [t, setT] = useWidgetState<TaskTraits>('t', PRESETS[2].t);
   const r = recommendApproach(t);
   const max = Math.max(...Object.values(r.scores), 1);
   return (
@@ -102,9 +103,9 @@ export function InterfacesWalkthrough() {
 /* ---------------- S3: context budget ---------------- */
 const PART_COLORS: Record<string, string> = { sys: '#1e40af', rules: '#2563eb', skills: '#0ea5e9', docs: '#14b8a6', tools: '#f59e0b', history: '#a855f7' };
 export function ContextBudget() {
-  const [win, setWin] = useState(200000);
-  const [reserve, setReserve] = useState(8000);
-  const [parts, setParts] = useState<Part[]>([
+  const [win, setWin] = useWidgetState('win', 200000);
+  const [reserve, setReserve] = useWidgetState('reserve', 8000);
+  const [parts, setParts] = useWidgetState<Part[]>('parts', [
     { key: 'sys', label: 'System instructions', tokens: 2500, stable: true },
     { key: 'rules', label: 'Project rules file', tokens: 4000, stable: true },
     { key: 'skills', label: 'Skill descriptions (+1 loaded)', tokens: 3500, stable: true },
@@ -112,8 +113,8 @@ export function ContextBudget() {
     { key: 'tools', label: 'Tool results', tokens: 25000, stable: false },
     { key: 'history', label: 'Conversation history', tokens: 60000, stable: false },
   ]);
-  const [calls, setCalls] = useState(40);
-  const [price, setPrice] = useState(3);
+  const [calls, setCalls] = useWidgetState('calls', 40);
+  const [price, setPrice] = useWidgetState('price', 3);
   const b = budget(parts, win, reserve);
   const c = cacheCost(b.stablePrefix, b.variable, calls, price);
   const set = (k: string, v: number) => setParts(parts.map((p) => (p.key === k ? { ...p, tokens: v } : p)));
@@ -163,8 +164,8 @@ export function ContextBudget() {
 /* ---------------- S3: compaction failure ---------------- */
 type Where = 'chat' | 'rules' | 'hook';
 export function CompactionSim() {
-  const [where, setWhere] = useState<Where>('chat');
-  const [step, setStep] = useState(0);
+  const [where, setWhere] = useWidgetState<Where>('where', 'chat');
+  const [step, setStep] = useWidgetState('step', 0);
   const [play, setPlay] = useState(false);
   const total = 7;
   useEffect(() => {
@@ -225,7 +226,7 @@ export function CompactionSim() {
 
 /* ---------------- S4: extension sorter ---------------- */
 export function ExtensionSorter() {
-  const [placed, setPlaced] = useState<Record<string, Bin | undefined>>({});
+  const [placed, setPlaced] = useWidgetState<Record<string, Bin | undefined>>('placed', {});
   const [sel, setSel] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
   const s = score(placed);
@@ -285,7 +286,7 @@ const DISCLOSE = [
   'Result: lean context, a repeatable procedure, and a hard rule the model cannot override.',
 ];
 export function SkillDisclosure() {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useWidgetState('step', 0);
   const [auto, setAuto] = useState(false);
   useEffect(() => {
     if (!auto) return;
@@ -393,7 +394,7 @@ const SYS_Q: { k: keyof SystemTraits; label: string }[] = [
   { k: 'confidential', label: 'The data is confidential' },
 ];
 export function IntegrationLadder() {
-  const [s, setS] = useState<SystemTraits>({ api: true, cli: false, mcp: false, web: true, desktopOnly: false, writes: true, confidential: false });
+  const [s, setS] = useWidgetState<SystemTraits>('s', { api: true, cli: false, mcp: false, web: true, desktopOnly: false, writes: true, confidential: false });
   const r = recommendPath(s);
   const order: (keyof typeof PATH_INFO)[] = ['mcp', 'api', 'cli', 'browser', 'computer'];
   return (
@@ -429,8 +430,8 @@ export function IntegrationLadder() {
 
 /* ---------------- S7: gradient descent ---------------- */
 export function GradientDescent() {
-  const [eta, setEta] = useState(0.0005);
-  const [n, setN] = useState(20);
+  const [eta, setEta] = useWidgetState('eta', 0.0005);
+  const [n, setN] = useWidgetState('n', 20);
   const steps = gdSteps(eta, n);
   const crit = 2 / curvature();
   const factor = 1 - eta * curvature();
@@ -465,11 +466,11 @@ export function GradientDescent() {
 
 /* ---------------- S7: LoRA + memory calculator ---------------- */
 export function LoraCalc() {
-  const [d, setD] = useState(4096);
-  const [r, setR] = useState(8);
-  const [mats, setMats] = useState(64);
-  const [params, setParams] = useState(8);
-  const [bits, setBits] = useState(16);
+  const [d, setD] = useWidgetState('d', 4096);
+  const [r, setR] = useWidgetState('r', 8);
+  const [mats, setMats] = useWidgetState('mats', 64);
+  const [params, setParams] = useWidgetState('params', 8);
+  const [bits, setBits] = useWidgetState('bits', 16);
   const l = loraParams(d, d, r, mats);
   const mem = weightMemoryGB(params * 1e9, bits);
   return (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useWidgetState } from './widgetState';
 import { Frame } from './ui';
 import { argmax, flipPoints, weightedTotals } from '../lib/matrix';
 
@@ -12,8 +12,8 @@ interface MatrixData {
 }
 
 function DecisionMatrix({ data }: { data: MatrixData }) {
-  const [weights, setWeights] = useState(data.weights);
-  const [scores, setScores] = useState(data.scores);
+  const [weights, setWeights] = useWidgetState('weights', data.weights);
+  const [scores, setScores] = useWidgetState('scores', data.scores);
   const totals = weightedTotals(scores, weights);
   const win = argmax(totals);
   const flips = flipPoints(scores, weights);

@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { useWidgetState } from './widgetState';
 import { useEffect, useState } from 'react';
 import { Frame, LineChart, Slider } from './ui';
 
@@ -10,9 +11,9 @@ function recallAt(pos: number, n: number, strength: number) {
 }
 
 export function LostInMiddle() {
-  const [n, setN] = useState(20);
-  const [pos, setPos] = useState(10);
-  const [strength, setStrength] = useState(0.3);
+  const [n, setN] = useWidgetState('n', 20);
+  const [pos, setPos] = useWidgetState('pos', 10);
+  const [strength, setStrength] = useWidgetState('strength', 0.3);
   const [playing, setPlaying] = useState(false);
   const [scan, setScan] = useState(-1);
   useEffect(() => {
@@ -91,7 +92,7 @@ const SCRIPT: { from: Actor; to: Actor; msg: string; note: string }[] = [
 ];
 
 export function AgentStory() {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useWidgetState('step', 0);
   const [auto, setAuto] = useState(false);
   useEffect(() => {
     if (!auto) return;

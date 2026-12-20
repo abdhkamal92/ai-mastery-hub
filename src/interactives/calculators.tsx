@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useWidgetState } from './widgetState';
 import { Frame, NumField, Slider, Stat, LineChart } from './ui';
 import { costPerRequest, estimateTokens, fmtUsd, latencySeconds, monthlyCost, type PriceCard, type Workload } from '../lib/tokens';
 
@@ -34,10 +35,10 @@ function PricingNote() {
 }
 
 export function TokenCost() {
-  const [text, setText] = useState('Paste a real document here (a design review, a lecture, a paper abstract) to see its token count and what it costs to process.');
-  const [p, setP] = useState<PriceCard>({ label: 'Custom', inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 });
-  const [outRatio, setOutRatio] = useState(0.25);
-  const [perDay, setPerDay] = useState(20);
+  const [text, setText] = useWidgetState('text', 'Paste a real document here (a design review, a lecture, a paper abstract) to see its token count and what it costs to process.');
+  const [p, setP] = useWidgetState<PriceCard>('p', { label: 'Custom', inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 });
+  const [outRatio, setOutRatio] = useWidgetState('outRatio', 0.25);
+  const [perDay, setPerDay] = useWidgetState('perDay', 20);
   const tokens = estimateTokens(text);
   const w: Workload = { requestsPerDay: perDay, inputTokens: tokens, outputTokens: Math.round(tokens * outRatio), cachedShare: 0, batchDiscount: 0, batchShare: 0 };
   return (
@@ -63,15 +64,15 @@ export function TokenCost() {
 }
 
 export function CostLatency() {
-  const [req, setReq] = useState(5000);
-  const [inTok, setInTok] = useState(6000);
-  const [outTok, setOutTok] = useState(500);
-  const [big, setBig] = useState<PriceCard>({ label: 'Large model', inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 });
-  const [small, setSmall] = useState<PriceCard>({ label: 'Small model', inputPerM: 0.25, outputPerM: 1.25, cachedInputPerM: 0.03 });
-  const [route, setRoute] = useState(0.6);
-  const [cache, setCache] = useState(0.7);
-  const [batch, setBatch] = useState(0.2);
-  const [discount, setDiscount] = useState(0.5);
+  const [req, setReq] = useWidgetState('req', 5000);
+  const [inTok, setInTok] = useWidgetState('inTok', 6000);
+  const [outTok, setOutTok] = useWidgetState('outTok', 500);
+  const [big, setBig] = useWidgetState<PriceCard>('big', { label: 'Large model', inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 });
+  const [small, setSmall] = useWidgetState<PriceCard>('small', { label: 'Small model', inputPerM: 0.25, outputPerM: 1.25, cachedInputPerM: 0.03 });
+  const [route, setRoute] = useWidgetState('route', 0.6);
+  const [cache, setCache] = useWidgetState('cache', 0.7);
+  const [batch, setBatch] = useWidgetState('batch', 0.2);
+  const [discount, setDiscount] = useWidgetState('discount', 0.5);
   const base: Workload = { requestsPerDay: req, inputTokens: inTok, outputTokens: outTok, cachedShare: 0, batchDiscount: 0, batchShare: 0 };
   const opt: Workload = { ...base, cachedShare: cache, batchDiscount: discount, batchShare: batch };
   const baseline = monthlyCost(big, base);
@@ -119,9 +120,9 @@ export function CostLatency() {
 }
 
 export function SubscriptionValue() {
-  const [currency, setCurrency] = useState('USD');
-  const [rate, setRate] = useState(40);
-  const [rows, setRows] = useState([
+  const [currency, setCurrency] = useWidgetState('currency', 'USD');
+  const [rate, setRate] = useWidgetState('rate', 40);
+  const [rows, setRows] = useWidgetState('rows', [
     { name: 'Claude', cost: 20, hours: 3 },
     { name: 'ChatGPT', cost: 20, hours: 2 },
     { name: 'Gemini', cost: 20, hours: 1 },
@@ -170,14 +171,14 @@ export function SubscriptionValue() {
 }
 
 export function UnitEconomics() {
-  const [price, setPrice] = useState(20);
-  const [req, setReq] = useState(300);
-  const [inTok, setInTok] = useState(4000);
-  const [outTok, setOutTok] = useState(600);
-  const [pIn, setPIn] = useState(3);
-  const [pOut, setPOut] = useState(15);
-  const [infra, setInfra] = useState(1.5);
-  const [fees, setFees] = useState(0.08);
+  const [price, setPrice] = useWidgetState('price', 20);
+  const [req, setReq] = useWidgetState('req', 300);
+  const [inTok, setInTok] = useWidgetState('inTok', 4000);
+  const [outTok, setOutTok] = useWidgetState('outTok', 600);
+  const [pIn, setPIn] = useWidgetState('pIn', 3);
+  const [pOut, setPOut] = useWidgetState('pOut', 15);
+  const [infra, setInfra] = useWidgetState('infra', 1.5);
+  const [fees, setFees] = useWidgetState('fees', 0.08);
   const ai = useMemo(() => (req * (inTok * pIn + outTok * pOut)) / 1e6, [req, inTok, outTok, pIn, pOut]);
   const cogs = ai + infra + price * fees;
   const margin = price ? (price - cogs) / price : 0;

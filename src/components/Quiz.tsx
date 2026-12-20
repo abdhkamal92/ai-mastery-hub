@@ -3,8 +3,16 @@ import { motion } from 'framer-motion';
 import type { QuizQuestion } from '../content/types';
 import { useQuiz } from '../lib/progress';
 import { shuffleQuiz } from '../lib/quiz';
+import { recordAnswers } from '../lib/learning';
+import { useMistakes, useQStats } from '../lib/useLearning';
+import { useLogActivity } from '../lib/useLogActivity';
+import { todayIso } from '../lib/srs';
+import { askTutor, explainMistakePrompt } from '../lib/tutorBus';
 
-export default function Quiz({ chapterId, questions: source }: { chapterId: string; questions: QuizQuestion[] }) {
+export default function Quiz({ chapterId, chapterTitle = '', questions: source }: { chapterId: string; chapterTitle?: string; questions: QuizQuestion[] }) {
+  const [stats, setStats] = useQStats();
+  const [mistakes, setMistakes] = useMistakes();
+  const log = useLogActivity();
   // New option order on every attempt, so the answer position never gives it away.
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
   const questions = useMemo(() => shuffleQuiz(source, seed), [source, seed]);
@@ -17,6 +25,12 @@ export default function Quiz({ chapterId, questions: source }: { chapterId: stri
     setSubmitted(true);
     const prev = records[chapterId];
     setRecords({ ...records, [chapterId]: { best: Math.max(prev?.best ?? 0, score), last: score, attempts: (prev?.attempts ?? 0) + 1, total: questions.length } });
+    const results = questions.map((q, i) => ({ index: i, correct: answers[i] === q.answer, chosen: q.options[answers[i] ?? 0] }));
+    const today = todayIso();
+    const r = recordAnswers(stats, mistakes, chapterId, results, today);
+    setStats(r.stats);
+    setMistakes(r.mistakes);
+    log(questions.length);
   };
   return (
     <section className="card" aria-labelledby={`quiz-${chapterId}`}>
@@ -45,6 +59,9 @@ export default function Quiz({ chapterId, questions: source }: { chapterId: stri
               {submitted && (
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-2 text-xs text-slate-600 dark:text-slate-400">
                   {answers[i] === q.answer ? '✓ ' : '✕ '}{q.why}
+                  {answers[i] !== q.answer && (
+                    <button type="button" className="ml-2 font-semibold text-brand-600 underline underline-offset-2 dark:text-sky-300" onClick={() => askTutor({ text: explainMistakePrompt(q, q.options[answers[i] ?? 0], chapterTitle), label: `Explain my mistake on: “${q.q}”` })}>Explain my mistake</button>
+                  )}
                 </motion.p>
               )}
             </fieldset>
