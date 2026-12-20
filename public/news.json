@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T11:58:33.655Z",
+ "updatedAt": "2026-12-20T10:50:14.814Z",
  "sources": [
   {
    "source": "OpenAI News",
@@ -57,6 +57,11 @@
    "count": 40
   },
   {
+   "source": "Hugging Face trending papers",
+   "ok": true,
+   "count": 40
+  },
+  {
    "source": "arXiv cs.CL",
    "ok": true,
    "count": 0
@@ -65,14 +70,40 @@
    "source": "arXiv cs.AI",
    "ok": true,
    "count": 0
+  },
+  {
+   "source": "arXiv (agents, RAG, tools)",
+   "ok": true,
+   "count": 30
   }
  ],
  "items": [
+  {
+   "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+   "link": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+   "summary": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) A behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also The Baked Data architectural pattern and the simonw/datasette.io repository on GitHub. Tags: youtube ",
+   "date": "2026-12-19T23:56:01.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Quoting Maciej Cegłowski",
+   "link": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+   "summary": "There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrote code or massaged data with AI help was completely persuaded that AI was a transformative technology, while participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine for turning mass copyrigh",
+   "date": "2026-12-19T21:53:24.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
   {
    "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
    "link": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
    "summary": "Learn how upgrading from TensorFlow Lite to LiteRT unlocks faster GPU inference via ML Drift, dedicated NPU acceleration, and seamless cross-platform deployment for mobile and edge devices. This migration guide covers keeping your existing Interpreter code while adopting modern APIs like CompiledModel and LiteRT-LM for high-performance generative AI models. Explore sample implementations and Andro",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": []
@@ -82,6 +113,7 @@
    "link": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
    "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage t",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": []
@@ -91,6 +123,7 @@
    "link": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
    "summary": "This post examines recursive self-improving AI (RSI) architectural patterns across six enterprise domains, including agent harness evolution, system optimization, cybersecurity defenses, and content workflows. It details closed-loop evaluation architectures, safety gates, and engineering trade-offs for deploying governed, self-evolving agents on the Gemini Agent Platform. Developers learn how to b",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -104,6 +137,7 @@
    "link": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/",
    "summary": "We expand Google Antigravity's robotics support across domains, from planning and control, simulation, hardware design and human-robot interaction to help developers build faster with Gemini Helium.",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -115,6 +149,7 @@
    "link": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
    "summary": "Learn how to invoke custom ADK, A2A, Dialogflow, and Workflow Builder chat agents registered in Gemini Enterprise from external apps, custom portals, and multi-agent orchestrators without standing up a standalone A2A server. This guide covers the managed A2A 0.3.0 (HTTP+JSON) proxy architecture, when to pick A2A versus streamAssist, least-privilege IAM, and runnable curl, Python, and ADK code.",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -126,6 +161,7 @@
    "link": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
    "summary": "LiteRT is expanding Gemma 4 acceleration on desktop across three vendor-native backends: NVIDIA TensorRT RTX, Apple Core AI, and OpenVINO™. Desktop-grade models are now available on Hugging Face and runnable with the Google AI Edge stack. Read on for hardware benchmarks and demos in the Antigravity SDK, Foresight, and Eloquent.",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -137,6 +173,7 @@
    "link": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
    "summary": "Agent Development Kit (ADK) for Java 2.0 brings graph-based workflow orchestration to Java with a fluent builder DSL, strongly typed function and tool nodes, ClassifierNode routing, declarative retries, and human-in-the-loop pause and resume. Alongside workflow graphs, the release builds on recent enterprise additions including Spring AI and Spring Boot integration that works both ways (use Spring",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -148,6 +185,7 @@
    "link": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
    "summary": "When an agent modifies files, databases, or services, checking only its final reply or trajectory cannot prove the resulting state is right. Managed Harbor sandbox evaluation, now in Public Preview in Gemini platform's evaluation service, runs open-source Harbor tasks inside gVisor sandboxes in your Google Cloud project and pairs deterministic test scripts with trajectory metrics, versioned datase",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -160,6 +198,7 @@
    "link": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
    "summary": "Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic with automatic Published App Analytics.",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -171,6 +210,7 @@
    "link": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
    "summary": "Built-in AutoRaters give you zero-setup triage across simulated and production agent traces, but hill-climbing prompt, tool, and harness fixes needs metrics tuned to your domain rules. This walkthrough shows how to inspect failing sessions with an open-source coding-agent skill, implement deterministic trace checks and multi-step judges in Gemini platform Evaluation Service, calibrate against huma",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -183,6 +223,7 @@
    "link": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/",
    "summary": "Learn how to use ARD and AI Catalog to federate agent discovery with verifiable trust across domains.",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -194,6 +235,7 @@
    "link": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
    "summary": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Gateway, and a Task), runs it on a local Kubernetes cluster, checks what its sandbox can see, and copies the same manifests to GKE. It follows the previous post, ",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -205,6 +247,7 @@
    "link": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
    "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside workflow graphs, the release includes bidirectional live streaming (Runner.runLive), first-party Claude, OpenAI, and Spring AI adapters, EnvironmentToolset, OpenT",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -216,6 +259,7 @@
    "link": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
    "summary": "TensorFlow 2.22 has been released! Highlights include Python 3.14 support, NVIDIA tensorflow-cuda13 ...",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": []
@@ -225,6 +269,7 @@
    "link": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
    "summary": "This post explains how to secure machine-to-machine access to Gemini Enterprise agents using a two-layer Cloud IAM architecture to enforce least-privilege isolation. It outlines three keyless authentication patterns—Direct Google Identity, Direct Workload Identity Federation (WIF), and WIF with Service Account impersonation—allowing developers to restrict programmatic callers without relying on st",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": []
@@ -234,6 +279,7 @@
    "link": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/",
    "summary": "This post explores how to optimize Splash Attention on Ironwood (TPU v7x) using standard JAX primitives and targeted XLA compiler co-design instead of custom low-level kernels. By leveraging declarative layout constraints, user-guided fusions, and multi-buffering, we achieved up to a 1.10x speedup over specialized kernels on benchmark MHA configurations and a 1.15x geomean speedup across 20 attent",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -245,6 +291,7 @@
    "link": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/",
    "summary": "MedGemma 2 E4B is now available for Google AI Edge, enabling developers to run multimodal, tool-enabled health AI models 100% offline with mixed-precision INT4 quantization (~4–5 GB active RAM). Developers can quickly prototype using pre-converted .litertlm checkpoints via LiteRT-LM or fine-tune and convert custom weights across mobile, desktop, and web environments. Additionally, a new Biosafety ",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": []
@@ -254,6 +301,7 @@
    "link": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/",
    "summary": "Discover how to run single-pass, on-device structured decisions (Boolean, Choice, and Score) in milliseconds using ML Kit and MediaPipe Tasks. Explore real-time AI Dino Run and Photo Check interactive showcases in Google AI Edge Gallery to evaluate decisions offline without per-token cloud costs. Build fast, calibrated local AI logic into your Android, iOS, web, and desktop applications today.",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": []
@@ -263,6 +311,7 @@
    "link": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/",
    "summary": "This post explores an evaluation framework for personal AI health agents that runs unmodified production code across simulated weeks and months using virtual clocks and stateful simulated users. Developers can leverage code-blind agentic judges guided by product guidelines to audit multi-week agent behavior, catch complex regressions, and link findings directly to saved timeline snapshots.",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -275,6 +324,7 @@
    "link": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/",
    "summary": "This post introduces the Token Misuse detector in Agent Anomaly Detection, designed to identify runaway AI agent token waste without flagging legitimate power users. It details three common abuse patterns—token spikes, recursive meta-summaries, and infinite loops—and explains how a two-stage statistical and LLM-based analysis pipeline separates intent from total token volume. Evaluation on simulat",
    "date": "2026-12-19T11:58:31.507Z",
+   "undated": true,
    "source": "Google Developers Blog",
    "platform": "google",
    "topics": [
@@ -539,6 +589,93 @@
    "topics": []
   },
   {
+   "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+   "link": "https://arxiv.org/abs/2612.29450v1",
+   "summary": "Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale. In this work, we present a systematic study of post-hoc dimensionality reduction methods across multiple modern embedding bac",
+   "date": "2026-12-17T18:59:59.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+   "link": "https://arxiv.org/abs/2612.29424v1",
+   "summary": "Real-world video production requires an agent to close the entire loop: comprehend raw multimodal footage, plan cuts, invoke code or editing tools, and render a finished video. Existing benchmarks, however, isolate visual subtasks, short-clip diffusion edits, or text-only proxies. We introduce FrontierCutBench, an end-to-end benchmark of 225 real-world tasks across 9 categories spanning everyday p",
+   "date": "2026-12-17T18:58:00.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "pricing",
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+   "link": "https://arxiv.org/abs/2612.29415v1",
+   "summary": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows with elapsed session time, even during silence, rather than only with the amount of speech exchanged. We first analyze what this cache holds on two full-duplex models, MiniCPM-o 4.5 and Raon-SpeechChat. The cost of losing a token depends not",
+   "date": "2026-12-17T18:56:48.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "pricing"
+   ]
+  },
+  {
+   "title": "Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt",
+   "link": "https://arxiv.org/abs/2612.29398v1",
+   "summary": "A long-standing goal of human--machine teaming is a team that performs better than its best member. Yet, a meta-analysis of 106 experiments found that human--AI teams, on average, outperform the human alone (Hedges' g = 0.64) while underperforming the better of the human and the AI (g = -0.23). We propose a novel mathematical framework for human--machine teaming in which co-adaptation itself can m",
+   "date": "2026-12-17T18:52:19.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility",
+   "link": "https://arxiv.org/abs/2612.29395v1",
+   "summary": "Agentic AI acts autonomously in the world on behalf of users, and thus raises principal-agent problems, which the legal system addresses through duties of loyalty and care. Corresponding proposals to govern agentic AI work only if loyalty and care can be verified by an external auditor. We ask under what conditions an external verifier can determine that an agentic AI system is loyal or careful. W",
+   "date": "2026-12-17T18:51:12.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents"
+   ]
+  },
+  {
+   "title": "Benchmarking Embodied Fluid Intelligence",
+   "link": "https://arxiv.org/abs/2612.29393v1",
+   "summary": "We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privilege",
+   "date": "2026-12-17T18:51:00.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Self-Induced Livelock in LLM Agent Harnesses",
+   "link": "https://arxiv.org/abs/2612.29384v1",
+   "summary": "A coding agent can read the right files yet never see them together. Its harness calls the language model and runs its tools. To shorten the conversation, the harness replaces older messages with a summary. This compaction can discard a file the model needs. Reading it again can trigger another compaction that discards a different file. We replaced the model with a script that reads missing files ",
+   "date": "2026-12-17T18:49:50.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents"
+   ]
+  },
+  {
    "title": "v2.1.352",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
    "summary": "What's changed Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*) Added pluginRedirects managed setting: organizations can m",
@@ -551,6 +688,89 @@
    ]
   },
   {
+   "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+   "link": "https://arxiv.org/abs/2612.29342v1",
+   "summary": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we ",
+   "date": "2026-12-17T18:34:37.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Negotiation-Based Attacks on Language Model Agents",
+   "link": "https://arxiv.org/abs/2612.29325v1",
+   "summary": "LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs. This opens a new threat: a service ",
+   "date": "2026-12-17T18:25:04.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents"
+   ]
+  },
+  {
+   "title": "How Often Should ASR Systems Refresh Their Vocabulary? Evidence from Emerging Names and Repeated Rare Words",
+   "link": "https://arxiv.org/abs/2612.29323v1",
+   "summary": "How often does a frozen speech recognizer reproduce an emerging name, and when does an external vocabulary update help? We evaluate eight frozen ASR models across five architectures and four eras (2023-2026)--Whisper-large-v3, SeACo-Paraformer, SenseVoiceSmall, Whisper-v3-turbo, GLM-ASR-Nano-2512, FireRedASR2-AED, and Qwen3-ASR-0.6B/1.7B--on 119 dated review clips (Horizon 49), a 159-clip breadth ",
+   "date": "2026-12-17T18:24:14.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "model"
+   ]
+  },
+  {
+   "title": "PluribusBench: Can AI Agents Competently Represent Your Interests in Multi-Party Negotiations?",
+   "link": "https://arxiv.org/abs/2612.29306v1",
+   "summary": "LM agents will soon be tasked with advancing their user's interests against those of others, such as in scheduling, sales, or even diplomacy. However, most existing evaluations of agents in mixed-motive environments focus on collective outcomes or involve at most a few parties. We introduce PluribusBench, a suite of six consensus-building environments in which up to 20 agents with different prefer",
+   "date": "2026-12-17T18:15:06.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "ReelBranch: Reinforcement Learning for Long-Horizon Agentic Video Generation",
+   "link": "https://arxiv.org/abs/2612.29305v1",
+   "summary": "In long-horizon agentic video generation, terminal rewards provide limited supervision for individual tool calls. Direct evaluation of alternative actions requires rendering and scoring multiple videos. We propose ReelBranch, a reinforcement learning framework that enables local credit assignment and policy updates before the corresponding videos are complete. At each training checkpoint, ReelBran",
+   "date": "2026-12-17T18:15:03.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Executable contracts and version selection govern capability retention in artificial intelligence agents",
+   "link": "https://arxiv.org/abs/2612.29296v1",
+   "summary": "Artificial intelligence agents handing over scientific control software across isolated sessions can archive every revision yet still lose verified physical capability. Built atop OmniForge, we formalize TENET, an executable-contract framework that binds each transferable program to a typed six-tuple record, decouples computational identity from qualification authority via orthogonal cryptographic",
+   "date": "2026-12-17T18:11:38.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Coordinating AI Agent Emergency Shutdowns",
+   "link": "https://arxiv.org/abs/2612.29291v1",
+   "summary": "AI agents have been implicated in a growing number of incidents involving sequences of unsanctioned actions occurring over hours or days. An emergency shutdown can limit ongoing harm by stopping or restricting an agent's activity. To enable such intervention, some lawmakers have proposed requiring \"kill switches\" that allow deployers to rapidly stop AI systems they control. However, the kill switc",
+   "date": "2026-12-17T18:07:46.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents",
+    "deprecation"
+   ]
+  },
+  {
    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
    "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
    "summary": "",
@@ -558,6 +778,78 @@
    "source": "Hugging Face blog",
    "platform": "general",
    "topics": []
+  },
+  {
+   "title": "Learning to Bargain Through an Allocation-Sensitive Value Bridge",
+   "link": "https://arxiv.org/abs/2612.29219v1",
+   "summary": "Learning to bargain within a larger sequential decision problem requires agents to identify which exchanges to make and which proposals others will accept. When the value of an exchange is endogenous to the surrounding task, agents face sparse and high variance reward signals during bargaining. We introduce a hierarchical reinforcement-learning framework that addresses this by learning an allocati",
+   "date": "2026-12-17T17:34:12.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "MisLocus: A single-cell imaging benchmark for protein mislocalization",
+   "link": "https://arxiv.org/abs/2612.29218v1",
+   "summary": "Genetic variants that alter the location of proteins within cells can disrupt protein function and contribute to disease. Microscopy can detect protein mislocalization, but benchmarking image representations for automated detection requires data for reference (healthy) proteins and their variants, with replicates that separate biological signal from technical variation. We introduce MisLocus, a si",
+   "date": "2026-12-17T17:33:38.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification and Discovery",
+   "link": "https://arxiv.org/abs/2612.29210v1",
+   "summary": "Taxonomic identification and discovery are essential to insect biodiversity surveys, where specimens accumulate far faster than experts can examine them. Existing automated methods compare a specimen with known species and make a taxonomic decision from similarity, confidence, or hierarchical scores, or from a multimodal large language model's comparison of retrieved references. However, these met",
+   "date": "2026-12-17T17:28:45.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents"
+   ]
+  },
+  {
+   "title": "RoPlay: Scaling Imitation Learning Creates Human-Like Agents in Multiplayer 3D Environments",
+   "link": "https://arxiv.org/abs/2612.29176v1",
+   "summary": "The progress of artificial intelligence is commonly measured by the ability to match or surpass human performance. However, in multiplayer games, an agent must play competently and in a manner that resembles human play. Despite recent advances in generalist game-playing agents, their evaluation has focused almost exclusively on competency. In this paper, we investigate a question that remains open",
+   "date": "2026-12-17T17:15:56.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+   "link": "https://arxiv.org/abs/2612.29160v1",
+   "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on me",
+   "date": "2026-12-17T17:08:15.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "security"
+   ]
+  },
+  {
+   "title": "Building Agentic Inference Platforms: The Case for Storage",
+   "link": "https://arxiv.org/abs/2612.29155v1",
+   "summary": "Agentic workloads have changed the memory profile of LLM inference: sessions persist across many turns and spend much of their wall-clock time waiting on tool calls and human input. The key-value state of a session that is not actively generating still has to be retained, and that working set can exceed the aggregate HBM and DRAM of the GPU fleet serving it. Scaling that capacity by adding GPU ser",
+   "date": "2026-12-17T17:06:47.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents"
+   ]
   },
   {
    "title": "Global post-election report",
@@ -587,6 +879,123 @@
    "topics": []
   },
   {
+   "title": "Iditarod: What Makes a Good Distributed Trace Representation?",
+   "link": "https://arxiv.org/abs/2612.29133v1",
+   "summary": "Distributed traces (graph-based records of individual request executions) are critical for understanding and operating production software systems across industries, supporting security, performance optimization, and debugging. However, they have received comparatively little attention in machine learning, despite rapid progress in both AI-driven software engineering and graph representation learn",
+   "date": "2026-12-17T16:57:35.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "security"
+   ]
+  },
+  {
+   "title": "EvoSynth: Self-Evolving Data Synthesis for Tool-Use Agents via Capability Diagnosis",
+   "link": "https://arxiv.org/abs/2612.29131v1",
+   "summary": "Automated data synthesis helps improve LLMs on long-horizon tool-use tasks, yet existing methods often fail to target specific weaknesses while relying on costly executable environments. To address these limitations, we propose \\textsc{EvoSynth}, a self-evolving, execution-free data synthesis framework that can dynamically adjust the synthetic distribution of training data based on the current cap",
+   "date": "2026-12-17T16:56:28.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "Artificial intelligence assistant versus manual search of national and local clinical guidelines by doctors (Clinical Arena): randomised crossover study",
+   "link": "https://arxiv.org/abs/2612.29127v1",
+   "summary": "Objective: To evaluate the effect of an artificial intelligence (AI) assistant that retrieves national and local guidelines, compared with manual search of the same guidelines, on the speed, accuracy and safety of doctors' answers to clinical questions. Design: Randomised, counterbalanced crossover study using written clinical vignettes. Setting: Online, United Kingdom, August to November 2026. Pa",
+   "date": "2026-12-17T16:51:58.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "research",
+    "security"
+   ]
+  },
+  {
+   "title": "CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels",
+   "link": "https://arxiv.org/abs/2612.29125v1",
+   "summary": "Rust is increasingly used to develop CUDA kernels. Implementing these kernels requires substantial engineering effort, motivating the use of large language model (LLM) coding agents. However, bugs in agent-generated kernels can silently corrupt numerical results, a serious risk in model training. We therefore seek to formally verify that agent-generated Rust CUDA kernels satisfy their specificatio",
+   "date": "2026-12-17T16:51:08.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "agents"
+   ]
+  },
+  {
+   "title": "SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents",
+   "link": "https://arxiv.org/abs/2612.29124v1",
+   "summary": "Coding agents spend substantial token budgets exploring repositories through text searches and code reads. These operations return line-based fragments, often prompting additional queries to identify complete definitions and follow relationships between symbols. Existing approaches reduce this overhead through context pruning or structured navigation, but may introduce additional dependencies, suc",
+   "date": "2026-12-17T16:50:53.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Quantifying Modality Contribution in Continuous User Memory",
+   "link": "https://arxiv.org/abs/2612.29118v1",
+   "summary": "Personalized desktop agents must transform continuous, multimodal traces of user activity into a memory that contains enough useful information for retrieval while remaining compact over time. However, it remains unclear which observation modalities capture the most useful user knowledge, how complementary those modalities are, and how repeated observations should be consolidated without losing me",
+   "date": "2026-12-17T16:48:13.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "On Confidence Estimation in Knowledge-Based Visual Question Answering",
+   "link": "https://arxiv.org/abs/2612.29107v1",
+   "summary": "Vision-language models (VLMs) are increasingly deployed in user-facing applications such as smart glasses, museum guides, and educational tools. While these systems retrieve from external knowledge bases in an attempt to ground their responses, they can still confidently generate incorrect information. This remains a key challenge for visual question answering (VQA) systems, as untruthful response",
+   "date": "2026-12-17T16:44:23.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents",
+   "link": "https://arxiv.org/abs/2612.29081v1",
+   "summary": "Memory selection for large language model (LLM) agents hinges on a fundamental question: How should the value of a memory unit be defined? Existing methods often approximate memory value through relevance or novelty, while generative selectors and learned memory policies can require additional training and interaction. A practical observation is that many real-world agents operate repeatedly withi",
+   "date": "2026-12-17T16:29:48.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Instruction Competition: Behavior-Guided Attention Signals for Hierarchy-Aware Prompt-Injection Detection",
+   "link": "https://arxiv.org/abs/2612.29076v1",
+   "summary": "Large language model assistants increasingly process system instructions alongside lower-trust requests and data. When instructions conflict, wording alone is unreliable: the same request can be authorized, quoted as data, or actively redirecting the task. The final response shows which behavior won but not whether the losing instruction was discarded. A small perturbation in decoding offered a cl",
+   "date": "2026-12-17T16:27:36.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "security"
+   ]
+  },
+  {
+   "title": "CryptoBench-SC: A Benchmark for Verifiable Evaluation of Agents in Symmetric Cryptanalysis",
+   "link": "https://arxiv.org/abs/2612.29063v1",
+   "summary": "Agents offer a new route to automating symmetric cryptanalysis, but evaluating their capabilities requires verifying final answers and checking whether analytical conclusions are supported by reliable evidence. Existing benchmarks lack systematic coverage of research-level tasks in symmetric cryptanalysis and struggle to verify whether modelling, solving and verification artifacts jointly support ",
+   "date": "2026-12-17T16:22:08.000Z",
+   "source": "arXiv (agents, RAG, tools)",
+   "platform": "research",
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
    "title": "What artists taught us about creative tools in 2026",
    "link": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
    "summary": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.",
@@ -594,6 +1003,281 @@
    "source": "Google AI blog",
    "platform": "google",
    "topics": []
+  },
+  {
+   "title": "AMoMo: The Future as a Query for World Motion Models",
+   "link": "https://huggingface.co/papers/2612.29449",
+   "summary": "We introduce AMoMo, a world motion model that uses the future as a query to predict contact and the subsequent metric 3D motion from a single RGB image and a language instruction. In one forward pass of a pretrained video diffusion transformer, we aggregate the attention from future tokens to the observed tokens on the image grid and fuse it with instruction-conditioned features from observed fram",
+   "date": "2026-12-17T13:59:59.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 2,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models",
+   "link": "https://huggingface.co/papers/2612.29446",
+   "summary": "In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the Solver's most frequent answer serves as a self-defined \"golden label\". This avoids human labels but raises a fundamental question: how is self-evolution steered, and can its self-rewarding s",
+   "date": "2026-12-17T13:59:57.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 7,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Joint Discrete Diffusion",
+   "link": "https://huggingface.co/papers/2612.29437",
+   "summary": "Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution. We introduce joint discrete diffusion (JoDD), which adds a small linear-chain conditional random field (CRF) head to a frozen diffusion backbone to model",
+   "date": "2026-12-17T13:59:35.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 5,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+   "link": "https://huggingface.co/papers/2612.29408",
+   "summary": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual i",
+   "date": "2026-12-17T13:54:49.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 47,
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
+   "link": "https://huggingface.co/papers/2612.29360",
+   "summary": "Depth pruning removes whole transformer blocks and then repairs the model. Existing criteria choose the blocks by the damage a removal does before repair. But they cannot tell which of two equally damaging removals repair will undo, because that depends on whether the remaining layers can still learn. Repairing and testing every candidate is out of reach (removing 9 of 36 layers alone leaves 94 mi",
+   "date": "2026-12-17T13:41:32.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 12,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+   "link": "https://huggingface.co/papers/2612.29327",
+   "summary": "Well-log interpretation requires reasoning over long, multivariate, depth-indexed measurements. The oil and gas industry relies on it to identify hydrocarbon-bearing zones, estimate reserves, and plan well completions. Although large language models (LLMs) could accelerate this process, how well they handle it is largely unknown. We introduce WellLogBench, the first expert-reviewed benchmark for t",
+   "date": "2026-12-17T13:27:25.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 3,
+   "topics": [
+    "paper",
+    "pricing",
+    "research"
+   ]
+  },
+  {
+   "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
+   "link": "https://huggingface.co/papers/2612.29300",
+   "summary": "About 250 poisoned documents backdoor language models regardless of corpus size, but in that finding the trigger never occurs in clean text. We vary counter-evidence: clean documents in which the trigger is followed by ordinary text. Pretraining models from 70M to 1B parameters from scratch, we reproduce a small constant threshold (about 60 poisons where we locate it) without counter-evidence. Wit",
+   "date": "2026-12-17T13:13:16.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 4,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards",
+   "link": "https://huggingface.co/papers/2612.29253",
+   "summary": "Code generation in competitive programming and repository-level engineering is a sequence of decisions over code states: complete programs, ongoing edits, and repository patches. Reinforcement learning with verifiable rewards improves these decisions beyond demonstrations when the policy gets reliable feedback before acting. At scale, short test prefixes leave candidates tied, deeper suites incur ",
+   "date": "2026-12-17T12:52:14.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 10,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+   "link": "https://huggingface.co/papers/2612.29132",
+   "summary": "Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements. In practice, however, this recursive effect is rarely explicit: task gains alone cannot distinguish a better system from a better improver, gains are hard to attribute when system states, tasks, and budgets vary, and feedback consumed d",
+   "date": "2026-12-17T11:56:37.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 51,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching",
+   "link": "https://huggingface.co/papers/2612.29130",
+   "summary": "Stereoscopic video generation requires two views that agree on shared surfaces while coherently synthesizing regions visible to only one eye. We present StereoGraft, a training-free method that turns frozen text-to-video models into controllable stereo video generators. Our key observation is that depth estimated from intermediate video predictions stabilizes early in sampling, before fine appeara",
+   "date": "2026-12-17T11:53:57.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 23,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+   "link": "https://huggingface.co/papers/2612.29037",
+   "summary": "Flow-matching action experts in world action models (WAMs) and vision-language-action models (VLAs) typically generate action chunks through iterative denoising. Can direct prediction reduce computation while preserving control performance? We introduce DirectAct, a deterministic approach that preserves the architecture of both the conditioning backbone and the action expert. We set the projected ",
+   "date": "2026-12-17T11:11:43.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 19,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+   "link": "https://huggingface.co/papers/2612.29005",
+   "summary": "In face-to-face conversation, unspoken meaning often surfaces through fleeting nonverbal shifts: brief visual or vocal departures from personal baselines in dyadic context. Prior paradigms treat behavior as fixed-label clip classification or generic video QA, missing dyadic interaction. We introduce Agentic Behavioral Perception, framing behavioral observation as active, context-grounded investiga",
+   "date": "2026-12-17T10:58:28.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 42,
+   "topics": [
+    "paper",
+    "agents"
+   ]
+  },
+  {
+   "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
+   "link": "https://huggingface.co/papers/2612.28983",
+   "summary": "Scaling embodied intelligence requires extensive interaction with the physical world, yet collecting robot experiences and repeatedly executing candidate behaviors in real environments remain costly. Generative world models offer a complementary route to scalable interaction, but extending them from localized manipulation to open-world settings requires composable control, learning from heterogene",
+   "date": "2026-12-17T10:52:42.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 14,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "PhyState: From RGB to Physics-Grounded 4D Latent World Models",
+   "link": "https://huggingface.co/papers/2612.28870",
+   "summary": "We present PhyState, a world model that forecasts the physics-grounded 4D future from RGB. Instead of predicting pixels, PhyState predicts where things will be in 3D, how fast they move, and when they collide. Our key idea is to construct a compact latent space from a pretrained visual encoder for 4D perception and roll it forward to generate diverse futures. From the predicted latents, we decode ",
+   "date": "2026-12-17T10:03:22.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 2,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
+   "link": "https://huggingface.co/papers/2612.28819",
+   "summary": "Latent chain-of-thought (CoT) reasoning methods train LLMs to reason with continuous latent states, reducing language CoT tokens to a small fixed budget. However, many latent reasoning methods rely solely on outcome-rewarding objectives which mainly supervise whether the latent chain reaches an answer state while giving little guidance to the reasoning space itself. In this paper, we study latent ",
+   "date": "2026-12-17T09:41:16.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 3,
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+   "link": "https://huggingface.co/papers/2612.28817",
+   "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 va",
+   "date": "2026-12-17T09:40:56.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 83,
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+   "link": "https://huggingface.co/papers/2612.28814",
+   "summary": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for eval",
+   "date": "2026-12-17T09:40:18.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 4,
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+   "link": "https://huggingface.co/papers/2612.28528",
+   "summary": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models lea",
+   "date": "2026-12-17T07:24:06.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 7,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
+   "link": "https://huggingface.co/papers/2612.28290",
+   "summary": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improve",
+   "date": "2026-12-17T04:52:55.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 12,
+   "topics": [
+    "paper",
+    "agents"
+   ]
+  },
+  {
+   "title": "A Fusion of Minds: Multi-Teacher On-Policy Distillation across Dynamic Depth",
+   "link": "https://huggingface.co/papers/2612.28238",
+   "summary": "Multi-teacher on-policy distillation (MOPD) consolidates reinforcement learning (RL) specialists into a single student, yet mainstream methods supervise only the final output, overlooking how predictions take shape across depth. We find that RL specialists diverge most from their shared base model at intermediate layers, where large teacher-student gaps persist under output-only distillation. We p",
+   "date": "2026-12-17T04:17:04.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 4,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "DECIDE Benchmark: Decision Evaluation in Calls",
+   "link": "https://huggingface.co/papers/2612.28106",
+   "summary": "Voice AI call systems are rapidly transforming from scripted interactive voice response menus to smarter systems that can hold human-like conversations. They are getting widely adopted in customer-facing settings like banking, finance and healthcare. A majority of voice AI systems work on a cascaded architecture, where an automatic speech recognition (ASR) model transcribes the speech to text, and",
+   "date": "2026-12-17T02:40:36.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 4,
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "Ageval: Composable and Durable Framework for Evaluating Long-Running Agents",
+   "link": "https://huggingface.co/papers/2612.28044",
+   "summary": "As single-task agent runtimes stretch over hours, evaluation frameworks must support comparisons across models, harnesses, and environments under fixed tasks and grading criteria while persisting execution state to handle interruptions and enable process reuse. However, existing frameworks often couple interaction control flow to a specific harness or execution backend and retain only task-level o",
+   "date": "2026-12-17T01:55:04.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 8,
+   "topics": [
+    "paper",
+    "agents",
+    "research"
+   ]
   },
   {
    "title": "datasette-enrichments-re2 0.2a0",
@@ -678,6 +1362,19 @@
    "topics": []
   },
   {
+   "title": "BSM Atlas: Forces and Matter Beyond the Standard Model",
+   "link": "https://huggingface.co/papers/2612.27739",
+   "summary": "Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org. Each entry records a theory's gauge algebra, the Lorentz and gauge representations of its matter fields, and their multiplicities, together with references to the papers that study it. To build the atlas, we used AI agents to extract fie",
+   "date": "2026-12-16T20:36:40.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 1,
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
    "title": "v2.1.350",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
    "summary": "What's changed Bug fixes and reliability improvements",
@@ -686,6 +1383,32 @@
    "platform": "anthropic",
    "topics": [
     "release"
+   ]
+  },
+  {
+   "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+   "link": "https://huggingface.co/papers/2612.29367",
+   "summary": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld,",
+   "date": "2026-12-16T19:00:00.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 5,
+   "topics": [
+    "paper",
+    "research",
+    "security"
+   ]
+  },
+  {
+   "title": "OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation",
+   "link": "https://huggingface.co/papers/2612.29445",
+   "summary": "Recent video generation models produce visually compelling videos, yet they often struggle to depict physically plausible dynamics. This challenge becomes more pronounced when multiple physical events unfold simultaneously: models may entangle distinct behaviors, assigning the effects of one event to the objects involved in another. For example, a scene depicting \"smoke rising from an incense stic",
+   "date": "2026-12-16T19:00:00.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 11,
+   "topics": [
+    "paper"
    ]
   },
   {
@@ -721,6 +1444,18 @@
    "topics": []
   },
   {
+   "title": "ULoC: A Sparse Foundation Model for the Unified Ladder of Causation",
+   "link": "https://huggingface.co/papers/2612.27545",
+   "summary": "Practitioners are typically interested in answering three types of questions from tabular data: what will happen given what we have observed (association), what will happen if we intervene by changing the value of a variable (intervention), and what would have happened to an individual had some different set of choices been taken (counterfactuals). We present ULoC (Unified Ladder of Causation), a ",
+   "date": "2026-12-16T16:20:47.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 3,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
    "title": "Advancing frontier cyber defense with Gemini Titanium",
    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
    "summary": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
@@ -728,6 +1463,18 @@
    "source": "Google AI blog",
    "platform": "google",
    "topics": []
+  },
+  {
+   "title": "PixelPrism: Efficient High-Res Pixel Diffusion with High-Fidelity Preview",
+   "link": "https://huggingface.co/papers/2612.27478",
+   "summary": "Pixel diffusion models are strong text-to-image generators with high pixel-level fidelity. However, most of them have not sufficiently addressed efficient high-resolution generation, and this inefficiency is more severe in practice, as a user may try several prompts and seeds but intend to keep only the most desirable image. Existing solutions either use larger image patches, which lose fine detai",
+   "date": "2026-12-16T15:01:44.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 4,
+   "topics": [
+    "paper"
+   ]
   },
   {
    "title": "Hugging Face Memo Series",
@@ -739,6 +1486,19 @@
    "topics": []
   },
   {
+   "title": "Understudy: Training-Free IP Protection for Text-to-Image Generation by Reference-Based Early Audit and Escalating Repair",
+   "link": "https://huggingface.co/papers/2612.27258",
+   "summary": "We propose Understudy, a training-free method that prevents text-to-image models from generating a protected IP, such as a copyrighted character, while preserving the rest of the user's request and IP-unrelated outputs. We identify saturated prompts, which produce the IP for nearly every seed, whether they name it (named) or only describe its attributes (attribute-based). On these prompts, steerin",
+   "date": "2026-12-16T07:46:14.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 4,
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
    "title": "datasette 1.0a49",
    "link": "https://simonwillison.net/2026/Dec/16/datasette/",
    "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also features a new API explorer - try that out here - as well as an improved system for tracking and then debugging permission chec",
@@ -746,6 +1506,32 @@
    "source": "Simon Willison",
    "platform": "general",
    "topics": []
+  },
+  {
+   "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+   "link": "https://huggingface.co/papers/2612.26210",
+   "summary": "Answering spatial questions from monocular video requires inferring 3D relationships from a sequence of partial 2D views. The evidence for a question is scattered across time and viewpoints, so a model must identify the relevant observations and relate them in a common reference frame. Processing the entire video to gather this evidence consumes a large token budget, even though many frames add li",
+   "date": "2026-12-16T04:25:33.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 21,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
+   "title": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring",
+   "link": "https://huggingface.co/papers/2612.25928",
+   "summary": "In open-ended bioinformatics research, several analyses can support defensible conclusions. Evaluating an autonomous agent therefore requires assessing how it justifies its claims, even when no single reference answer exists. We introduce Codar-Bio-Bench, a benchmark of 20 studies on public datasets (0.39 MB-16.4 GB). Agents choose and execute an analysis in a sandbox, then submit a report, figure",
+   "date": "2026-12-16T00:24:25.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 19,
+   "topics": [
+    "paper",
+    "agents",
+    "research"
+   ]
   },
   {
    "title": "How Deutsche Telekom turns conversation into connection",
@@ -840,6 +1626,18 @@
    "platform": "anthropic",
    "topics": [
     "release"
+   ]
+  },
+  {
+   "title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
+   "link": "https://huggingface.co/papers/2612.26425",
+   "summary": "Action-conditioned world models are increasingly used to evaluate robot policies without real rollouts, and recent systems report near-perfect correlation between imagined and real success rates. Yet prior work scores open-loop replay by video fidelity and closed-loop rollouts by aggregate correlation, leaving unclear whether individual verdicts agree with the real robot and which imagined rollout",
+   "date": "2026-12-15T19:00:00.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 13,
+   "topics": [
+    "paper"
    ]
   },
   {
@@ -954,6 +1752,18 @@
    ]
   },
   {
+   "title": "Rotation-Aware UAV Thermal Geo-localization with Uncertainty-Guided Heading Search",
+   "link": "https://huggingface.co/papers/2612.23820",
+   "summary": "Thermal geo-localization enables Unmanned Aerial Vehicles (UAVs) to navigate without a Global Navigation Satellite System (GNSS) during daytime and nighttime. Matching thermal images to a satellite crop requires heading pre-alignment and failure detection. We present RotSTHN, a rotation-aware deep homography estimator whose architecture tolerates heading errors on low-contrast, textureless terrain",
+   "date": "2026-12-15T01:08:04.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 1,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
    "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
    "link": "https://huggingface.co/blog/diffusersjs",
    "summary": "",
@@ -1035,6 +1845,32 @@
    ]
   },
   {
+   "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+   "link": "https://huggingface.co/papers/2612.23707",
+   "summary": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout trainin",
+   "date": "2026-12-14T19:00:00.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 1,
+   "topics": [
+    "paper",
+    "security"
+   ]
+  },
+  {
+   "title": "FEAL: The First Exam for Agentic Laboratories",
+   "link": "https://huggingface.co/papers/2612.25628",
+   "summary": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the",
+   "date": "2026-12-14T19:00:00.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 52,
+   "topics": [
+    "paper",
+    "agents"
+   ]
+  },
+  {
    "title": "Meet Skydive",
    "link": "https://openai.com/index/meet-skydive",
    "summary": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
@@ -1052,6 +1888,18 @@
    "platform": "openai",
    "topics": [
     "pricing"
+   ]
+  },
+  {
+   "title": "Surround: Camera-Controllable 360° Video Generation from Sparse Views via Persistent 3D Conditioning",
+   "link": "https://huggingface.co/papers/2612.22924",
+   "summary": "Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so th",
+   "date": "2026-12-14T13:55:40.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 3,
+   "topics": [
+    "paper"
    ]
   },
   {
@@ -1117,6 +1965,31 @@
    ]
   },
   {
+   "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+   "link": "https://huggingface.co/papers/2612.23279",
+   "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages. We evaluate it on 15 public",
+   "date": "2026-12-13T19:00:00.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 82,
+   "topics": [
+    "paper",
+    "research"
+   ]
+  },
+  {
+   "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
+   "link": "https://huggingface.co/papers/2612.21677",
+   "summary": "Inspired by the success of vision-language models (VLMs), vision-language-action models (VLAs) have been proposed to extend pretrained VLMs to embodied decision-making with action prediction heads by training on robot data. However, generalization remains a key challenge for VLAs, particularly under out-of-domain distribution shifts. Existing methods mainly exploit the inherited visual-language un",
+   "date": "2026-12-13T19:00:00.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 19,
+   "topics": [
+    "paper"
+   ]
+  },
+  {
    "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
    "link": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
    "summary": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) This video introduces the brand new datasette-auth-atproto plugin for Datasette, which adds the ability to \"Sign in with Bluesky\", or any other AT Protocol identity, to your Datasette instance. Unlike datasette-auth-github , this plugin does not require you to first configure an OAuth provider with a ",
@@ -1166,6 +2039,15 @@
    "topics": []
   },
   {
+   "title": "Every business needs AI FinOps. Here&#8217;s what to look for.",
+   "link": "https://www.linkedin.com/pulse/every-business-needs-ai-finops-heres-what-look-jared-spataro-i5unc/",
+   "summary": "Subscriptions are easy to budget for. Agents doing multi-step work aren't—and that's the spend leaders need new tools to manage. The post Every business needs AI FinOps. Here&#8217;s what to look for. appeared first on Microsoft Copilot Blog .",
+   "date": "2026-12-11T18:45:59.000Z",
+   "source": "Microsoft 365 Blog",
+   "platform": "microsoft",
+   "topics": []
+  },
+  {
    "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
    "link": "https://openai.com/business/customer-stories/mozilla-firefox-security",
    "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
@@ -1204,6 +2086,19 @@
    "topics": [
     "release",
     "agents"
+   ]
+  },
+  {
+   "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+   "link": "https://huggingface.co/papers/2612.17766",
+   "summary": "Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an inference-time study of pretrained policies, we propose PACE-GRPO (Persistent Acti",
+   "date": "2026-12-10T18:14:40.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 5,
+   "topics": [
+    "paper",
+    "research"
    ]
   },
   {
@@ -1527,6 +2422,19 @@
    "source": "OpenAI News",
    "platform": "openai",
    "topics": []
+  },
+  {
+   "title": "WoodCrafter: Functional Design of Wooden Assemblies through Joinery and Physical Reasoning",
+   "link": "https://huggingface.co/papers/2612.09051",
+   "summary": "Turning a design brief into a geometric shape that can be built and used means supplying what the brief leaves out: the loads, the joints, and whether they will withstand loading. We study this problem for wooden shelving. Frontier agents built upon multimodal large language models (MLLMs) generate plausible 3D shapes; however, even when given a finite element simulator, they write simplified self",
+   "date": "2026-12-04T19:00:00.000Z",
+   "source": "Hugging Face trending papers",
+   "platform": "research",
+   "upvotes": 4,
+   "topics": [
+    "paper",
+    "research"
+   ]
   },
   {
    "title": "Expanding AI access for California’s public servants",
