@@ -1,4 +1,5 @@
 import { Canvas, useFrame, type CanvasProps } from '@react-three/fiber';
+import { useWidgetState } from './widgetState';
 import { Line, OrbitControls, PerformanceMonitor } from '@react-three/drei';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Vector3 } from 'three';
@@ -105,7 +106,7 @@ function points(): P[] {
 
 export function Embedding3D() {
   const pts = useMemo(points, []);
-  const [q, setQ] = useState('jitter');
+  const [q, setQ] = useWidgetState('q', 'jitter');
   const qp = pts.find((p) => p.w === q)!;
   const els = useRef(new Map<string, HTMLDivElement>());
   const near = pts
@@ -169,8 +170,8 @@ const PRIMS = [
 ];
 
 export function Mcp3D() {
-  const [gap, setGap] = useState(1.2);
-  const [sel, setSel] = useState<string>('host');
+  const [gap, setGap] = useWidgetState('gap', 1.2);
+  const [sel, setSel] = useWidgetState<string>('sel', 'host');
   const els = useRef(new Map<string, HTMLDivElement>());
   const primY = 3 * gap + 0.55 + gap * 0.3;
   const anchors: Anchor[] = [
@@ -248,8 +249,8 @@ function Ring({ r, y, color, alive, selected, onSelect }: { r: number; y: number
 }
 
 export function Memory3D() {
-  const [t, setT] = useState(0);
-  const [sel, setSel] = useState('ctx');
+  const [t, setT] = useWidgetState('t', 0);
+  const [sel, setSel] = useWidgetState('sel', 'ctx');
   const els = useRef(new Map<string, HTMLDivElement>());
   const geo = MEM.map((m, i) => ({ ...m, r: 0.6 + i * 0.42, y: i * 0.32 - 1 }));
   const info = MEM.find((m) => m.key === sel)!;

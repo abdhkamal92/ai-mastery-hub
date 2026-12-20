@@ -1,4 +1,5 @@
-import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
+import { lazy, Suspense, useState, type ComponentType, type LazyExoticComponent } from 'react';
+import { clearWidgetState, WidgetScope } from './widgetState';
 import type { InteractiveId } from '../content/types';
 
 const L = (f: () => Promise<{ default: ComponentType }>) => lazy(f);
@@ -46,13 +47,26 @@ export const TYPE_NAMES: Record<number, string> = {
   6: 'Walkthrough', 7: 'Drag-and-drop builder', 8: 'Data playground', 9: 'Sandbox', 10: 'Decision matrix',
 };
 
+const PredictCard = lazy(() => import('./LearnLayer').then((m) => ({ default: m.PredictCard })));
+const ChallengeCard = lazy(() => import('./LearnLayer').then((m) => ({ default: m.ChallengeCard })));
+
+/** An interactive wrapped in its learning layer: predict first, the widget (state saved per id), then three challenges. */
 export function Interactive({ id }: { id: InteractiveId }) {
+  const [gen, setGen] = useState(0);
   const entry = INTERACTIVES[id];
   if (!entry) return null;
   const C = entry.C;
   return (
-    <Suspense fallback={<div className="my-6 h-40 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />}>
-      <C />
-    </Suspense>
+    <WidgetScope.Provider value={id}>
+      <Suspense fallback={null}>
+        <PredictCard key={'p' + id} id={id} />
+      </Suspense>
+      <Suspense fallback={<div className="my-6 h-40 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />}>
+        <C key={id + gen} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <ChallengeCard key={'c' + id + gen} id={id} onReset={() => { clearWidgetState(id); setGen((g) => g + 1); }} />
+      </Suspense>
+    </WidgetScope.Provider>
   );
 }

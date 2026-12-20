@@ -5,7 +5,8 @@ import { chapterById } from '../content';
 import { mdLines, relevantContext, suggestions, systemPrompt, trimTurns } from '../lib/assistant';
 import { generateStream, type ChatTurn } from '../lib/gemini';
 import { Inline } from '../lib/inline';
-import { useSettings } from '../lib/settings';
+import { EXAMPLE_DOMAINS, useSettings, type ExampleDomain } from '../lib/settings';
+import type { TutorAsk } from '../lib/tutorBus';
 import OpenIn from './OpenIn';
 
 export interface AssistantState {
@@ -14,8 +15,9 @@ export interface AssistantState {
 }
 
 /** Side panel tutor. Uses the learner's own Gemini key and the chapter on screen as context. */
-export default function AssistantPanel({ chapterId, onClose, turns, setTurns }: { chapterId?: string; onClose: () => void } & AssistantState) {
-  const [s] = useSettings();
+export default function AssistantPanel({ chapterId, onClose, turns, setTurns, pending, onPendingConsumed }: { chapterId?: string; onClose: () => void; pending?: TutorAsk | null; onPendingConsumed?: () => void } & AssistantState) {
+  const [s, setS] = useSettings();
+  const [prefs, setPrefs] = useState(false);
   const ch = chapterId ? chapterById(chapterId) : undefined;
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
@@ -39,10 +41,10 @@ export default function AssistantPanel({ chapterId, onClose, turns, setTurns }: 
     };
   }, [onClose]);
 
-  const send = async (text: string) => {
+  const send = async (text: string, label?: string) => {
     const question = text.trim();
     if (!question || busy) return;
-    const next: ChatTurn[] = [...turns, { role: 'user', text: question }];
+    const next: ChatTurn[] = [...turns, { role: 'user', text: question, ...(label ? { label } : {}) }];
     setTurns(next);
     setQ('');
     setErr('');
@@ -51,13 +53,22 @@ export default function AssistantPanel({ chapterId, onClose, turns, setTurns }: 
     abortRef.current = new AbortController();
     try {
       // Stream the answer in, so the first words appear in about a second instead of after the whole reply.
-      await generateStream(s.geminiKey, s.chatModel, trimTurns(next), (soFar) => setTurns([...next, { role: 'model', text: soFar }]), { system: systemPrompt(ch ? relevantContext(ch, question) : undefined), temperature: 0.5, signal: abortRef.current.signal });
+      await generateStream(s.geminiKey, s.chatModel, trimTurns(next), (soFar) => setTurns([...next, { role: 'model', text: soFar }]), { system: systemPrompt(ch ? relevantContext(ch, question) : undefined, { socratic: s.tutorMode === 'socratic', domain: s.exampleDomain }), temperature: 0.5, signal: abortRef.current.signal });
     } catch (e) {
       if ((e as Error).name !== 'AbortError') setErr((e as Error).message);
     } finally {
       setBusy(false);
     }
   };
+
+  // A question sent from elsewhere in the app (Explain my mistake, Select & Ask AI).
+  const sendRef = useRef(send);
+  sendRef.current = send;
+  useEffect(() => {
+    if (!pending) return;
+    onPendingConsumed?.();
+    void sendRef.current(pending.text, pending.label);
+  }, [pending, onPendingConsumed]);
 
   const lastQ = [...turns].reverse().find((t) => t.role === 'user')?.text ?? '';
   const handoffPrompt = `${ch ? `I'm studying "${ch.title}" (${ch.summary}).\n\n` : ''}${lastQ}`;
@@ -82,10 +93,27 @@ export default function AssistantPanel({ chapterId, onClose, turns, setTurns }: 
             </div>
           </div>
           <div className="flex gap-1">
+            <button className={`rounded-lg px-2 py-1 text-xs hover:bg-white/15 ${prefs ? 'bg-white/15' : ''}`} aria-expanded={prefs} onClick={() => setPrefs(!prefs)}>{s.tutorMode === 'socratic' ? 'Socratic' : 'Direct'} ▾</button>
             {turns.length > 0 && <button className="rounded-lg px-2 py-1 text-xs hover:bg-white/15" onClick={() => { setTurns([]); setErr(''); }}>New chat</button>}
             <button className="rounded-lg px-2 py-1 text-lg leading-none hover:bg-white/15" aria-label="Close assistant" onClick={onClose}>×</button>
           </div>
         </div>
+        {prefs && (
+          <div className="mt-3 grid gap-2 rounded-xl bg-white/10 p-3 text-xs">
+            <div className="flex items-center gap-2" role="radiogroup" aria-label="Tutor style">
+              <span className="w-20 shrink-0 text-white/80">Style</span>
+              {(['direct', 'socratic'] as const).map((m) => (
+                <button key={m} role="radio" aria-checked={s.tutorMode === m} onClick={() => setS({ tutorMode: m })} className={`rounded-lg px-2.5 py-1 font-semibold ${s.tutorMode === m ? 'bg-white text-brand-700' : 'bg-white/10'}`}>{m === 'direct' ? 'Direct answers' : 'Socratic (guide me)'}</button>
+              ))}
+            </div>
+            <label className="flex items-center gap-2">
+              <span className="w-20 shrink-0 text-white/80">Examples</span>
+              <select className="flex-1 rounded-lg bg-white/15 px-2 py-1 text-white [&>option]:text-slate-900" value={s.exampleDomain} onChange={(e) => setS({ exampleDomain: e.target.value as ExampleDomain })}>
+                {Object.entries(EXAMPLE_DOMAINS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+              </select>
+            </label>
+          </div>
+        )}
       </header>
 
       <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4">
@@ -104,7 +132,7 @@ export default function AssistantPanel({ chapterId, onClose, turns, setTurns }: 
         )}
         {turns.map((t, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={t.role === 'user' ? 'ml-8 rounded-2xl rounded-br-sm bg-gradient-to-br from-brand-600 to-sky-500 px-3 py-2 text-sm text-white' : 'mr-4 rounded-2xl rounded-bl-sm bg-slate-100 px-3 py-2 text-sm leading-6 text-slate-800 dark:bg-white/5 dark:text-slate-100'}>
-            {t.role === 'user' ? <div className="whitespace-pre-wrap" dir="auto">{t.text}</div> : <Answer text={t.text} />}
+            {t.role === 'user' ? <div className="whitespace-pre-wrap" dir="auto">{t.label ?? t.text}</div> : <Answer text={t.text} />}
           </motion.div>
         ))}
         {busy && turns[turns.length - 1]?.role === 'user' && (

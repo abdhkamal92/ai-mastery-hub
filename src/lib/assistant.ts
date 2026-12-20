@@ -50,11 +50,28 @@ export function chapterContext(ch: Chapter, maxChars = 6000): string {
   return text.length > maxChars ? text.slice(0, maxChars) + '\n[chapter text truncated]' : text;
 }
 
-export function systemPrompt(context?: string): string {
-  const base =
+const DOMAIN_HINT: Record<string, string> = {
+  'analog-layout': 'analog IC layout (matching, parasitics, LDE, DRC/LVS, layout reviews)',
+  semiconductor: 'semiconductor and SerDes design (equalization, jitter budgets, PDK flows, silicon bring-up)',
+  'hw-security': 'hardware security research (PUFs, side channels, IoT device identity, threat models)',
+  management: 'leading an engineering team (hiring, onboarding, KPIs, reviews, planning)',
+};
+
+export interface TutorStyle {
+  socratic?: boolean;
+  domain?: string;
+}
+
+export function systemPrompt(context?: string, style: TutorStyle = {}): string {
+  const base0 =
     'You are the tutor inside AI Mastery Hub, a course on designing AI-powered systems (context engineering, RAG, agents, tools, MCP, evals, cost and latency) and on expert use of Claude, ChatGPT, Gemini, NotebookLM, Microsoft 365 Copilot and coding agents. ' +
     'The learner is a senior engineer. Answer directly and concisely, use concrete examples, and say plainly when you are unsure. ' +
     'Platform features, model names and prices change often: flag anything time-sensitive and suggest checking the official docs. Reply in the language the learner writes in.';
+  const domain = style.domain && DOMAIN_HINT[style.domain] ? ` When you give examples, draw them from ${DOMAIN_HINT[style.domain]}; never invent proprietary details.` : '';
+  const socratic = style.socratic
+    ? ' Socratic mode is on: do not give the answer straight away. Ask one short guiding question at a time, build on what the learner says, give a hint after two stuck replies, and confirm the answer once they reach it. If they explicitly ask for the answer, give it.'
+    : '';
+  const base = base0 + domain + socratic;
   return context ? `${base}\n\nThe learner is currently reading this chapter. Use it as primary context when relevant:\n---\n${context}\n---` : base;
 }
 

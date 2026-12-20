@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { ChatTurn } from '../lib/gemini';
+import { onAskTutor, type TutorAsk } from '../lib/tutorBus';
 
 const AssistantPanel = lazy(() => import('./AssistantPanel'));
 
@@ -12,6 +13,18 @@ export default function Assistant() {
   const loc = useLocation();
   const chapterId = /^\/learn\/([a-z]\d+)/.exec(loc.pathname)?.[1];
   const close = useCallback(() => setOpen(false), []);
+  const [pending, setPending] = useState<TutorAsk | null>(null);
+  const consumed = useCallback(() => setPending(null), []);
+  useEffect(() => {
+    return onAskTutor((a) => {
+      setPending(a);
+      setOpen(true);
+    });
+  }, []);
+  // On a phone the panel covers the screen: close it when you move to another page.
+  useEffect(() => {
+    if (window.innerWidth < 640) setOpen(false);
+  }, [loc.pathname]);
   // Tuck the button away while the page scrolls so it never sits on top of what you are reading or tapping.
   const [scrolling, setScrolling] = useState(false);
   useEffect(() => {
@@ -52,7 +65,7 @@ export default function Assistant() {
       <AnimatePresence>
         {open && (
           <Suspense key="panel" fallback={null}>
-            <AssistantPanel chapterId={chapterId} onClose={close} turns={turns} setTurns={setTurns} />
+            <AssistantPanel chapterId={chapterId} onClose={close} turns={turns} setTurns={setTurns} pending={pending} onPendingConsumed={consumed} />
           </Suspense>
         )}
       </AnimatePresence>

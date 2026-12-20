@@ -9,7 +9,18 @@ export interface Settings {
   hoursPerWeek: number;
   fontScale: number; // reading text size multiplier, 0.9..1.4
   lineHeight: number; // reading line height, 1.5..2.1
+  tutorMode: 'direct' | 'socratic';
+  exampleDomain: ExampleDomain;
 }
+
+export type ExampleDomain = 'general' | 'analog-layout' | 'semiconductor' | 'hw-security' | 'management';
+export const EXAMPLE_DOMAINS: Record<ExampleDomain, string> = {
+  general: 'General',
+  'analog-layout': 'Analog layout',
+  semiconductor: 'Semiconductor / SerDes',
+  'hw-security': 'Hardware security',
+  management: 'Engineering management',
+};
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
@@ -22,6 +33,8 @@ export const DEFAULT_SETTINGS: Settings = {
   hoursPerWeek: 5,
   fontScale: 1,
   lineHeight: 1.75,
+  tutorMode: 'direct',
+  exampleDomain: 'general',
 };
 
 export function useSettings() {

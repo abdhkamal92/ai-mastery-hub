@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useWidgetState } from './widgetState';
 import { Frame, Stat } from './ui';
 import { lintPrompt, render, templateVars } from '../lib/prompt';
 import { estimateTokens } from '../lib/tokens';
@@ -19,10 +20,10 @@ Only use facts from the document. If something is unclear, say so instead of gue
 
 export default function PromptSandbox({ big = false }: { big?: boolean }) {
   const [s] = useSettings();
-  const [tpl, setTpl] = useState(DEFAULT_TPL);
-  const [vars, setVars] = useState<Record<string, string>>({ domain: 'SerDes', audience: 'a design review board', document: 'Paste a short spec or email here.' });
-  const [temp, setTemp] = useState(0.3);
-  const [out, setOut] = useState('');
+  const [tpl, setTpl] = useWidgetState('tpl', DEFAULT_TPL);
+  const [vars, setVars] = useWidgetState<Record<string, string>>('vars', { domain: 'SerDes', audience: 'a design review board', document: 'Paste a short spec or email here.' });
+  const [temp, setTemp] = useWidgetState('temp', 0.3);
+  const [out, setOut] = useWidgetState('out', '');
   const [busy, setBusy] = useState(false);
   const names = useMemo(() => templateVars(tpl), [tpl]);
   const rendered = render(tpl, vars);

@@ -7,9 +7,18 @@ import Quiz from '../components/Quiz';
 import OpenIn from '../components/OpenIn';
 import DebouncedTextarea from '../components/DebouncedTextarea';
 import { ChapterToolbar, ReadingBar } from '../components/ChapterTools';
-import { useActivity, useHighlights, useLabs, useReading, useStatus } from '../lib/progress';
+import { useHighlights, useLabs, useReading, useStatus } from '../lib/progress';
 import type { ItemStatus } from '../lib/plan';
-import { todayIso } from '../lib/srs';
+import { useLogActivity } from '../lib/useLogActivity';
+import { askTutor } from '../lib/tutorBus';
+
+/** Select & Ask AI actions on selected chapter text. */
+const ASK: { label: string; prompt: (t: string, ch: string) => string }[] = [
+  { label: 'Explain', prompt: (t, ch) => `From the chapter "${ch}", explain this passage clearly, with the reasoning behind it:\n\n"${t}"` },
+  { label: 'Simplify', prompt: (t, ch) => `From the chapter "${ch}", rewrite this passage in plain words a student could follow, in at most 4 sentences:\n\n"${t}"` },
+  { label: 'Example', prompt: (t, ch) => `From the chapter "${ch}", give one concrete worked example of this idea:\n\n"${t}"` },
+  { label: 'Quiz me', prompt: (t, ch) => `From the chapter "${ch}", ask me one multiple-choice question (4 options) that tests whether I understood this passage. Wait for my answer before revealing the correct one:\n\n"${t}"` },
+];
 
 export default function ChapterPage() {
   const { id = '' } = useParams();
@@ -27,7 +36,7 @@ export default function ChapterPage() {
   const [status, setStatus] = useStatus();
   const [labs, setLabs] = useLabs();
   const [hls, setHls] = useHighlights();
-  const [, setActivity] = useActivity();
+  const log = useLogActivity();
   const [sel, setSel] = useState<{ text: string; x: number; y: number; block?: string; start?: number } | null>(null);
   const [reading, setReading] = useReading();
   const [resumeAt] = useState(() => (target ? 0 : (reading[id]?.pos ?? 0)));
@@ -36,10 +45,9 @@ export default function ChapterPage() {
 
   useEffect(() => {
     if (!ch) return;
-    const t = todayIso();
-    setActivity((a) => (a.includes(t) ? a : [...a, t].slice(-400)));
+    log(1);
     setStatus((s) => (s[ch.id] ? s : { ...s, [ch.id]: 'in-progress' }));
-  }, [ch, setActivity, setStatus]);
+  }, [ch, log, setStatus]);
 
   // Honest progress: remember the furthest point read in the chapter body, and where you were (for resume).
   useEffect(() => {
@@ -97,9 +105,21 @@ export default function ChapterPage() {
       }
       setSel({ text, x: r.left + r.width / 2, y: r.top + window.scrollY - 44, block, start });
     };
+    // Android: dragging the native selection handles fires no touchend, so also follow selectionchange (debounced).
+    let t = 0;
+    const onChange = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(onUp, 450);
+    };
     document.addEventListener('mouseup', onUp);
     document.addEventListener('touchend', onUp);
-    return () => { document.removeEventListener('mouseup', onUp); document.removeEventListener('touchend', onUp); };
+    document.addEventListener('selectionchange', onChange);
+    return () => {
+      window.clearTimeout(t);
+      document.removeEventListener('mouseup', onUp);
+      document.removeEventListener('touchend', onUp);
+      document.removeEventListener('selectionchange', onChange);
+    };
   }, []);
 
   if (!ch) return <div className="card">Chapter not found. <Link className="text-brand-600 underline" to="/learn">Back to all chapters</Link></div>;
@@ -155,14 +175,21 @@ export default function ChapterPage() {
       <div ref={body}><ChapterBlocks blocks={ch.blocks} marks={marks} /></div>
 
       {sel && (
-        <div className="absolute z-30 flex -translate-x-1/2 gap-1 rounded-xl bg-slate-900 p-1 shadow-lg" style={{ left: sel.x, top: sel.y }}>
-          <button className="rounded-lg px-2 py-1 text-xs text-white hover:bg-slate-700" onMouseDown={(e) => e.preventDefault()} onClick={() => addHighlight('')}>Highlight</button>
-          <button className="rounded-lg px-2 py-1 text-xs text-white hover:bg-slate-700" onMouseDown={(e) => e.preventDefault()} onClick={() => { const n = window.prompt('Note for this highlight'); if (n !== null) addHighlight(n); }}>Add note</button>
+        <div className="absolute z-30 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 rounded-xl bg-slate-900 p-1 shadow-lg" style={{ left: Math.min(Math.max(sel.x, 170), window.innerWidth - 170), top: sel.y - 34 }}>
+          <div className="flex flex-wrap justify-center gap-1">
+            {ASK.map((a) => (
+              <button key={a.label} className="rounded-lg bg-gradient-to-r from-brand-600 to-sky-500 px-2 py-1 text-xs font-semibold text-white" onMouseDown={(e) => e.preventDefault()} onClick={() => { askTutor({ text: a.prompt(sel.text, ch.title), label: `${a.label}: “${sel.text.length > 90 ? sel.text.slice(0, 90) + '…' : sel.text}”` }); setSel(null); window.getSelection()?.removeAllRanges(); }}>{a.label}</button>
+            ))}
+          </div>
+          <div className="mt-1 flex justify-center gap-1">
+            <button className="rounded-lg px-2 py-1 text-xs text-white hover:bg-slate-700" onMouseDown={(e) => e.preventDefault()} onClick={() => addHighlight('')}>Highlight</button>
+            <button className="rounded-lg px-2 py-1 text-xs text-white hover:bg-slate-700" onMouseDown={(e) => e.preventDefault()} onClick={() => { const n = window.prompt('Note for this highlight'); if (n !== null) addHighlight(n); }}>Add note</button>
+          </div>
         </div>
       )}
 
       <div className="mt-10 space-y-6">
-        <Quiz chapterId={ch.id} questions={ch.quiz} />
+        <Quiz chapterId={ch.id} chapterTitle={ch.title} questions={ch.quiz} />
 
         <section className="card" aria-labelledby="lab-h">
           <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Lab on your own work</div>
@@ -178,7 +205,7 @@ export default function ChapterPage() {
           <label className="label mt-4" htmlFor="lab-notes">Your lab notes</label>
           <DebouncedTextarea key={ch.id} id="lab-notes" className="input h-28" value={lab.notes} onSave={(v) => setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), notes: v } }))} placeholder="Results, numbers, what surprised you…" />
           <label className="mt-2 flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={lab.done} onChange={(e) => { const done = e.target.checked; setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), done, doneAt: done ? new Date().toISOString() : undefined } })); }} />
+            <input type="checkbox" checked={lab.done} onChange={(e) => { const done = e.target.checked; setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), done, doneAt: done ? new Date().toISOString() : undefined } })); if (done) log(3); }} />
             Lab completed
           </label>
         </section>
