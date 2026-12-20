@@ -17,6 +17,7 @@ const NAV = [
   { to: '/chat', label: 'Document chat', icon: 'M4 5h16v11H8l-4 4z', mobile: 'Chat' },
   { to: '/review', label: 'Review & mistakes', icon: 'M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2' },
   { to: '/map', label: 'Knowledge map', icon: 'M5 6a2 2 0 1 0 0 .1M19 6a2 2 0 1 0 0 .1M12 18a2 2 0 1 0 0 .1M6.5 7.5l4.5 9M17.5 7.5l-4.5 9M7 6h10' },
+  { to: '/arch', label: 'Architecture lab', icon: 'M4 5h6v4H4zM14 5h6v4h-6zM9 15h6v4H9zM7 9v3h10V9M12 12v3' },
   { to: '/lab', label: 'Prompt lab', icon: 'M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12' },
   { to: '/library', label: 'Library', icon: 'M4 4h4v16H4zM10 4h4v16h-4zM16 5l4 1-3 15-4-1z' },
   { to: '/notes', label: 'Notes', icon: 'M5 3h10l4 4v14H5zM9 12h6M9 16h6' },

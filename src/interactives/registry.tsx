@@ -19,6 +19,7 @@ export const INTERACTIVES: Record<InteractiveId, { name: string; type: number; C
   'agent-story': { name: 'Agent at work', type: 1, C: L(() => pick(import('./stories'), 'AgentStory')) },
   'schema-builder': { name: 'Schema builder', type: 7, C: L(() => pick(import('./builders'), 'SchemaBuilder')) },
   'workflow-builder': { name: 'Workflow builder', type: 7, C: L(() => pick(import('./builders'), 'WorkflowBuilder')) },
+  'architecture-lab': { name: 'Architecture lab', type: 7, C: L(() => import('./ArchLab')) },
   'embedding-3d': { name: '3D embedding space', type: 4, C: L(() => pick(import('./three'), 'Embedding3D')) },
   'mcp-3d': { name: 'MCP exploded view', type: 4, C: L(() => pick(import('./three'), 'Mcp3D')) },
   'eval-playground': { name: 'Eval playground', type: 8, C: L(() => pick(import('./evals'), 'EvalPlayground')) },

@@ -122,6 +122,14 @@ export const LEARNING: Record<InteractiveId, InteractiveLearning> = {
       { level: 'Hard', task: 'Add a field description for max_data_rate_gbps.', check: c('Why do descriptions matter in a schema the model fills?', ['The model reads them as instructions for each field', 'They are ignored', 'They make validation stricter', 'They are only for humans'], 0, 'Field names and descriptions are part of the prompt.') },
     ],
   },
+  'architecture-lab': {
+    predict: c('Load "Plain chatbot", then "PhD Research Assistant". How does the research assistant\u2019s cost per run compare?', ['Roughly 10× more: an agent loop re-reads a growing context every turn', 'About the same', 'Cheaper, because retrieval replaces the model', 'Roughly 100× more'], 0, 'About $0.18 against $0.016 with the placeholder prices: five agent turns each re-read the whole context, plus a subagent and a judge.'),
+    challenges: [
+      { level: 'Easy', task: 'Load "AI Layout Automation Agent" and remove the Hook.', check: c('What happens to risk?', ['It rises (about 18 → 27): nothing in code stops a bad edit any more', 'It falls', 'Nothing: the human still approves', 'Cost rises instead'], 0, 'The hook halves the exposure from a tool that changes data. A person reviewing at the end catches less than code that blocks the call.') },
+      { level: 'Medium', task: 'In the layout preset, change the agent from 8 to 16 turns.', check: c('How much does the agent\u2019s own cost grow?', ['About 3×: every turn re-reads a context that keeps growing', 'Exactly 2×', 'Not at all: turns are free', 'About 10×'], 0, 'Input tokens are T × base + growth × T(T−1)/2, so cost grows faster than the number of turns. This is why subagents and compaction exist.') },
+      { level: 'Hard', task: 'Save "PhD Research Assistant" as A. Remove the Guardrail and save it as B.', check: c('What does the A vs B table show?', ['A is much safer (risk 14 vs 28) for almost the same cost', 'B is safer and cheaper', 'They are identical', 'A costs twice as much'], 0, 'A small-model screen costs a fraction of a cent but cuts the injection exposure from retrieved text by more than half.') },
+    ],
+  },
   'workflow-builder': {
     predict: c('The default flow has an "action" node. With no human or eval step before it, will the builder warn you?', ['Yes: external action without review', 'No: actions are always safe', 'Only if there are 4+ LLM nodes', 'Only if there is a loop'], 0, 'An external action needs a human review or a check before it.'),
     challenges: [
