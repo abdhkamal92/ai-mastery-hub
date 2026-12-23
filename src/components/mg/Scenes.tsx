@@ -1,6 +1,6 @@
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   clamp01, easeBack, easeInOut, easeOut, enter, revealBeat, revealTime, roughTokens, softmaxT,
   type Item, type MgScene,
@@ -471,25 +471,27 @@ function barValue(value: number, v: number, unit: string): string {
 function Bars({ s, t, beatStarts }: K<'bars'>) {
   const max = Math.max(...s.bars.map((b) => b.value));
   const n = s.bars.length;
+  // Five or more bars get a denser layout so the list and its note stay on screen.
+  const k = n <= 4 ? 1 : Math.max(0.5, 3.3 / n);
   return (
     <div className="flex h-full w-full flex-col">
       <Heading text={s.title} t={t} />
-      <div className="mt-[3cqw] space-y-[2cqw]">
+      <div className="flex flex-col" style={{ marginTop: `${3 * k}cqw`, gap: `${2 * k}cqw` }}>
         {s.bars.map((b, i) => {
           const at = revealTime(i, n, beatStarts, 0, s.at);
           const v = easeOut(enter(t, at, 1.1));
           const last = i === n - 1;
           return (
             <div key={i} style={{ opacity: clamp01(enter(t, at, 0.3) * 2) }}>
-              <div className="mb-[0.6cqw] flex justify-between text-[2.1cqw]"><span className={last ? 'font-bold text-cyan-100' : 'text-blue-100'}>{b.label}</span><span className="font-bold tabular-nums">{s.unit ? barValue(b.value, v, s.unit) : ''}</span></div>
-              <div className="h-[3.2cqw] overflow-hidden rounded-full bg-white/10">
+              <div className="flex justify-between" style={{ fontSize: `${2.1 * Math.max(0.78, k)}cqw`, marginBottom: `${0.6 * k}cqw` }}><span className={last ? 'font-bold text-cyan-100' : 'text-blue-100'}>{b.label}</span><span className="font-bold tabular-nums">{s.unit ? barValue(b.value, v, s.unit) : ''}</span></div>
+              <div className="overflow-hidden rounded-full bg-white/10" style={{ height: `${3.2 * k}cqw` }}>
                 <div className={`h-full rounded-full ${last ? 'bg-gradient-to-r from-cyan-300 to-sky-500 shadow-[0_0_2cqw_rgba(34,211,238,.6)]' : 'bg-gradient-to-r from-blue-500 to-sky-400'}`} style={{ width: `${(b.value / max) * 100 * v}%` }} />
               </div>
             </div>
           );
         })}
       </div>
-      {s.note && <div className="mt-auto flex items-center gap-[1cqw] text-[1.8cqw] text-amber-100/90" style={rise(enter(t, beatStarts[beatStarts.length - 1], 0.6), 1.5)}><Icon name="warn" className="h-[2.4cqw] w-[2.4cqw] text-amber-300" />{s.note}</div>}
+      {s.note && <div className="mt-auto pb-[1.5cqw] flex items-center gap-[1cqw] text-[1.8cqw] text-amber-100/90" style={rise(enter(t, beatStarts[beatStarts.length - 1], 0.6), 1.5)}><Icon name="warn" className="h-[2.4cqw] w-[2.4cqw] text-amber-300" />{s.note}</div>}
     </div>
   );
 }
@@ -502,15 +504,15 @@ function Stack({ s, t, beat, beatStarts }: K<'stack'>) {
   return (
     <div className="flex h-full w-full flex-col">
       <Heading text={s.title} t={t} />
-      <div className="mt-[2cqw] flex flex-1 gap-[3cqw]">
-        <div className={`flex flex-1 flex-col-reverse justify-center ${n > 5 ? 'gap-[0.6cqw]' : 'gap-[1cqw]'}`}>
+      <div className={`mt-[2cqw] flex flex-1 gap-[3cqw] ${n >= 5 ? 'pb-[3.5cqw]' : ''}`}>
+        <div className={`flex flex-1 flex-col-reverse justify-center ${n >= 5 ? 'gap-[0.6cqw]' : 'gap-[1cqw]'}`}>
           {s.layers.map((l, i) => {
             const v = enter(t, revealTime(i, n, beatStarts, lead, s.at), 0.7);
             const on = i === act;
             return (
               <div key={i} style={{ opacity: clamp01(v * 1.6), transform: `translateY(${(1 - easeBack(v)) * -6}cqw)` }}
-                className={`flex items-center gap-[1.4cqw] rounded-[1.4cqw] px-[1.8cqw] ${n > 5 ? 'py-[0.6cqw]' : 'py-[1.1cqw]'} ring-1 ${on ? 'bg-gradient-to-r from-sky-500/60 to-blue-600/50 ring-cyan-200/70' : 'bg-white/[.08] ring-white/15'}`}>
-                <Badge icon={l.icon} v={v} active={on} size={4} />
+                className={`flex items-center gap-[1.4cqw] rounded-[1.4cqw] px-[1.8cqw] ${n >= 5 ? 'py-[0.55cqw]' : 'py-[1.1cqw]'} ring-1 ${on ? 'bg-gradient-to-r from-sky-500/60 to-blue-600/50 ring-cyan-200/70' : 'bg-white/[.08] ring-white/15'}`}>
+                <Badge icon={l.icon} v={v} active={on} size={n >= 5 ? 3.4 : 4} />
                 <div className="min-w-0">
                   <div className="text-[2.3cqw] font-bold leading-tight">{l.text}</div>
                   {l.sub && <div className="text-[1.65cqw] leading-snug text-blue-100/80">{l.sub}</div>}
@@ -534,11 +536,32 @@ function Equation({ s, t, beatStarts }: K<'equation'>) {
   const html = useMemo(() => katex.renderToString(s.tex, { displayMode: true, throwOnError: false, output: 'html' }), [s.tex]);
   const v = enter(t, 0.3, 1);
   const parts = s.parts ?? [];
+  // Long one-line formulas shrink to fit the stage instead of running off the edge.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(1);
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const stage = box?.closest('.\\@container') as HTMLElement | null;
+    const k = box?.querySelector('.katex') as HTMLElement | null;
+    if (!box || !stage || !k) return;
+    // Measure at the base size, then scale; re-measure when KaTeX fonts finish loading or the stage resizes.
+    const measure = () => {
+      const base = parseFloat(getComputedStyle(box).fontSize) || 1;
+      const natural = k.scrollWidth * ((stage.clientWidth * 0.036) / base);
+      const room = stage.clientWidth * 0.84;
+      setFit(natural > room ? room / natural : 1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(stage);
+    document.fonts?.ready.then(measure);
+    return () => { ro.disconnect(); };
+  }, [html]);
   return (
     <div className="flex h-full w-full flex-col">
       <Heading text={s.title} t={t} />
       <div className="m-auto flex flex-col items-center">
-        <div className="rounded-[2cqw] bg-white/[.06] px-[4cqw] py-[1.6cqw] text-[3.6cqw] ring-1 ring-cyan-200/30 [&_.katex-display]:m-0" style={{ clipPath: `inset(0 ${(1 - easeInOut(v)) * 100}% 0 0)`, textShadow: '0 0 2cqw rgba(56,189,248,.45)' }} dangerouslySetInnerHTML={{ __html: html }} />
+        <div ref={boxRef} className="rounded-[2cqw] bg-white/[.06] px-[4cqw] py-[1.6cqw] ring-1 ring-cyan-200/30 [&_.katex-display]:m-0" style={{ fontSize: `${3.6 * fit}cqw`, clipPath: `inset(0 ${(1 - easeInOut(v)) * 100}% 0 0)`, textShadow: '0 0 2cqw rgba(56,189,248,.45)' }} dangerouslySetInnerHTML={{ __html: html }} />
         <div className="mt-[2.4cqw] flex flex-wrap justify-center gap-[1.4cqw]">
           {parts.map((pt, i) => (
             <div key={i} className="flex items-center gap-[1cqw] rounded-full bg-white/10 py-[0.6cqw] pl-[0.6cqw] pr-[1.8cqw] ring-1 ring-white/20" style={pop(enter(t, (beatStarts[1] ?? 2) * 0.35 + 1 + i * 0.5, 0.6))}>

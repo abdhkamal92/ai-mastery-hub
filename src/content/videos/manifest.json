@@ -142,5 +142,221 @@
   "duration": 499.3,
   "hash": "2698dacf",
   "bytes": 2036185
+ },
+ "v17": {
+  "module": "a5",
+  "n": 17,
+  "title": "The agent harness",
+  "chapters": 7,
+  "duration": 537.4,
+  "hash": "717a3af9",
+  "bytes": 2192377
+ },
+ "v18": {
+  "module": "a6",
+  "n": 18,
+  "title": "MCP: roles and transports",
+  "chapters": 7,
+  "duration": 540.7,
+  "hash": "d75164ca",
+  "bytes": 2208948
+ },
+ "v19": {
+  "module": "a6",
+  "n": 19,
+  "title": "MCP security",
+  "chapters": 7,
+  "duration": 513.1,
+  "hash": "966fbd25",
+  "bytes": 2096557
+ },
+ "v20": {
+  "module": "a6",
+  "n": 20,
+  "title": "Skills, plugins and rules files",
+  "chapters": 7,
+  "duration": 516.4,
+  "hash": "f55535b5",
+  "bytes": 2112122
+ },
+ "v21": {
+  "module": "b5",
+  "n": 21,
+  "title": "The coding-agent loop",
+  "chapters": 7,
+  "duration": 495.3,
+  "hash": "acd3eea0",
+  "bytes": 2018063
+ },
+ "v22": {
+  "module": "b5",
+  "n": 22,
+  "title": "Coding agents on a real repo",
+  "chapters": 7,
+  "duration": 512.6,
+  "hash": "e31c9505",
+  "bytes": 2092919
+ },
+ "v23": {
+  "module": "a7",
+  "n": 23,
+  "title": "Workflows and integrations",
+  "chapters": 7,
+  "duration": 529.4,
+  "hash": "9bc38070",
+  "bytes": 2164779
+ },
+ "v24": {
+  "module": "a7",
+  "n": 24,
+  "title": "Multi-agent patterns and failures",
+  "chapters": 7,
+  "duration": 549.9,
+  "hash": "481e8cba",
+  "bytes": 2251396
+ },
+ "v25": {
+  "module": "a8",
+  "n": 25,
+  "title": "Test sets and graders",
+  "chapters": 6,
+  "duration": 519.8,
+  "hash": "3e11adf0",
+  "bytes": 2118950
+ },
+ "v26": {
+  "module": "a8",
+  "n": 26,
+  "title": "The statistics you need",
+  "chapters": 7,
+  "duration": 505.7,
+  "hash": "0b824a0b",
+  "bytes": 2060568
+ },
+ "v27": {
+  "module": "a9",
+  "n": 27,
+  "title": "Hallucination",
+  "chapters": 7,
+  "duration": 533.8,
+  "hash": "a80d1155",
+  "bytes": 2177680
+ },
+ "v28": {
+  "module": "a9",
+  "n": 28,
+  "title": "Prompt injection and controls",
+  "chapters": 7,
+  "duration": 530.0,
+  "hash": "6a5fe631",
+  "bytes": 2169090
+ },
+ "v29": {
+  "module": "a10",
+  "n": 29,
+  "title": "Caching and batching",
+  "chapters": 6,
+  "duration": 544.4,
+  "hash": "a0ee8419",
+  "bytes": 2231859
+ },
+ "v30": {
+  "module": "a10",
+  "n": 30,
+  "title": "Routing and latency",
+  "chapters": 6,
+  "duration": 530.3,
+  "hash": "6acfe33a",
+  "bytes": 2160887
+ },
+ "v31": {
+  "module": "b6",
+  "n": 31,
+  "title": "Your platform router",
+  "chapters": 7,
+  "duration": 524.8,
+  "hash": "8dd9d32d",
+  "bytes": 2140560
+ },
+ "v32": {
+  "module": "a11",
+  "n": 32,
+  "title": "How a modern LLM is made",
+  "chapters": 7,
+  "duration": 542.0,
+  "hash": "b8183fcc",
+  "bytes": 2217129
+ },
+ "v33": {
+  "module": "a11",
+  "n": 33,
+  "title": "Prompt, RAG, tools or training?",
+  "chapters": 7,
+  "duration": 528.5,
+  "hash": "fdf1e16d",
+  "bytes": 2170846
+ },
+ "v34": {
+  "module": "a12",
+  "n": 34,
+  "title": "The architecture review",
+  "chapters": 7,
+  "duration": 511.4,
+  "hash": "e9af7759",
+  "bytes": 2083158
+ },
+ "v35": {
+  "module": "a12",
+  "n": 35,
+  "title": "A full review, step by step",
+  "chapters": 7,
+  "duration": 519.6,
+  "hash": "cd3abee5",
+  "bytes": 2115225
+ },
+ "v36": {
+  "module": "c1",
+  "n": 36,
+  "title": "Rolling AI out to a team",
+  "chapters": 8,
+  "duration": 527.7,
+  "hash": "d41090a9",
+  "bytes": 2154514
+ },
+ "v37": {
+  "module": "c1",
+  "n": 37,
+  "title": "KPIs that measure value",
+  "chapters": 8,
+  "duration": 525.1,
+  "hash": "32096f9b",
+  "bytes": 2136964
+ },
+ "v38": {
+  "module": "c2",
+  "n": 38,
+  "title": "Teaching AI and teaching with AI",
+  "chapters": 7,
+  "duration": 553.4,
+  "hash": "6871e335",
+  "bytes": 2259064
+ },
+ "v39": {
+  "module": "c3",
+  "n": 39,
+  "title": "AI in a startup",
+  "chapters": 8,
+  "duration": 548.8,
+  "hash": "8f6d56df",
+  "bytes": 2248274
+ },
+ "v40": {
+  "module": "c4",
+  "n": 40,
+  "title": "Your AI operating system",
+  "chapters": 7,
+  "duration": 498.7,
+  "hash": "22d28bca",
+  "bytes": 2035607
  }
 }

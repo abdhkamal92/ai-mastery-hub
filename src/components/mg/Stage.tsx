@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { chapterStarts, clamp01, easeInOut, locateAt, type FlatScene, type MgVideo, type VideoTiming } from '../../lib/mg';
 import { SceneArt } from './Scenes';
 
@@ -20,7 +20,9 @@ export default function Stage({ video, flat, timing, t, chosen, onChoose }: { vi
         className="absolute inset-0 flex px-[6cqw] pb-[6.5cqw] pt-[7cqw]"
         style={{ opacity: Math.min(inn, 1 - out), transform: `scale(${1 + clamp01(loc.t / Math.max(1, loc.dur)) * 0.025 + out * 0.04}) translateY(${out * -1.5}cqw)` }}
       >
-        <SceneArt scene={f.scene} t={loc.t} dur={loc.dur} beat={loc.beat} beatStarts={loc.beatStarts} clock={t} chosen={chosen?.[loc.index] ?? null} onChoose={onChoose ? (o) => onChoose(loc.index, o) : undefined} />
+        <FitBox>
+          <SceneArt scene={f.scene} t={loc.t} dur={loc.dur} beat={loc.beat} beatStarts={loc.beatStarts} clock={t} chosen={chosen?.[loc.index] ?? null} onChoose={onChoose ? (o) => onChoose(loc.index, o) : undefined} />
+        </FitBox>
       </div>
       {!isChapter && (
         <div className="absolute left-[3cqw] top-[2.4cqw] flex items-center gap-[1cqw] text-[1.6cqw] font-semibold" style={{ opacity: easeInOut(clamp01(loc.t / 0.6)) }}>
@@ -64,6 +66,28 @@ function Backdrop({ clock }: { clock: number }) {
         ))}
       </svg>
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_50%,transparent_55%,rgba(0,0,0,.55))]" />
+    </div>
+  );
+}
+
+/**
+ * Shrinks a scene that would overflow its safe area (a long chat, many layers),
+ * so nothing runs into the chapter bar or off the stage. Transforms don't change
+ * layout, so measuring scroll size against client size is stable from frame to frame.
+ */
+function FitBox({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(1);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const k = Math.min(1, el.clientHeight / Math.max(1, el.scrollHeight), el.clientWidth / Math.max(1, el.scrollWidth));
+    const next = k > 0.995 ? 1 : Math.max(0.6, k);
+    if (Math.abs(next - fit) > 0.004) setFit(next);
+  });
+  return (
+    <div ref={ref} className="flex h-full w-full origin-top" style={{ transform: fit < 1 ? `scale(${fit})` : undefined, transition: 'transform .35s ease-out' }}>
+      {children}
     </div>
   );
 }
