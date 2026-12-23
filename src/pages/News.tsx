@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { useStored } from '../lib/store';
+import { useSettings } from '../lib/settings';
+import { NEWS_SOURCES } from '../content/newsSources';
 import { useNewsFeed, usePullToRefresh } from '../lib/newsFeed';
 import { migrateSaved, toggleSaved } from '../lib/savedNews';
 import RefreshButton, { PullIndicator } from '../components/RefreshButton';
@@ -15,7 +18,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'release', label: 'Releases' },
   { id: 'saved', label: 'Saved' },
 ];
-const VENDORS: Record<string, string> = { all: 'All', anthropic: 'Claude', openai: 'OpenAI', google: 'Gemini', microsoft: 'Microsoft', mcp: 'MCP' };
+const VENDORS: Record<string, string> = { all: 'All', anthropic: 'Claude', openai: 'OpenAI', google: 'Google' };
 const OFFICIAL = [
   { label: 'Anthropic news', url: 'https://www.anthropic.com/news' },
   { label: 'Claude release notes', url: 'https://docs.anthropic.com/en/release-notes/overview' },
@@ -26,6 +29,20 @@ const OFFICIAL = [
 ];
 
 export default function News() {
+  const [settings, setSettings] = useSettings();
+  if (!settings.newsEnabled) {
+    return (
+      <div className="card mx-auto max-w-md space-y-3 text-center">
+        <h1 className="text-xl font-bold">AI News is turned off</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400">The app is not downloading any news. Turn it on to follow {NEWS_SOURCES.length} official and expert sources.</p>
+        <button className="btn-primary" onClick={() => setSettings({ newsEnabled: true })}>Turn news on</button>
+      </div>
+    );
+  }
+  return <NewsFeedView />;
+}
+
+function NewsFeedView() {
   const { feed, error, loading, refresh } = useNewsFeed();
   const pull = usePullToRefresh(refresh);
   const [tab, setTab] = useStored<Tab>('news-tab', 'trending');
@@ -64,7 +81,7 @@ export default function News() {
       <PullIndicator pull={pull} loading={loading && pull > 0} />
       <div className="flex items-start justify-between gap-3"><div>
         <h1 className="text-2xl font-extrabold tracking-tight">AI News</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Vendor updates, papers, articles and releases from official feeds, refreshed every morning. {feed?.updatedAt ? `Updated ${timeAgo(feed.updatedAt)}.` : ''}</p>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Vendor updates, papers, articles and releases from {NEWS_SOURCES.length} RSS and Atom sources{Capacitor.isNativePlatform() ? ', read directly by the app' : ', from a daily snapshot'}. {feed?.updatedAt ? `Updated ${timeAgo(feed.updatedAt)}.` : ''} The last update is kept for offline reading.</p>
       </div><RefreshButton loading={loading} onClick={() => void refresh()} /></div>
       <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <div className="flex w-max gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-white/5" role="tablist">

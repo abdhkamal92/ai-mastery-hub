@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { moduleNo } from '../content/academy';
 import { AnimatePresence, motion } from 'framer-motion';
 import { GLOSSARY } from '../content';
 import { useStored } from '../lib/store';
@@ -43,7 +44,7 @@ export default function Flashcards() {
               className="card flex min-h-56 w-full flex-col items-center justify-center text-center"
               aria-label={flipped ? 'Card answer, tap to flip back' : 'Card question, tap to reveal'}
             >
-              <span className="mb-2 text-xs text-slate-500">{flipped ? 'Definition' : `Term · ${card.chapter.toUpperCase()}`}</span>
+              <span className="mb-2 text-xs text-slate-500">{flipped ? 'Definition' : `Term · ${`M${moduleNo(card.chapter)}`}`}</span>
               <span className={flipped ? 'text-base' : 'text-2xl font-semibold'}>{flipped ? card.def : card.term}</span>
               {!flipped && <span className="mt-4 text-xs text-slate-400">Tap to reveal</span>}
             </motion.button>

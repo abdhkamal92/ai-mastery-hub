@@ -1,0 +1,48 @@
+[
+  {
+    "name": "OpenAI News",
+    "url": "https://openai.com/news/rss.xml",
+    "platform": "openai"
+  },
+  {
+    "name": "Google AI blog",
+    "url": "https://blog.google/technology/ai/rss/",
+    "platform": "google"
+  },
+  {
+    "name": "Google Developers Blog",
+    "url": "https://developers.googleblog.com/feeds/posts/default",
+    "platform": "google"
+  },
+  {
+    "name": "Hugging Face blog",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "platform": "general"
+  },
+  {
+    "name": "Simon Willison",
+    "url": "https://simonwillison.net/atom/everything/",
+    "platform": "general"
+  },
+  {
+    "name": "arXiv cs.AI",
+    "url": "https://rss.arxiv.org/rss/cs.AI",
+    "platform": "research",
+    "filter": "agent|tool use|MCP|evaluation|LLM-as-a-judge|multi-agent",
+    "kind": "paper"
+  },
+  {
+    "name": "arXiv cs.CL",
+    "url": "https://rss.arxiv.org/rss/cs.CL",
+    "platform": "research",
+    "filter": "agent|retrieval|RAG|tool|evaluation|benchmark|prompt injection|long context|reasoning",
+    "kind": "paper"
+  },
+  {
+    "name": "Claude Code releases",
+    "url": "https://github.com/anthropics/claude-code/releases.atom",
+    "platform": "anthropic",
+    "kind": "release",
+    "exclude": "alpha|beta|\\brc\\b|-rc|nightly|canary|preview\\.\\d"
+  }
+]

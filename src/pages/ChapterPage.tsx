@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { CHAPTERS, chapterById } from '../content';
-import { TRACKS } from '../content/types';
+import { moduleNo, stageOf } from '../content/academy';
 import ChapterBlocks from '../components/ChapterBlocks';
 import Quiz from '../components/Quiz';
 import OpenIn from '../components/OpenIn';
@@ -11,13 +11,16 @@ import { useHighlights, useLabs, useReading, useStatus } from '../lib/progress';
 import type { ItemStatus } from '../lib/plan';
 import { useLogActivity } from '../lib/useLogActivity';
 import { askTutor } from '../lib/tutorBus';
+import { useSettings } from '../lib/settings';
+
+const VideoLesson = lazy(() => import('../components/VideoLesson'));
 
 /** Select & Ask AI actions on selected chapter text. */
 const ASK: { label: string; prompt: (t: string, ch: string) => string }[] = [
-  { label: 'Explain', prompt: (t, ch) => `From the chapter "${ch}", explain this passage clearly, with the reasoning behind it:\n\n"${t}"` },
-  { label: 'Simplify', prompt: (t, ch) => `From the chapter "${ch}", rewrite this passage in plain words a student could follow, in at most 4 sentences:\n\n"${t}"` },
-  { label: 'Example', prompt: (t, ch) => `From the chapter "${ch}", give one concrete worked example of this idea:\n\n"${t}"` },
-  { label: 'Quiz me', prompt: (t, ch) => `From the chapter "${ch}", ask me one multiple-choice question (4 options) that tests whether I understood this passage. Wait for my answer before revealing the correct one:\n\n"${t}"` },
+  { label: 'Explain', prompt: (t, ch) => `From the module "${ch}", explain this passage clearly, with the reasoning behind it:\n\n"${t}"` },
+  { label: 'Simplify', prompt: (t, ch) => `From the module "${ch}", rewrite this passage in plain words a student could follow, in at most 4 sentences:\n\n"${t}"` },
+  { label: 'Example', prompt: (t, ch) => `From the module "${ch}", give one concrete worked example of this idea:\n\n"${t}"` },
+  { label: 'Quiz me', prompt: (t, ch) => `From the module "${ch}", ask me one multiple-choice question (4 options) that tests whether I understood this passage. Wait for my answer before revealing the correct one:\n\n"${t}"` },
 ];
 
 export default function ChapterPage() {
@@ -42,6 +45,9 @@ export default function ChapterPage() {
   const [resumeAt] = useState(() => (target ? 0 : (reading[id]?.pos ?? 0)));
   const [showResume, setShowResume] = useState(resumeAt > 600);
   const body = useRef<HTMLDivElement>(null);
+  const [settings] = useSettings();
+  const [showText, setShowText] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
 
   useEffect(() => {
     if (!ch) return;
@@ -122,8 +128,16 @@ export default function ChapterPage() {
     };
   }, []);
 
-  if (!ch) return <div className="card">Chapter not found. <Link className="text-brand-600 underline" to="/learn">Back to all chapters</Link></div>;
+  if (!ch) return <div className="card">Module not found. <Link className="text-brand-600 underline" to="/learn">Back to the AI Academy</Link></div>;
   const idx = CHAPTERS.findIndex((c) => c.id === ch.id);
+  const stage = stageOf(ch.id);
+  const mod = moduleNo(ch.id);
+  const lastOfStage = stage && stage.modules[stage.modules.length - 1] === ch.id;
+  const mode = settings.learningMode;
+  const onWatched = () => {
+    log(2);
+    setReading((r) => ({ ...r, [ch.id]: { max: Math.max(r[ch.id]?.max ?? 0, 0.5), pos: r[ch.id]?.pos ?? 0, at: new Date().toISOString() } }));
+  };
   const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
   const lab = labs[ch.id] ?? { done: false, notes: '' };
   const marks = hls.filter((h) => h.chapter === ch.id);
@@ -136,12 +150,12 @@ export default function ChapterPage() {
 
   return (
     <article>
-      <nav className="mb-3 text-xs text-slate-500" aria-label="Breadcrumb"><Link to="/learn" className="hover:underline">Learn</Link> / Track {ch.track}: {TRACKS[ch.track].name}</nav>
+      <nav className="mb-3 text-xs text-slate-500" aria-label="Breadcrumb"><Link to="/learn" className="hover:underline">AI Academy</Link> / Stage {stage?.n}: {stage?.name} / Module {mod}</nav>
       <header className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#1035b8_60%,#2f8cff_100%)] p-6 text-white shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)]">
         <div className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 animate-drift rounded-full bg-[radial-gradient(circle,rgba(125,211,252,.45),transparent_68%)]" />
         <div className="relative mb-2 flex flex-wrap items-center gap-2 [&_.chip]:!bg-white/15 [&_.chip]:!text-white [&_.chip]:!ring-white/25">
-          <span className="chip">Week {ch.week}</span>
-          <span className="chip">{ch.id.toUpperCase()}</span>
+          <span className="chip">Module {mod} of 22</span>
+          <span className="chip">Stage {stage?.n} · {stage?.name}</span>
           <span className="chip">~{ch.minutes} min</span>
           {ch.asOf && <span className="chip !bg-sky-100 !text-sky-800 dark:!bg-sky-500/20 dark:!text-sky-200">Snapshot {ch.asOf}</span>}
         </div>
@@ -172,7 +186,24 @@ export default function ChapterPage() {
           <button className="rounded-lg px-2 py-1.5 text-xs text-blue-200" onClick={() => setShowResume(false)}>Dismiss</button>
         </div>
       )}
-      <div ref={body}><ChapterBlocks blocks={ch.blocks} marks={marks} /></div>
+      {(mode !== 'text' || showVideo) ? (
+        <Suspense fallback={<div className="mb-6 aspect-video w-full animate-pulse rounded-2xl bg-[#030a1f]" />}>
+          <VideoLesson id={ch.id} title={ch.title} onWatched={onWatched} />
+        </Suspense>
+      ) : (
+        <button className="card card-hover mb-6 flex w-full items-center gap-3 !p-3 text-left" onClick={() => setShowVideo(true)}>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0b2a7a] to-brand-500 text-white">▶</span>
+          <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Watch the video lesson</span><span className="block text-xs text-slate-500">A short animated summary with narration and captions. Works offline.</span></span>
+        </button>
+      )}
+      {mode === 'video' && !showText ? (
+        <div className="card mb-6 text-center">
+          <p className="text-sm text-slate-600 dark:text-slate-400">Video mode: the full reading and the interactives are folded away. The quiz and the lab are below.</p>
+          <button className="btn-primary mt-3" onClick={() => setShowText(true)}>Read the full lesson</button>
+        </div>
+      ) : (
+        <div ref={body}><ChapterBlocks blocks={ch.blocks} marks={marks} /></div>
+      )}
 
       {sel && (
         <div className="absolute z-30 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 rounded-xl bg-slate-900 p-1 shadow-lg" style={{ left: Math.min(Math.max(sel.x, 170), window.innerWidth - 170), top: sel.y - 34 }}>
@@ -218,8 +249,8 @@ export default function ChapterPage() {
         </section>
 
         <nav className="flex justify-between gap-2" aria-label="Chapter navigation">
-          {prev ? <Link className="btn-ghost" to={`/learn/${prev.id}`}>← {prev.title}</Link> : <span />}
-          {next && <Link className="btn-primary" to={`/learn/${next.id}`}>{next.title} →</Link>}
+          {prev ? <Link className="btn-ghost" to={`/learn/${prev.id}`}>← M{moduleNo(prev.id)} {prev.title}</Link> : <span />}
+          {lastOfStage && stage ? <Link className="btn-primary" to={`/exam/${stage.id}`}>Stage {stage.n} exam →</Link> : next && <Link className="btn-primary" to={`/learn/${next.id}`}>M{moduleNo(next.id)} {next.title} →</Link>}
         </nav>
       </div>
     </article>

@@ -124,3 +124,8 @@ export function parseCertificateId(id: string): { stage: StageId; date: string }
   const stage = STAGES.find((s) => s.code === m[1])!.id;
   return { stage, date: `${m[2]}-${m[3]}-${m[4]}` };
 }
+
+/** The next module to study: the first one, in module order, whose quiz is not yet at the pass mark. */
+export function nextModule(order: string[], quiz: Record<string, QuizBest | undefined>): string | undefined {
+  return order.find((id) => !moduleComplete(quiz[id]));
+}

@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { moduleNo } from '../content/academy';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CHAPTERS, chapterById } from '../content';
@@ -73,7 +74,7 @@ function Mistakes() {
           return (
             <li key={m.qid} className="card !p-4">
               <div className="text-[11px] font-semibold uppercase tracking-wide text-brand-600 dark:text-sky-300">
-                <Link to={`/learn/${ch.id}`} className="hover:underline">{ch.id.toUpperCase()} {ch.title}</Link> · {m.at} · {m.fixes}/{RESOLVE_AFTER} fixed
+                <Link to={`/learn/${ch.id}`} className="hover:underline">M{moduleNo(ch.id)} {ch.title}</Link> · {m.at} · {m.fixes}/{RESOLVE_AFTER} fixed
               </div>
               <p className="mt-1 font-medium">{q.q}</p>
               <p className="mt-2 text-sm"><span className="text-rose-600">✕ You chose:</span> {m.chosen}</p>
@@ -141,7 +142,7 @@ function QuestionRun({ items, onAgain, againLabel = 'New adaptive round' }: { it
               <div className="flex flex-wrap items-center gap-2">
                 <button className="btn-primary" onClick={() => { setK(k + 1); setPick(null); }}>{k + 1 < items.length ? 'Next' : 'Finish'}</button>
                 {pick !== q.answer && ch && <button className="btn-ghost" onClick={() => askTutor({ text: explainMistakePrompt(q, q.options[pick], ch.title), label: `Explain my mistake on: “${q.q}”` })}>Explain my mistake</button>}
-                {ch && <Link className="text-xs text-brand-600 underline dark:text-sky-300" to={`/learn/${ch.id}`}>Open {ch.id.toUpperCase()}</Link>}
+                {ch && <Link className="text-xs text-brand-600 underline dark:text-sky-300" to={`/learn/${ch.id}`}>Open M{moduleNo(ch.id)}</Link>}
               </div>
             </div>
           )}

@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
+import { moduleNo } from '../content/academy';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { search, snippet, type HitKind } from '../lib/search';
 import { searchDocs } from '../lib/searchIndex';
 
 const KIND: Record<HitKind, { label: string; icon: string }> = {
-  chapter: { label: 'Chapter', icon: '◆' },
+  chapter: { label: 'Module', icon: '◆' },
   section: { label: 'Section', icon: '§' },
   interactive: { label: 'Interactive', icon: '✦' },
   term: { label: 'Glossary', icon: 'Aa' },
@@ -60,7 +61,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
                 else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(0, s - 1)); }
                 else if (e.key === 'Enter' && hits[sel]) go(hits[sel].to);
               }}
-              placeholder="Search chapters, topics, terms, interactives"
+              placeholder="Search modules, topics, terms, interactives"
               aria-label="Search"
               className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-slate-400 dark:text-white"
             />
@@ -82,7 +83,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#0b1f5c] to-brand-600 text-sm font-bold text-white">{KIND[h.kind].icon}</span>
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{h.title}</span>
-                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-brand-600 dark:text-sky-300">{KIND[h.kind].label}{h.chapter ? ` · ${h.chapter.toUpperCase()}` : ''}</span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-brand-600 dark:text-sky-300">{KIND[h.kind].label}{h.chapter ? ` · M${moduleNo(h.chapter)}` : ''}</span>
                     {h.text && <span className="mt-0.5 line-clamp-2 block text-xs text-slate-600 dark:text-slate-400">{snippet(h.text, q)}</span>}
                   </span>
                 </button>

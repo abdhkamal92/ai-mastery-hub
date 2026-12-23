@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { useSettings } from '../lib/settings';
-import { exportAll, importAll } from '../lib/store';
+import { eraseAll, exportAll, importAll } from '../lib/store';
+import LearningModeSwitch from '../components/LearningMode';
+import { speechAvailable } from '../lib/speech';
+import { NEWS_SOURCES } from '../content/newsSources';
+import { Link } from 'react-router-dom';
 import { listModels } from '../lib/gemini';
 
 export default function SettingsPage() {
@@ -11,6 +15,40 @@ export default function SettingsPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <h1 className="text-2xl font-bold">Settings</h1>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">Learning</h2>
+        <div>
+          <label className="label" htmlFor="lname">Your name (printed on certificates)</label>
+          <input id="lname" className="input" value={s.learnerName} onChange={(e) => setS({ learnerName: e.target.value })} placeholder="Full name" autoComplete="name" />
+        </div>
+        <div>
+          <div className="label">How lessons are shown</div>
+          <LearningModeSwitch />
+          <p className="mt-1 text-xs text-slate-500">Text: reading first, video on demand. Video: the animated lesson first, reading folded away. Both: video on top, full text below.</p>
+        </div>
+        {speechAvailable() && (
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.narration} onChange={(e) => setS({ narration: e.target.checked })} /> Narrate video lessons with the device voice</label>
+        )}
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">Study schedule (optional)</h2>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.studyPlan} onChange={(e) => setS({ studyPlan: e.target.checked })} /> Show a weekly schedule with dates</label>
+        <p className="text-xs text-slate-500">The Academy is self-paced. The schedule only adds planned dates on the Progress page and a plan-based finish estimate.</p>
+        {s.studyPlan && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div><label className="label" htmlFor="sd">Start date</label><input id="sd" type="date" className="input" value={s.startDate} onChange={(e) => setS({ startDate: e.target.value })} /></div>
+            <div><label className="label" htmlFor="hw">Hours per week</label><input id="hw" type="number" min={1} max={40} className="input" value={s.hoursPerWeek} onChange={(e) => setS({ hoursPerWeek: Math.min(40, Math.max(1, Number(e.target.value) || 1)) })} /></div>
+          </div>
+        )}
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">AI News</h2>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.newsEnabled} onChange={(e) => setS({ newsEnabled: e.target.checked })} /> Download and show AI news</label>
+        <p className="text-xs text-slate-500">From {NEWS_SOURCES.length} RSS and Atom sources: {NEWS_SOURCES.map((n) => n.name).join(', ')}. The Android app reads them directly; the website shows a daily snapshot. The last update is kept for offline reading. When off, nothing is downloaded and the News tab is hidden.</p>
+      </section>
 
       <section className="card space-y-3">
         <h2 className="font-semibold">Appearance</h2>
@@ -41,20 +79,14 @@ export default function SettingsPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Plan</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div><label className="label" htmlFor="sd">Start date</label><input id="sd" type="date" className="input" value={s.startDate} onChange={(e) => setS({ startDate: e.target.value })} /></div>
-          <div><label className="label" htmlFor="hw">Hours per week</label><input id="hw" type="number" min={1} max={20} className="input" value={s.hoursPerWeek} onChange={(e) => setS({ hoursPerWeek: Number(e.target.value) })} /></div>
-        </div>
-      </section>
-
-      <section className="card space-y-3">
-        <h2 className="font-semibold">Backup and move devices</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">Progress, notes and flashcards live on this device. Export a backup to move them between web and phone. The API key is never exported. Library files are not included.</p>
+        <h2 className="font-semibold">Your data</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Progress, notes, exam results, certificates and flashcards live only on this device. Export a backup to move them between web and phone. The API key is never exported. Library files are not included.</p>
         <div className="flex flex-wrap gap-2">
           <button className="btn-ghost" onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportAll()], { type: 'application/json' })); a.download = `ai-mastery-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }}>Export backup</button>
           <label className="btn-ghost cursor-pointer">Import backup<input type="file" accept="application/json" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setMsg(`Imported ${importAll(await f.text())} items. Reloading…`); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
+          <button className="btn-ghost !text-rose-600" onClick={async () => { if (!window.confirm('Erase all progress, notes, exam results, certificates, flashcards, library files and settings on this device? This cannot be undone. Export a backup first if you may want it back.')) return; await eraseAll(); setMsg('Everything was erased. Reloading…'); setTimeout(() => location.reload(), 600); }}>Erase all data on this device</button>
         </div>
+        <p className="text-xs text-slate-500">See the <Link className="underline" to="/privacy">privacy policy</Link> for what the app sends and where.</p>
       </section>
       {msg && <p className="text-sm" role="status">{msg}</p>}
     </div>

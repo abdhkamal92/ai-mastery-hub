@@ -1,7 +1,7 @@
 {
   "name": "ai-mastery-hub",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,10 @@
     "news": "node scripts/fetch-news.mjs"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^9.0.0",
     "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^15.0.3",

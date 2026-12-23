@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { moduleNo } from '../content/academy';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapterById } from '../content';
@@ -89,7 +90,7 @@ export default function AssistantPanel({ chapterId, onClose, turns, setTurns, pe
             <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-75" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-300" /></span>
             <div>
               <div className="text-sm font-bold">AI tutor</div>
-              <div className="text-[11px] text-white/75">{s.geminiKey ? s.chatModel : 'No Gemini key yet'}{ch ? ` · reading ${ch.id.toUpperCase()}` : ''}</div>
+              <div className="text-[11px] text-white/75">{s.geminiKey ? s.chatModel : 'No Gemini key yet'}{ch ? ` · reading ${`M${moduleNo(ch.id)}`}` : ''}</div>
             </div>
           </div>
           <div className="flex gap-1">
