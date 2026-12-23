@@ -23,6 +23,10 @@ const ArchLabPage = lazy(() => import('./pages/ArchLabPage'));
 const Review = lazy(() => import('./pages/Review'));
 const KnowledgeMap = lazy(() => import('./pages/KnowledgeMap'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const Exam = lazy(() => import('./pages/Exam'));
+const CertificatePage = lazy(() => import('./pages/CertificatePage'));
+const Verify = lazy(() => import('./pages/Verify'));
+const About = lazy(() => import('./pages/About'));
 
 /** Remount the chapter page per chapter so quiz answers, notes and widgets never carry over. */
 function ChapterRoute() {
@@ -76,6 +80,11 @@ export default function App() {
             <Route path="/chat" element={<Chat />} />
             <Route path="/news" element={<News />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/exam/:stage" element={<Exam />} />
+            <Route path="/certificate/:stage" element={<CertificatePage />} />
+            <Route path="/verify" element={<Verify />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/privacy" element={<About privacy />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>

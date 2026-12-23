@@ -110,14 +110,14 @@ export function TrackArt({ track }: { track: TrackId }) {
   return track === 'A' ? <ArchitectArt /> : track === 'B' ? <OperatorArt /> : <MultiplierArt />;
 }
 
-/** The 12-week path with a marker at the learner's position. */
+/** The three-stage path with a marker at the learner's position. */
 export function PathArt({ pct }: { pct: number }) {
   const d = 'M20 120 C 90 20, 150 150, 220 70 S 320 40, 380 30';
   const stops = [
     { x: 20, y: 120, l: 'Start' },
-    { x: 150, y: 96, l: 'Architect' },
-    { x: 290, y: 46, l: 'Operator' },
-    { x: 380, y: 30, l: 'Multiplier' },
+    { x: 150, y: 96, l: 'Foundations' },
+    { x: 290, y: 46, l: 'Applied' },
+    { x: 380, y: 30, l: 'Leadership' },
   ];
   return (
     <svg viewBox="0 0 400 150" className="h-full w-full" aria-hidden>

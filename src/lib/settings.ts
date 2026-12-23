@@ -11,7 +11,19 @@ export interface Settings {
   lineHeight: number; // reading line height, 1.5..2.1
   tutorMode: 'direct' | 'socratic';
   exampleDomain: ExampleDomain;
+  /** printed on certificates */
+  learnerName: string;
+  /** how lessons are shown: reading, the animated video lesson, or both */
+  learningMode: LearningMode;
+  /** narrate video lessons with the device's voice */
+  narration: boolean;
+  /** the dated weekly schedule is optional; self-paced by default */
+  studyPlan: boolean;
+  /** fetch and show AI news */
+  newsEnabled: boolean;
 }
+
+export type LearningMode = 'text' | 'video' | 'both';
 
 export type ExampleDomain = 'general' | 'analog-layout' | 'semiconductor' | 'hw-security' | 'management';
 export const EXAMPLE_DOMAINS: Record<ExampleDomain, string> = {
@@ -35,6 +47,11 @@ export const DEFAULT_SETTINGS: Settings = {
   lineHeight: 1.75,
   tutorMode: 'direct',
   exampleDomain: 'general',
+  learnerName: '',
+  learningMode: 'both',
+  narration: true,
+  studyPlan: false,
+  newsEnabled: true,
 };
 
 export function useSettings() {

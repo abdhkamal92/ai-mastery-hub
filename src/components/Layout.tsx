@@ -22,10 +22,11 @@ const NAV = [
   { to: '/library', label: 'Library', icon: 'M4 4h4v16H4zM10 4h4v16h-4zM16 5l4 1-3 15-4-1z' },
   { to: '/notes', label: 'Notes', icon: 'M5 3h10l4 4v14H5zM9 12h6M9 16h6' },
   { to: '/glossary', label: 'Glossary', icon: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5' },
-  { to: '/progress', label: 'Progress plan', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+  { to: '/progress', label: 'Progress', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
   { to: '/settings', label: 'Settings', icon: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 1-2-1V5h-4v2l-2 1-2-1-2 4 2 1v2l-2 1 2 4 2-1 2 1v2h4v-2l2-1 2 1 2-4-2-1z' },
+  { to: '/about', label: 'About & privacy', icon: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5v.5' },
 ];
-const OFFLINE_MSG = 'Offline. Chapters, quizzes, flashcards and notes still work; news, the tutor and document chat need a connection.';
+const OFFLINE_MSG = 'Offline. Lessons, video lessons, quizzes, exams, flashcards and notes still work, and the last news update is saved. The tutor and document chat need a connection.';
 const SEARCH_ICON = 'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-3.5-3.5';
 
 function Icon({ d, className = 'h-5 w-5' }: { d: string; className?: string }) {
@@ -72,6 +73,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+  const nav = NAV.filter((n) => settings.newsEnabled || n.to !== '/news');
   const isActive = (to: string) => (to === '/' ? loc.pathname === '/' : loc.pathname.startsWith(to));
   const closeSearch = useCallback(() => setSearchOpen(false), []);
   return (
@@ -84,18 +86,18 @@ export default function Layout({ children }: { children: ReactNode }) {
           <img src="./favicon.svg" alt="" className="h-9 w-9 animate-float drop-shadow-[0_6px_14px_rgba(56,189,248,.6)]" />
           <div>
             <div className="text-sm font-bold text-white">AI Mastery Hub</div>
-            <div className="text-xs text-blue-300">Architect · Operator · Multiplier</div>
+            <div className="text-xs text-blue-300">Foundations · Applied · Leadership</div>
           </div>
         </NavLink>
         <button onClick={() => setSearchOpen(true)} className="mb-4 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-left text-sm text-blue-200 ring-1 ring-white/10 transition hover:bg-white/15">
           <Icon d={SEARCH_ICON} className="h-4 w-4" /> <span className="flex-1">Search</span><kbd className="rounded bg-white/10 px-1.5 text-[10px]">Ctrl K</kbd>
         </button>
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto" aria-label="Main">
-          {NAV.map((n, i) => {
+          {nav.map((n) => {
             const active = isActive(n.to);
             return (
               <div key={n.to}>
-                {i === 5 && <div className="mx-3 my-2 border-t border-white/10" />}
+                {n.to === '/review' && <div className="mx-3 my-2 border-t border-white/10" />}
                 <NavLink to={n.to} end={n.to === '/'} className={`relative isolate flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition ${active ? 'text-white' : 'text-blue-200 hover:bg-white/5 hover:text-white'}`}>
                   {active && <motion.span layoutId="side-pill" className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 shadow-[0_8px_20px_-8px_rgba(56,189,248,.8)]" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                   <Icon d={n.icon} />
@@ -132,7 +134,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <button onClick={() => setFocus(false)} className="fixed right-3 top-[calc(var(--sat)+0.75rem)] z-40 rounded-full bg-[#071027]/90 px-3 py-1.5 text-xs font-semibold text-white shadow-lg">Exit focus</button>
         )}
         <nav className={`fixed inset-x-2 bottom-[calc(var(--sab)+0.5rem)] z-20 ${focused ? 'hidden' : 'grid'} grid-cols-5 rounded-2xl border border-white/10 bg-[#071027]/95 text-blue-200 shadow-[0_10px_30px_-10px_rgba(4,11,31,.7)] lg:hidden`} aria-label="Mobile">
-          {NAV.filter((n) => n.mobile).map((n) => {
+          {nav.filter((n) => n.mobile).map((n) => {
             const active = isActive(n.to);
             return (
               <NavLink key={n.to} to={n.to} end={n.to === '/'} className={`relative isolate flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium ${active ? 'text-white' : ''}`}>
@@ -151,7 +153,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <motion.div role="dialog" aria-label="Menu" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', stiffness: 420, damping: 40 }} onClick={(e) => e.stopPropagation()} className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-white p-3 pb-[calc(var(--sab)+1rem)] shadow-2xl dark:bg-[#071027]">
               <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-300 dark:bg-white/20" />
               <div className="grid grid-cols-3 gap-2">
-                {NAV.filter((n) => !n.mobile).map((n) => (
+                {nav.filter((n) => !n.mobile).map((n) => (
                   <NavLink key={n.to} to={n.to} className={({ isActive: a }) => `flex flex-col items-center gap-1.5 rounded-2xl p-3 text-center text-xs font-semibold transition ${a ? 'bg-gradient-to-br from-brand-600 to-sky-500 text-white' : 'bg-slate-100 text-slate-700 active:bg-slate-200 dark:bg-white/5 dark:text-blue-100'}`}>
                     <Icon d={n.icon} className="h-6 w-6" />
                     {n.label}

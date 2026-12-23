@@ -99,3 +99,18 @@ input[type="range"] { accent-color: var(--color-brand-600); }
 @keyframes km-flow { to { stroke-dashoffset: -20; } }
 .km-flow { animation: km-flow 1.2s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .km-flow { animation: none; } }
+
+/* Video lesson seek bar */
+input[type="range"].video-seek { -webkit-appearance: none; appearance: none; height: 22px; background: transparent; cursor: pointer; }
+input[type="range"].video-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #38bdf8 0 var(--p), rgba(255,255,255,.22) var(--p) 100%); }
+input[type="range"].video-seek::-moz-range-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #38bdf8 0 var(--p), rgba(255,255,255,.22) var(--p) 100%); }
+input[type="range"].video-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 4px rgba(56,189,248,.35); }
+input[type="range"].video-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 9999px; background: #fff; }
+
+/* Certificate printing: only the certificate, A4 landscape */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body * { visibility: hidden !important; }
+  .cert-print, .cert-print * { visibility: visible !important; }
+  .cert-print { position: fixed; inset: 0; border-radius: 0; box-shadow: none; }
+}

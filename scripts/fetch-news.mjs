@@ -3,10 +3,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
 import { filterItems, itemsFromHfPapers, itemsFromParsed, mergeItems } from './news-lib.mjs';
 
-const feeds = JSON.parse(await readFile(new URL('./feeds.json', import.meta.url), 'utf8'));
+// The same 8 sources the Android app reads directly.
+const feeds = JSON.parse(await readFile(new URL('../src/content/newsSources.json', import.meta.url), 'utf8'));
+const names = new Set(feeds.map((f) => f.name));
 const outPath = new URL('../public/news.json', import.meta.url);
 let existing = [];
-try { existing = JSON.parse(await readFile(outPath, 'utf8')).items ?? []; } catch { /* first run */ }
+try { existing = (JSON.parse(await readFile(outPath, 'utf8')).items ?? []).filter((i) => names.has(i.source)); } catch { /* first run */ }
 
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' });
 const status = [];

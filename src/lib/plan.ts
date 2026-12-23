@@ -26,7 +26,7 @@ export const EXTRA_MINUTES = 70;
  */
 export function planSchedule(chapters: Chapter[], startIso: string, status: Record<string, ItemStatus>, hoursPerWeek = 5): PlannedItem[] {
   const perDay = (Math.max(0.5, hoursPerWeek) * 60) / 7;
-  const ordered = [...chapters].sort((a, b) => a.week - b.week);
+  const ordered = chapters; // already in module order
   let cursor = 0;
   return ordered.map((c) => {
     const days = (c.minutes + EXTRA_MINUTES) / perDay;

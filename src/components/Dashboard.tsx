@@ -2,7 +2,9 @@ import { motion } from 'framer-motion';
 import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { CHAPTERS, chapterById, GLOSSARY } from '../content';
-import { chapterProgress, nextItem } from '../lib/plan';
+import { chapterProgress } from '../lib/plan';
+import { moduleNo, RULES } from '../content/academy';
+import { useAcademy } from '../lib/useAcademy';
 import { estimateFinish, heatmap, overallMastery, todaysMission, weakest } from '../lib/learning';
 import { useActivity, useReading, streak } from '../lib/progress';
 import { useSettings } from '../lib/settings';
@@ -47,7 +49,9 @@ export default function Dashboard() {
   const touched = new Set(mastery.filter((m) => m.touched).map((m) => m.chapter));
   const dueCards = GLOSSARY.filter((g) => srs[g.term] && isDue(srs[g.term], today)).length;
   const newCards = GLOSSARY.filter((g) => !srs[g.term] && touched.has(g.chapter)).length;
-  const nx = nextItem(items);
+  const academy = useAcademy();
+  const nxCh = academy.next ? chapterById(academy.next) : undefined;
+  const nx = nxCh ? { chapter: nxCh } : undefined;
   const lastRead = Object.entries(reading).sort((a, b) => b[1].at.localeCompare(a[1].at))[0];
   const cont = lastRead && lastRead[1].max < 0.97 ? chapterById(lastRead[0]) : nx?.chapter;
   const mission = todaysMission({
@@ -92,11 +96,29 @@ export default function Dashboard() {
         </ol>
       </motion.section>
 
+      {/* Stages */}
+      <section className="card !p-4">
+        <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold">AI Academy</h2><Link to="/learn" className="text-xs font-semibold text-brand-600 dark:text-sky-300">All modules →</Link></div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {academy.stages.map((st) => {
+            const cur = st.stage.id === academy.current.stage.id && !st.passed;
+            return (
+              <Link key={st.stage.id} to={st.passed ? `/certificate/${st.stage.id}` : st.unlocked ? `/exam/${st.stage.id}` : `/learn/${st.missing[0]}`} className={`rounded-2xl p-3 ring-1 transition hover:-translate-y-0.5 ${cur ? 'bg-gradient-to-br from-[#040b1f] to-brand-700 text-white ring-transparent' : 'bg-slate-50 ring-slate-200 dark:bg-white/[.04] dark:ring-white/10'}`}>
+                <div className={`text-[11px] font-semibold uppercase tracking-wider ${cur ? 'text-sky-300' : 'text-slate-500'}`}>Stage {st.stage.n}{cur ? ' · current' : ''}</div>
+                <div className="font-semibold">{st.stage.name}</div>
+                <div className={`mt-2 h-1.5 overflow-hidden rounded-full ${cur ? 'bg-white/15' : 'bg-slate-200 dark:bg-white/10'}`}><div className="h-full bg-gradient-to-r from-sky-400 to-cyan-300" style={{ width: `${Math.round((st.complete / st.total) * 100)}%` }} /></div>
+                <div className={`mt-1.5 text-xs ${cur ? 'text-blue-100' : 'text-slate-500'}`}>{st.passed ? `🏅 Passed · ${st.best}%` : st.unlocked ? '✎ Exam ready' : `${st.complete}/${st.total} modules · exam at ${RULES.moduleQuizPass * 100}% quizzes`}</div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Stat tiles */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Link to="/progress" className="card card-hover flex items-center gap-3 !p-3">
           <div className="relative grid shrink-0 place-items-center"><Ring pct={pct} size={48} stroke={5} /><span className="absolute text-[11px] font-extrabold">{pct}%</span></div>
-          <div className="min-w-0"><div className="text-xs text-slate-500">Progress</div><div className="truncate text-sm font-semibold">{eta.basis === 'pace' ? 'At your pace' : 'On plan'}</div></div>
+          <div className="min-w-0"><div className="text-xs text-slate-500">Progress</div><div className="truncate text-sm font-semibold">{academy.stages.filter((x) => x.passed).length}/3 certificates</div></div>
         </Link>
         <Link to="/map" className="card card-hover !p-3">
           <div className="text-xs text-slate-500">Weekly mastery</div>
@@ -106,12 +128,12 @@ export default function Dashboard() {
         <Link to="/flashcards" className="card card-hover !p-3">
           <div className="text-xs text-slate-500">Due reviews</div>
           <div className="text-2xl font-extrabold">{dueCards}</div>
-          <div className="text-[11px] text-slate-500">{newCards ? `+${newCards} new from your chapters` : 'flashcards'}</div>
+          <div className="text-[11px] text-slate-500">{newCards ? `+${newCards} new from your modules` : 'flashcards'}</div>
         </Link>
         <div className="card !p-3">
           <div className="text-xs text-slate-500">Estimated finish</div>
           <div className="text-lg font-extrabold">{new Date(eta.date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
-          <div className="text-[11px] text-slate-500">{eta.basis === 'pace' ? `your pace: ${eta.perWeek ?? 0} chapters/week` : `plan at ${s.hoursPerWeek} h/week`}</div>
+          <div className="text-[11px] text-slate-500">{eta.basis === 'pace' ? `your pace: ${eta.perWeek ?? 0} modules/week` : `at ${s.hoursPerWeek} h/week`}</div>
         </div>
       </div>
 
@@ -120,7 +142,7 @@ export default function Dashboard() {
         {cont && (
           <Link to={`/learn/${cont.id}`} className="card card-hover flex items-center gap-3">
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-sky-300">Continue learning · {cont.id.toUpperCase()}</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-sky-300">Continue learning · Module {moduleNo(cont.id)}</div>
               <div className="truncate font-semibold">{cont.title}</div>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10"><div className="h-full bg-gradient-to-r from-brand-600 to-sky-400" style={{ width: `${Math.round((reading[cont.id]?.max ?? 0) * 100)}%` }} /></div>
             </div>
@@ -135,7 +157,7 @@ export default function Dashboard() {
               {weak.map((w) => (
                 <li key={w.chapter}>
                   <Link to={`/learn/${w.chapter}`} className="flex items-center gap-2 text-sm">
-                    <span className="w-9 shrink-0 font-bold text-slate-500">{w.chapter.toUpperCase()}</span>
+                    <span className="w-10 shrink-0 font-bold text-slate-500">M{moduleNo(w.chapter)}</span>
                     <span className="min-w-0 flex-1 truncate">{chapterById(w.chapter)?.title}</span>
                     <span className="w-16 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10"><span className="block h-1.5 bg-gradient-to-r from-amber-400 to-brand-500" style={{ width: `${Math.round(w.score * 100)}%` }} /></span>
                     <span className="w-8 shrink-0 text-right text-xs tabular-nums">{Math.round(w.score * 100)}%</span>

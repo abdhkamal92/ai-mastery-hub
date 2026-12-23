@@ -203,6 +203,8 @@ export const trackA3: Chapter[] = [
     quiz: [
       { q: 'A reviewer asks "what is the worst action this system can take?". A strong answer…', options: ['Says the prompt forbids bad actions', 'Names the action and the deterministic control that prevents or gates it', 'Says the model is very capable', 'Says it has never happened'], answer: 1, why: 'Safety claims must point to controls in code or permissions, not prompts.' },
       { q: 'Why include a 10× load column in the cost sheet?', options: ['Investors like big numbers', 'Costs and rate limits that are fine at small scale can break at larger scale', 'It is required by providers', 'It reduces cost'], answer: 1, why: 'Scaling exposes cost, rate-limit and latency problems early.' },
+      { q: "Which question checks that a capstone design is not over-engineered?", options: ["Is this the simplest design that meets the requirement?", "How many agents does it use?", "Does it use the newest model?", "Can it run without tests?"], answer: 0, why: "Simplicity first: add components only when a measured requirement needs them." },
+      { q: "Your eval report says accuracy is 86%. What must it also show to be credible?", options: ["The test set description and a confidence interval", "The colour scheme of the dashboard", "The number of prompts written", "The model's marketing benchmark"], answer: 0, why: "Without the test set and uncertainty, a single number cannot be compared or trusted." },
     ],
     lab: {
       title: 'Capstone review',

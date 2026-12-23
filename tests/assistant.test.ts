@@ -6,7 +6,7 @@ describe('assistant helpers', () => {
   it('builds a capped chapter context with title and headings', () => {
     const ch = CHAPTERS.find((c) => c.id === 'a2')!;
     const ctx = chapterContext(ch, 800);
-    expect(ctx.startsWith('Chapter A2:')).toBe(true);
+    expect(ctx.startsWith('Module 2:')).toBe(true);
     expect(ctx.length).toBeLessThanOrEqual(800 + 40);
     expect(ctx).toContain('[chapter text truncated]');
   });

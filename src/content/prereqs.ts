@@ -14,7 +14,7 @@ export const PREREQS: Record<string, string[]> = {
   a12: ['a7', 'a8', 'a9', 'a10', 'a11'],
   b1: ['a2'],
   b2: ['a2'],
-  b3: ['a2', 'a4'],
+  b3: ['a2'],
   b4: ['a2'],
   b5: ['a5', 'a6'],
   b6: ['b1', 'b2', 'b3', 'b4', 'b5'],

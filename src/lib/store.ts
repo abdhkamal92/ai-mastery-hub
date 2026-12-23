@@ -52,12 +52,34 @@ export function useStored<T>(key: string, fallback: T): [T, (v: T | ((prev: T) =
   return [value, set];
 }
 
+/** Caches that are re-fetched, not user data. */
+const NOT_BACKED_UP = new Set(['news-cache']);
+
+/** Erase every hub key and the document library on this device. */
+export async function eraseAll(): Promise<void> {
+  const keys: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i)!;
+    if (k.startsWith(PREFIX)) keys.push(k);
+  }
+  keys.forEach((k) => localStorage.removeItem(k));
+  cache.clear();
+  await new Promise<void>((res) => {
+    try {
+      const r = indexedDB.deleteDatabase('aimh-library');
+      r.onsuccess = r.onerror = r.onblocked = () => res();
+    } catch {
+      res();
+    }
+  });
+}
+
 /** Export every hub key as one JSON object (backup / move to another device). */
 export function exportAll(): string {
   const out: Record<string, unknown> = {};
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i)!;
-    if (k.startsWith(PREFIX)) out[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k)!);
+    if (k.startsWith(PREFIX) && !NOT_BACKED_UP.has(k.slice(PREFIX.length))) out[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k)!);
   }
   // Secrets never leave the device: drop the API key (and anything that looks like one) from settings.
   if (out.settings && typeof out.settings === 'object') out.settings = stripSecrets(out.settings as Record<string, unknown>);
