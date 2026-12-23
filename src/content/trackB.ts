@@ -38,6 +38,7 @@ export const trackB: Chapter[] = [
       { q: 'You re-explain your role and standards in every chat. Best fix?', options: ['Longer prompts', 'A Project with custom instructions and knowledge', 'A different model', 'Higher temperature'], answer: 1, why: 'Projects carry standing context into every chat inside them.' },
       { q: 'A procedure you repeat weekly with the same steps and checks fits best as…', options: ['A long chat', 'A skill', 'An artifact', 'A connector'], answer: 1, why: 'Skills package repeatable procedures so they load when relevant.' },
       { q: 'When should you move from chat to Claude Code?', options: ['For any question', 'When work involves editing and running code in a repository', 'Only for Python', 'Never for non-programmers'], answer: 1, why: 'Claude Code works directly in a codebase: reading, editing, running tests.' },
+      { q: "Your Project's knowledge files include an old spec that contradicts the current one. What is the effect?", options: ["Answers may mix the two and get worse; keep knowledge files current and few", "None: the model always prefers the newest file", "It only slows the chat down", "Claude ignores files it cannot reconcile"], answer: 0, why: "Stale or contradictory files hurt more than they help: the model cannot tell which one you meant." },
     ],
     lab: {
       title: 'Turn one recurring task into a Project or skill',
@@ -88,6 +89,8 @@ export const trackB: Chapter[] = [
     quiz: [
       { q: 'How many tasks before concluding one platform is better for you?', options: ['1', 'At least 5 representative tasks', 'Only benchmark scores matter', '50'], answer: 1, why: 'One task is anecdote; a handful of representative tasks gives a usable signal.' },
       { q: 'Why review ChatGPT memory regularly?', options: ['It expires', 'Stale or wrong memories silently shape answers', 'It costs tokens you pay for', 'It is required'], answer: 1, why: 'Remembered facts are injected into context; outdated ones mislead.' },
+      { q: "You want a fair test of ChatGPT against another assistant. Which setup is sound?", options: ["Same prompt and files, fresh chats, same day, scored against a rubric", "Your longest existing chat in each tool", "Whichever answer you read first", "One task you already know the answer to"], answer: 0, why: "Hold everything constant except the tool, and score against a rubric rather than impressions." },
+      { q: "When you judge two answers with a third model, what bias should you control for?", options: ["Position bias: the judge favours the first or second answer", "Token bias", "Recency of the model release", "Length of your prompt"], answer: 0, why: "LLM judges are sensitive to order; swap positions or score blind (see Evals)." },
     ],
     lab: {
       title: 'Same task in ChatGPT and Claude',
@@ -135,6 +138,8 @@ export const trackB: Chapter[] = [
     quiz: [
       { q: 'Main difference between a Gemini Notebook answer and a normal chat answer?', options: ['It is longer', 'It is grounded in your uploaded sources with citations', 'It uses no model', 'It is always correct'], answer: 1, why: 'Notebooks answer from your sources and cite them; you still verify.' },
       { q: 'Can this hub call Gemini Notebook programmatically on a consumer plan?', options: ['Yes, via public API', 'No public consumer API; the hub deep-links to it', 'Only on Android', 'Only via MCP'], answer: 1, why: 'Without an official API, the hub opens it for you rather than integrating.' },
+      { q: "A Gemini Notebook answer cites your lecture notes. Before teaching from it you should…", options: ["Click the citations and check the passage says what the answer claims", "Trust it: grounded answers cannot be wrong", "Ask the same question in a fresh notebook", "Convert it to a quiz first"], answer: 0, why: "Grounded does not mean correct: it can still misread a source." },
+      { q: "Which job fits a source-grounded notebook better than a general chat?", options: ["Cross-paper questions over a fixed set of PhD papers, with citations", "Brainstorming product names", "Writing code from scratch", "Getting today's news"], answer: 0, why: "Notebooks answer only from the sources you load, which is ideal for literature clusters and course material." },
     ],
     lab: {
       title: 'Notebook over one course module',
@@ -177,6 +182,8 @@ export const trackB: Chapter[] = [
     quiz: [
       { q: 'Copilot\'s distinctive strength for a team lead is…', options: ['The largest model', 'Grounding in your organisation\'s mail, meetings and files', 'Free usage', 'Best coding'], answer: 1, why: 'Access to work data (within permissions) is what other assistants lack.' },
       { q: 'For confidential design discussions, which is usually compliant?', options: ['Any personal subscription', 'The employer-approved enterprise tool in your tenant', 'A free web chatbot', 'Pasting into a public forum'], answer: 1, why: 'Company data policy decides; enterprise tenants have contractual data protections.' },
+      { q: "Copilot cannot see a Teams meeting you missed, though your colleague's Copilot can. Most likely reason?", options: ["It works within each user's licence and organisation permissions", "The model is different per user", "Meetings are never indexed", "You need a longer prompt"], answer: 0, why: "Copilot's grounding respects your organisation's permissions and licences, so what it can see is what you can see." },
+      { q: "For a repeated weekly status synthesis across mail and Teams, the Microsoft 365 building block to look at is…", options: ["An agent built for that task (e.g. in Copilot Studio), if your admin allows it", "A personal consumer chatbot", "Excel macros only", "A new Teams channel"], answer: 0, why: "Agents package a repeated task; availability depends on licence and admin settings." },
     ],
     lab: {
       title: 'Meeting-to-actions flow',
@@ -222,6 +229,7 @@ export const trackB: Chapter[] = [
       { q: 'Best first step with a coding agent on a non-trivial change?', options: ['Let it edit freely', 'Ask for a plan and approve it', 'Delete old code first', 'Disable tests'], answer: 1, why: 'Planning catches misunderstandings before they become large diffs.' },
       { q: 'What belongs in CLAUDE.md / AGENTS.md?', options: ['API keys', 'Build and test commands, conventions, no-go areas', 'The whole codebase', 'Marketing copy'], answer: 1, why: 'Repository instructions give the agent durable project context; never secrets.' },
       { q: 'The agent makes CI green by marking failing tests as skipped. You should…', options: ['Merge', 'Reject and require a real fix', 'Ignore', 'Delete CI'], answer: 1, why: 'Skipping tests hides defects; it is not a fix.' },
+      { q: "A coding agent's diff deletes three tests and wraps a call in a broad try/except. What do you do?", options: ["Reject it: restore the tests and ask for a fix that makes them pass", "Merge: CI is green", "Delete the remaining tests to be consistent", "Merge and fix later"], answer: 0, why: "You own what merges. Deleted tests and broad exception handling are classic signs of a fake fix." },
     ],
     lab: {
       title: 'Ship one internal script with an agent',
@@ -265,6 +273,8 @@ export const trackB: Chapter[] = [
     quiz: [
       { q: 'What should decide the tool for confidential employer data?', options: ['Which tool is best', 'Employer policy and approved plans', 'Price', 'Speed'], answer: 1, why: 'Data rules override capability preferences.' },
       { q: 'Two subscriptions overlap for your work. Sound test?', options: ['Keep both forever', 'Cancel one for a month and see if you miss it', 'Keep the newer', 'Ask a forum'], answer: 1, why: 'A reversible experiment reveals real dependence cheaply.' },
+      { q: "What goes on a one-page routing card?", options: ["For each recurring job: the default tool, the backup, and the rule for sensitive data", "Every model's benchmark scores", "Your subscription invoices", "A list of all features of each tool"], answer: 0, why: "The card turns your side-by-side evidence into a quick daily decision." },
+      { q: "When should you revisit your routing card?", options: ["Each quarter, or when a major release changes the picture", "Never, once written", "Every day", "Only when a subscription expires"], answer: 0, why: "Platforms change monthly; a quarterly re-test with your own tasks keeps the card honest." },
     ],
     lab: {
       title: 'Your one-page routing card',
