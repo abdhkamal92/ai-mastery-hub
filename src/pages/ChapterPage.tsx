@@ -12,8 +12,10 @@ import type { ItemStatus } from '../lib/plan';
 import { useLogActivity } from '../lib/useLogActivity';
 import { askTutor } from '../lib/tutorBus';
 import { useSettings } from '../lib/settings';
+import { hasMotionVideo } from '../lib/videos';
 
 const VideoLesson = lazy(() => import('../components/VideoLesson'));
+const MotionLesson = lazy(() => import('../components/MotionLesson'));
 
 /** Select & Ask AI actions on selected chapter text. */
 const ASK: { label: string; prompt: (t: string, ch: string) => string }[] = [
@@ -188,7 +190,7 @@ export default function ChapterPage() {
       )}
       {(mode !== 'text' || showVideo) ? (
         <Suspense fallback={<div className="mb-6 aspect-video w-full animate-pulse rounded-2xl bg-[#030a1f]" />}>
-          <VideoLesson id={ch.id} title={ch.title} onWatched={onWatched} />
+          {hasMotionVideo(ch.id) ? <MotionLesson id={ch.id} title={ch.title} onWatched={onWatched} /> : <VideoLesson id={ch.id} title={ch.title} onWatched={onWatched} />}
         </Suspense>
       ) : (
         <button className="card card-hover mb-6 flex w-full items-center gap-3 !p-3 text-left" onClick={() => setShowVideo(true)}>

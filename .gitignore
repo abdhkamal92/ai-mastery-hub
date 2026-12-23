@@ -7,3 +7,4 @@ ios
 *.log
 coverage
 .DS_Store
+.tts-cache/

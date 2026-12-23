@@ -11,6 +11,7 @@ import { useProgress } from '../lib/usePlan';
 import { ChapterGlyph, PathArt, TrackArt } from '../components/Illustrations';
 import { Stagger, item } from '../components/Fx';
 import LearningModeSwitch from '../components/LearningMode';
+import { videoMinutes } from '../lib/videos';
 
 const pctOf = (n: number, d: number) => Math.round((n / Math.max(1, d)) * 100);
 
@@ -84,7 +85,7 @@ export default function Learn() {
                       <ChapterGlyph id={id} title={c.title} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-brand-600 dark:text-sky-300">Module {moduleNo(id)} · {c.minutes} min · ▶ video · {n} interactive{n === 1 ? '' : 's'}</span>
+                          <span className="text-xs font-semibold text-brand-600 dark:text-sky-300">Module {moduleNo(id)} · {c.minutes} min · ▶ {videoMinutes(id) ? `${videoMinutes(id)} min video` : 'video'} · {n} interactive{n === 1 ? '' : 's'}</span>
                           <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${ok ? 'bg-emerald-500 shadow-[0_0_8px_#10b981]' : started ? 'bg-amber-400 shadow-[0_0_8px_#f59e0b]' : 'bg-slate-300 dark:bg-slate-600'}`} aria-label={ok ? 'complete' : started ? 'in progress' : 'not started'} />
                         </div>
                         <h3 className="mt-0.5 font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-sky-200">{c.title}</h3>
