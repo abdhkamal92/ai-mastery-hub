@@ -1,3 +1,4 @@
+import { moduleNo } from '../content/academy';
 import type { Chapter } from '../content/types';
 import type { ChatTurn } from './gemini';
 import { keywordScore } from './rag';
@@ -22,7 +23,7 @@ export function chapterSections(ch: Chapter): { heading: string; text: string }[
  * (keyword-ranked), in reading order, within a character budget.
  */
 export function relevantContext(ch: Chapter, question: string, maxChars = 6000): string {
-  const head = `Chapter ${ch.id.toUpperCase()}: ${ch.title}\n${ch.summary}\nObjectives: ${ch.objectives.join('; ')}`;
+  const head = `Module ${moduleNo(ch.id)}: ${ch.title}\n${ch.summary}\nObjectives: ${ch.objectives.join('; ')}`;
   const secs = chapterSections(ch).map((sec, i) => ({ ...sec, i, score: keywordScore(question, sec.heading + ' ' + sec.text) }));
   const ranked = [...secs].sort((a, b) => b.score - a.score || a.i - b.i);
   const picked: typeof secs = [];
@@ -39,7 +40,7 @@ export function relevantContext(ch: Chapter, question: string, maxChars = 6000):
 
 /** Plain-text digest of a chapter for the assistant's context, capped so a free-tier call stays cheap. */
 export function chapterContext(ch: Chapter, maxChars = 6000): string {
-  const parts: string[] = [`Chapter ${ch.id.toUpperCase()}: ${ch.title}`, ch.summary, 'Objectives: ' + ch.objectives.join('; ')];
+  const parts: string[] = [`Module ${moduleNo(ch.id)}: ${ch.title}`, ch.summary, 'Objectives: ' + ch.objectives.join('; ')];
   for (const b of ch.blocks) {
     if (b.type === 'h') parts.push(`## ${b.text}`);
     else if (b.type === 'p' || b.type === 'callout') parts.push(b.text);

@@ -1,3 +1,4 @@
+import { moduleNo } from '../content/academy';
 /**
  * Learning engine: per-question history, a mistakes notebook, chapter (concept) mastery,
  * adaptive review selection, activity counts for the heatmap, and a pace-based finish date.
@@ -155,7 +156,7 @@ export function pickAdaptive(
       if (st && st.recent[st.recent.length - 1] && st.at > recentCut) return;
       const qs = questionScore(st);
       const w = (1 - m.score) * 2 + (qs === undefined ? 1 : 1 - qs) * 3 + (st ? Math.min(1, daysBetween(st.at, today) / 14) : 0.5);
-      pool.push({ chapter: ch.id, index: i, w, reason: qs === undefined ? `New from ${ch.id.toUpperCase()}` : `Weak spot in ${ch.id.toUpperCase()}` });
+      pool.push({ chapter: ch.id, index: i, w, reason: qs === undefined ? `New from M${moduleNo(ch.id)}` : `Weak spot in M${moduleNo(ch.id)}` });
     });
   }
   // Weighted sampling without replacement.
@@ -243,10 +244,10 @@ export function todaysMission(opts: {
     const remainingRead = Math.round(opts.next.minutes * (1 - opts.next.read));
     if (remainingRead > 3) {
       const m = Math.min(left, remainingRead);
-      steps.push({ kind: 'read', label: `${opts.next.read > 0.05 ? 'Continue' : 'Start'} ${opts.next.id.toUpperCase()}: ${opts.next.title}`, minutes: m });
+      steps.push({ kind: 'read', label: `${opts.next.read > 0.05 ? 'Continue' : 'Start'} M${moduleNo(opts.next.id)}: ${opts.next.title}`, minutes: m });
       left -= m;
     } else {
-      steps.push({ kind: 'quiz', label: `Take the ${opts.next.id.toUpperCase()} quiz and lab`, minutes: Math.min(left, 25) });
+      steps.push({ kind: 'quiz', label: `Take the M${moduleNo(opts.next.id)} quiz and lab`, minutes: Math.min(left, 25) });
     }
   }
   return { minutes: budget, steps };

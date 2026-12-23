@@ -78,30 +78,30 @@ export default function VideoLesson({ id, title, onWatched }: { id: string; titl
     return () => cancelAnimationFrame(raf);
   }, [playing, rate, tl]);
 
-  // Narration: speak each scene once when it starts playing.
+  // Narration: speak each scene once when it starts playing. Resuming with the voice on restarts the
+  // current scene, so words and pictures stay in step.
   useEffect(() => {
     if (!playing || !voice || !scene || spokenRef.current === index) return;
+    if (spokenRef.current === -1 && tRef.current - tl.starts[index] > 0.3) {
+      tRef.current = tl.starts[index];
+      setT(tl.starts[index]);
+    }
     spokenRef.current = index;
     holdRef.current = index;
     void speak(scene.say, rate).then(() => {
       if (holdRef.current === index) holdRef.current = null;
     });
-  }, [playing, voice, scene, index, rate]);
+  }, [playing, voice, scene, index, rate, tl]);
 
-  // Pause stops the voice; resuming replays the current scene's narration from its start.
+  // Pause stops the voice and keeps the frame on screen.
   useEffect(() => {
     if (playing) return;
     holdRef.current = null;
     if (spokenRef.current !== -1) {
       spokenRef.current = -1;
       void stopSpeech();
-      if (voice && tRef.current < tl.total) {
-        const st = tl.starts[locate(tl, tRef.current).index];
-        tRef.current = st;
-        setT(st);
-      }
     }
-  }, [playing, voice, tl]);
+  }, [playing]);
 
   useEffect(() => {
     return () => {
@@ -144,15 +144,10 @@ export default function VideoLesson({ id, title, onWatched }: { id: string; titl
       <div className={`overflow-hidden rounded-2xl bg-[#030a1f] shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)] ring-1 ring-white/10 ${full ? 'mx-auto w-full max-w-[min(100%,calc((100vh-6rem)*16/9))]' : ''}`}>
         <div className="relative aspect-video w-full cursor-pointer select-none overflow-hidden text-white @container" onClick={toggle} role="presentation">
           <Backdrop t={t} />
-          <div className="absolute inset-0 flex flex-col px-[6cqw] pb-[12cqw] pt-[5cqw]" key={index}>
+          <div className="absolute inset-0 flex flex-col px-[6cqw] pb-[4cqw] pt-[5cqw]" key={index}>
             <SceneView scene={scene} local={local} />
           </div>
           <div className="absolute left-[3cqw] top-[2.5cqw] rounded-full bg-white/10 px-[1.6cqw] py-[0.5cqw] text-[1.9cqw] font-semibold tracking-wide text-sky-200 ring-1 ring-white/15">▶ {index + 1}/{lesson.scenes.length}</div>
-          {cc && (
-            <div className="pointer-events-none absolute inset-x-[4cqw] bottom-[2.5cqw] text-center">
-              <span className="inline rounded-md bg-black/70 px-[1.2cqw] py-[0.4cqw] text-[2.5cqw] leading-relaxed text-white [box-decoration-break:clone]">{captionAt(scene.say, local)}</span>
-            </div>
-          )}
           {!playing && (
             <div className="absolute inset-0 grid place-items-center bg-black/25">
               <span className="grid h-[14cqw] w-[14cqw] place-items-center rounded-full bg-white/90 text-brand-700 shadow-2xl">
@@ -162,6 +157,11 @@ export default function VideoLesson({ id, title, onWatched }: { id: string; titl
           )}
         </div>
 
+        {cc && (
+          <div className="flex min-h-[3.25rem] items-center justify-center bg-[#030a1f] px-4 py-2 text-center text-[13px] leading-snug text-white sm:text-sm" aria-live="off">
+            {captionAt(scene.say, local)}
+          </div>
+        )}
         {/* Controls */}
         <div className="bg-[#061033] px-3 pb-2 pt-1.5 text-white">
           <div className="relative">
@@ -171,12 +171,12 @@ export default function VideoLesson({ id, title, onWatched }: { id: string; titl
             </div>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1 text-xs">
-            <CtlBtn label="Previous scene" onClick={() => go(-1)} d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            <CtlBtn label="Previous scene" onClick={() => go(-1)} d="M6 6h2v12H6zm3.5 6 8.5 6V6z" className="hidden sm:grid" />
             <CtlBtn label={playing ? 'Pause' : ended ? 'Replay' : 'Play'} onClick={toggle} d={playing ? 'M6 5h4v14H6zm8 0h4v14h-4z' : 'M8 5v14l11-7z'} big />
-            <CtlBtn label="Next scene" onClick={() => go(1)} d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+            <CtlBtn label="Next scene" onClick={() => go(1)} d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" className="hidden sm:grid" />
             <span className="ml-1 tabular-nums text-blue-100">{fmtTime(t)} / {fmtTime(tl.total)}</span>
-            <span className="min-w-0 flex-1 truncate px-2 text-blue-200/80">{scene.title}</span>
-            <button className="min-h-9 rounded-lg px-2 font-semibold hover:bg-white/10" aria-label="Playback speed" onClick={() => setRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])}>{rate}×</button>
+            <span className="min-w-0 flex-1 truncate px-2 text-blue-200/80"><span className="hidden sm:inline">{scene.title}</span></span>
+            <button className="min-h-9 rounded-lg px-1.5 font-semibold hover:bg-white/10" aria-label="Playback speed" onClick={() => setRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])}>{rate}×</button>
             <button className={`min-h-9 rounded-lg px-2 font-bold hover:bg-white/10 ${cc ? 'text-white' : 'text-white/40'}`} aria-pressed={cc} aria-label="Captions" onClick={() => setCc(!cc)}>CC</button>
             {speechAvailable() && (
               <button className={`grid min-h-9 min-w-9 place-items-center rounded-lg hover:bg-white/10 ${s.narration ? 'text-white' : 'text-white/40'}`} aria-pressed={s.narration} aria-label="Narration" title="Narration (device voice)" onClick={() => { if (s.narration) void stopSpeech(); setS({ narration: !s.narration }); }}>
@@ -192,9 +192,9 @@ export default function VideoLesson({ id, title, onWatched }: { id: string; titl
   );
 }
 
-function CtlBtn({ label, onClick, d, big }: { label: string; onClick: () => void; d: string; big?: boolean }) {
+function CtlBtn({ label, onClick, d, big, className = 'grid' }: { label: string; onClick: () => void; d: string; big?: boolean; className?: string }) {
   return (
-    <button aria-label={label} title={label} onClick={onClick} className={`grid place-items-center rounded-lg hover:bg-white/10 ${big ? 'h-10 w-10 bg-white/10' : 'h-9 w-9'}`}>
+    <button aria-label={label} title={label} onClick={onClick} className={`${className} place-items-center rounded-lg hover:bg-white/10 ${big ? 'h-10 w-10 bg-white/10' : 'h-9 w-9'}`}>
       <svg viewBox="0 0 24 24" className={big ? 'h-5 w-5' : 'h-4 w-4'} fill="currentColor" aria-hidden><path d={d} /></svg>
     </button>
   );
@@ -205,7 +205,7 @@ function Backdrop({ t }: { t: number }) {
   const nodes = useMemo(() => Array.from({ length: 14 }, (_, i) => ({ x: (i * 37) % 100, y: (i * 53 + 17) % 100, r: 0.25 + ((i * 7) % 5) / 10 })), []);
   return (
     <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_100%,#000208_0%,#06123d_40%,#0e2f9e_80%,#1f6fff_100%)]">
-      <svg viewBox="0 0 100 56" preserveAspectRatio="none" className="absolute inset-0 h-full w-full opacity-40" aria-hidden>
+      <svg viewBox="0 0 100 56" preserveAspectRatio="none" className="absolute inset-0 h-full w-full opacity-25" aria-hidden>
         {nodes.map((n, i) => {
           const x = n.x + Math.sin(t * 0.3 + i) * 2;
           const y = (n.y * 0.56) + Math.cos(t * 0.25 + i * 1.3) * 1.5;
@@ -293,12 +293,12 @@ function SceneView({ scene, local }: { scene: Scene; local: number }) {
       return (
         <>
           {head}
-          <div className="mt-[2cqw] flex flex-1 flex-col justify-end gap-[0.9cqw]">
+          <div className="mt-[1.5cqw] flex flex-1 flex-col justify-end gap-[0.7cqw]">
             {scene.layers.map((l, i) => {
               const v = reveal(local, n - i, n + 1); // bottom layer first
               const w = 62 + (i / Math.max(1, n - 1)) * 30;
               return (
-                <div key={l} style={{ opacity: v, transform: `translateY(${(1 - ease(v)) * -20}px)`, width: `${w}%` }} className="mx-auto rounded-[1.2cqw] bg-gradient-to-r from-brand-600/80 to-sky-500/60 px-[2cqw] py-[1cqw] text-center text-[2.4cqw] font-semibold ring-1 ring-sky-300/40">
+                <div key={l} style={{ opacity: v, transform: `translateY(${(1 - ease(v)) * -20}px)`, width: `${w}%` }} className="mx-auto rounded-[1.2cqw] bg-gradient-to-r from-brand-600/80 to-sky-500/60 px-[2cqw] py-[0.8cqw] text-center text-[2.3cqw] font-semibold ring-1 ring-sky-300/40">
                   {l}
                 </div>
               );

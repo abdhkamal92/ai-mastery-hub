@@ -64,7 +64,7 @@ export default function Progress() {
                 const ok = moduleComplete(q);
                 const ms = byId[m]?.score ?? 0;
                 return (
-                  <Link key={m} to={`/learn/${m}`} className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 px-4 py-2.5 text-sm hover:bg-slate-50 sm:grid-cols-[1fr_4rem_3rem_4.5rem_3rem_5rem] dark:hover:bg-white/[.03]">
+                  <Link key={m} to={`/learn/${m}`} className="grid grid-cols-1 items-center gap-x-2 gap-y-1 px-4 py-2.5 text-sm hover:bg-slate-50 sm:grid-cols-[1fr_4rem_3rem_4.5rem_3rem_5rem] dark:hover:bg-white/[.03]">
                     <span className="min-w-0 truncate"><span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${ok ? 'bg-emerald-500' : q || (reading[m]?.max ?? 0) > 0.05 ? 'bg-amber-400' : 'bg-slate-300 dark:bg-slate-600'}`} /><strong className="mr-1 text-slate-500">M{moduleNo(m)}</strong>{chapterById(m)?.title}</span>
                     <span className="flex gap-3 text-xs text-slate-600 sm:contents dark:text-slate-300">
                       <span className="tabular-nums"><span className="sm:hidden">Read </span>{pct(reading[m]?.max ?? 0)}</span>
