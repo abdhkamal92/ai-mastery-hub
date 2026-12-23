@@ -420,15 +420,16 @@ function Code({ s, t, beatStarts, clock }: K<'code'>) {
       <div className="mx-auto mt-[2.2cqw] w-[80cqw] overflow-hidden rounded-[1.6cqw] bg-[#020617]/90 ring-1 ring-white/15 shadow-[0_2cqw_5cqw_-2cqw_rgba(0,0,0,.8)]" style={{ ...rise(enter(t, 0, 0.6)), marginLeft: `calc(50% - 40cqw + ${shake}cqw)` }}>
         <div className="flex items-center gap-[0.8cqw] bg-white/[.06] px-[1.6cqw] py-[0.9cqw]">
           {['bg-rose-400', 'bg-amber-300', 'bg-emerald-400'].map((c) => <span key={c} className={`h-[1.1cqw] w-[1.1cqw] rounded-full ${c}`} />)}
-          <span className="ml-[1cqw] text-[1.6cqw] text-slate-400">response.{s.lang ?? 'txt'}</span>
+          <span className="ml-[1cqw] text-[1.6cqw] text-slate-400">{s.file ?? `response.${s.lang ?? 'txt'}`}</span>
         </div>
         <pre className="px-[2cqw] py-[1.6cqw] font-mono text-[2.1cqw] leading-[1.6]">
           {s.lines.map((ln, i) => {
             const take = Math.max(0, Math.min(ln.length, left));
             left -= ln.length + 1;
-            const bad = s.highlight?.includes(i) && err > 0;
+            const mark = s.highlight?.includes(i) && err > 0;
+            const bad = mark && !!s.error;
             return (
-              <div key={i} className={`rounded-[0.4cqw] ${bad ? 'bg-rose-500/20 ring-1 ring-rose-400/60' : ''}`}>
+              <div key={i} className={`rounded-[0.4cqw] ${bad ? 'bg-rose-500/20 ring-1 ring-rose-400/60' : mark ? 'bg-sky-400/20 ring-1 ring-sky-300/60' : ''}`}>
                 <span className="mr-[1.6cqw] select-none text-slate-600">{i + 1}</span>
                 <span className="text-sky-100">{ln.slice(0, take)}</span>
                 {take < ln.length && left + ln.length + 1 >= 0 && take > 0 && <span className="opacity-60">▍</span>}
@@ -464,7 +465,7 @@ function Bars({ s, t, beatStarts }: K<'bars'>) {
           const last = i === n - 1;
           return (
             <div key={i} style={{ opacity: clamp01(enter(t, at, 0.3) * 2) }}>
-              <div className="mb-[0.6cqw] flex justify-between text-[2.1cqw]"><span className={last ? 'font-bold text-cyan-100' : 'text-blue-100'}>{b.label}</span><span className="font-bold tabular-nums">{s.unit === '$' ? '$' : ''}{(b.value * v).toFixed(b.value < 1 ? 3 : 1)}{s.unit && s.unit !== '$' ? ` ${s.unit}` : ''}</span></div>
+              <div className="mb-[0.6cqw] flex justify-between text-[2.1cqw]"><span className={last ? 'font-bold text-cyan-100' : 'text-blue-100'}>{b.label}</span><span className="font-bold tabular-nums">{!s.unit ? '' : s.unit === '$' ? '$' : ''}{!s.unit ? '' : <>{(b.value * v).toFixed(b.value < 1 ? 3 : 1)}{s.unit !== '$' ? ` ${s.unit}` : ''}</>}</span></div>
               <div className="h-[3.2cqw] overflow-hidden rounded-full bg-white/10">
                 <div className={`h-full rounded-full ${last ? 'bg-gradient-to-r from-cyan-300 to-sky-500 shadow-[0_0_2cqw_rgba(34,211,238,.6)]' : 'bg-gradient-to-r from-blue-500 to-sky-400'}`} style={{ width: `${(b.value / max) * 100 * v}%` }} />
               </div>
@@ -486,13 +487,13 @@ function Stack({ s, t, beat, beatStarts }: K<'stack'>) {
     <div className="flex h-full w-full flex-col">
       <Heading text={s.title} t={t} />
       <div className="mt-[2cqw] flex flex-1 gap-[3cqw]">
-        <div className="flex flex-1 flex-col-reverse justify-center gap-[1cqw]">
+        <div className={`flex flex-1 flex-col-reverse justify-center ${n > 5 ? 'gap-[0.6cqw]' : 'gap-[1cqw]'}`}>
           {s.layers.map((l, i) => {
             const v = enter(t, revealTime(i, n, beatStarts, lead, s.at), 0.7);
             const on = i === act;
             return (
               <div key={i} style={{ opacity: clamp01(v * 1.6), transform: `translateY(${(1 - easeBack(v)) * -6}cqw)` }}
-                className={`flex items-center gap-[1.4cqw] rounded-[1.4cqw] px-[1.8cqw] py-[1.1cqw] ring-1 ${on ? 'bg-gradient-to-r from-sky-500/60 to-blue-600/50 ring-cyan-200/70' : 'bg-white/[.08] ring-white/15'}`}>
+                className={`flex items-center gap-[1.4cqw] rounded-[1.4cqw] px-[1.8cqw] ${n > 5 ? 'py-[0.6cqw]' : 'py-[1.1cqw]'} ring-1 ${on ? 'bg-gradient-to-r from-sky-500/60 to-blue-600/50 ring-cyan-200/70' : 'bg-white/[.08] ring-white/15'}`}>
                 <Badge icon={l.icon} v={v} active={on} size={4} />
                 <div className="min-w-0">
                   <div className="text-[2.3cqw] font-bold leading-tight">{l.text}</div>

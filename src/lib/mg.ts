@@ -26,7 +26,7 @@ export type MgScene = Base & (
   | { kind: 'stat'; title: string; value: number; prefix?: string; suffix?: string; decimals?: number; caption: string }
   | { kind: 'chat'; title?: string; messages: { role: 'user' | 'ai' | 'sys' | 'tool'; text: string }[] }
   | { kind: 'tokens'; title: string; text: string; note?: string }
-  | { kind: 'code'; title: string; lang?: string; lines: string[]; highlight?: number[]; error?: string; fix?: string }
+  | { kind: 'code'; title: string; lang?: string; lines: string[]; highlight?: number[]; error?: string; fix?: string; file?: string }
   | { kind: 'bars'; title: string; bars: { label: string; value: number }[]; unit?: string; note?: string }
   | { kind: 'cycle'; title: string; steps: Item[]; lead?: number }
   | { kind: 'stack'; title: string; layers: Item[]; lead?: number; meter?: boolean }
