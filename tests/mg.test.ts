@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
 import { chapterStarts, flatten, locateAt, revealBeat, revealTime, roughTokens, scriptHash, softmaxT, type MgVideo, type VideoTiming } from '../src/lib/mg';
 import { CHAPTERS } from '../src/content';
+import manifestJson from '../src/content/videos/manifest.json';
 
-const dir = path.resolve(__dirname, '../src/content/videos');
-const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')) as Record<string, { duration: number; hash: string }>;
-const ids = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'manifest.json').map((f) => f.slice(0, -5));
-const load = (id: string) => JSON.parse(fs.readFileSync(path.join(dir, `${id}.json`), 'utf8')) as MgVideo;
-const timing = (id: string) => JSON.parse(fs.readFileSync(path.resolve(__dirname, `../public/lessons/${id}.timing.json`), 'utf8')) as VideoTiming;
+const manifest = manifestJson as Record<string, { duration: number; hash: string }>;
+const scripts = import.meta.glob<MgVideo>(['../src/content/videos/*.json', '!../src/content/videos/manifest.json'], { eager: true, import: 'default' });
+const timings = import.meta.glob<VideoTiming>('../public/lessons/*.timing.json', { eager: true, import: 'default' });
+const audio = import.meta.glob('../public/lessons/*.ogg');
+const ids = Object.keys(scripts).map((k) => k.split('/').pop()!.slice(0, -5));
+const load = (id: string) => scripts[`../src/content/videos/${id}.json`];
+const timing = (id: string) => timings[`../public/lessons/${id}.timing.json`];
 
 describe('motion-graphics video scripts', () => {
   it.each(ids)('%s belongs to a module and is well formed', (id) => {
@@ -36,7 +37,7 @@ describe('motion-graphics video scripts', () => {
     });
     expect(tm.duration).toBeGreaterThanOrEqual(8 * 60);
     expect(tm.duration).toBeLessThanOrEqual(10.5 * 60);
-    expect(fs.existsSync(path.resolve(__dirname, `../public/lessons/${id}.ogg`))).toBe(true);
+    expect(audio[`../public/lessons/${id}.ogg`]).toBeTruthy();
   });
 });
 
