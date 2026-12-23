@@ -42,6 +42,10 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
   const [watched, setWatched] = useWatched();
   const doneRef = useRef(false);
   const savedRef = useRef(0);
+  const [chosen, setChosen] = useState<Record<number, number>>({});
+  const chosenRef = useRef(chosen);
+  chosenRef.current = chosen;
+  const [waiting, setWaiting] = useState(false);
 
   const loc = locateAt(flat, timing, t);
   const scene = flat[loc.index]?.scene;
@@ -66,12 +70,26 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
     let raf = 0;
     const tick = () => {
       const a = audio.current;
-      if (a) setT(a.currentTime);
+      if (a) {
+        const now = a.currentTime;
+        const l = locateAt(flat, timing, now);
+        const sc = flat[l.index]?.scene;
+        const gate = timing.scenes[l.index]?.beats[1];
+        if (sc?.kind === 'checkpoint' && gate !== undefined && chosenRef.current[l.index] === undefined && now >= gate - 0.12 && now < gate + 0.5) {
+          a.pause();
+          a.currentTime = gate - 0.12;
+          setT(gate - 0.12);
+          setWaiting(true);
+          setPlaying(false);
+          return;
+        }
+        setT(now);
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing]);
+  }, [playing, flat, timing]);
 
   useEffect(() => {
     if (audio.current) audio.current.playbackRate = rate;
@@ -119,9 +137,26 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
     setT(c);
   }, [timing.duration]);
 
+  const play = () => {
+    const a = audio.current;
+    if (!a) return;
+    a.playbackRate = rate;
+    void a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+  };
+  const choose = (scene: number, option: number) => {
+    setChosen((c) => ({ ...c, [scene]: option }));
+    chosenRef.current = { ...chosenRef.current, [scene]: option };
+    setWaiting(false);
+    play();
+  };
   const toggle = () => {
     const a = audio.current;
     if (!a) return;
+    if (waiting) {
+      // tapping the stage at a checkpoint means "show me the answer"
+      choose(loc.index, -1);
+      return;
+    }
     if (playing) {
       a.pause();
       setPlaying(false);
@@ -150,13 +185,18 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
       />
       <div className={`overflow-hidden rounded-2xl bg-[#020718] shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)] ring-1 ring-white/10 ${full ? 'mx-auto w-full max-w-[min(100%,calc((100vh-7rem)*16/9))]' : ''}`}>
         <div className="relative aspect-video w-full cursor-pointer select-none" onClick={toggle} role="presentation">
-          <Stage video={video} flat={flat} timing={timing} t={t} />
-          {!playing && (
+          <Stage video={video} flat={flat} timing={timing} t={t} chosen={chosen} onChoose={choose} />
+          {!playing && !waiting && (
             <div className="absolute inset-0 grid place-items-center bg-black/30">
               <span className="grid h-16 w-16 place-items-center rounded-full bg-white/90 text-brand-700 shadow-2xl sm:h-20 sm:w-20">
                 <svg viewBox="0 0 24 24" className="h-8 w-8" fill="currentColor" aria-hidden>{ended ? <path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" /> : <path d="M8 5v14l11-7z" />}</svg>
               </span>
               {t > 1 && !ended && <span className="absolute bottom-[12%] rounded-full bg-black/60 px-3 py-1 text-xs text-white">Resume from {fmtClock(t)}</span>}
+            </div>
+          )}
+          {waiting && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-[9%] flex justify-center">
+              <span className="pointer-events-auto rounded-full bg-black/70 px-3 py-1.5 text-xs text-white ring-1 ring-white/20 sm:text-sm">Pick an answer, or tap to reveal it</span>
             </div>
           )}
           {menu && (
@@ -199,7 +239,7 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
             <CtlBtn label="Next chapter" onClick={() => goChapter(1)} d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
             <span className="ml-1 shrink-0 tabular-nums text-blue-100">{fmtClock(t)}<span className="hidden sm:inline"> / {fmtClock(timing.duration)}</span></span>
             <button className="min-h-9 min-w-0 flex-1 truncate rounded-lg px-2 text-left text-blue-200 hover:bg-white/10" onClick={() => setMenu(!menu)} aria-label="Chapters" aria-expanded={menu}>
-              <span className="font-semibold text-white">Ch {loc.chapter}/{video.chapters.length - 1}</span><span className="hidden sm:inline"> · {video.chapters[loc.chapter]?.title}</span> ▾
+              <span className="font-semibold text-white">Ch {loc.chapter + 1}/{video.chapters.length}</span><span className="hidden sm:inline"> · {video.chapters[loc.chapter]?.title}</span> ▾
             </button>
             <button className="min-h-9 shrink-0 rounded-lg px-1.5 font-semibold hover:bg-white/10" aria-label="Playback speed" onClick={() => setRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])}>{rate}×</button>
             <button className={`min-h-9 shrink-0 rounded-lg px-1.5 font-bold hover:bg-white/10 ${cc ? 'text-white' : 'text-white/40'}`} aria-pressed={cc} aria-label="Captions" onClick={() => setCc(!cc)}>CC</button>

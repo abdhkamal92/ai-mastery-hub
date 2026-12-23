@@ -1,0 +1,618 @@
+{
+ "id": "v27",
+ "module": "a9",
+ "n": 27,
+ "title": "Hallucination",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 27 · Module 14 · Applied Systems",
+     "title": "Hallucination",
+     "sub": "Fluent, confident, and wrong",
+     "say": [
+      "The most dangerous wrong answer is not the obviously broken one. It is the fluent, confident, well-formatted answer that happens to be false: a datasheet value that was never in the datasheet, a paper that does not exist, a function a library never had.",
+      "This is called hallucination. It is not a bug that the next model release will simply remove. It follows from how language models work.",
+      "In this video you will learn why it happens, when it gets worse, and the design patterns and habits that keep it from reaching your decisions."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "brain",
+       "text": "Why it happens",
+       "sub": "Plausible, not verified"
+      },
+      {
+       "icon": "warn",
+       "text": "When it rises",
+       "sub": "Missing context, false premises"
+      },
+      {
+       "icon": "search",
+       "text": "What it looks like",
+       "sub": "Numbers, citations, APIs"
+      },
+      {
+       "icon": "shield",
+       "text": "Design defences",
+       "sub": "Grounding, abstaining, checking"
+      },
+      {
+       "icon": "user",
+       "text": "Your habits",
+       "sub": "Verify what matters"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, why models hallucinate at all.",
+      "Then the situations where it becomes much more likely.",
+      "Then what it looks like in technical work.",
+      "Then the design defences: grounding, permission to abstain, and automatic checks.",
+      "And finally, personal habits that protect you when you use AI every day."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why it happens",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Why it happens",
+     "sub": "Plausible, not verified",
+     "say": [
+      "Chapter one. Why it happens."
+     ]
+    },
+    {
+     "kind": "dist",
+     "title": "The model picks plausible next tokens",
+     "prompt": "The LDO's maximum input voltage is",
+     "temps": [
+      0.2,
+      1.0
+     ],
+     "tokens": [
+      {
+       "label": "5.5 V",
+       "logit": 2.1
+      },
+      {
+       "label": "6 V",
+       "logit": 1.8
+      },
+      {
+       "label": "3.6 V",
+       "logit": 1.5
+      },
+      {
+       "label": "I don't know",
+       "logit": 0.2
+      }
+     ],
+     "say": [
+      "Remember how generation works, from video two. At each step, the model produces a probability for every possible next token, based on patterns in its training and whatever is in the context.",
+      "Ask for a maximum input voltage without giving the datasheet, and several plausible values get high probability. Five point five volts, six volts, three point six. All look like real specifications.",
+      "Saying I do not know gets low probability, because confident specification text is far more common in training data than admissions of ignorance.",
+      "So the model outputs a value that is plausible, not one that is verified. Nothing inside it checks the answer against reality."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "A language model is trained to be *plausible*.",
+      "Truth is a *separate* job."
+     ],
+     "say": [
+      "That is the core idea. A language model is trained to produce plausible text.",
+      "Being true is a separate job. Training methods and grounding help a lot, but the gap never fully closes, so your system design must close it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "When it rises",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "When it rises",
+     "sub": "Predictable danger zones",
+     "say": [
+      "Chapter two. When it rises."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Danger zones",
+     "lead": 1,
+     "art": "robot",
+     "items": [
+      {
+       "icon": "doc",
+       "text": "The answer isn't in context",
+       "sub": "Model fills the gap from patterns"
+      },
+      {
+       "icon": "warn",
+       "text": "A false premise",
+       "sub": "'Why does the 7 nm version...'"
+      },
+      {
+       "icon": "search",
+       "text": "Niche or recent topics",
+       "sub": "Little or no training data"
+      },
+      {
+       "icon": "chart",
+       "text": "Exact numbers and quotes",
+       "sub": "Precise details drift"
+      }
+     ],
+     "say": [
+      "Hallucination is not random. It rises in predictable situations.",
+      "When the answer is not in the context, the model fills the gap from patterns.",
+      "When the question contains a false premise, for example asking why the seven nanometre version of a chip behaves a certain way when no such version exists, models often go along with it.",
+      "On niche or very recent topics, where training data is thin or absent.",
+      "And for exact numbers, quotes, and citations, where small details drift easily. Notice how many of these describe everyday engineering questions."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A false premise, accepted",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Why did the 2023 revision of this standard drop the eye-mask requirement?"
+      },
+      {
+       "role": "ai",
+       "text": "The 2023 revision dropped the eye mask because modern equalisation made it redundant..."
+      },
+      {
+       "role": "sys",
+       "text": "Reality: no such change. The premise was false; the answer invented a reason."
+      }
+     ],
+     "say": [
+      "Here is a false premise in action.",
+      "The question assumes a standard dropped a requirement in a particular revision.",
+      "The model invents a confident, technical-sounding reason.",
+      "In reality, nothing was dropped. The answer was built on the question's own mistake. Asking 'did the standard drop this, and where does it say so?' gets a much safer answer."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Which question is most likely to produce a hallucination?",
+     "options": [
+      "'Summarise the attached datasheet section'",
+      "'What's the max VIN of part X?' with no datasheet attached",
+      "'Rewrite this paragraph more briefly'",
+      "'Format this table as CSV'"
+     ],
+     "answer": 1,
+     "why": "The answer isn't in context, it's a precise number, and part-specific data is niche.",
+     "say": [
+      "Predict. Which of these questions is most likely to produce a hallucination?",
+      "Asking for the maximum input voltage of a specific part with no datasheet attached. The answer is not in the context, it is a precise number, and part-specific data is niche. The other three work on text you supplied."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What it looks like",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "What it looks like",
+     "sub": "In technical work",
+     "say": [
+      "Chapter three. What it looks like."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Common forms in technical work",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chart",
+       "text": "Wrong numbers",
+       "sub": "Specs, dates, prices"
+      },
+      {
+       "icon": "doc",
+       "text": "Invented citations",
+       "sub": "Real authors, fake papers"
+      },
+      {
+       "icon": "terminal",
+       "text": "Invented APIs",
+       "sub": "Functions that never existed"
+      },
+      {
+       "icon": "check",
+       "text": "False success",
+       "sub": "'Tests pass' when they don't"
+      }
+     ],
+     "say": [
+      "In technical work, hallucination takes four common forms.",
+      "Wrong numbers: specifications, dates, and prices that look right.",
+      "Invented citations: real authors, believable titles, and venues, for papers that do not exist.",
+      "Invented APIs: functions or options a library never had.",
+      "And false success claims: an agent reporting that tests pass, or that a file was updated, when it was not. That last one is why agents need verification from fresh evidence."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "An invented API",
+     "lang": "python",
+     "file": "ai_suggestion.py",
+     "highlight": [
+      2
+     ],
+     "lines": [
+      "import pandas as pd",
+      "df = pd.read_spice_raw('tran.raw')",
+      "print(df.corner_summary())"
+     ],
+     "error": "AttributeError: module 'pandas' has no attribute 'read_spice_raw'",
+     "fix": "Ask for a real parser library, or for the agent to check documentation first",
+     "say": [
+      "Here is an invented API.",
+      "The code looks idiomatic, and it calls a pandas function for reading SPICE raw files.",
+      "That function does not exist. Neither does the summary method.",
+      "Code is the friendly case, because running it exposes the problem immediately. A wrong number in a report raises no error at all."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Design defences",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Design defences",
+     "sub": "Ground, abstain, check",
+     "say": [
+      "Chapter four. Design defences."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Defences that compound",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "search",
+       "text": "Ground",
+       "sub": "Retrieve the source; answer from it"
+      },
+      {
+       "icon": "doc",
+       "text": "Cite",
+       "sub": "Quote or point to the passage"
+      },
+      {
+       "icon": "stop",
+       "text": "Allow 'I don't know'",
+       "sub": "Abstaining is a valid answer"
+      },
+      {
+       "icon": "check",
+       "text": "Verify in code",
+       "sub": "Citations and numbers checked"
+      },
+      {
+       "icon": "user",
+       "text": "Human for high stakes",
+       "sub": "Consequential claims"
+      }
+     ],
+     "say": [
+      "The defences stack, and each one catches what the previous one missed.",
+      "Ground the answer: retrieve the relevant source and instruct the model to answer only from it. This is what module eight's retrieval is for.",
+      "Require citations: a quote or a pointer to the passage behind each claim.",
+      "Explicitly allow I do not know, and make it a valid, rewarded answer in your evals.",
+      "Verify in code: check that quoted passages really exist in the source, and that numbers match.",
+      "And keep a human in the loop for consequential claims."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A grounded answer instruction",
+     "lang": "markdown",
+     "file": "system_prompt.md",
+     "lines": [
+      "Answer ONLY from the <sources> below.",
+      "For every number, include the exact quote it comes from.",
+      "If the sources don't contain the answer, reply: NOT IN SOURCES.",
+      "Never combine values from different document revisions."
+     ],
+     "say": [
+      "Here is what a grounding instruction looks like.",
+      "Answer only from the supplied sources.",
+      "For every number, include the exact quote it came from. That makes automatic checking possible.",
+      "If the answer is not there, reply with a fixed phrase, which your code can detect.",
+      "And a domain rule: never mix values from different document revisions. Short, specific, and checkable."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Check quotes automatically",
+     "lang": "python",
+     "file": "verify.py",
+     "highlight": [
+      3
+     ],
+     "lines": [
+      "for claim in answer.claims:",
+      "    quote = normalise(claim.quote)",
+      "    if quote not in normalise(source_text):",
+      "        flag(claim, 'quote not found in source')",
+      "    if claim.number not in quote:",
+      "        flag(claim, 'number not in its quote')"
+     ],
+     "say": [
+      "And here is the verification, in a few lines of code.",
+      "For each claim, take the quote it cites.",
+      "If that quote does not appear in the source text, flag it.",
+      "If the claimed number does not appear inside its own quote, flag that too.",
+      "This simple check catches a large share of invented details, and it costs nothing per run."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Your RAG bot sometimes answers when the document doesn't contain the answer. Best fix?",
+     "options": [
+      "A bigger model",
+      "Allow and reward a fixed 'not in sources' reply, and test for it",
+      "Higher temperature",
+      "Remove citations"
+     ],
+     "answer": 1,
+     "why": "Make abstaining a valid, tested behaviour; add out-of-scope cases to the eval.",
+     "say": [
+      "Checkpoint. Your document assistant sometimes answers even when the documents do not contain the answer. What is the best fix?",
+      "Allow and reward a fixed not-in-sources reply, and test for it. Add out-of-scope questions to your eval, so abstaining becomes a measured behaviour instead of a hope."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Your habits",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Your habits",
+     "sub": "Verify what matters",
+     "say": [
+      "Chapter five. Your habits."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Verify in proportion to stakes",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "chat",
+       "text": "Low stakes",
+       "sub": "Brainstorming, rewording: trust lightly"
+      },
+      {
+       "icon": "doc",
+       "text": "Medium",
+       "sub": "Summaries: spot-check against source"
+      },
+      {
+       "icon": "chart",
+       "text": "High",
+       "sub": "Specs, numbers, citations: verify every one"
+      },
+      {
+       "icon": "stop",
+       "text": "Critical",
+       "sub": "Sign-off, safety, money: primary source only"
+      }
+     ],
+     "say": [
+      "You cannot verify everything, so verify in proportion to the stakes.",
+      "Brainstorming and rewording: trust lightly. A wrong idea costs little.",
+      "Summaries: spot-check a few points against the source.",
+      "Specifications, numbers, and citations: verify every one.",
+      "And for anything that feeds a sign-off, a safety decision, or money, use the primary source only. The model can help you find it, but it is never the source itself."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Everyday verification tricks",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Ask for the quote",
+       "sub": "Then find it yourself"
+      },
+      {
+       "icon": "search",
+       "text": "Ask 'how sure, and why?'",
+       "sub": "Look for the evidence, not the confidence"
+      },
+      {
+       "icon": "warn",
+       "text": "Restate the premise",
+       "sub": "'Is it true that...?' first"
+      },
+      {
+       "icon": "check",
+       "text": "Open the source",
+       "sub": "Search tools give links; click them"
+      }
+     ],
+     "say": [
+      "A few everyday tricks help a lot.",
+      "Ask for the exact quote behind a claim, then find that quote yourself in the document.",
+      "Ask how sure the model is and why, and look at the evidence it offers rather than the confidence of its tone.",
+      "Before asking why something happened, ask whether it is true at all. That defuses false premises.",
+      "And when an assistant searches the web and gives links, open them. Search reduces hallucination, but summaries of real pages can still misstate what the page says."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Asking a second model to confirm is not verification.",
+     "source": "Models share training data and failure patterns; check the primary source",
+     "say": [
+      "One tempting shortcut does not work well: asking a second model whether the first one was right.",
+      "Models share much of their training data and many failure patterns, so they can agree confidently on the same wrong answer. A second model is a useful reviewer for reasoning, but for facts, the primary source is the check."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "The answer cites a paper with a plausible title, but you can't find it. What's most likely?",
+     "options": [
+      "The search engine is broken",
+      "The citation may be fabricated: treat it as unverified",
+      "It's a secret paper",
+      "Ask the model again and trust it"
+     ],
+     "answer": 1,
+     "why": "Fabricated citations are a classic hallucination; verify at the source.",
+     "say": [
+      "Quick check. An answer cites a paper with a very plausible title, but you cannot find it anywhere. What is most likely?",
+      "The citation may be fabricated, so treat it as unverified. Plausible but invented references are a classic hallucination. Verify every citation at the source before you rely on it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Models produce plausible text; truth is a separate job",
+      "Risk rises: missing context, false premises, niche topics, exact numbers",
+      "Watch for wrong numbers, fake citations, invented APIs, false success",
+      "Ground, cite, allow 'I don't know', verify in code",
+      "Test abstaining with out-of-scope cases",
+      "Verify in proportion to stakes; primary sources for critical claims"
+     ],
+     "say": [
+      "Let us recap.",
+      "Models produce plausible text. Truth is a separate job.",
+      "The risk rises with missing context, false premises, niche topics, and exact numbers.",
+      "Watch for wrong numbers, fake citations, invented APIs, and false success claims.",
+      "Ground answers, require citations, allow I do not know, and verify in code.",
+      "Test abstaining with out-of-scope cases.",
+      "And verify in proportion to the stakes, with primary sources for anything critical. Next: prompt injection, when the text itself attacks."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Why do language models hallucinate?",
+    "options": [
+     "They are lazy",
+     "They generate plausible text with no built-in check against reality",
+     "Only because of bugs",
+     "Only at high temperature"
+    ],
+    "answer": 1,
+    "why": "Plausibility and truth are different targets."
+   },
+   {
+    "q": "Which situation most increases hallucination risk?",
+    "options": [
+     "Rewriting supplied text",
+     "Asking for a precise number that isn't in the context",
+     "Formatting a table",
+     "Translating a paragraph"
+    ],
+    "answer": 1,
+    "why": "Missing context + precise detail."
+   },
+   {
+    "q": "Best defence against invented quotes in a RAG system?",
+    "options": [
+     "Trust the model",
+     "Check in code that each cited quote exists in the source",
+     "Use longer prompts",
+     "Remove sources"
+    ],
+    "answer": 1,
+    "why": "A cheap automatic check catches many fabrications."
+   },
+   {
+    "q": "How should a grounded assistant respond when the source lacks the answer?",
+    "options": [
+     "Guess",
+     "A fixed reply like 'NOT IN SOURCES'",
+     "Answer from training data",
+     "Stay silent"
+    ],
+    "answer": 1,
+    "why": "A fixed phrase is detectable and testable."
+   },
+   {
+    "q": "A question presumes something false. What's the risk?",
+    "options": [
+     "None",
+     "The model may accept the premise and invent a reason",
+     "The model always corrects it",
+     "It costs more"
+    ],
+    "answer": 1,
+    "why": "False premises are a known hallucination trigger."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Hallucination",
+    "def": "Fluent, confident output that is false or unsupported."
+   },
+   {
+    "term": "Grounding",
+    "def": "Supplying source material and instructing the model to answer only from it."
+   },
+   {
+    "term": "False premise",
+    "def": "A question that presumes something untrue; models often go along with it."
+   },
+   {
+    "term": "Abstention",
+    "def": "A valid 'I don't know' / 'not in sources' answer, rewarded and tested in evals."
+   },
+   {
+    "term": "Citation check",
+    "def": "Code that verifies each cited quote exists in the source and contains the claimed value."
+   }
+  ],
+  "tryIt": {
+   "title": "Harden one AI answer you rely on",
+   "deliverable": "A grounded prompt, a citation-check plan, and 5 out-of-scope test questions.",
+   "prompt": "I use AI for this kind of factual question at work:\n<task>\n(e.g. pulling specs from datasheets, summarising papers, answering policy questions)\n</task>\n\n1) Rewrite my prompt so answers come only from supplied sources, with an exact quote per number and a fixed 'NOT IN SOURCES' reply. 2) Describe a simple code check that verifies each quote exists in the source and contains its number. 3) Write 5 tricky test questions: 2 out of scope, 2 with false premises, 1 mixing document revisions. 4) Tell me which outputs I must always verify by hand."
+  },
+  "interactive": "rag-pipeline"
+ }
+}

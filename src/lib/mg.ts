@@ -9,7 +9,8 @@
 export type IconName =
   | 'chat' | 'terminal' | 'ide' | 'api' | 'sdk' | 'doc' | 'gear' | 'brain' | 'shield' | 'bolt' | 'clock'
   | 'coin' | 'check' | 'warn' | 'loop' | 'db' | 'user' | 'robot' | 'chip' | 'eye' | 'lock' | 'search'
-  | 'tool' | 'flag' | 'scale' | 'layers' | 'spark' | 'cloud' | 'laptop' | 'stop' | 'chart' | 'target';
+  | 'tool' | 'flag' | 'scale' | 'layers' | 'spark' | 'cloud' | 'laptop' | 'stop' | 'chart' | 'target'
+  | 'team' | 'rocket' | 'pipeline' | 'funnel' | 'neural';
 
 export interface Item { text: string; icon?: IconName; sub?: string }
 
@@ -19,7 +20,7 @@ export type MgScene = Base & (
   | { kind: 'opener'; title: string; sub: string; module: string }
   | { kind: 'chapter'; n: number; title: string; sub?: string }
   | { kind: 'words'; lines: string[] }
-  | { kind: 'bullets'; title: string; items: Item[]; lead?: number }
+  | { kind: 'bullets'; title: string; items: Item[]; lead?: number; art?: ArtName }
   | { kind: 'cards'; title: string; items: Item[]; lead?: number }
   | { kind: 'flow'; title: string; steps: Item[]; lead?: number; loop?: boolean }
   | { kind: 'compare'; title: string; left: { h: string; icon?: IconName; items: string[] }; right: { h: string; icon?: IconName; items: string[] }; verdict?: string }
@@ -34,11 +35,23 @@ export type MgScene = Base & (
   | { kind: 'dist'; title: string; tokens: { label: string; logit: number }[]; temps: number[]; prompt?: string }
   | { kind: 'callout'; tone: 'tip' | 'warn' | 'key'; text: string; source?: string }
   | { kind: 'takeaway'; title: string; points: string[]; lead?: number }
+  | { kind: 'sketch'; art: ArtName; title: string; caption?: string; labels?: string[]; lead?: number; side?: 'left' | 'right' }
+  | { kind: 'checkpoint'; question: string; options: string[]; answer: number; why: string; predict?: boolean }
 );
+
+export type ArtName =
+  | 'neural' | 'gears' | 'robot' | 'docs' | 'window' | 'chat' | 'shield' | 'chart' | 'cloud'
+  | 'team' | 'rocket' | 'funnel' | 'scale' | 'terminal' | 'pipeline';
 
 export type MgKind = MgScene['kind'];
 export interface MgChapter { title: string; scenes: MgScene[] }
-export interface MgVideo { id: string; title: string; chapters: MgChapter[] }
+export interface VideoActivities {
+  quiz: { q: string; options: string[]; answer: number; why: string }[];
+  cards: { term: string; def: string }[];
+  tryIt: { title: string; prompt: string; deliverable: string };
+  interactive?: string;
+}
+export interface MgVideo { id: string; module: string; n: number; title: string; chapters: MgChapter[]; activities?: VideoActivities }
 
 /** Recorded narration timing written by scripts/tts/build-voice.py. Seconds from the start of the audio. */
 export interface SceneTiming { start: number; end: number; beats: number[] }

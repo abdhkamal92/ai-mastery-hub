@@ -1,21 +1,62 @@
 import { describe, expect, it } from 'vitest';
 import { chapterStarts, flatten, locateAt, revealBeat, revealTime, roughTokens, scriptHash, softmaxT, type MgVideo, type VideoTiming } from '../src/lib/mg';
 import { CHAPTERS } from '../src/content';
+import { ART_NAMES } from '../src/components/mg/Art';
+import { ICON_NAMES } from '../src/components/mg/Icon';
 import manifestJson from '../src/content/videos/manifest.json';
+import practiceJson from '../src/content/videos/practice.json';
 
-const manifest = manifestJson as Record<string, { duration: number; hash: string }>;
-const scripts = import.meta.glob<MgVideo>(['../src/content/videos/*.json', '!../src/content/videos/manifest.json'], { eager: true, import: 'default' });
+const manifest = manifestJson as Record<string, { module: string; n: number; duration: number; hash: string }>;
+const practice = practiceJson as Record<string, { quiz: { options: string[]; answer: number }[]; cards: unknown[] }>;
+const scripts = import.meta.glob<MgVideo>(['../src/content/videos/v*.json'], { eager: true, import: 'default' });
 const timings = import.meta.glob<VideoTiming>('../public/lessons/*.timing.json', { eager: true, import: 'default' });
 const audio = import.meta.glob('../public/lessons/*.ogg');
-const ids = Object.keys(scripts).map((k) => k.split('/').pop()!.slice(0, -5));
+const ids = Object.keys(scripts).map((k) => k.split('/').pop()!.slice(0, -5)).sort();
 const load = (id: string) => scripts[`../src/content/videos/${id}.json`];
 const timing = (id: string) => timings[`../public/lessons/${id}.timing.json`];
+
+/** Every value under a given key anywhere in a scene. */
+function collect(node: unknown, key: string, out: unknown[] = []): unknown[] {
+  if (Array.isArray(node)) node.forEach((n) => collect(n, key, out));
+  else if (node && typeof node === 'object') {
+    for (const [k, v] of Object.entries(node)) {
+      if (k === key) out.push(v);
+      collect(v, key, out);
+    }
+  }
+  return out;
+}
+
+describe('the 40-video course', () => {
+  it('has videos 1-40, each in a real module, and every module has one', () => {
+    expect(ids.length).toBe(40);
+    const ns = ids.map((id) => load(id).n).sort((a, b) => a - b);
+    expect(ns).toEqual(Array.from({ length: 40 }, (_, i) => i + 1));
+    const modules = new Set(ids.map((id) => load(id).module));
+    for (const m of modules) expect(CHAPTERS.some((c) => c.id === m)).toBe(true);
+    for (const c of CHAPTERS) expect(modules.has(c.id)).toBe(true);
+  });
+});
 
 describe('motion-graphics video scripts', () => {
   it.each(ids)('%s belongs to a module and is well formed', (id) => {
     const v = load(id);
-    expect(CHAPTERS.some((c) => c.id === id)).toBe(true);
+    expect(CHAPTERS.some((c) => c.id === v.module)).toBe(true);
     expect(v.id).toBe(id);
+    for (const a of collect(v.chapters, 'art')) expect(ART_NAMES).toContain(a);
+    for (const i of collect(v.chapters, 'icon')) expect(ICON_NAMES).toContain(i);
+    for (const s of flatten(v).map((f) => f.scene)) {
+      if (s.kind === 'checkpoint') {
+        expect(s.say.length).toBe(2);
+        expect(s.answer).toBeGreaterThanOrEqual(0);
+        expect(s.answer).toBeLessThan(s.options.length);
+      }
+    }
+    const p = practice[id];
+    expect(p).toBeTruthy();
+    expect(p.quiz.length).toBeGreaterThanOrEqual(4);
+    expect(p.cards.length).toBeGreaterThanOrEqual(4);
+    for (const q of p.quiz) expect(q.answer).toBeLessThan(q.options.length);
     expect(v.chapters.length).toBeGreaterThanOrEqual(4);
     for (const f of flatten(v)) {
       expect(f.scene.say.length).toBeGreaterThan(0);
@@ -30,6 +71,8 @@ describe('motion-graphics video scripts', () => {
     expect(manifest[id]).toBeTruthy();
     expect(tm.hash).toBe(scriptHash(v));
     expect(manifest[id].hash).toBe(tm.hash);
+    expect(manifest[id].module).toBe(v.module);
+    expect(manifest[id].n).toBe(v.n);
     expect(tm.scenes.length).toBe(flat.length);
     tm.scenes.forEach((s, i) => {
       expect(s.beats.length).toBe(flat[i].scene.say.length);
@@ -42,7 +85,7 @@ describe('motion-graphics video scripts', () => {
 });
 
 describe('mg timing helpers', () => {
-  const v: MgVideo = { id: 'x', title: 'x', chapters: [
+  const v: MgVideo = { id: 'x', module: 'a1', n: 1, title: 'x', chapters: [
     { title: 'A', scenes: [{ kind: 'words', lines: ['a'], say: ['one', 'two'] }] },
     { title: 'B', scenes: [{ kind: 'words', lines: ['b'], say: ['three'] }, { kind: 'words', lines: ['c'], say: ['four'] }] },
   ] };

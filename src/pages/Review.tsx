@@ -10,6 +10,7 @@ import { todayIso } from '../lib/srs';
 import { askTutor, explainMistakePrompt } from '../lib/tutorBus';
 import { useMastery, useMistakes, useQStats } from '../lib/useLearning';
 import { useLogActivity } from '../lib/useLogActivity';
+import { quizRef } from '../lib/videos';
 import { useStored } from '../lib/store';
 
 type Item = { chapter: string; index: number; q: QuizQuestion; reason: string };
@@ -57,8 +58,8 @@ function Mistakes() {
   const [retest, setRetest] = useState<Item[] | null>(null);
   const items: Item[] = mistakes.flatMap((m) => {
     const { chapter, index } = parseQid(m.qid);
-    const q = chapterById(chapter)?.quiz[index];
-    return q ? [{ chapter, index, q, reason: `Missed on ${m.at}` }] : [];
+    const r = quizRef(chapter, index, chapterById);
+    return r ? [{ chapter, index, q: r.q, reason: `Missed on ${m.at}` }] : [];
   });
   if (retest) return <QuestionRun items={retest} onAgain={() => setRetest(null)} againLabel="Back to the notebook" />;
   if (!items.length) return <div className="card text-sm">No open mistakes. Questions you miss in any quiz land here automatically, and leave once you answer them right {RESOLVE_AFTER} times in a row.</div>;
@@ -68,9 +69,10 @@ function Mistakes() {
       <ul className="space-y-2">
         {mistakes.map((m) => {
           const { chapter, index } = parseQid(m.qid);
-          const ch = chapterById(chapter);
-          const q = ch?.quiz[index];
-          if (!ch || !q) return null;
+          const r = quizRef(chapter, index, chapterById);
+          if (!r) return null;
+          const q = r.q;
+          const ch = { id: r.module, title: r.title };
           return (
             <li key={m.qid} className="card !p-4">
               <div className="text-[11px] font-semibold uppercase tracking-wide text-brand-600 dark:text-sky-300">
@@ -109,7 +111,8 @@ function QuestionRun({ items, onAgain, againLabel = 'New adaptive round' }: { it
     );
   const it = items[k];
   const q = shown[k];
-  const ch = chapterById(it.chapter);
+  const ref = quizRef(it.chapter, it.index, chapterById);
+  const ch = ref ? { id: ref.module, title: ref.title } : undefined;
   const answer = (j: number) => {
     if (pick !== null) return;
     setPick(j);

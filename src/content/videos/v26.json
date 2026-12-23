@@ -1,0 +1,592 @@
+{
+ "id": "v26",
+ "module": "a8",
+ "n": 26,
+ "title": "The statistics you need",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 26 · Module 13 · Applied Systems",
+     "title": "The statistics you need",
+     "sub": "Is 80% really better than 70%?",
+     "say": [
+      "You ran your eval. Version A passed seventy percent of cases, version B passed eighty. B is better. Ship it.",
+      "Not so fast. With thirty cases, that ten-point gap could easily be noise. With three hundred cases, it probably is not. The difference between those two situations is a little statistics, and it is much less than you might fear.",
+      "This video gives you exactly the statistics an AI builder needs: the uncertainty of a pass rate, a paired comparison of two versions, how many cases you need, and how to handle a model that gives different answers each run."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chart",
+       "text": "Uncertainty",
+       "sub": "A pass rate is a range"
+      },
+      {
+       "icon": "scale",
+       "text": "Paired comparison",
+       "sub": "Only disagreements count"
+      },
+      {
+       "icon": "layers",
+       "text": "How many cases?",
+       "sub": "Precision costs cases"
+      },
+      {
+       "icon": "loop",
+       "text": "Run-to-run noise",
+       "sub": "Same input, different output"
+      },
+      {
+       "icon": "target",
+       "text": "Decide well",
+       "sub": "Real vs important"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, why a pass rate is really a range.",
+      "Then the paired comparison, which uses only the cases where two versions disagree.",
+      "Then how many cases you need for the precision you want.",
+      "Then run-to-run noise from the model itself.",
+      "And finally, how to turn all of it into a sensible decision."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A pass rate is a range",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "A pass rate is a range",
+     "sub": "Uncertainty from a finite sample",
+     "say": [
+      "Chapter one. A pass rate is a range."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Approximate 95% interval",
+     "tex": "\\hat p \\pm 1.96\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}",
+     "parts": [
+      {
+       "label": "p̂",
+       "text": "observed pass rate"
+      },
+      {
+       "label": "n",
+       "text": "number of cases"
+      },
+      {
+       "label": "1.96",
+       "text": "for ~95% confidence"
+      }
+     ],
+     "say": [
+      "Your test cases are a sample of everything the system will ever see. A different sample would give a slightly different pass rate.",
+      "This formula gives an approximate ninety-five percent range around the observed rate.",
+      "p hat is the pass rate you observed, and n is the number of cases.",
+      "The square root term shrinks as n grows, so more cases mean a narrower range. For small samples, a slightly better version called the Wilson interval is used, and the app's Eval playground computes it for you."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "95% Wilson ranges, n = 30 (low · high)",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "A low",
+       "value": 52
+      },
+      {
+       "label": "A observed",
+       "value": 70
+      },
+      {
+       "label": "A high",
+       "value": 83
+      },
+      {
+       "label": "B low",
+       "value": 63
+      },
+      {
+       "label": "B observed",
+       "value": 80
+      },
+      {
+       "label": "B high",
+       "value": 90
+      }
+     ],
+     "note": "21/30 and 24/30 passes: the ranges overlap heavily",
+     "say": [
+      "Back to our example with thirty cases.",
+      "Version A passed twenty-one of thirty. Its range runs from about fifty-two percent",
+      "through the observed seventy",
+      "to about eighty-three.",
+      "Version B passed twenty-four of thirty. Its range runs from about sixty-three",
+      "through eighty, to about ninety. The ranges overlap heavily. From these numbers alone, you cannot claim B is better."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Wilson interval in a few lines",
+     "lang": "python",
+     "file": "stats.py",
+     "highlight": [
+      4
+     ],
+     "lines": [
+      "from math import sqrt",
+      "def wilson(passes, n, z=1.96):",
+      "    p = passes / n",
+      "    centre = (p + z*z/(2*n)) / (1 + z*z/n)",
+      "    half = z*sqrt(p*(1-p)/n + z*z/(4*n*n)) / (1 + z*z/n)",
+      "    return centre - half, centre + half",
+      "wilson(24, 30)   # → (0.63, 0.90)"
+     ],
+     "say": [
+      "You do not need a statistics package for this. Here is the Wilson interval in a few lines of Python.",
+      "It starts from the observed pass rate.",
+      "It shifts the centre slightly toward fifty percent, which is what makes it behave well for small samples.",
+      "It computes the half-width from the same ingredients as the simple formula.",
+      "And for twenty-four passes out of thirty, it returns about sixty-three to ninety percent, exactly the range on the previous slide."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Paired comparison",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Paired comparison",
+     "sub": "Same cases, count the disagreements",
+     "say": [
+      "Chapter two. Paired comparison."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Where the information is",
+     "left": {
+      "h": "Agree (ignore)",
+      "icon": "check",
+      "items": [
+       "Both pass: 19 cases",
+       "Both fail: 4 cases",
+       "Tell you nothing about A vs B"
+      ]
+     },
+     "right": {
+      "h": "Disagree (count)",
+      "icon": "scale",
+      "items": [
+       "B fixed what A failed: 5",
+       "B broke what A passed: 2",
+       "This is the whole comparison"
+      ]
+     },
+     "verdict": "When both versions run on the same cases, only disagreements matter.",
+     "say": [
+      "When both versions run on the same cases, you can do much better than comparing two ranges. Look case by case.",
+      "On nineteen cases both passed, and on four both failed. Those twenty-three cases tell you nothing about which version is better.",
+      "The information is in the disagreements. B fixed five cases that A failed, and broke two that A passed.",
+      "So the whole comparison is five against two. A test built on exactly this idea is called McNemar's test."
+     ]
+    },
+    {
+     "kind": "stat",
+     "title": "McNemar exact test, 5 vs 2",
+     "value": 0.45,
+     "prefix": "p ≈ ",
+     "decimals": 2,
+     "caption": "If A and B were equally good, a split this uneven or more would happen about 45% of the time.",
+     "say": [
+      "For five against two, the exact McNemar test gives a p value of about zero point four five.",
+      "In plain words: if A and B were truly equally good, a split at least this uneven would happen by chance about forty-five percent of the time.",
+      "That is nowhere near convincing. The honest conclusion is: not yet shown. Grow the test set, or study what the seven disagreements have in common."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "B fixes 14 cases A failed and breaks 2 that A passed. What does that suggest?",
+     "options": [
+      "Still noise for sure",
+      "Strong evidence B is better on this kind of case",
+      "A is better",
+      "Nothing; ignore disagreements"
+     ],
+     "answer": 1,
+     "why": "14 vs 2 is very unlikely under 'equally good' (exact p ≈ 0.004).",
+     "say": [
+      "Checkpoint. B fixes fourteen cases that A failed, and breaks two that A passed. What does that suggest?",
+      "Strong evidence that B is better on this kind of case. Fourteen against two would be very unlikely if they were equally good. The exact p value is about zero point zero zero four. Still, look at the two it broke before you ship."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How many cases?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "How many cases?",
+     "sub": "Precision costs cases",
+     "say": [
+      "Chapter three. How many cases?"
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "± range around an 80% pass rate",
+     "unit": " pts",
+     "bars": [
+      {
+       "label": "n = 30",
+       "value": 14
+      },
+      {
+       "label": "n = 100",
+       "value": 8
+      },
+      {
+       "label": "n = 400",
+       "value": 4
+      }
+     ],
+     "note": "Approximate 95% half-width: quadrupling cases halves the range",
+     "say": [
+      "How many cases do you need? It depends on the size of difference you care about.",
+      "Around an eighty percent pass rate, thirty cases give a range of roughly plus or minus fourteen points.",
+      "A hundred cases: about plus or minus eight.",
+      "Four hundred cases: about plus or minus four.",
+      "Notice the pattern. Quadrupling the cases only halves the range. To detect differences of a few points reliably, you need hundreds of cases. To catch big regressions, thirty is already useful."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A practical sizing rule",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "target",
+       "text": "30–50 cases",
+       "sub": "Catch big breaks"
+      },
+      {
+       "icon": "chart",
+       "text": "100–200",
+       "sub": "Compare versions"
+      },
+      {
+       "icon": "layers",
+       "text": "Several hundred",
+       "sub": "Detect small gains"
+      }
+     ],
+     "say": [
+      "Here is a practical rule of thumb.",
+      "Thirty to fifty cases catch large breaks, like a prompt change that ruins formatting.",
+      "A hundred to two hundred let you compare versions with reasonable confidence.",
+      "And several hundred are needed to detect small improvements of a few points. Grow your set over time, and do not claim small gains from small sets.",
+      "This is also why it pays to keep every bug as a test case. The set grows naturally, and after a few months you have the hundreds of cases you need, without ever sitting down to write them."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Run-to-run noise",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Run-to-run noise",
+     "sub": "Same input, different output",
+     "say": [
+      "Chapter four. Run-to-run noise."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "The same case, three runs",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Case 42: Summarise the corner results and flag any spec failures."
+      },
+      {
+       "role": "ai",
+       "text": "Run 1: flags ss corner PSRR failure ✓"
+      },
+      {
+       "role": "ai",
+       "text": "Run 2: flags ss corner PSRR failure ✓"
+      },
+      {
+       "role": "ai",
+       "text": "Run 3: 'All corners pass.' ✗"
+      }
+     ],
+     "say": [
+      "There is a second source of noise: the model itself.",
+      "Run the same case three times.",
+      "The first run flags the failing corner correctly.",
+      "So does the second.",
+      "The third run says everything passes. With sampling, outputs vary from run to run, and a case can pass once and fail the next time."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Handling run-to-run noise",
+     "lead": 1,
+     "art": "chart",
+     "items": [
+      {
+       "icon": "loop",
+       "text": "Run each case 3–5 times",
+       "sub": "Report the pass rate per case"
+      },
+      {
+       "icon": "warn",
+       "text": "Track flaky cases",
+       "sub": "Sometimes pass, sometimes fail"
+      },
+      {
+       "icon": "shield",
+       "text": "Judge by the worst case",
+       "sub": "Where errors are costly"
+      }
+     ],
+     "say": [
+      "Handle it explicitly.",
+      "Run each case several times, three to five is common, and report a pass rate per case, not a single yes or no.",
+      "Track flaky cases, the ones that sometimes pass and sometimes fail. They often reveal an ambiguous prompt or a missing constraint.",
+      "And where errors are costly, such as a missed specification failure, judge the system by its worst run, not its best."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Decide well",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Decide well",
+     "sub": "Real vs important",
+     "say": [
+      "Chapter five. Decide well."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two different questions",
+     "left": {
+      "h": "Is it real?",
+      "icon": "chart",
+      "items": [
+       "Statistics answers this",
+       "Ranges, paired tests",
+       "Needs enough cases"
+      ]
+     },
+     "right": {
+      "h": "Does it matter?",
+      "icon": "target",
+      "items": [
+       "You answer this",
+       "Cost, latency, risk",
+       "Which cases changed?"
+      ]
+     },
+     "verdict": "A real 2-point gain that doubles cost may be a bad trade.",
+     "say": [
+      "Keep two questions apart.",
+      "Is the difference real? Statistics answers that, with ranges and paired tests, given enough cases.",
+      "Does it matter? Only you can answer that, by weighing the gain against cost, latency, and risk, and by reading which cases changed.",
+      "A real two-point gain that doubles the cost may be a bad trade. A small loss on trivial cases with a big gain on critical ones may be a great one."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Report the *range*.",
+      "Compare *pairs*.",
+      "Read the *cases*."
+     ],
+     "say": [
+      "Three habits sum it up.",
+      "Report the range, not just the number.",
+      "Compare versions in pairs on the same cases.",
+      "And always read the cases that changed. The statistics tell you whether to believe a difference. The cases tell you what it means."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Common ways to fool yourself",
+     "lead": 1,
+     "art": "robot",
+     "items": [
+      {
+       "icon": "loop",
+       "text": "Trying many variants",
+       "sub": "One will 'win' by chance"
+      },
+      {
+       "icon": "layers",
+       "text": "Changing the test set",
+       "sub": "Between the two versions"
+      },
+      {
+       "icon": "warn",
+       "text": "Reporting the best run",
+       "sub": "Instead of the typical one"
+      }
+     ],
+     "say": [
+      "Finally, three common ways to fool yourself.",
+      "Trying many prompt variants and keeping the best one. With enough tries, one will look better purely by chance. Confirm the winner on fresh cases.",
+      "Changing the test set between versions, so you are no longer comparing like with like.",
+      "And reporting the best of several runs instead of the typical one. Each of these makes results look better than they are, and each is easy to avoid once you know it."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Report the interval, not just the score: '80% (95% CI 63–90%)' tells the truth.",
+     "source": "A single number hides how uncertain a small test set is",
+     "say": [
+      "Make one habit automatic. Report the interval, not just the score.",
+      "Saying eighty percent, with a ninety-five percent interval from sixty-three to ninety, on thirty cases, tells your reader the truth. A single number hides how uncertain a small test set really is, and it invites decisions the data cannot support."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "A pass rate is a range; use Wilson for small n",
+      "70% vs 80% on 30 cases: not yet shown",
+      "Paired tests: only disagreements count (McNemar)",
+      "4× the cases halves the range",
+      "Run cases several times; track flaky ones",
+      "Real ≠ important: weigh cost, latency, risk"
+     ],
+     "say": [
+      "Let us recap.",
+      "A pass rate is a range, and the Wilson interval handles small samples well.",
+      "Seventy against eighty percent on thirty cases has not been shown to be a real difference.",
+      "Paired comparisons count only disagreements. That is McNemar's test.",
+      "Four times the cases halves the range.",
+      "Run cases several times, and track the flaky ones.",
+      "And a real difference is not automatically an important one. Next module: hallucination and prompt injection."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "A: 21/30, B: 24/30 on the same cases; B fixed 5, broke 2. Conclusion?",
+    "options": [
+     "B is clearly better",
+     "Not yet shown (McNemar p ≈ 0.45)",
+     "A is better",
+     "Statistics can't help"
+    ],
+    "answer": 1,
+    "why": "5 vs 2 disagreements is weak evidence."
+   },
+   {
+    "q": "In a paired comparison, which cases carry the information?",
+    "options": [
+     "Cases where both pass",
+     "Cases where the versions disagree",
+     "Cases where both fail",
+     "All equally"
+    ],
+    "answer": 1,
+    "why": "Agreements say nothing about which version is better."
+   },
+   {
+    "q": "To halve the uncertainty range of a pass rate you need roughly…",
+    "options": [
+     "2× the cases",
+     "4× the cases",
+     "10× the cases",
+     "The same cases"
+    ],
+    "answer": 1,
+    "why": "The range shrinks with the square root of n."
+   },
+   {
+    "q": "A case passes on some runs and fails on others. Best practice?",
+    "options": [
+     "Ignore it",
+     "Run several times and track it as flaky",
+     "Delete the case",
+     "Use the best run"
+    ],
+    "answer": 1,
+    "why": "Flaky cases often reveal ambiguity; costly errors should use the worst run."
+   },
+   {
+    "q": "Why use the Wilson interval for small samples?",
+    "options": [
+     "It's always narrower",
+     "It behaves better than the simple normal formula for small n",
+     "It removes bias",
+     "It's required by law"
+    ],
+    "answer": 1,
+    "why": "The simple formula misbehaves near 0%, 100% and small n."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Confidence interval",
+    "def": "A range likely to contain the true pass rate, given the sample size."
+   },
+   {
+    "term": "Wilson interval",
+    "def": "A confidence interval for proportions that behaves well for small samples."
+   },
+   {
+    "term": "McNemar's test",
+    "def": "A paired test comparing two versions on the same cases using only the cases where they disagree."
+   },
+   {
+    "term": "Flaky case",
+    "def": "A test case that passes on some runs and fails on others."
+   },
+   {
+    "term": "Practical significance",
+    "def": "Whether a real difference is large enough to matter given cost, latency and risk."
+   }
+  ],
+  "tryIt": {
+   "title": "Re-read one of your past comparisons honestly",
+   "deliverable": "Wilson ranges, a paired comparison, and a one-line verdict: real or not yet shown.",
+   "prompt": "I compared two versions of an AI setup. Results:\n<results>\n(number of cases; passes for A and B; if possible, how many cases B fixed and broke vs A)\n</results>\n\nCompute 95% Wilson intervals for each pass rate and the exact McNemar p-value from the disagreements, showing the arithmetic. Tell me plainly whether the difference is real or not yet shown, how many more cases I'd need to detect a difference this size, and what to look at in the disagreeing cases. Don't overstate certainty."
+  },
+  "interactive": "eval-playground"
+ }
+}

@@ -1,0 +1,592 @@
+{
+ "id": "v13",
+ "module": "a4",
+ "n": 13,
+ "title": "Embeddings and chunking",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 13 · Module 8 · Applied Systems",
+     "title": "Embeddings and chunking",
+     "sub": "How AI finds the right page in your documents",
+     "say": [
+      "Welcome to Applied Systems. From here on, we build real things.",
+      "We start with the most common production pattern in AI: retrieval augmented generation, or RAG. It lets a model answer from documents it was never trained on, like your specs, your papers, and your team's notes.",
+      "This video covers the two foundations that decide whether it works at all: embeddings, and chunking."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "search",
+       "text": "Why RAG",
+       "sub": "Retrieve instead of retrain"
+      },
+      {
+       "icon": "loop",
+       "text": "The pipeline",
+       "sub": "Index once, retrieve per question"
+      },
+      {
+       "icon": "brain",
+       "text": "Embeddings",
+       "sub": "Meaning as direction"
+      },
+      {
+       "icon": "layers",
+       "text": "Chunking",
+       "sub": "A design decision"
+      },
+      {
+       "icon": "chart",
+       "text": "Test retrieval",
+       "sub": "Before you blame the model"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, why retrieval beats retraining for most document questions.",
+      "Then the full pipeline, from indexing to the cited answer.",
+      "Then embeddings, the trick that turns meaning into geometry.",
+      "Then chunking, which quietly decides most of your quality.",
+      "And finally, how to test retrieval on its own, before you blame the model."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why RAG",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Why RAG",
+     "sub": "Retrieve instead of retrain",
+     "say": [
+      "Chapter one. Why RAG."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two ways to teach a model your documents",
+     "left": {
+      "h": "Fine-tune the weights",
+      "icon": "chip",
+      "items": [
+       "Slow and costly to update",
+       "Facts blur, no citations",
+       "Better for style and behaviour"
+      ]
+     },
+     "right": {
+      "h": "Retrieve at question time",
+      "icon": "search",
+      "items": [
+       "Update by adding a file",
+       "Answers cite the passage",
+       "Better for facts that change"
+      ]
+     },
+     "verdict": "For facts in documents, retrieve. Train only for behaviour.",
+     "say": [
+      "There are two ways to make a model answer from your documents.",
+      "You could fine-tune it, changing the weights. But updating is slow and costly, facts tend to blur together, and the model cannot tell you where an answer came from.",
+      "Or you retrieve: at question time, you find the relevant passages and put them in the prompt, with an instruction to answer only from them and cite.",
+      "Updating is as simple as adding a file, and every answer can point to its source. For facts in documents, retrieve. Train only to change behaviour or style. Module seventeen returns to that choice."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "docs",
+     "title": "RAG is an open-book exam",
+     "caption": "The model reads the right pages, then answers.",
+     "lead": 1,
+     "labels": [
+      "Find the right pages",
+      "Put them in front of the model",
+      "Answer only from them, and cite"
+     ],
+     "say": [
+      "The simplest picture is an open book exam.",
+      "Before answering, you find the right pages in the book.",
+      "You put those pages in front of the model, inside the prompt.",
+      "And you tell it to answer only from those pages, and to cite them. If the right page is not found, even the best model fails the exam."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The pipeline",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "The pipeline",
+     "sub": "Index once, retrieve per question",
+     "say": [
+      "Chapter two. The pipeline."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Indexing: done once per document",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Extract text",
+       "sub": "PDF, slides, pages"
+      },
+      {
+       "icon": "layers",
+       "text": "Chunk",
+       "sub": "Split into passages"
+      },
+      {
+       "icon": "brain",
+       "text": "Embed",
+       "sub": "Each chunk → a vector"
+      },
+      {
+       "icon": "db",
+       "text": "Store",
+       "sub": "Vectors + text + source"
+      }
+     ],
+     "say": [
+      "A RAG system has two phases. The first, indexing, runs once per document.",
+      "Extract the text, from PDFs, slides, or web pages. Scanned pages need optical character recognition first.",
+      "Split it into chunks, passages a few hundred tokens long.",
+      "Turn each chunk into a vector with an embedding model.",
+      "And store the vector together with the chunk text and its source: the file, the page, the section. That source is what makes citations possible."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Where extraction goes wrong",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "eye",
+       "text": "Scanned pages",
+       "sub": "No text until OCR runs"
+      },
+      {
+       "icon": "layers",
+       "text": "Two-column layouts",
+       "sub": "Lines from both columns interleave"
+      },
+      {
+       "icon": "chart",
+       "text": "Tables and figures",
+       "sub": "Numbers lose their headers"
+      }
+     ],
+     "say": [
+      "Before anything clever happens, the text has to come out of the file cleanly. Three things go wrong most often.",
+      "Scanned pages have no text at all until optical character recognition runs, and that can misread symbols and subscripts.",
+      "Two column layouts, common in papers, can interleave lines from both columns into nonsense.",
+      "And tables lose their headers, so a number ends up far from what it measures. Always look at the extracted text of a few files before you index a whole library."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Answering: done per question",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "user",
+       "text": "Question"
+      },
+      {
+       "icon": "brain",
+       "text": "Embed the question"
+      },
+      {
+       "icon": "search",
+       "text": "Find nearest chunks",
+       "sub": "Top-k"
+      },
+      {
+       "icon": "spark",
+       "text": "Answer with citations"
+      }
+     ],
+     "say": [
+      "The second phase runs for every question.",
+      "A user asks something.",
+      "The question is embedded with the same model.",
+      "The system finds the chunks whose vectors are closest, usually the top five to ten.",
+      "And the model writes the answer from those chunks, citing each one. Each stage has its own typical failure, which is why you test them separately."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "The answer is wrong, but the right passage was in the top-5 retrieved chunks. Where is the problem?",
+     "options": [
+      "Retrieval",
+      "Generation: the model misused a good passage",
+      "Text extraction",
+      "The embedding model"
+     ],
+     "answer": 1,
+     "why": "If the right chunk was retrieved, retrieval did its job. Look at the prompt and generation step.",
+     "say": [
+      "Predict. An answer is wrong, but the right passage was among the top five retrieved chunks. Where is the problem?",
+      "In generation. Retrieval did its job, and the model misused a good passage. Maybe the prompt did not say to answer only from the sources, or the passage was buried among irrelevant ones. Knowing which stage failed tells you what to fix."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Embeddings",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Embeddings",
+     "sub": "Meaning as direction",
+     "say": [
+      "Chapter three. Embeddings."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "neural",
+     "side": "right",
+     "title": "Text becomes a point in space",
+     "caption": "Similar meaning, similar direction.",
+     "lead": 1,
+     "labels": [
+      "A vector of hundreds of numbers",
+      "Similar texts point the same way",
+      "Different words, same meaning: still close"
+     ],
+     "say": [
+      "An embedding model turns a piece of text into a vector: a list of a few hundred to a few thousand numbers.",
+      "Think of it as a point, or an arrow, in a space with many dimensions.",
+      "Texts with similar meaning point in similar directions.",
+      "Even with different words. Supply voltage too low and brownout condition can land close together. That is what makes semantic search feel smart."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Cosine similarity",
+     "tex": "\\cos\\theta = \\frac{\\mathbf{q}\\cdot\\mathbf{d}}{\\lVert\\mathbf{q}\\rVert\\,\\lVert\\mathbf{d}\\rVert}",
+     "parts": [
+      {
+       "label": "q",
+       "text": "query vector"
+      },
+      {
+       "label": "d",
+       "text": "chunk vector"
+      }
+     ],
+     "say": [
+      "How do we measure close? Usually with cosine similarity: the cosine of the angle between the question vector and the chunk vector.",
+      "Pointing the same way gives a cosine near one. Unrelated gives near zero. Retrieval simply returns the chunks with the highest scores."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "What embeddings are good and bad at",
+     "left": {
+      "h": "Good at",
+      "icon": "check",
+      "items": [
+       "Paraphrases and synonyms",
+       "Questions in different words",
+       "Topic similarity"
+      ]
+     },
+     "right": {
+      "h": "Bad at",
+      "icon": "warn",
+      "items": [
+       "Exact part numbers and codes",
+       "Rare acronyms",
+       "Negation: “not” vs without it"
+      ]
+     },
+     "verdict": "Exact strings need keyword search too: the next video.",
+     "say": [
+      "Embeddings have clear strengths and weaknesses.",
+      "They are good at paraphrases, synonyms, and questions asked in different words from the document.",
+      "They are bad at exact strings: part numbers, error codes, rare acronyms. Those look like noise in meaning space. And they often blur negation, so supports and does not support can look alike.",
+      "Exact strings need keyword search as well. That is the hybrid search in the next video.",
+      "One more rule: always embed the questions and the chunks with the same model. Vectors from different embedding models live in different spaces and cannot be compared."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chunking",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Chunking",
+     "sub": "A design decision, not a default",
+     "say": [
+      "Chapter four. Chunking."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Chunk size is a trade-off",
+     "unit": "",
+     "note": "Illustrative shape: tune on your own test set",
+     "bars": [
+      {
+       "label": "Tiny chunks: facts cut in half",
+       "value": 4
+      },
+      {
+       "label": "Medium chunks: often best",
+       "value": 9
+      },
+      {
+       "label": "Huge chunks: diluted, costly",
+       "value": 5
+      }
+     ],
+     "say": [
+      "Chunk size is a real trade-off.",
+      "Chunks that are too small cut facts in half. The value lands in one chunk and its condition in the next.",
+      "Medium chunks, a few hundred tokens, are often a good starting point.",
+      "And huge chunks dilute relevance, because one strong sentence is averaged with pages of unrelated text. They also burn tokens on every question. The right size depends on your documents, so test it."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "pipeline",
+     "title": "Split on structure, add overlap",
+     "caption": "Respect headings, sections and table rows.",
+     "lead": 1,
+     "labels": [
+      "Split at headings and sections",
+      "Keep table rows with their headers",
+      "Overlap protects facts on a boundary",
+      "Prefix each chunk with its title path"
+     ],
+     "say": [
+      "How you split matters as much as how big.",
+      "Split at headings and sections, rather than every fixed number of characters.",
+      "Keep table rows together with their column headers, or the numbers lose their meaning.",
+      "Add a little overlap between chunks, so a fact that sits on a boundary appears whole in at least one.",
+      "And prefix each chunk with its title path, like datasheet, electrical characteristics, supply. That small label helps retrieval and makes citations readable."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A chunk that carries its context",
+     "lang": "txt",
+     "file": "chunk 37",
+     "lines": [
+      "[PHY-X datasheet > 6 Electrical > 6.2 Supply]",
+      "VDD core: 0.81–0.99 V, typ 0.90 V.",
+      "VDDA: 1.71–1.89 V. Ripple < 20 mV pk-pk.",
+      "Conditions: Tj = −40 to 125 °C."
+     ],
+     "say": [
+      "Here is what a good chunk looks like.",
+      "It starts with its title path, so both the retriever and the model know where it came from.",
+      "It keeps the related values together, with their units.",
+      "And it keeps the conditions in the same chunk. A voltage without its temperature range is a fact waiting to be misused."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Test retrieval first",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Test retrieval first",
+     "sub": "Before you blame the model",
+     "say": [
+      "Chapter five. Test retrieval first."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A retrieval test set",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "20 questions",
+       "sub": "You know where the answer is"
+      },
+      {
+       "icon": "search",
+       "text": "Run retrieval only",
+       "sub": "No generation"
+      },
+      {
+       "icon": "check",
+       "text": "Was the right chunk in top-k?",
+       "sub": "Recall at k"
+      },
+      {
+       "icon": "chart",
+       "text": "Change one thing",
+       "sub": "Size, overlap, k"
+      }
+     ],
+     "say": [
+      "Most RAG problems are retrieval problems. So test retrieval on its own.",
+      "Write twenty questions where you know exactly which page holds the answer.",
+      "Run only the retrieval step, without generating answers.",
+      "For each question, check whether the right chunk appears in the top k. The fraction that do is called recall at k.",
+      "Then change one thing at a time, chunk size, overlap, or k, and keep whatever raises recall. Twenty questions and an hour can double your answer quality."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Recall at 5 is 60%. Before touching the prompt, what should you try?",
+     "options": [
+      "A bigger generation model",
+      "Chunking changes, hybrid search, or a larger k",
+      "Higher temperature",
+      "Shorter answers"
+     ],
+     "answer": 1,
+     "why": "If the right chunk isn't retrieved, no prompt or model can fix it. Improve retrieval first.",
+     "say": [
+      "Checkpoint. Recall at five is sixty percent. Before touching the prompt, what should you try?",
+      "Retrieval fixes: better chunking, hybrid search, or a larger k. If the right chunk is not retrieved, no prompt and no bigger model can answer correctly. Fix the open book before blaming the student."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "For facts in documents, retrieve; don't retrain",
+      "Index once; retrieve per question",
+      "Embeddings capture meaning, not exact strings",
+      "Chunk on structure, with overlap and title paths",
+      "Keep conditions with their values",
+      "Measure recall at k before blaming the model"
+     ],
+     "say": [
+      "Let us recap.",
+      "For facts in documents, retrieve. Do not retrain.",
+      "Index once per document, and retrieve for every question.",
+      "Embeddings capture meaning, but they blur exact strings.",
+      "Chunk on structure, with a little overlap and a title path on every chunk.",
+      "Keep conditions together with their values.",
+      "And measure recall at k before you blame the model. Next video: hybrid search, reranking, and sizing."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Why is retrieval usually better than fine-tuning for document facts?",
+    "options": [
+     "It's always cheaper to run",
+     "Updates are just new files, and answers can cite sources",
+     "Fine-tuning is impossible",
+     "Retrieval needs no model"
+    ],
+    "answer": 1,
+    "why": "Retrieval keeps facts current and citable; fine-tuning blurs facts and is slow to update."
+   },
+   {
+    "q": "What does cosine similarity measure?",
+    "options": [
+     "Text length",
+     "The angle between two vectors",
+     "The number of shared words",
+     "Token cost"
+    ],
+    "answer": 1,
+    "why": "Similar meanings point in similar directions; cosine of the angle scores that."
+   },
+   {
+    "q": "Which query is hardest for pure embedding search?",
+    "options": [
+     "“How do I reduce supply noise?”",
+     "“Error code E-4471”",
+     "“Explain matching in layout”",
+     "“What is a guard ring?”"
+    ],
+    "answer": 1,
+    "why": "Exact codes and part numbers blur in embedding space; keyword search helps."
+   },
+   {
+    "q": "Why prefix chunks with a title path?",
+    "options": [
+     "Decoration",
+     "It adds context for retrieval and makes citations readable",
+     "It's required by PDFs",
+     "It reduces cost"
+    ],
+    "answer": 1,
+    "why": "The title path tells retriever and model where the passage belongs."
+   },
+   {
+    "q": "What is recall at k?",
+    "options": [
+     "Accuracy of the final answer",
+     "Share of questions whose right chunk is in the top k retrieved",
+     "Model memory size",
+     "Number of chunks stored"
+    ],
+    "answer": 1,
+    "why": "It measures retrieval alone, before generation."
+   }
+  ],
+  "cards": [
+   {
+    "term": "RAG",
+    "def": "Retrieval-augmented generation: retrieve relevant passages at question time and answer from them with citations."
+   },
+   {
+    "term": "Embedding",
+    "def": "A vector representing a text's meaning; similar meanings point in similar directions."
+   },
+   {
+    "term": "Cosine similarity",
+    "def": "The cosine of the angle between two vectors; near 1 = similar, near 0 = unrelated."
+   },
+   {
+    "term": "Chunking",
+    "def": "Splitting documents into passages for retrieval; size, overlap and structure drive quality."
+   },
+   {
+    "term": "Top-k",
+    "def": "The number of highest-scoring chunks retrieved for a question."
+   },
+   {
+    "term": "Recall at k",
+    "def": "The share of test questions whose correct chunk appears in the top k results."
+   }
+  ],
+  "tryIt": {
+   "title": "Write a retrieval test set for your documents",
+   "deliverable": "20 questions with the exact page/section holding each answer, ready to measure recall at k.",
+   "prompt": "I'm building a document Q&A system over these documents (titles and a short description of each):\n<documents>\n\n</documents>\n\nWrite 20 test questions of mixed types: 6 direct lookups, 4 with exact codes or part numbers, 4 needing two passages, 3 paraphrased far from the source wording, and 3 whose answer is not in the documents. For each, say what the correct source location should be (or 'not present') and what a correct answer must contain. Don't invent document contents; leave placeholders where you need me to fill in locations."
+  },
+  "interactive": "chunk-recall"
+ }
+}

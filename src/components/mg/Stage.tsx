@@ -3,7 +3,7 @@ import { chapterStarts, clamp01, easeInOut, locateAt, type FlatScene, type MgVid
 import { SceneArt } from './Scenes';
 
 /** The 16:9 motion-graphics stage: backdrop, current scene with transitions, and chapter chrome. */
-export default function Stage({ video, flat, timing, t }: { video: MgVideo; flat: FlatScene[]; timing: VideoTiming; t: number }) {
+export default function Stage({ video, flat, timing, t, chosen, onChoose }: { video: MgVideo; flat: FlatScene[]; timing: VideoTiming; t: number; chosen?: Record<number, number>; onChoose?: (scene: number, option: number) => void }) {
   const loc = locateAt(flat, timing, t);
   const f = flat[loc.index];
   const starts = useMemo(() => chapterStarts(flat, timing), [flat, timing]);
@@ -20,7 +20,7 @@ export default function Stage({ video, flat, timing, t }: { video: MgVideo; flat
         className="absolute inset-0 flex px-[6cqw] pb-[6.5cqw] pt-[7cqw]"
         style={{ opacity: Math.min(inn, 1 - out), transform: `scale(${1 + clamp01(loc.t / Math.max(1, loc.dur)) * 0.025 + out * 0.04}) translateY(${out * -1.5}cqw)` }}
       >
-        <SceneArt scene={f.scene} t={loc.t} dur={loc.dur} beat={loc.beat} beatStarts={loc.beatStarts} clock={t} />
+        <SceneArt scene={f.scene} t={loc.t} dur={loc.dur} beat={loc.beat} beatStarts={loc.beatStarts} clock={t} chosen={chosen?.[loc.index] ?? null} onChoose={onChoose ? (o) => onChoose(loc.index, o) : undefined} />
       </div>
       {!isChapter && (
         <div className="absolute left-[3cqw] top-[2.4cqw] flex items-center gap-[1cqw] text-[1.6cqw] font-semibold" style={{ opacity: easeInOut(clamp01(loc.t / 0.6)) }}>

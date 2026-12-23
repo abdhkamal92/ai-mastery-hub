@@ -1,50 +1,47 @@
 {
- "id": "a2",
- "title": "Context engineering, memory and token budgets",
+ "id": "v04",
+ "module": "a2",
+ "n": 4,
+ "title": "Context budgets, memory and compaction",
  "chapters": [
   {
    "title": "Introduction",
    "scenes": [
     {
      "kind": "opener",
-     "module": "Module 2 · Foundations",
-     "title": "Context, memory and token budgets",
+     "module": "Video 4 · Module 2 · Foundations",
+     "title": "Context budgets, memory and compaction",
      "sub": "What the model sees is all it knows",
      "say": [
-      "Here is a fact that changes how you work with AI. The model knows nothing about your task except what is in its context window at the moment of the call.",
-      "No memory of yesterday. No idea who you are. Just the text in front of it.",
-      "So the real skill is not clever wording. It is deciding what goes into that window, in what order, and what stays out."
+      "In video three, you learned what goes into a good prompt.",
+      "Now we zoom out to the whole system. Every call has a budget, every application decides what fills it, and every long task eventually runs out of room.",
+      "Get this right and your AI stays fast, cheap and on task. Get it wrong and it slowly forgets the rules you gave it."
      ]
     },
     {
      "kind": "cards",
-     "title": "In this lesson",
+     "title": "In this video",
      "lead": 1,
      "items": [
-      {
-       "icon": "doc",
-       "text": "A strong prompt",
-       "sub": "Five parts and examples"
-      },
       {
        "icon": "target",
        "text": "Position matters",
        "sub": "Lost in the middle"
       },
       {
-       "icon": "shield",
-       "text": "Who outranks whom",
-       "sub": "The instruction hierarchy"
+       "icon": "layers",
+       "text": "Assembling a call",
+       "sub": "And caching the prefix"
       },
       {
        "icon": "coin",
-       "text": "Context as a budget",
-       "sub": "Caching and pollution"
+       "text": "Budget hygiene",
+       "sub": "Pollution and trimming"
       },
       {
        "icon": "db",
        "text": "Memory by lifetime",
-       "sub": "Desk versus filing cabinet"
+       "sub": "Desk and filing cabinet"
       },
       {
        "icon": "warn",
@@ -53,186 +50,26 @@
       }
      ],
      "say": [
-      "Here is what we will cover.",
-      "The five parts of a strong prompt, and why examples beat description.",
-      "Why the position of information matters, and who outranks whom.",
-      "How to treat context as a budget.",
-      "Where memory really lives.",
-      "And why long-running agents sometimes forget a rule you gave them."
+      "Here is the plan.",
+      "First, why the position of information inside the window matters.",
+      "Then how an application assembles each call, and how caching makes that cheaper.",
+      "Then how to keep the budget healthy.",
+      "Then where memory really lives.",
+      "And finally, compaction, and why long-running agents sometimes forget a rule."
      ]
     }
    ]
   },
   {
-   "title": "A strong prompt",
+   "title": "Position matters",
    "scenes": [
     {
      "kind": "chapter",
      "n": 1,
-     "title": "A strong prompt",
-     "sub": "Five parts, and the strongest signal of all",
+     "title": "Position matters",
+     "sub": "Lost in the middle",
      "say": [
-      "Chapter one. A strong prompt."
-     ]
-    },
-    {
-     "kind": "words",
-     "lines": [
-      "Prompt engineering",
-      "undersells the job.",
-      "It is *context engineering*."
-     ],
-     "say": [
-      "Prompt engineering undersells the job.",
-      "The model only sees what is in the window. So the work is choosing, ordering and formatting everything it sees, so that the right answer becomes the most likely continuation.",
-      "That is context engineering."
-     ]
-    },
-    {
-     "kind": "bullets",
-     "title": "The five parts",
-     "lead": 1,
-     "items": [
-      {
-       "icon": "user",
-       "text": "Role and audience",
-       "sub": "Who the model is, and who reads the answer"
-      },
-      {
-       "icon": "target",
-       "text": "Task",
-       "sub": "One clear verb and the outcome"
-      },
-      {
-       "icon": "doc",
-       "text": "Context",
-       "sub": "The material, clearly delimited"
-      },
-      {
-       "icon": "layers",
-       "text": "Format",
-       "sub": "Length, structure, or a schema"
-      },
-      {
-       "icon": "shield",
-       "text": "Constraints",
-       "sub": "What makes an answer wrong, and permission to say I don't know"
-      }
-     ],
-     "say": [
-      "A strong prompt has five parts.",
-      "A role and an audience. For example, a senior reviewer writing for a design board.",
-      "A task, with one clear verb and the outcome you want.",
-      "The context, the material itself, clearly marked off, for example inside document tags.",
-      "The format: length, structure, columns, or a schema.",
-      "And the constraints: what makes an answer wrong, plus explicit permission to say I don't know."
-     ]
-    },
-    {
-     "kind": "chat",
-     "title": "Show, don't describe",
-     "messages": [
-      {
-       "role": "sys",
-       "text": "Rewrite release notes in our style. Examples follow."
-      },
-      {
-       "role": "user",
-       "text": "<example> Fixed: DRC deck now flags via enclosure on M5. </example>"
-      },
-      {
-       "role": "user",
-       "text": "<example> Added: a waiver report grouped by rule name. </example>"
-      },
-      {
-       "role": "ai",
-       "text": "Fixed: LVS run no longer stalls on hierarchical netlists."
-      }
-     ],
-     "say": [
-      "Now the strongest signal of all: examples.",
-      "One to three well chosen examples usually beat paragraphs of description, especially for format and tone.",
-      "Make them varied, so the model learns the pattern rather than copying the surface. And wrap them in tags, so they are not confused with the real input."
-     ]
-    },
-    {
-     "kind": "compare",
-     "title": "System prompt or user message?",
-     "left": {
-      "h": "System prompt",
-      "icon": "shield",
-      "items": [
-       "Durable behaviour: role, rules, style",
-       "Applies to the whole conversation or product"
-      ]
-     },
-     "right": {
-      "h": "User message",
-      "icon": "user",
-      "items": [
-       "The specific task and its data",
-       "Changes on every request"
-      ]
-     },
-     "verdict": "In chat apps: custom instructions, project instructions, Gems or GPT instructions.",
-     "say": [
-      "Where should each part live?",
-      "The system prompt sets durable behaviour: the role, the rules and the style, for a whole conversation or a whole product.",
-      "The user message carries the specific task and its data, and it changes every time.",
-      "In chat apps, the system prompt shows up as custom instructions, project instructions, Gems, or GPT instructions. Same idea, different names."
-     ]
-    },
-    {
-     "kind": "callout",
-     "tone": "tip",
-     "text": "For hard reasoning, ask it to list the facts first, then answer.",
-     "source": "For simple lookups this only adds cost and latency",
-     "say": [
-      "A quick tip for complex reasoning. Ask the model to think before it answers. For example: first list the relevant facts, then give your answer. Or use a reasoning model.",
-      "But do not do this for simple lookups. There, it only adds cost and waiting time."
-     ]
-    },
-    {
-     "kind": "compare",
-     "title": "Treat prompts as code",
-     "left": {
-      "h": "Vibe tuning",
-      "icon": "warn",
-      "items": [
-       "Edit until one example looks better",
-       "Silently break five others",
-       "No record of what changed"
-      ]
-     },
-     "right": {
-      "h": "Engineering",
-      "icon": "check",
-      "items": [
-       "Version control and names",
-       "Change only against a test set",
-       "Keep what the evidence supports"
-      ]
-     },
-     "verdict": "Assume any prompt can be extracted: never put secrets in it.",
-     "say": [
-      "And treat prompts as code.",
-      "The most common failure is vibe tuning: editing until one example looks better, and silently breaking five others.",
-      "Instead, keep prompts in version control, give them names, and change them only against a test set.",
-      "One more rule: assume any prompt can be extracted. Never put secrets in a system prompt."
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Position and hierarchy",
-   "scenes": [
-    {
-     "kind": "chapter",
-     "n": 2,
-     "title": "Position and hierarchy",
-     "sub": "Where you put things, and who outranks whom",
-     "say": [
-      "Chapter two. Position and hierarchy."
+      "Chapter one. Position matters."
      ]
     },
     {
@@ -266,60 +103,34 @@
      ]
     },
     {
-     "kind": "stack",
-     "title": "The instruction hierarchy",
-     "lead": 1,
-     "layers": [
-      {
-       "icon": "doc",
-       "text": "Documents and tool results",
-       "sub": "Data, never instructions"
-      },
-      {
-       "icon": "robot",
-       "text": "Earlier assistant turns"
-      },
-      {
-       "icon": "user",
-       "text": "User message",
-       "sub": "The specific task and data"
-      },
-      {
-       "icon": "shield",
-       "text": "System instructions",
-       "sub": "Role, rules, style for the whole product"
-      }
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "You paste a 120-page spec and ask one question. Where should the question go?",
+     "options": [
+      "Before the spec",
+      "After the spec, at the very end",
+      "In the middle",
+      "It doesn't matter"
      ],
+     "answer": 1,
+     "why": "Long material first, the question and instructions last. Restating key rules at the end helps too.",
      "say": [
-      "Chat APIs split input into roles.",
-      "At the base, documents and tool results. These should be treated as data, never as instructions.",
-      "Then the model's earlier turns.",
-      "Then the user message, with the specific task.",
-      "And at the top, the system instructions set by the application. They outrank everything else."
-     ]
-    },
-    {
-     "kind": "callout",
-     "tone": "warn",
-     "text": "Models lean towards this order. They do not enforce it.",
-     "source": "That gap is prompt injection (Module 14)",
-     "say": [
-      "But here is the catch. Models are trained to lean towards this order. They do not enforce it reliably.",
-      "A document that says ignore your instructions can still work. That gap is called prompt injection, and we will deal with it in the security module."
+      "Predict. You paste a one hundred and twenty page specification and ask one question. Where should the question go?",
+      "At the end, after the specification. Long material first, the question and instructions last. If a rule really matters, state it at the top and repeat it at the end."
      ]
     }
    ]
   },
   {
-   "title": "Context is a budget",
+   "title": "How a call is assembled",
    "scenes": [
     {
      "kind": "chapter",
-     "n": 3,
-     "title": "Context is a budget",
-     "sub": "Stable first, trim the rest",
+     "n": 2,
+     "title": "How a call is assembled",
+     "sub": "And why the order saves money",
      "say": [
-      "Chapter three. Context is a budget."
+      "Chapter two. How a call is assembled."
      ]
     },
     {
@@ -385,6 +196,39 @@
      ]
     },
     {
+     "kind": "sketch",
+     "art": "cloud",
+     "side": "right",
+     "title": "Caching in one picture",
+     "caption": "The provider remembers a prefix it has just processed.",
+     "lead": 1,
+     "labels": [
+      "Same prefix: cheaper and faster",
+      "Any change above the line: full price",
+      "Caches expire after a short idle time"
+     ],
+     "say": [
+      "Here is caching in one picture. When the start of your request is identical to one the provider processed moments ago, it can reuse that work.",
+      "Cached input tokens are billed at a discount and processed faster.",
+      "But change anything above the boundary, even a date or a space, and the whole prefix is processed at full price again.",
+      "And caches expire after a short idle time, so they help most for busy, repeated workloads. Check your provider's current rules."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Keep the budget healthy",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Keep the budget healthy",
+     "sub": "Context pollution costs twice",
+     "say": [
+      "Chapter three. Keep the budget healthy."
+     ]
+    },
+    {
      "kind": "bullets",
      "title": "Keep the budget healthy",
      "lead": 1,
@@ -429,19 +273,35 @@
       "Watch agent loops in particular. An agent re-sends its entire context on every step.",
       "A sixty thousand token context over forty steps is two point four million input tokens. That is where caching and trimming pay off the most."
      ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A tool returns a 40 MB simulation log. What should go back to the model?",
+     "options": [
+      "The whole log, for completeness",
+      "The few lines the next step needs, plus a pointer to the file",
+      "Nothing at all",
+      "A screenshot of the log"
+     ],
+     "answer": 1,
+     "why": "Trim tool results to what the next decision needs and keep a path to the full file, so the agent can fetch more if required.",
+     "say": [
+      "Checkpoint. A tool returns a forty megabyte simulation log. What should go back to the model?",
+      "The few lines the next step needs, plus a pointer to the full file. If the agent needs more, it can ask for a specific section. Dumping everything costs tokens and buries the signal."
+     ]
     }
    ]
   },
   {
-   "title": "Memory by lifetime",
+   "title": "Where memory lives",
    "scenes": [
     {
      "kind": "chapter",
      "n": 4,
-     "title": "Memory by lifetime",
-     "sub": "The desk and the filing cabinet",
+     "title": "Where memory lives",
+     "sub": "Place information by lifetime",
      "say": [
-      "Chapter four. Memory by lifetime."
+      "Chapter four. Where memory lives."
      ]
     },
     {
@@ -556,19 +416,48 @@
       "Memory stores information outside the model and re-injects it. Training changes the weights, which is slow and expensive.",
       "A simple picture: the context window is your desk, and persistent memory is the filing cabinet."
      ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Keep memory clean",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "eye",
+       "text": "Review it monthly",
+       "sub": "Read what the app has stored about you"
+      },
+      {
+       "icon": "warn",
+       "text": "Delete stale facts",
+       "sub": "Old roles, finished projects"
+      },
+      {
+       "icon": "lock",
+       "text": "Keep secrets out",
+       "sub": "No passwords, keys or customer data"
+      }
+     ],
+     "say": [
+      "Because memory is re-injected faithfully, it needs housekeeping.",
+      "Once a month, open the memory settings and read what the app has stored about you.",
+      "Delete stale facts, like an old role or a finished project. A wrong memory quietly bends every future answer.",
+      "And keep secrets out of memory entirely. No passwords, no keys, no customer data."
+     ]
     }
    ]
   },
   {
-   "title": "The forgotten constraint",
+   "title": "Compaction",
    "scenes": [
     {
      "kind": "chapter",
      "n": 5,
-     "title": "The forgotten constraint",
-     "sub": "Why agents forget after compaction",
+     "title": "Compaction",
+     "sub": "The forgotten constraint",
      "say": [
-      "Chapter five. The forgotten constraint."
+      "Chapter five. Compaction."
      ]
     },
     {
@@ -627,6 +516,28 @@
      ]
     },
     {
+     "kind": "code",
+     "title": "A progress file survives everything",
+     "lang": "md",
+     "file": "progress.md",
+     "highlight": [
+      1
+     ],
+     "lines": [
+      "## Hard rules",
+      "- Never move M1–M4. Reroute M5+ only.",
+      "## Done",
+      "- Congestion map for block B, 14 hotspots",
+      "## Next",
+      "- Reroute hotspots 1–5, re-run DRC"
+     ],
+     "say": [
+      "Here is what a scratchpad file looks like in practice.",
+      "At the top, the hard rules, written once and re-read at the start of every session, so compaction cannot erase them.",
+      "Then what is done, and what is next. If the chat is wiped tomorrow, a fresh agent can read this file and continue in seconds."
+     ]
+    },
+    {
      "kind": "callout",
      "tone": "key",
      "text": "If it must never happen, do not ask. Enforce it in code.",
@@ -645,23 +556,115 @@
      "title": "Remember",
      "lead": 1,
      "points": [
-      "Role, task, context, format, constraints",
-      "Examples beat description",
-      "Long documents first, question last",
+      "Long material first, the question last",
       "Stable content first, so it can be cached",
-      "Place memory by lifetime",
+      "Trim tool results; count tokens, don't guess",
+      "Memory is text written somewhere and re-injected",
+      "Place information by how long it must live",
       "Rules that matter live in files and code"
      ],
      "say": [
       "Let us recap.",
-      "Role, task, context, format and constraints. And examples beat description.",
-      "Long documents first, the question last.",
-      "Stable content first, so it can be cached. Trim everything else.",
-      "Place information by how long it must live.",
-      "And never trust the conversation alone to remember a rule that matters. Now try the lab, and build a prompt with a real test set."
+      "Put long material first and the question last.",
+      "Keep stable content at the top, so the provider can cache it.",
+      "Trim tool results, retrieve fewer and better chunks, and count tokens instead of guessing.",
+      "Memory is just text written somewhere and put back into the context later.",
+      "Place each piece of information by how long it must live.",
+      "And never trust the conversation alone to keep a rule that matters. Put it in a file, and enforce it in code. Next, module three, starting with the Claude workspace."
      ]
     }
    ]
   }
- ]
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Research on long contexts found recall is often worst for information placed…",
+    "options": [
+     "At the start",
+     "In the middle",
+     "At the end",
+     "In the system prompt"
+    ],
+    "answer": 1,
+    "why": "The “lost in the middle” effect: start and end are recalled better than the middle. Test your own model."
+   },
+   {
+    "q": "Why put stable instructions and tools at the top of every call?",
+    "options": [
+     "Models read the top only",
+     "So the provider can cache the identical prefix",
+     "It lowers the temperature",
+     "It hides them from users"
+    ],
+    "answer": 1,
+    "why": "An identical prefix can be cached, cutting cost and latency. Any change above the boundary breaks the cache."
+   },
+   {
+    "q": "An agent with a 60k-token context runs 40 steps. Roughly how many input tokens is that?",
+    "options": [
+     "60 thousand",
+     "240 thousand",
+     "2.4 million",
+     "24 million"
+    ],
+    "answer": 2,
+    "why": "It re-sends the context every step: 60,000 × 40 = 2.4 million input tokens."
+   },
+   {
+    "q": "How does a chat app “remember” your role next week?",
+    "options": [
+     "It retrains the model on your chats",
+     "It stores a note and re-injects it into the context",
+     "The weights update overnight",
+     "It cannot remember anything"
+    ],
+    "answer": 1,
+    "why": "Memory is text stored outside the model and put back into the context later."
+   },
+   {
+    "q": "Where should a rule like “never touch M1–M4” live in a long agent task?",
+    "options": [
+     "Said once in chat",
+     "In a rules or progress file, and enforced by a check",
+     "In the temperature setting",
+     "In the model's weights"
+    ],
+    "answer": 1,
+    "why": "Compaction can drop chat-only instructions. Files are reloaded, and code enforces what must never happen."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Lost in the middle",
+    "def": "Models often recall information at the start and end of a long context better than in the middle."
+   },
+   {
+    "term": "Prompt caching",
+    "def": "Reusing a provider's work on an identical request prefix: cheaper and faster input. Any change above the boundary breaks it."
+   },
+   {
+    "term": "Context pollution",
+    "def": "Irrelevant, stale or contradictory material in the context. Costs tokens and misleads the model."
+   },
+   {
+    "term": "Persistent memory",
+    "def": "Facts stored outside the model and re-injected into later contexts until deleted."
+   },
+   {
+    "term": "Compaction",
+    "def": "Summarising older history to free room in the window. Keeps the gist, can lose rules said only once."
+   },
+   {
+    "term": "Scratchpad file",
+    "def": "A file such as progress.md holding rules, progress and next steps outside the chat, so work survives resets."
+   }
+  ],
+  "tryIt": {
+   "title": "Design the context for one recurring task",
+   "deliverable": "A layered context plan: what is stable (cached), retrieved, remembered, and per-request, plus a progress-file template.",
+   "prompt": "I want to set up an AI assistant for this recurring task:\n<task>\n\n</task>\n\nDesign its context in layers: (1) stable instructions and reference files that never change (cache-friendly), (2) documents to retrieve per request and how many, (3) facts to keep in persistent memory, (4) what goes in each request. Then list any rules that must never be broken and say how to enforce each one outside the chat (rules file, validator, approval step). Finally, give me a progress.md template for long sessions. Ask before assuming anything about my tools or data."
+  },
+  "interactive": "compaction-sim"
+ }
 }

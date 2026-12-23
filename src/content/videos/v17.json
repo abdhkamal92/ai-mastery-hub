@@ -1,0 +1,584 @@
+{
+ "id": "v17",
+ "module": "a5",
+ "n": 17,
+ "title": "The agent harness",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 17 · Module 9 · Applied Systems",
+     "title": "The agent harness",
+     "sub": "Everything around the loop",
+     "say": [
+      "When an agent impresses people, they usually credit the model. When it fails, they usually blame the model too.",
+      "Very often, both are wrong. The difference between a reliable agent and a chaotic one is mostly the harness: the software that runs the loop, feeds it context, keeps its state, sandboxes it, controls it, and records what it did.",
+      "Claude Code and Codex are harnesses. So is anything you build yourself around a model API. This video gives you the checklist."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Six jobs",
+       "sub": "What a harness does"
+      },
+      {
+       "icon": "shield",
+       "text": "Where code decides",
+       "sub": "Allowed? Worked?"
+      },
+      {
+       "icon": "gear",
+       "text": "Four levels",
+       "sub": "Use, configure, extend, build"
+      },
+      {
+       "icon": "terminal",
+       "text": "Three ways to run",
+       "sub": "Interactive, headless, background"
+      },
+      {
+       "icon": "warn",
+       "text": "Fix the harness first",
+       "sub": "Before swapping models"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, the six jobs every harness does.",
+      "Then where code, not the model, must decide.",
+      "Then four levels of harness work, from using one to building one.",
+      "Then three ways to run an agent: interactive, headless, and background.",
+      "And finally, why you should fix the harness before you swap the model."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Six jobs of a harness",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Six jobs of a harness",
+     "sub": "A checklist, not a product",
+     "say": [
+      "Chapter one. The six jobs of a harness."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "What a harness does",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "loop",
+       "text": "Execution",
+       "sub": "Runs the loop, tools, retries, limits"
+      },
+      {
+       "icon": "doc",
+       "text": "Context",
+       "sub": "Rules, skills, selection, compaction"
+      },
+      {
+       "icon": "db",
+       "text": "State",
+       "sub": "Sessions, memory, progress, checkpoints"
+      },
+      {
+       "icon": "lock",
+       "text": "Environment",
+       "sub": "Sandboxed files, terminal, scoped keys"
+      },
+      {
+       "icon": "shield",
+       "text": "Control",
+       "sub": "Permissions, approvals, hooks, budgets"
+      },
+      {
+       "icon": "eye",
+       "text": "Observability",
+       "sub": "Traces for debugging and evals"
+      }
+     ],
+     "say": [
+      "The term harness is new, and vendors draw its edges differently. So treat this as a checklist.",
+      "Execution: it runs the loop, registers and calls tools, handles results, retries, time limits, and stop conditions.",
+      "Context: it loads instructions and rules, discovers skills, and selects and compacts what goes into each call.",
+      "State: sessions, memory, progress files, and checkpoints, so work survives interruptions.",
+      "Environment: a file system and terminal inside a sandbox, with credentials scoped to the task.",
+      "Control: permissions, human approvals, hooks and validators, and budgets.",
+      "And observability: traces of every model call and tool call, for debugging and for evaluations.",
+      "If you remember one slide from this video, make it this one. When an agent misbehaves, walk down these six layers and ask which one let it happen."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "The harness at work, one step",
+     "messages": [
+      {
+       "role": "ai",
+       "text": "tool_use → edit_file(\"config/prod.yaml\")"
+      },
+      {
+       "role": "sys",
+       "text": "Control: prod files need approval. Asking the user."
+      },
+      {
+       "role": "user",
+       "text": "No. Change the staging config only."
+      },
+      {
+       "role": "sys",
+       "text": "Observability: step 14 logged, request denied, reason recorded."
+      }
+     ],
+     "say": [
+      "Here are several harness jobs in a single step.",
+      "The model proposes editing a production configuration file.",
+      "The control layer recognises a protected path, and asks the user instead of running it.",
+      "The user redirects the agent to the staging file.",
+      "And observability records the denied request and the reason. The model made one suggestion. The harness did everything else."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "An agent forgets a rule after 3 hours. Which harness job failed?",
+     "options": [
+      "Execution",
+      "Context: the rule was lost in compaction and not reloaded",
+      "Environment",
+      "Observability"
+     ],
+     "answer": 1,
+     "why": "Rules must be reloaded from files every session or protected from compaction; that's the context job.",
+     "say": [
+      "Predict. An agent forgets a rule after three hours of work. Which harness job failed?",
+      "Context. The rule was lost when history was compacted, and nothing reloaded it. The fix is a rules file that the harness re-reads, plus a hook if the rule must never be broken."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Where code decides",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Where code decides",
+     "sub": "Allowed? Worked? Done?",
+     "say": [
+      "Chapter two. Where code must decide."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Model decides vs code decides",
+     "left": {
+      "h": "The model is best at",
+      "icon": "brain",
+      "items": [
+       "Choosing what to try next",
+       "Reading errors and adapting",
+       "Writing the change"
+      ]
+     },
+     "right": {
+      "h": "Code must decide",
+      "icon": "lock",
+      "items": [
+       "Is this action allowed?",
+       "Did it actually work?",
+       "Is the task accepted as done?"
+      ]
+     },
+     "verdict": "The model proposes; the harness permits, verifies and accepts.",
+     "say": [
+      "Here is the clearest way to divide the work.",
+      "The model is the best component for choosing what to try next, reading errors and adapting, and writing the change itself.",
+      "It is the wrong component for three decisions: is this action allowed, did it actually work, and is the task accepted as done?",
+      "Those belong in deterministic code. Permissions, budgets, result checks, acceptance tests, and anything destructive. The model proposes. The harness permits, verifies, and accepts."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A controlled loop",
+     "lang": "python",
+     "file": "harness.py",
+     "highlight": [
+      5
+     ],
+     "lines": [
+      "state = resume_or_create(goal)        # survives crashes",
+      "while not state.exceeds(budget):",
+      "    proposal = model.next_action(build_context(state))",
+      "    if proposal.is_finish:",
+      "        if acceptance_tests(state).passed: return report(state)",
+      "        state.note('finish rejected'); continue",
+      "    if permissions.check(proposal) == DENY: continue",
+      "    result = sandbox.run(proposal, timeout_s=1800)",
+      "    state.update(proposal, check_result(result)); state.checkpoint()"
+     ],
+     "say": [
+      "Here is that division as code.",
+      "State is resumed from disk, so a crash does not lose work.",
+      "The loop runs until a budget is exceeded.",
+      "The model proposes the next action, from a freshly built context.",
+      "If it claims to be finished, the acceptance tests decide. A rejected finish goes back as a note.",
+      "Every other action passes a permission check, runs in a sandbox with a timeout, and its result is checked and saved. The model is in exactly one line. Everything else is your code."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Four levels of harness work",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Four levels",
+     "sub": "Use, configure, extend, build",
+     "say": [
+      "Chapter three. Four levels of harness work."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Climb only as far as you need",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "terminal",
+       "text": "Use",
+       "sub": "Run a harness as shipped"
+      },
+      {
+       "icon": "gear",
+       "text": "Configure",
+       "sub": "Rules, permissions, MCP, sandbox"
+      },
+      {
+       "icon": "tool",
+       "text": "Extend",
+       "sub": "Tools, skills, hooks, subagents"
+      },
+      {
+       "icon": "chip",
+       "text": "Build",
+       "sub": "Your own runtime on an API"
+      }
+     ],
+     "say": [
+      "There are four levels of harness work, and most people should stop at the second or third.",
+      "Use: run an existing harness, like Claude Code or Codex, as it ships.",
+      "Configure: add project instructions, set permissions to allow, ask, or deny, connect MCP servers, and choose the sandbox.",
+      "Extend: add your own tools, skills, hooks, validators, and subagents. Module ten covers these.",
+      "Build: write your own runtime around a model API. Only do this when existing harnesses cannot meet your data, integration, or compliance rules."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Permissions as configuration",
+     "lang": "json",
+     "file": "settings.json",
+     "lines": [
+      "{ \"allow\": [\"read files\", \"run tests\", \"git diff\"],",
+      "  \"ask\":   [\"edit files\", \"install packages\", \"network\"],",
+      "  \"deny\":  [\"read .env\", \"git push --force\", \"rm -rf\"] }"
+     ],
+     "say": [
+      "Here is what level two looks like for permissions. It is configuration, not code.",
+      "Allow the safe, frequent actions: reading files, running tests, viewing differences.",
+      "Ask before editing files, installing packages, or using the network.",
+      "And deny what should never happen: reading secret files, force-pushing, or recursive deletes. The exact syntax depends on the harness. The three-tier idea is universal."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "gears",
+     "side": "right",
+     "title": "Configuration beats code",
+     "caption": "Most teams get 80% of the value from level two.",
+     "lead": 1,
+     "labels": [
+      "A good rules file",
+      "Sensible permissions",
+      "Two or three well-chosen tools"
+     ],
+     "say": [
+      "In practice, most teams get most of the value from configuration alone.",
+      "A good rules file that tells the agent how your project works.",
+      "Sensible permissions: allow the safe, ask for the risky, deny the dangerous.",
+      "And two or three well chosen tools or connectors. Build only after configuration has clearly hit a wall."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Three ways to run",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Three ways to run",
+     "sub": "Interactive, headless, background",
+     "say": [
+      "Chapter four. Three ways to run an agent."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Who is watching?",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "user",
+       "text": "Interactive",
+       "sub": "A person watches, approves, steers"
+      },
+      {
+       "icon": "terminal",
+       "text": "Headless",
+       "sub": "A script or CI job starts it; it exits"
+      },
+      {
+       "icon": "cloud",
+       "text": "Background",
+       "sub": "Runs unattended; returns a PR or diff"
+      }
+     ],
+     "say": [
+      "The same agent loop can run in three ways, and the difference is who is watching.",
+      "Interactive: a person watches in a terminal or editor, approves risky steps, and steers. It needs clear approval prompts.",
+      "Headless: a script or a CI job starts the agent, it returns structured output, and exits. Everything it may do must be fixed in advance, because nobody is there to click yes.",
+      "Background, in the cloud: it runs unattended in its own environment and returns a pull request or a diff for review. Permissions, network, budget, and acceptance tests must all be decided up front."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "A background agent is the same loop moved somewhere nobody is watching.",
+     "source": "On-premises tools, licence servers and NDA data should stay unreachable from cloud sandboxes",
+     "say": [
+      "A warning for engineering teams. A background agent is the same loop, moved somewhere nobody is watching.",
+      "Design tools, licence servers, and confidential data often live on premises, and cloud sandboxes cannot, and should not, reach them. Use background agents for scripts and parsers in a repository, and run verification inside your own environment."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A nightly job should check 200 log files and file a summary. Which mode fits?",
+     "options": [
+      "Interactive",
+      "Headless, with fixed permissions and structured output",
+      "Background in a public cloud with full network",
+      "None, do it by hand"
+     ],
+     "answer": 1,
+     "why": "No one is watching at night, so permissions and output format must be fixed; it runs where the logs live.",
+     "say": [
+      "Checkpoint. A nightly job should check two hundred log files and file a summary. Which mode fits?",
+      "Headless. Nobody is watching at night, so the permissions and the output format are fixed in advance, and it runs inside your own environment, next to the logs."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fix the harness first",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Fix the harness first",
+     "sub": "Before you swap the model",
+     "say": [
+      "Chapter five. Fix the harness first."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Harness failures that look like model failures",
+     "lead": 1,
+     "art": "robot",
+     "items": [
+      {
+       "icon": "tool",
+       "text": "A missing tool",
+       "sub": "It guesses instead of checking"
+      },
+      {
+       "icon": "warn",
+       "text": "A tool that hides errors",
+       "sub": "It thinks it succeeded"
+      },
+      {
+       "icon": "doc",
+       "text": "Rules lost in compaction",
+       "sub": "It forgets constraints"
+      },
+      {
+       "icon": "check",
+       "text": "No acceptance check",
+       "sub": "It can't tell done from claims done"
+      }
+     ],
+     "say": [
+      "Many agent failures that look like model failures are really harness failures.",
+      "A missing tool: the agent cannot look something up, so it guesses.",
+      "A tool that hides its errors: the agent believes a failed step succeeded.",
+      "Rules lost in compaction: it forgets constraints hours into a task.",
+      "No acceptance check: it cannot tell done from claims done.",
+      "A stronger model may route around some of these. A harness fix removes the whole class of failure, for every model."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Swap the model: *maybe* better.",
+      "Fix the harness: *reliably* better."
+     ],
+     "say": [
+      "So when an agent disappoints, look at the trace before you look at the model menu.",
+      "Swapping the model might help. Fixing the harness reliably helps, and the fix survives the next model release.",
+      "A practical habit: keep a short list of every agent failure you see, with the harness layer that allowed it. After a month, that list tells you exactly where to invest."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Log every tool call with its inputs, outputs and the reason the agent gave.",
+     "source": "Traces turn a mystery failure into a five-minute fix",
+     "say": [
+      "A practical habit for any harness: log every tool call, with its inputs, its outputs, and the reason the agent gave for making it.",
+      "When something goes wrong, these traces turn a mystery into a five-minute fix, and they become test cases for your evals."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Six jobs: execution, context, state, environment, control, observability",
+      "The model proposes; code permits, verifies, accepts",
+      "Configure before you extend; extend before you build",
+      "Headless and background need everything decided up front",
+      "Keep confidential tools out of cloud sandboxes",
+      "Fix the harness before you swap the model"
+     ],
+     "say": [
+      "Let us recap.",
+      "A harness has six jobs: execution, context, state, environment, control, and observability.",
+      "The model proposes. Your code permits, verifies, and accepts.",
+      "Configure before you extend, and extend before you build.",
+      "Headless and background runs need everything decided up front.",
+      "Keep confidential tools and data out of cloud sandboxes.",
+      "And fix the harness before you swap the model. Next module: MCP, skills, plugins, and how to extend a harness safely."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which is NOT one of the harness's six jobs?",
+    "options": [
+     "Execution",
+     "Observability",
+     "Training the model's weights",
+     "Control"
+    ],
+    "answer": 2,
+    "why": "Harnesses run and govern the loop; training is the provider's job."
+   },
+   {
+    "q": "Who should decide whether a task is accepted as done?",
+    "options": [
+     "The model",
+     "Deterministic acceptance checks in code",
+     "Whoever reads the chat first",
+     "The provider"
+    ],
+    "answer": 1,
+    "why": "Done means verified by fresh evidence, not claimed."
+   },
+   {
+    "q": "What is the right order of harness work?",
+    "options": [
+     "Build, extend, configure, use",
+     "Use, configure, extend, build",
+     "Extend first, always",
+     "Build only"
+    ],
+    "answer": 1,
+    "why": "Most value comes from configuration; build only when you hit a wall."
+   },
+   {
+    "q": "What must be fixed in advance for headless runs?",
+    "options": [
+     "Nothing",
+     "Permissions and output format",
+     "The model's temperature only",
+     "The user's screen size"
+    ],
+    "answer": 1,
+    "why": "Nobody is there to approve, so everything is decided up front."
+   },
+   {
+    "q": "An agent reports success but a step had failed silently. Likely harness issue?",
+    "options": [
+     "A tool that hides its errors",
+     "Too many tools",
+     "Low temperature",
+     "A long prompt"
+    ],
+    "answer": 0,
+    "why": "Tools must surface errors so the agent and harness can react."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Agent harness",
+    "def": "The software that runs an agent loop: execution, context, state, environment, control and observability."
+   },
+   {
+    "term": "Acceptance check",
+    "def": "A deterministic test that decides whether a task is done, from fresh evidence."
+   },
+   {
+    "term": "Headless agent",
+    "def": "An agent started by a script or CI job that returns output and exits; permissions fixed in advance."
+   },
+   {
+    "term": "Background agent",
+    "def": "An agent running unattended in its own environment, returning a PR or diff for review."
+   },
+   {
+    "term": "Sandbox",
+    "def": "An isolated environment limiting which files, commands and network an agent can reach."
+   },
+   {
+    "term": "Fix the harness first",
+    "def": "Address missing tools, hidden errors, lost rules and missing acceptance checks before swapping models."
+   }
+  ],
+  "tryIt": {
+   "title": "Audit a harness you use",
+   "deliverable": "A six-job checklist for your setup, with the top three gaps and fixes.",
+   "prompt": "I use this agent setup:\n<setup>\n(e.g. Claude Code in my repo with these permissions, these MCP servers, this rules file)\n</setup>\n\nAudit it against the six harness jobs: execution, context, state, environment, control, observability. For each, say what my setup does, what is missing, and the smallest fix. Then list my top three gaps by risk, and answer: what is the worst action this agent could take today, and what stops it? Ask me about anything you would otherwise have to assume."
+  },
+  "interactive": "harness-sim"
+ }
+}

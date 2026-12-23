@@ -1,0 +1,592 @@
+{
+ "id": "v34",
+ "module": "a12",
+ "n": 34,
+ "title": "The architecture review",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 34 · Module 18 · Architecture & Leadership",
+     "title": "The architecture review",
+     "sub": "Design it, measure it, defend it",
+     "say": [
+      "Everything in this course comes together in one practice: the architecture review. You describe an AI system on a page, show evidence that it works, show what it costs, and let a critical reviewer try to break your reasoning.",
+      "In circuit design, nobody tapes out a block without a design review. AI systems deserve the same discipline, because their failure modes are less visible: a wrong answer looks exactly like a right one.",
+      "This video explains the three artefacts a review needs, the questions a good reviewer asks, and how to prepare so the review improves the design instead of just approving it."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "pipeline",
+       "text": "Architecture diagram",
+       "sub": "Components, data, trust"
+      },
+      {
+       "icon": "check",
+       "text": "Eval report",
+       "sub": "Evidence with uncertainty"
+      },
+      {
+       "icon": "coin",
+       "text": "Cost sheet",
+       "sub": "Per request, per month, at 10×"
+      },
+      {
+       "icon": "search",
+       "text": "Reviewer questions",
+       "sub": "Five that matter most"
+      },
+      {
+       "icon": "team",
+       "text": "Running the review",
+       "sub": "Make it useful"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, the architecture diagram, and what it must show.",
+      "Then the eval report.",
+      "Then the cost sheet.",
+      "Then the five questions every reviewer should ask.",
+      "And finally, how to run the review itself."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Architecture diagram",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Architecture diagram",
+     "sub": "Components, data, trust",
+     "say": [
+      "Chapter one. The architecture diagram."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "What the diagram must show",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "user",
+       "text": "Inputs",
+       "sub": "Who and what feeds it"
+      },
+      {
+       "icon": "layers",
+       "text": "Components",
+       "sub": "Models, retrieval, tools, code"
+      },
+      {
+       "icon": "shield",
+       "text": "Trust boundaries",
+       "sub": "Where untrusted data enters"
+      },
+      {
+       "icon": "user",
+       "text": "Human approvals",
+       "sub": "Where people decide"
+      },
+      {
+       "icon": "flag",
+       "text": "Outputs",
+       "sub": "Where results go"
+      }
+     ],
+     "say": [
+      "The diagram is one page. It must show five things.",
+      "The inputs: who uses it, and what data feeds it.",
+      "The components: each model call, the retrieval, the tools, and the ordinary code between them.",
+      "The trust boundaries: every point where untrusted content enters, such as uploaded documents, web pages, or emails.",
+      "The human approvals: where a person decides before anything irreversible happens.",
+      "And the outputs: where results go, and who sees them. The Architecture lab in this app lets you draw exactly this and simulate it."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "pipeline",
+     "side": "right",
+     "title": "Mark the dangerous crossings",
+     "caption": "Untrusted text meeting powerful tools is where reviews should focus.",
+     "lead": 1,
+     "labels": [
+      "Untrusted content enters here",
+      "Tools that write or send live here",
+      "Approval or separation sits between"
+     ],
+     "say": [
+      "On the diagram, mark the dangerous crossings.",
+      "Where untrusted content enters.",
+      "Where tools that write, send, or delete live.",
+      "And what sits between them: a human approval, a separation between reading and acting, or a filter. If you cannot point to something between those two, the review has already found its first issue."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eval report",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Eval report",
+     "sub": "Evidence with uncertainty",
+     "say": [
+      "Chapter two. The eval report."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "What the eval report contains",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "doc",
+       "text": "Test set",
+       "sub": "Size, source, edge cases, held-out part"
+      },
+      {
+       "icon": "layers",
+       "text": "Metrics per component",
+       "sub": "Retrieval, faithfulness, format"
+      },
+      {
+       "icon": "chart",
+       "text": "Results with ranges",
+       "sub": "Confidence intervals, not bare numbers"
+      },
+      {
+       "icon": "warn",
+       "text": "Known failures",
+       "sub": "Which cases still fail, and why"
+      }
+     ],
+     "say": [
+      "The eval report is the evidence. It contains four parts.",
+      "The test set: how many cases, where they came from, which edge cases are included, and which part was held out.",
+      "Metrics for each component separately: retrieval recall, answer faithfulness, format validity.",
+      "Results with confidence ranges, as you learned in video twenty-six, not bare numbers.",
+      "And known failures: which cases still fail, and why. A report with no known failures is not a sign of quality. It is a sign that nobody looked hard enough."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Eval summary, 140 cases (example)",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Retrieval recall@5",
+       "value": 92
+      },
+      {
+       "label": "Faithful answers",
+       "value": 87
+      },
+      {
+       "label": "Valid format",
+       "value": 99
+      },
+      {
+       "label": "Correct abstentions",
+       "value": 80
+      }
+     ],
+     "note": "Illustrative; 95% ranges roughly ±5–7 points at n = 140",
+     "say": [
+      "Here is an example summary over a hundred and forty cases.",
+      "Retrieval finds the right passage in its top five, ninety-two percent of the time.",
+      "Answers are fully faithful to their sources eighty-seven percent of the time.",
+      "Format is valid ninety-nine percent of the time.",
+      "And the system correctly says not in sources for eighty percent of out-of-scope questions. With a hundred and forty cases, each of these numbers carries a range of roughly five to seven points. The weakest line, abstention, is where the review should push."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cost sheet",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Cost sheet",
+     "sub": "Per request, per month, at 10×",
+     "say": [
+      "Chapter three. The cost sheet."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A cost sheet (illustrative prices)",
+     "lang": "markdown",
+     "file": "cost-sheet.md",
+     "lines": [
+      "Per request: 6k in (4k cached) + 400 out  →  ≈ $0.013",
+      "Expected load: 300 req/day × 22 days  →  ≈ $87 / month",
+      "10× load: 3,000 req/day  →  ≈ $870 / month",
+      "Levers applied: caching, top-5 rerank, short JSON output",
+      "Prices: $3/M in, $0.30/M cached, $15/M out (check current)"
+     ],
+     "say": [
+      "The cost sheet shows cost per request, per month at expected load, and at ten times that load.",
+      "Here, each request uses six thousand input tokens, four thousand of them cached, plus four hundred output tokens. At these illustrative prices, about one point three cents.",
+      "At three hundred requests a day for twenty-two working days, about eighty-seven dollars a month.",
+      "At ten times the load, about eight hundred and seventy.",
+      "It also lists the levers already applied, from module fifteen, and the prices used, so anyone can update the numbers when prices change."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Why show cost at 10× the expected load?",
+     "options": [
+      "To look impressive",
+      "Successful tools spread; you need to know if cost still makes sense",
+      "Providers require it",
+      "It doesn't matter"
+     ],
+     "answer": 1,
+     "why": "If the tool succeeds, usage grows fast; the 10× line shows whether the design still scales economically.",
+     "say": [
+      "Predict. Why does the cost sheet show ten times the expected load?",
+      "Because successful tools spread. If colleagues love it, usage can grow tenfold within months. The ten times line shows whether the design still makes economic sense, and which lever you would pull first if it does not."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reviewer questions",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Reviewer questions",
+     "sub": "Five that matter most",
+     "say": [
+      "Chapter four. Reviewer questions."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "The review checklist",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "target",
+       "text": "Simplest design?",
+       "sub": "Could a workflow replace the agent?"
+      },
+      {
+       "icon": "warn",
+       "text": "Worst action?",
+       "sub": "And what stops it"
+      },
+      {
+       "icon": "search",
+       "text": "Most frequent failure?",
+       "sub": "And how you know"
+      },
+      {
+       "icon": "loop",
+       "text": "Model changes?",
+       "sub": "Deprecation, new versions"
+      },
+      {
+       "icon": "user",
+       "text": "Owner after you?",
+       "sub": "Docs good enough to hand over"
+      }
+     ],
+     "say": [
+      "A good reviewer asks five questions.",
+      "Is this the simplest design that meets the requirement? Could a workflow replace the agent, or one model call replace three?",
+      "What is the worst action this system can take, and what concretely stops it?",
+      "Which component fails most often, and how do you know? The answer should point to eval data, not intuition.",
+      "What happens when the provider changes or retires the model? Is there a pinned version, and an eval to re-run?",
+      "And who owns this after you? Is it documented well enough for them to maintain it?"
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "An answer to 'what if the model changes?'",
+     "lang": "yaml",
+     "file": "deploy.yaml",
+     "highlight": [
+      2,
+      4
+     ],
+     "lines": [
+      "model:",
+      "  id: provider-model-2026-05-01      # pinned version, not 'latest'",
+      "  fallback: provider-model-small-2026-03",
+      "release_gate:",
+      "  eval: evals/spec_qa.jsonl   # 140 cases",
+      "  require: faithful >= 0.85 and format >= 0.98"
+     ],
+     "say": [
+      "Here is a convincing answer to the model change question, in configuration.",
+      "The model is pinned to a dated version, never to a moving latest alias.",
+      "A fallback model is named, in case the primary is unavailable.",
+      "And a release gate requires the eval to pass before any model change goes live: faithfulness at least eighty-five percent, and format at least ninety-eight. When the provider announces a retirement, you swap the version, run the gate, and know within an hour whether you are safe."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Findings that come up again and again",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "robot",
+       "text": "An agent where a workflow fits",
+       "sub": "Cost and risk with no gain"
+      },
+      {
+       "icon": "lock",
+       "text": "Over-broad credentials",
+       "sub": "Write access nobody needs"
+      },
+      {
+       "icon": "check",
+       "text": "No abstention tests",
+       "sub": "Never checked 'I don't know'"
+      },
+      {
+       "icon": "user",
+       "text": "No owner",
+       "sub": "Built by one person, known by one person"
+      }
+     ],
+     "say": [
+      "After a few reviews, you will notice the same findings again and again.",
+      "An agent where a workflow would do, adding cost and risk with no gain.",
+      "Over-broad credentials: write access that no step actually needs.",
+      "No abstention tests, so nobody knows how the system behaves when the answer is not available.",
+      "And no owner: a system built by one person and understood by one person. Check your own design for these four before anyone else does."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A review exchange",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Reviewer: Why an agent here? The steps look fixed."
+      },
+      {
+       "role": "ai",
+       "text": "Author: Retrieval and formatting are fixed. Only the 'which documents to compare' step varies."
+      },
+      {
+       "role": "user",
+       "text": "Reviewer: Then make it a workflow with one agent step, and show the eval before and after."
+      },
+      {
+       "role": "ai",
+       "text": "Author: Agreed. Expect lower cost; I'll confirm quality holds."
+      }
+     ],
+     "say": [
+      "Here is what a useful review exchange sounds like.",
+      "The reviewer challenges the use of an agent when the steps look fixed.",
+      "The author explains that only one step genuinely varies.",
+      "The reviewer proposes a workflow with a single agent step, and asks for evidence before and after.",
+      "The author agrees, and commits to confirming quality with the eval. No one won an argument. The design simply got better, with evidence as the referee."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Running the review",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Running the review",
+     "sub": "Make it useful",
+     "say": [
+      "Chapter five. Running the review."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A 45-minute review",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Send artefacts early",
+       "sub": "Two days before"
+      },
+      {
+       "icon": "chat",
+       "text": "5-minute summary",
+       "sub": "Problem, design, results"
+      },
+      {
+       "icon": "search",
+       "text": "30 minutes of questions",
+       "sub": "Checklist-driven"
+      },
+      {
+       "icon": "flag",
+       "text": "Actions with owners",
+       "sub": "Written down, dated"
+      }
+     ],
+     "say": [
+      "A review does not need to be long.",
+      "Send the three artefacts two days early, so the meeting is for questions, not reading.",
+      "Open with a five-minute summary: the problem, the design, and the results.",
+      "Spend thirty minutes on questions, driven by the checklist.",
+      "And close with written actions, each with an owner and a date. Forty-five minutes, and the system is measurably safer and cheaper."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "A review that changes *nothing*",
+      "was probably a *presentation*."
+     ],
+     "say": [
+      "One last thought. A review that changes nothing was probably a presentation, not a review.",
+      "Invite at least one reviewer who will push back, and treat every hard question as a free bug report. You can also ask an AI model to play the critical reviewer before the meeting, as this video's practice exercise shows."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Every review ends with a decision, an owner and a date.",
+     "source": "A review without a decision is just a conversation",
+     "say": [
+      "One rule keeps architecture reviews useful. Every review ends with a decision, an owner, and a date.",
+      "Approve, approve with conditions, or send back with specific questions. A review without a decision is just a conversation, and the system ships anyway."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Three artefacts: diagram, eval report, cost sheet",
+      "Diagram shows trust boundaries and human approvals",
+      "Eval report: per-component metrics with ranges and known failures",
+      "Cost sheet: per request, per month, and at 10× load",
+      "Five questions: simplest? worst action? top failure? model change? owner?",
+      "Send early, question hard, leave with owned actions"
+     ],
+     "say": [
+      "Let us recap.",
+      "A review needs three artefacts: a diagram, an eval report, and a cost sheet.",
+      "The diagram shows trust boundaries and human approvals.",
+      "The eval report gives per-component metrics with ranges and known failures.",
+      "The cost sheet shows cost per request, per month, and at ten times the load.",
+      "The five questions are: is it the simplest design, what is the worst action, what fails most, what happens when the model changes, and who owns it next.",
+      "And run the review by sending artefacts early, asking hard questions, and leaving with owned actions. Next: a full review, step by step."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which three artefacts does an AI architecture review need?",
+    "options": [
+     "Logo, slogan, roadmap",
+     "Architecture diagram, eval report, cost sheet",
+     "Prompt, model, temperature",
+     "Only a demo"
+    ],
+    "answer": 1,
+    "why": "Design, evidence, and economics."
+   },
+   {
+    "q": "What must the diagram mark explicitly?",
+    "options": [
+     "Fonts",
+     "Trust boundaries and human approvals",
+     "Team birthdays",
+     "GPU brand"
+    ],
+    "answer": 1,
+    "why": "Where untrusted data enters and where people decide."
+   },
+   {
+    "q": "Why show cost at 10× expected load?",
+    "options": [
+     "Tradition",
+     "Successful tools spread; check the design still makes economic sense",
+     "To inflate budgets",
+     "It's required by providers"
+    ],
+    "answer": 1,
+    "why": "Plan for success."
+   },
+   {
+    "q": "A good eval report includes…",
+    "options": [
+     "Only the best number",
+     "Per-component metrics with ranges and known failures",
+     "No test set details",
+     "Screenshots only"
+    ],
+    "answer": 1,
+    "why": "Evidence with honest uncertainty."
+   },
+   {
+    "q": "Which is a core reviewer question?",
+    "options": [
+     "What's your favourite model?",
+     "What is the worst action this system can take, and what stops it?",
+     "How many slides?",
+     "Which font?"
+    ],
+    "answer": 1,
+    "why": "Risk first."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Architecture review",
+    "def": "A structured critique of an AI system's design, evidence and cost before and after launch."
+   },
+   {
+    "term": "Trust boundary",
+    "def": "A point where untrusted content enters the system."
+   },
+   {
+    "term": "Eval report",
+    "def": "Test set description, per-component metrics with ranges, and known failures."
+   },
+   {
+    "term": "Cost sheet",
+    "def": "Cost per request, per month at expected load and at 10× load, with levers and prices used."
+   },
+   {
+    "term": "Review actions",
+    "def": "Written follow-ups, each with an owner and a date."
+   }
+  ],
+  "tryIt": {
+   "title": "Get a hard review before the real one",
+   "deliverable": "A list of the reviewer's top issues and your planned fixes.",
+   "prompt": "Act as a critical, senior reviewer of this AI system. Be direct; don't praise.\n<design>\n(architecture description with components, data flow, tools, trust boundaries, approvals)\n</design>\n<evals>(test set and results)</evals>\n<cost>(per request and per month)</cost>\n\nAsk and answer: Is this the simplest design that meets the requirement? What's the worst action it can take, and what stops it? Which component fails most, and is the evidence convincing? What happens when the model is deprecated? Could someone else own it from the docs? Then list the top 5 issues by risk with a concrete fix for each."
+  },
+  "interactive": "architecture-lab"
+ }
+}

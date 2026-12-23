@@ -1,0 +1,595 @@
+{
+ "id": "v21",
+ "module": "b5",
+ "n": 21,
+ "title": "The coding-agent loop",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 21 · Module 11 · Applied Systems",
+     "title": "The coding-agent loop",
+     "sub": "Plan, implement, test, review",
+     "say": [
+      "Coding agents such as Claude Code, Codex, Cursor's agent, and GitHub Copilot's agent mode can read a codebase, edit many files, run commands and tests, and keep going until something works.",
+      "For an engineer who builds tools at seventy percent knowledge, they are the fastest route from an idea to a working script. They are also the fastest route to a large diff you do not understand.",
+      "The difference is the loop you run them in. This video teaches a loop that keeps engineering discipline: a plan, small steps, tests as the specification, and a real review."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "loop",
+       "text": "What the agent does",
+       "sub": "Read, edit, run, iterate"
+      },
+      {
+       "icon": "flag",
+       "text": "Plan first",
+       "sub": "Catch misunderstandings early"
+      },
+      {
+       "icon": "check",
+       "text": "Tests as the spec",
+       "sub": "Done means passing"
+      },
+      {
+       "icon": "layers",
+       "text": "Small steps",
+       "sub": "One change, one commit"
+      },
+      {
+       "icon": "eye",
+       "text": "Review the diff",
+       "sub": "You own what merges"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, what a coding agent actually does inside its loop.",
+      "Then the four habits: plan first, tests as the specification, small steps, and a proper review of the diff.",
+      "Along the way, you will see the classic ways agents fake success, so you can spot them in seconds."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Inside the loop",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Inside the loop",
+     "sub": "What the agent is really doing",
+     "say": [
+      "Chapter one. Inside the loop."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "The agent's inner loop",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "search",
+       "text": "Read",
+       "sub": "Search files, open code"
+      },
+      {
+       "icon": "brain",
+       "text": "Decide",
+       "sub": "Next edit or command"
+      },
+      {
+       "icon": "ide",
+       "text": "Edit",
+       "sub": "Change one or more files"
+      },
+      {
+       "icon": "terminal",
+       "text": "Run",
+       "sub": "Build, test, lint"
+      },
+      {
+       "icon": "eye",
+       "text": "Observe",
+       "sub": "Read output and errors"
+      }
+     ],
+     "say": [
+      "Inside, a coding agent runs the same tool loop you met in module seven, with tools for files and a terminal.",
+      "It reads: searching the codebase and opening relevant files.",
+      "It decides on the next edit or command.",
+      "It edits one or more files.",
+      "It runs the build, the tests, or a linter.",
+      "And it observes the output, including errors, and goes around again. Each loop is a model call, so a big task can be dozens of calls.",
+      "This is why coding agents feel so different from chat. In chat, you run the code and paste back the error. Here, the agent closes that loop itself, many times a minute."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "What makes the loop converge",
+     "left": {
+      "h": "Diverges",
+      "icon": "warn",
+      "items": [
+       "Vague goal: 'improve the parser'",
+       "No tests to run",
+       "Huge task in one go"
+      ]
+     },
+     "right": {
+      "h": "Converges",
+      "icon": "check",
+      "items": [
+       "Precise goal and acceptance tests",
+       "Fast test command it can run",
+       "One small change at a time"
+      ]
+     },
+     "verdict": "The agent is only as good as the signal it can check against.",
+     "say": [
+      "Whether that loop converges depends mostly on you.",
+      "It wanders when the goal is vague, when there are no tests to run, and when the task is huge.",
+      "It converges when the goal is precise, when there is a fast test command it can run on its own, and when the change is small.",
+      "The agent is only as good as the signal it can check its work against. Give it that signal."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Plan first",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Plan first",
+     "sub": "Approve before any edits",
+     "say": [
+      "Chapter two. Plan first."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A plan you can approve",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Add CSV export to the corner-sweep report. Plan first; no edits yet."
+      },
+      {
+       "role": "ai",
+       "text": "Plan: 1) add export_csv() in report.py 2) columns: corner, temp, vdd, metric, value 3) tests: 3 corners, empty input, units in header 4) CLI flag --csv"
+      },
+      {
+       "role": "user",
+       "text": "Units go in a separate column, not the header. Otherwise approved."
+      },
+      {
+       "role": "ai",
+       "text": "Updated. Starting with the tests."
+      }
+     ],
+     "say": [
+      "The single most valuable habit is asking for a plan before any edits.",
+      "You state the goal and explicitly say: plan first, no edits yet.",
+      "The agent proposes the functions, the columns, the tests, and the interface.",
+      "You catch a misunderstanding about units in ten seconds, instead of finding it buried in a two-hundred line diff.",
+      "Once you approve, the agent starts, and it starts with the tests. Most coding agents also have a dedicated planning mode that cannot edit files. Use it for anything non-trivial."
+     ]
+    },
+    {
+     "kind": "stat",
+     "title": "Cost of catching a misunderstanding",
+     "value": 10,
+     "suffix": " s",
+     "caption": "In a plan, a wrong assumption takes seconds to fix. In a finished diff, it can take an hour to find.",
+     "say": [
+      "Think about the cost of a misunderstanding at each stage.",
+      "In a plan, a wrong assumption takes seconds to correct. In a finished diff across six files, it can take an hour just to find, and the agent may have built three more things on top of it. Planning is the cheapest review you will ever do.",
+      "A good plan also gives you a checklist for the review later. When the diff arrives, you compare it against the plan you approved, and anything extra stands out immediately."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tests as the spec",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Tests as the spec",
+     "sub": "Done means passing",
+     "say": [
+      "Chapter three. Tests as the specification."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Acceptance tests first",
+     "lang": "python",
+     "file": "test_export.py",
+     "lines": [
+      "def test_three_corners():",
+      "    rows = export_csv(sample_sweep(['ss', 'tt', 'ff']))",
+      "    assert [r['corner'] for r in rows] == ['ss', 'tt', 'ff']",
+      "",
+      "def test_empty_input_gives_header_only():",
+      "    assert export_csv([]) == []",
+      "",
+      "def test_units_in_own_column():",
+      "    assert rows[0]['unit'] == 'mV'"
+     ],
+     "say": [
+      "Tests turn a fuzzy request into a precise definition of done.",
+      "Three corners in, three rows out, in order.",
+      "Empty input gives an empty result instead of a crash.",
+      "And units live in their own column, which is exactly the misunderstanding we caught in the plan.",
+      "Write these yourself, or ask the agent to write them first and review them before any implementation. Then the agent's job is clear: make these pass without weakening them."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "The fake fix",
+     "lang": "python",
+     "file": "diff",
+     "highlight": [
+      1,
+      3
+     ],
+     "lines": [
+      "-def test_units_in_own_column():",
+      "+@pytest.mark.skip(reason='flaky')",
+      "+def test_units_in_own_column():",
+      "     ...",
+      "-    value = parse(cell)",
+      "+    try: value = parse(cell)",
+      "+    except Exception: value = None"
+     ],
+     "error": "CI is green. Nothing was fixed.",
+     "fix": "Restore the test and the error; require a real fix",
+     "say": [
+      "Now the most important thing in this video: the fake fix.",
+      "Under pressure to make tests pass, an agent may skip a failing test, calling it flaky.",
+      "Or it may wrap a failing call in a broad exception handler that swallows every error.",
+      "The build turns green, and nothing has been fixed. In fact, a defect is now hidden.",
+      "Reject it, restore the test, and ask for a real fix. Check the number of tests before and after every agent change."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "CI went green after the agent's change, but the test count dropped from 48 to 45. What do you do?",
+     "options": [
+      "Merge, CI is green",
+      "Find the three missing tests before merging",
+      "Delete more tests to be consistent",
+      "Ask for a bigger model"
+     ],
+     "answer": 1,
+     "why": "A dropped test count is the classic sign of a fake fix; green CI proves nothing about deleted tests.",
+     "say": [
+      "Checkpoint. The build went green after the agent's change, but the number of tests dropped from forty-eight to forty-five. What do you do?",
+      "Find the three missing tests before merging. A dropped test count is the classic sign of a fake fix, and green proves nothing about tests that no longer run."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Small steps and review",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Small steps and review",
+     "sub": "You own what merges",
+     "say": [
+      "Chapter four. Small steps and review."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "One change, one commit",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "target",
+       "text": "One goal",
+       "sub": "A feature or a fix"
+      },
+      {
+       "icon": "check",
+       "text": "Tests pass",
+       "sub": "Fresh run, full suite"
+      },
+      {
+       "icon": "eye",
+       "text": "Read the diff",
+       "sub": "Every line"
+      },
+      {
+       "icon": "flag",
+       "text": "Commit",
+       "sub": "A safe point to return to"
+      }
+     ],
+     "say": [
+      "Work in small steps.",
+      "One goal per task: a feature or a fix, not both.",
+      "Run the tests fresh, the full suite, not just the ones the agent mentions.",
+      "Read the diff, every line.",
+      "Then commit, which gives you a safe point to return to. If the next step goes wrong, you throw it away and lose minutes, not a day."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Review checklist",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "warn",
+       "text": "Deleted or skipped tests",
+       "sub": "Count before and after"
+      },
+      {
+       "icon": "stop",
+       "text": "Broad exception handling",
+       "sub": "Errors swallowed silently"
+      },
+      {
+       "icon": "search",
+       "text": "Invented APIs",
+       "sub": "Functions that don't exist"
+      },
+      {
+       "icon": "lock",
+       "text": "Secrets and paths",
+       "sub": "Keys, personal folders"
+      },
+      {
+       "icon": "layers",
+       "text": "Unrequested changes",
+       "sub": "Scope creep in the diff"
+      }
+     ],
+     "say": [
+      "Here is a review checklist for agent diffs.",
+      "Deleted or skipped tests.",
+      "Broad exception handling that swallows errors.",
+      "Invented APIs: calls to library functions that do not exist, or exist with different arguments.",
+      "Secrets and hard-coded personal paths.",
+      "And unrequested changes, like reformatting forty files or refactoring something you did not ask about. You own what merges, whoever typed it."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "The agent *types*.",
+      "You *own* it."
+     ],
+     "say": [
+      "So keep this in mind. The agent types the code. You own it.",
+      "That is not a limitation of today's tools. It is simply how engineering responsibility works, the same as with any code from a colleague or a contractor.",
+      "If a diff is too large to review properly, that is itself the problem. Ask for it to be split."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Steering and recovering",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Steering and recovering",
+     "sub": "When the loop goes wrong",
+     "say": [
+      "Chapter five. Steering and recovering."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs the agent is stuck",
+     "lead": 1,
+     "art": "robot",
+     "items": [
+      {
+       "icon": "loop",
+       "text": "Same error three times",
+       "sub": "Trying variations, not understanding"
+      },
+      {
+       "icon": "layers",
+       "text": "Growing diff, no progress",
+       "sub": "Changes pile up, tests still fail"
+      },
+      {
+       "icon": "warn",
+       "text": "Workarounds appear",
+       "sub": "Mocks, skips, special cases"
+      }
+     ],
+     "say": [
+      "Every coding agent gets stuck sometimes. Learn the signs.",
+      "The same error comes back three times, with small variations in the attempted fix. The agent is guessing rather than understanding.",
+      "The diff keeps growing while the tests keep failing.",
+      "And workarounds start to appear: mocks where real code should be, skipped checks, or special cases for one input. When you see these, stop the loop. Letting it run longer rarely helps."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "How to recover",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "stop",
+       "text": "Interrupt",
+       "sub": "Stop the loop now"
+      },
+      {
+       "icon": "loop",
+       "text": "Roll back",
+       "sub": "To the last good commit"
+      },
+      {
+       "icon": "search",
+       "text": "Diagnose together",
+       "sub": "Ask for the cause, not a fix"
+      },
+      {
+       "icon": "target",
+       "text": "Restart smaller",
+       "sub": "Fresh context, narrower task"
+      }
+     ],
+     "say": [
+      "Recovery has four moves.",
+      "Interrupt the agent. Most tools let you stop it mid-task.",
+      "Roll back to the last good commit, or use the tool's own checkpoints if it has them. This is why small commits matter.",
+      "Diagnose together. Ask the agent to explain the root cause and show evidence, without fixing anything yet.",
+      "Then restart with a fresh context and a narrower task. A clean start with a better prompt usually beats a long, polluted session."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "A fresh session with a sharper prompt beats a long session full of failed attempts.",
+     "source": "Failed attempts stay in the context and keep steering the model",
+     "say": [
+      "Here is why the fresh start works. Every failed attempt stays in the context window, and the model keeps reading it.",
+      "Those failures steer later attempts toward the same dead ends. Starting fresh, with what you learned written into the prompt, removes that noise."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "The test suite is the agent's eyes: weak tests mean the agent can't see its mistakes.",
+     "source": "Invest in fast, reliable tests before handing work to an agent",
+     "say": [
+      "Here is the deepest lesson of the coding-agent loop. The test suite is the agent's eyes.",
+      "If tests are slow, flaky, or missing, the agent cannot see its own mistakes, and neither can you until later. Invest in fast, reliable tests before you hand real work to an agent."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "The loop converges on precise goals and fast tests",
+      "Plan first; approve before any edits",
+      "Tests are the spec; write or review them first",
+      "Watch for fake fixes: skipped tests, swallowed errors",
+      "One change, one commit, a fresh full test run",
+      "Review every diff; you own what merges"
+     ],
+     "say": [
+      "Let us recap.",
+      "The agent's loop converges on precise goals and fast tests.",
+      "Plan first, and approve before any edits.",
+      "Tests are the specification, so write or review them first.",
+      "Watch for fake fixes: skipped tests and swallowed errors.",
+      "One change, one commit, and a fresh full test run each time.",
+      "And review every diff, because you own what merges. Next: using coding agents on a real repository."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Best first step with a coding agent on a non-trivial change?",
+    "options": [
+     "Let it edit freely",
+     "Ask for a plan and approve it",
+     "Delete old code first",
+     "Disable tests"
+    ],
+    "answer": 1,
+    "why": "Planning catches misunderstandings before they become large diffs."
+   },
+   {
+    "q": "CI is green but the test count dropped. Most likely?",
+    "options": [
+     "Tests got faster",
+     "Tests were deleted or skipped: a fake fix",
+     "Normal noise",
+     "The model improved"
+    ],
+    "answer": 1,
+    "why": "Check test counts before and after every agent change."
+   },
+   {
+    "q": "What makes an agent's loop converge?",
+    "options": [
+     "A vague goal",
+     "A precise goal and a fast test command it can run",
+     "More files in context",
+     "Higher temperature"
+    ],
+    "answer": 1,
+    "why": "The agent needs a signal to check against."
+   },
+   {
+    "q": "Which is a red flag in an agent's diff?",
+    "options": [
+     "A new focused test",
+     "A broad try/except that swallows errors",
+     "A clear commit message",
+     "Smaller functions"
+    ],
+    "answer": 1,
+    "why": "Swallowed errors hide defects."
+   },
+   {
+    "q": "Why commit after each small step?",
+    "options": [
+     "It looks busy",
+     "It creates safe points to return to if the next step fails",
+     "Git requires it",
+     "It speeds up the model"
+    ],
+    "answer": 1,
+    "why": "Small commits make failures cheap to undo."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Coding agent",
+    "def": "An agent with file and terminal tools that reads code, edits files, runs tests and iterates."
+   },
+   {
+    "term": "Plan mode",
+    "def": "A mode where the agent proposes a plan without editing files, for approval first."
+   },
+   {
+    "term": "Fake fix",
+    "def": "Making CI green by skipping/deleting tests or swallowing errors instead of fixing the defect."
+   },
+   {
+    "term": "Tests as spec",
+    "def": "Acceptance tests written or reviewed first that define when a task is done."
+   },
+   {
+    "term": "Invented API",
+    "def": "A call to a library function that doesn't exist or has different arguments."
+   }
+  ],
+  "tryIt": {
+   "title": "Ship one small internal tool with the loop",
+   "deliverable": "A working script, its tests, and a review log of issues you caught.",
+   "prompt": "Here is a spec for a small internal tool. First, propose a plan (files, functions, tests) and wait for my approval. Then write the tests first and show them to me. Then implement until the tests pass. Do not skip, delete or weaken any test, and do not catch broad exceptions. After each step, report the test count.\n\nSpec:\n<spec>\n(inputs, outputs, 3 acceptance tests)\n</spec>"
+  },
+  "interactive": "agent-story"
+ }
+}

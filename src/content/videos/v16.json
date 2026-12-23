@@ -1,0 +1,605 @@
+{
+ "id": "v16",
+ "module": "a5",
+ "n": 16,
+ "title": "Controlling an agent",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 16 · Module 9 · Applied Systems",
+     "title": "Controlling an agent",
+     "sub": "Stop conditions, checkpoints, memory",
+     "say": [
+      "You have decided that a task really needs an agent. The path depends on what it finds, and success can be checked.",
+      "Now the real work begins: keeping that agent under control. An agent without limits is not autonomous. It is unsupervised.",
+      "This video covers the controls every agent needs: when to stop, when to ask, what to log, which tools to give it, and how it remembers."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "stop",
+       "text": "Stop conditions",
+       "sub": "Goal, steps, money, time"
+      },
+      {
+       "icon": "user",
+       "text": "Checkpoints",
+       "sub": "Approve what matters"
+      },
+      {
+       "icon": "eye",
+       "text": "Observability",
+       "sub": "Log everything"
+      },
+      {
+       "icon": "tool",
+       "text": "Narrow tools",
+       "sub": "Less power, fewer accidents"
+      },
+      {
+       "icon": "db",
+       "text": "Memory",
+       "sub": "Short-term and long-term"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "Stop conditions: the goal, a step budget, a money budget, and a clock.",
+      "Checkpoints: human approval where it matters, not everywhere.",
+      "Observability: logging every decision, so you can see what happened.",
+      "Narrow tools: why less power means fewer accidents.",
+      "And memory: what an agent keeps in the window, and what it keeps outside."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stop conditions",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Stop conditions",
+     "sub": "Every loop needs an exit",
+     "say": [
+      "Chapter one. Stop conditions."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Four ways to stop",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "check",
+       "text": "Goal reached",
+       "sub": "Verified, not claimed"
+      },
+      {
+       "icon": "loop",
+       "text": "Step budget",
+       "sub": "e.g. 30 tool calls"
+      },
+      {
+       "icon": "coin",
+       "text": "Token or money budget",
+       "sub": "Hard cap per task"
+      },
+      {
+       "icon": "clock",
+       "text": "Wall-clock limit",
+       "sub": "No all-night loops"
+      }
+     ],
+     "say": [
+      "Every agent loop needs more than one way to stop.",
+      "The goal is reached. But verified by a test or a check, not just claimed by the model.",
+      "A step budget, for example thirty tool calls.",
+      "A token or money budget, a hard cap for each task.",
+      "And a wall-clock limit, so nothing runs all night. When any limit is hit, the agent stops and reports what it did and what is left."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Budgets live in the loop",
+     "lang": "python",
+     "file": "agent_loop.py",
+     "highlight": [
+      2
+     ],
+     "lines": [
+      "while True:",
+      "    if steps > 30 or cost_usd > 2.0 or elapsed_s > 1800:",
+      "        return escalate(state, 'budget exhausted')",
+      "    action = model.next_action(context)",
+      "    ..."
+     ],
+     "say": [
+      "Budgets are not instructions to the model. They are checks in the loop itself.",
+      "Before every step, the code checks the step count, the money spent, and the time elapsed.",
+      "If any limit is crossed, the loop stops and escalates with the current state.",
+      "The model never gets a vote on whether it may continue. That is the harness's job."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Done, or claims done?",
+     "messages": [
+      {
+       "role": "ai",
+       "text": "I've fixed the parser. All tests should pass now."
+      },
+      {
+       "role": "sys",
+       "text": "Harness runs the tests: 2 failing."
+      },
+      {
+       "role": "ai",
+       "text": "Two tests still fail on empty input. Fixing the guard clause, then re-running."
+      }
+     ],
+     "say": [
+      "Here is why the goal must be verified.",
+      "The agent announces that it has fixed the parser, and that the tests should pass.",
+      "The harness does not take its word for it. It runs the tests, and two still fail.",
+      "The failure goes back to the agent, which keeps working. Should pass is not passed. Your code decides when the job is done, from fresh evidence."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "An agent has made the same failing tool call three times in a row. What should the harness do?",
+     "options": [
+      "Let it keep trying",
+      "Stop and escalate: it's stuck",
+      "Raise its budget",
+      "Delete the logs"
+     ],
+     "answer": 1,
+     "why": "Repeating an action without progress is a classic stuck signal. Escalate with the state so far.",
+     "say": [
+      "Predict. An agent has made the same failing tool call three times in a row. What should the harness do?",
+      "Stop and escalate. Repeating an action without progress is the classic sign of a stuck agent. Hand the person the state so far, so they can unblock it, instead of paying for a fourth and fifth attempt."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Checkpoints",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Checkpoints",
+     "sub": "Approve what matters, not everything",
+     "say": [
+      "Chapter two. Checkpoints."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Where to put the human",
+     "left": {
+      "h": "Too many approvals",
+      "icon": "warn",
+      "items": [
+       "A prompt on every step",
+       "People click yes without reading",
+       "Safety theatre"
+      ]
+     },
+     "right": {
+      "h": "Well-placed approvals",
+      "icon": "check",
+      "items": [
+       "Before irreversible actions",
+       "Before anything leaves the company",
+       "At the plan, before work starts"
+      ]
+     },
+     "verdict": "Few, meaningful checkpoints beat many ignored ones.",
+     "say": [
+      "Where should a person approve?",
+      "Too many approvals is a real failure. When every step asks for a click, people start approving without reading, and the checkpoint becomes safety theatre.",
+      "Put approvals where they matter: before irreversible actions, before anything leaves the company, and at the plan, before the work starts.",
+      "A few meaningful checkpoints beat many ignored ones.",
+      "And as an agent proves itself on a task, you can move approvals later or remove some. Trust is earned with evidence from the logs, not granted on day one."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "team",
+     "title": "Approve the plan first",
+     "caption": "Fixing a plan is cheaper than fixing finished work.",
+     "lead": 1,
+     "labels": [
+      "Agent proposes a plan",
+      "You correct scope and order",
+      "Then it works within that plan"
+     ],
+     "say": [
+      "The cheapest checkpoint is at the start.",
+      "The agent explores and proposes a plan: which files, which steps, which checks.",
+      "You read it in a minute, and correct the scope or the order.",
+      "Then it works within that plan. Fixing a plan takes a minute. Fixing three hours of work in the wrong direction takes an afternoon."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Observability",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Observability",
+     "sub": "You will need the logs",
+     "say": [
+      "Chapter three. Observability."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "One trace line per step",
+     "lang": "json",
+     "file": "trace.jsonl",
+     "lines": [
+      "{\"step\": 7, \"tool\": \"run_tests\", \"args\": {\"path\": \"tests/\"},",
+      " \"result\": \"2 failed\", \"tokens_in\": 41200, \"ms\": 8300}",
+      "{\"step\": 8, \"tool\": \"edit_file\", \"args\": {\"file\": \"parse.py\"},",
+      " \"result\": \"ok\", \"tokens_in\": 42900, \"ms\": 2100}"
+     ],
+     "say": [
+      "Log every step of every agent run. You will need it.",
+      "For each step: the tool, the arguments, the result, the tokens used, and the time taken.",
+      "One line per step is enough to answer the questions that always come up: why did it do that, where did the money go, and when did it go wrong?",
+      "These traces also become the raw material for evaluations later, in module thirteen."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Where an agent's cost goes",
+     "unit": "",
+     "note": "Illustrative: input tokens per step grow as the context fills",
+     "bars": [
+      {
+       "label": "Step 1",
+       "value": 8
+      },
+      {
+       "label": "Step 10",
+       "value": 25
+      },
+      {
+       "label": "Step 20",
+       "value": 42
+      },
+      {
+       "label": "Step 30",
+       "value": 60
+      }
+     ],
+     "say": [
+      "Traces also reveal a pattern that surprises people.",
+      "The input on step one is small.",
+      "By step ten, it has grown, because every tool result stays in the context.",
+      "By step twenty and thirty, each step re-sends a large context. Late steps cost far more than early ones. That is why trimming tool results and compacting history matter so much for agents."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "An agent run cost ten times the usual. What do you look at first?",
+     "options": [
+      "The model's apology",
+      "The trace: steps, tokens per step, repeated calls",
+      "The provider's homepage",
+      "Nothing, costs vary"
+     ],
+     "answer": 1,
+     "why": "The trace shows where tokens went: a loop, a huge tool result, or a context that never got trimmed.",
+     "say": [
+      "Checkpoint. One agent run cost ten times the usual amount. What do you look at first?",
+      "The trace. Look at the number of steps, the tokens per step, and any repeated calls. Usually you find a loop, one enormous tool result, or a context that was never trimmed."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Narrow tools",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Narrow tools",
+     "sub": "Less power, fewer accidents",
+     "say": [
+      "Chapter four. Narrow tools."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "One powerful tool or several narrow ones?",
+     "left": {
+      "h": "run_shell(cmd)",
+      "icon": "terminal",
+      "items": [
+       "Can do anything",
+       "Including the wrong thing",
+       "Hard to permission"
+      ]
+     },
+     "right": {
+      "h": "run_tests(), read_file(), edit_file()",
+      "icon": "tool",
+      "items": [
+       "Each does one thing",
+       "Easy to allow or deny",
+       "Mistakes stay small"
+      ]
+     },
+     "verdict": "Give the agent the least power that does the job.",
+     "say": [
+      "Compare two ways to give an agent abilities.",
+      "A single run shell tool can do anything, including deleting the wrong folder. And it is very hard to write permissions for anything.",
+      "Several narrow tools, like run tests, read file, and edit file, each do one thing. They are easy to allow or deny, and mistakes stay small.",
+      "The principle is old and simple: give the agent the least power that does the job.",
+      "Narrow tools also help the model itself. A clear, small menu of actions leads to better choices than one tool that can do everything."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "What is the worst action it can take, and what stops it? If the answer is “the prompt”, redesign.",
+     "say": [
+      "Ask this question of every agent you design.",
+      "What is the worst action it can take, and what stops it? If the honest answer is the prompt, redesign it. Stops belong in permissions, sandboxes, and code."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Your agent only needs to read logs and open tickets. Which tool set is right?",
+     "options": [
+      "A shell with admin rights",
+      "read_logs() and create_ticket(), with ticket creation needing approval",
+      "Full database access",
+      "Email sending, just in case"
+     ],
+     "answer": 1,
+     "why": "Least privilege: only the tools the task needs, with approval on the outward-facing one.",
+     "say": [
+      "Checkpoint. Your agent only needs to read logs and open tickets. Which tool set is right?",
+      "A read logs tool and a create ticket tool, with ticket creation needing approval at first. Nothing more. Every extra tool is extra risk, extra context, and extra ways to be confused."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Memory",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Memory",
+     "sub": "Short-term and long-term",
+     "say": [
+      "Chapter five. Memory."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two kinds of agent memory",
+     "left": {
+      "h": "Short-term",
+      "icon": "bolt",
+      "items": [
+       "The context window",
+       "The running transcript",
+       "Must be trimmed or summarised"
+      ]
+     },
+     "right": {
+      "h": "Long-term",
+      "icon": "db",
+      "items": [
+       "Files, notes, a database",
+       "Read and written through tools",
+       "Retrieved when relevant"
+      ]
+     },
+     "verdict": "Both are still text in the context; only the lifetime differs.",
+     "say": [
+      "An agent has two kinds of memory.",
+      "Short-term memory is the context window: the running transcript of this task. It fills up, so it must be trimmed or summarised.",
+      "Long-term memory is external: notes, files, or a database that the agent reads and writes through tools, and retrieves when relevant.",
+      "Under the hood, both end up as text in the context. Only the lifetime differs, exactly as you learned in module two."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A progress file keeps long tasks on track",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Read progress.md",
+       "sub": "At every start"
+      },
+      {
+       "icon": "tool",
+       "text": "Do the next step"
+      },
+      {
+       "icon": "check",
+       "text": "Verify it"
+      },
+      {
+       "icon": "flag",
+       "text": "Update progress.md",
+       "sub": "Done, next, decisions"
+      }
+     ],
+     "say": [
+      "For long tasks, a progress file is the simplest long-term memory, and one of the most effective.",
+      "At every start, including after a crash or a context reset, the agent reads the progress file.",
+      "It does the next step.",
+      "It verifies the step.",
+      "And it updates the file: what is done, what is next, and any decisions made. The task can now survive interruptions, compaction, and even a change of model."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "After a context reset, the agent redoes work it already finished. What was missing?",
+     "options": [
+      "A bigger model",
+      "External state: a progress file it reads at the start",
+      "More tools",
+      "Lower temperature"
+     ],
+     "answer": 1,
+     "why": "Without state outside the context, a reset erases what was done. A progress file restores it in seconds.",
+     "say": [
+      "Predict. After a context reset, the agent redoes work it had already finished. What was missing?",
+      "External state. With a progress file read at the start of every session, a reset costs seconds. Without it, everything in the context is simply gone."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Give an agent a budget it cannot exceed: steps, tokens, time and money.",
+     "source": "Hard limits live in the harness, not in the prompt",
+     "say": [
+      "One more control deserves its own reminder: budgets.",
+      "Give every agent run a budget it cannot exceed, in steps, tokens, time, and money. When the budget runs out, the agent stops and reports what it has done so far.",
+      "Put these limits in the harness, in code, not only in the prompt. A prompt asks politely; the harness enforces."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Stop on goal, steps, money and time",
+      "Done means verified, not claimed",
+      "Approve the plan and the irreversible",
+      "Log every step: tool, args, result, tokens",
+      "Least power that does the job",
+      "Progress files make long tasks survivable"
+     ],
+     "say": [
+      "Let us recap.",
+      "Give every agent several ways to stop: the goal, a step budget, a money budget, and a clock.",
+      "Done means verified by your code, not claimed by the model.",
+      "Approve the plan, and anything irreversible or outward-facing.",
+      "Log every step: the tool, the arguments, the result, and the tokens.",
+      "Give the agent the least power that does the job.",
+      "And use progress files so long tasks survive interruptions. Next video: the agent harness, the machinery that makes all of this real."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which is NOT a sound stop condition?",
+    "options": [
+     "Goal verified by tests",
+     "Step budget",
+     "The model says it's probably done",
+     "Wall-clock limit"
+    ],
+    "answer": 2,
+    "why": "“Done” must be verified by code, not claimed."
+   },
+   {
+    "q": "Where are human approvals most valuable?",
+    "options": [
+     "On every step",
+     "Before irreversible or outward-facing actions, and at the plan",
+     "Never",
+     "Only at the end"
+    ],
+    "answer": 1,
+    "why": "Few meaningful checkpoints beat many ignored ones."
+   },
+   {
+    "q": "Why do late agent steps cost more?",
+    "options": [
+     "Prices rise during the day",
+     "The context grows as tool results accumulate",
+     "Models slow down",
+     "Logging is expensive"
+    ],
+    "answer": 1,
+    "why": "Each step re-sends a larger context."
+   },
+   {
+    "q": "Which tool design follows least privilege?",
+    "options": [
+     "One run_shell tool",
+     "Narrow tools like read_file and run_tests",
+     "Admin database access",
+     "All tools, just in case"
+    ],
+    "answer": 1,
+    "why": "Narrow tools are easy to permission and limit mistakes."
+   },
+   {
+    "q": "What makes a long task survive a context reset?",
+    "options": [
+     "A bigger window",
+     "A progress file the agent reads and updates",
+     "Higher temperature",
+     "More tools"
+    ],
+    "answer": 1,
+    "why": "External state outlives the context."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Stop condition",
+    "def": "A rule that ends an agent loop: verified goal, step budget, money budget or time limit."
+   },
+   {
+    "term": "Checkpoint (human)",
+    "def": "A point where a person approves, best placed at the plan and before irreversible actions."
+   },
+   {
+    "term": "Trace",
+    "def": "A log of each agent step: tool, arguments, result, tokens and time."
+   },
+   {
+    "term": "Least privilege",
+    "def": "Giving an agent only the tools and permissions the task needs."
+   },
+   {
+    "term": "Short-term memory (agent)",
+    "def": "The context window and running transcript; must be trimmed or summarised."
+   },
+   {
+    "term": "Long-term memory (agent)",
+    "def": "External notes, files or databases read and written through tools."
+   }
+  ],
+  "tryIt": {
+   "title": "Write the control sheet for one agent",
+   "deliverable": "Stop conditions, checkpoints, tool list with risk levels, logging fields and a progress-file template.",
+   "prompt": "I'm planning an agent for this task:\n<task>\n\n</task>\n\nWrite its control sheet: (1) four stop conditions with concrete numbers, (2) where a human must approve and why, (3) the narrowest tool list that does the job, each with a risk level, (4) the fields to log per step, (5) a progress.md template. Then answer: what is the worst action it could take, and what in code stops it?"
+  },
+  "interactive": "agent-story"
+ }
+}

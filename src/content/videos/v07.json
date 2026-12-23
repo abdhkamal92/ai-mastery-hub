@@ -1,0 +1,597 @@
+{
+ "id": "v07",
+ "module": "b2",
+ "n": 7,
+ "title": "ChatGPT building blocks",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 7 · Module 4 · Foundations",
+     "title": "ChatGPT building blocks",
+     "sub": "Same ideas, different names",
+     "say": [
+      "If you learned the Claude workspace in module three, you already know most of ChatGPT. The building blocks are parallel, with different names and different strengths.",
+      "This video maps them one by one, so you can set ChatGPT up deliberately instead of by accident.",
+      "And it ends with a twenty minute setup you can copy today.",
+      "Loyalty to one tool is not the goal. Knowing which tool wins for which job, based on your own evidence, is."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Features and plan limits change often.",
+     "source": "Check the OpenAI Help Center and release notes for current details",
+     "say": [
+      "The usual note first. Features, names and plan limits change often.",
+      "We focus on what each building block is for. Check the help center and release notes for current details before you rely on one."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Projects",
+       "sub": "Grouped chats and files"
+      },
+      {
+       "icon": "db",
+       "text": "Instructions and memory",
+       "sub": "What it knows about you"
+      },
+      {
+       "icon": "robot",
+       "text": "Custom GPTs",
+       "sub": "Shareable assistants"
+      },
+      {
+       "icon": "search",
+       "text": "Deep research",
+       "sub": "Cited reports"
+      },
+      {
+       "icon": "tool",
+       "text": "Agent mode and Codex",
+       "sub": "Doing, not just answering"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "Projects, which group chats and files with shared instructions.",
+      "Custom instructions and memory, and why you should audit them.",
+      "Custom GPTs, which package an assistant others can use.",
+      "Deep research, for multi-step, cited reports.",
+      "And agent mode and Codex, where ChatGPT starts doing work rather than just answering."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Projects, instructions and memory",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Projects, instructions, memory",
+     "sub": "Standing context, three ways",
+     "say": [
+      "Chapter one. Projects, instructions, and memory."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Three layers of standing context",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "user",
+       "text": "Custom instructions",
+       "sub": "Your preferences for every chat"
+      },
+      {
+       "icon": "db",
+       "text": "Memory",
+       "sub": "Facts ChatGPT saved about you"
+      },
+      {
+       "icon": "layers",
+       "text": "Project instructions and files",
+       "sub": "Context for one area of work"
+      }
+     ],
+     "say": [
+      "ChatGPT carries standing context in three layers.",
+      "Custom instructions apply to every chat: how you like answers, your role, your style.",
+      "Memory holds facts ChatGPT has saved about you along the way, and re-injects them into later chats.",
+      "And projects group related chats and files with their own instructions, for one area of work. Use projects for anything role-specific, and keep custom instructions short and general."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "docs",
+     "side": "right",
+     "title": "Audit what it remembers",
+     "caption": "Remembered facts are added to the context, true or not.",
+     "lead": 1,
+     "labels": [
+      "Open the memory list monthly",
+      "Delete stale or wrong entries",
+      "Turn memory off for sensitive work"
+     ],
+     "say": [
+      "Memory is convenient, and it is also a quiet source of errors.",
+      "Remembered facts are added to the context whether they are still true or not. So open the memory list once a month and read it.",
+      "Delete anything stale or wrong, like an old job title or a finished project.",
+      "And for sensitive work, use a mode or setting that keeps the conversation out of memory. Check what your plan offers."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Memory is *convenient*.",
+      "Projects are *controllable*."
+     ],
+     "say": [
+      "If you remember one thing from this chapter, make it this.",
+      "Memory is convenient, because it fills itself. Projects are controllable, because you decide exactly what is in them. For serious, repeated work, prefer the one you control."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "ChatGPT keeps suggesting a tool your team dropped last year. Most likely cause?",
+     "options": [
+      "The model was trained on your data",
+      "A stale memory or instruction is being re-injected",
+      "Temperature is too high",
+      "Your internet is slow"
+     ],
+     "answer": 1,
+     "why": "Memory and instructions are re-added to every chat. One stale entry can bend many answers.",
+     "say": [
+      "Checkpoint. ChatGPT keeps suggesting a tool your team dropped last year. What is the most likely cause?",
+      "A stale memory or instruction being re-injected into every chat. The model was not trained on your conversations. Find the entry, delete it, and the suggestions stop."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Custom GPTs",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Custom GPTs",
+     "sub": "Shareable configured assistants",
+     "say": [
+      "Chapter two. Custom GPTs."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "What a custom GPT bundles",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "shield",
+       "text": "Instructions",
+       "sub": "Role, rules, format"
+      },
+      {
+       "icon": "doc",
+       "text": "Knowledge",
+       "sub": "Reference files"
+      },
+      {
+       "icon": "api",
+       "text": "Actions",
+       "sub": "Calls to outside services"
+      },
+      {
+       "icon": "user",
+       "text": "Share",
+       "sub": "Others use it as configured"
+      }
+     ],
+     "say": [
+      "A custom GPT bundles a configured assistant that other people can use.",
+      "It has instructions: the role, the rules, and the output format.",
+      "It has knowledge: reference files it can draw on.",
+      "It can have actions, which call outside services through an API.",
+      "And you can share it, so colleagues get the same setup without copying your prompts. It is the closest ChatGPT gets to a packaged procedure."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Project or custom GPT?",
+     "left": {
+      "h": "Project",
+      "icon": "layers",
+      "items": [
+       "Your own ongoing work",
+       "Chats and files pile up over time",
+       "Private by default"
+      ]
+     },
+     "right": {
+      "h": "Custom GPT",
+      "icon": "robot",
+      "items": [
+       "A tool others will use",
+       "Same behaviour for everyone",
+       "Fixed instructions and files"
+      ]
+     },
+     "verdict": "Projects are for you. GPTs are for a team or an audience.",
+     "say": [
+      "So when do you use which?",
+      "A project is for your own ongoing work. Chats and files accumulate inside it over weeks.",
+      "A custom GPT is a tool for other people. Everyone gets the same behaviour, from fixed instructions and files.",
+      "Projects are for you. GPTs are for a team, a class, or an audience."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Assume anyone using a GPT can extract its instructions and files.",
+     "say": [
+      "A warning before you share one. Assume anyone who uses a GPT can coax out its instructions and read its knowledge files.",
+      "So never put secrets, private data, or anything you would not publish into a shared GPT."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Deep research",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Deep research",
+     "sub": "Multi-step, cited reports",
+     "say": [
+      "Chapter three. Deep research."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "funnel",
+     "title": "Many sources in, one cited report out",
+     "caption": "It searches, reads and writes in several steps.",
+     "lead": 1,
+     "labels": [
+      "Takes minutes, not seconds",
+      "Returns a report with citations",
+      "Best for questions worth an hour of your time"
+     ],
+     "say": [
+      "Deep research runs a multi-step investigation on the web and writes a cited report.",
+      "It takes minutes rather than seconds, because it searches, reads, and searches again.",
+      "The result is a structured report with citations you can follow.",
+      "Use it for questions that would otherwise cost you an hour of reading: a market scan, a literature overview, or a vendor comparison.",
+      "Do not use it for quick facts or for reasoning about your own files. There, a normal chat is faster and just as good."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Scope it before it runs",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Research open-source tools for automating analog layout. Last 3 years. Peer-reviewed or official docs only."
+      },
+      {
+       "role": "ai",
+       "text": "Should I include academic prototypes, or only tools you can download today?"
+      },
+      {
+       "role": "user",
+       "text": "Downloadable only. Table: tool, licence, maturity, source link. List what you couldn't verify."
+      }
+     ],
+     "say": [
+      "The quality of a research report depends on the brief.",
+      "Give it the topic, the time window, and which sources count.",
+      "It may ask a clarifying question. Answer it carefully, because it shapes the whole run.",
+      "And ask for a table with a source link on every row, plus a list of what it could not verify. Then open the sources behind your key claims.",
+      "Save that brief as a starter prompt. Next time, you only change the topic and the dates."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Agent mode and Codex",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Agent mode and Codex",
+     "sub": "From answering to doing",
+     "say": [
+      "Chapter four. Agent mode and Codex."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two kinds of doing",
+     "left": {
+      "h": "Agent mode",
+      "icon": "robot",
+      "items": [
+       "Operates a browser and tools",
+       "Multi-step web tasks",
+       "Asks before consequential actions"
+      ]
+     },
+     "right": {
+      "h": "Codex",
+      "icon": "terminal",
+      "items": [
+       "OpenAI's coding agent",
+       "Works on repository tasks",
+       "Proposes changes you review"
+      ]
+     },
+     "verdict": "Same rule as Claude Code: small tasks, clear checks, your review.",
+     "say": [
+      "ChatGPT also has two ways of doing work, not just answering.",
+      "Agent mode operates a browser and tools to complete multi-step tasks, like gathering information across sites or filling in a form. It is designed to ask before consequential actions.",
+      "Codex is OpenAI's coding agent. It works on tasks in a code repository and proposes changes for you to review.",
+      "The rules from video six apply unchanged: small tasks, clear checks, and your review before anything ships."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Agent mode reaches a payment page while booking travel. What should happen?",
+     "options": [
+      "It pays automatically",
+      "It stops and asks you to confirm",
+      "It closes the browser",
+      "It retries until it succeeds"
+     ],
+     "answer": 1,
+     "why": "Consequential, hard-to-undo actions should always need your confirmation. If a tool doesn't ask, don't give it that task.",
+     "say": [
+      "Predict. Agent mode reaches a payment page while booking travel for you. What should happen?",
+      "It should stop and ask you to confirm. Anything consequential or hard to undo needs a human yes. If a tool would not ask, do not hand it that task."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Delegate the task, keep the judgement.",
+     "say": [
+      "Whichever agent you use, the split of work stays the same.",
+      "Delegate the clicking, searching, and typing. Keep the judgement: what counts as done, what is acceptable, and what gets sent or merged.",
+      "An agent that finishes faster is only useful if you can still check what it did."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Built in: image, voice and data",
+     "lead": 1,
+     "art": "chart",
+     "items": [
+      {
+       "icon": "chart",
+       "text": "Data analysis",
+       "sub": "Runs code on your spreadsheet"
+      },
+      {
+       "icon": "eye",
+       "text": "Images",
+       "sub": "Reads screenshots and diagrams, makes images"
+      },
+      {
+       "icon": "chat",
+       "text": "Voice",
+       "sub": "Talk through a problem hands-free"
+      }
+     ],
+     "say": [
+      "Finally, three built-in abilities that experts use daily.",
+      "Data analysis runs real code on a spreadsheet you upload, so the arithmetic is computed, not guessed. Ask to see the code.",
+      "Image understanding reads screenshots, plots, and whiteboard photos. It can also generate images.",
+      "And voice lets you talk a problem through, hands-free, on a walk or in the car."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A 20-minute setup",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "A 20-minute setup",
+     "sub": "Do it once, benefit daily",
+     "say": [
+      "Chapter five. A twenty minute setup."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Set it up in five moves",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "user",
+       "text": "Short custom instructions",
+       "sub": "Role, style, no fluff"
+      },
+      {
+       "icon": "layers",
+       "text": "One project per area",
+       "sub": "Instructions plus 1–3 files"
+      },
+      {
+       "icon": "db",
+       "text": "Read the memory list",
+       "sub": "Delete what is wrong"
+      },
+      {
+       "icon": "doc",
+       "text": "Save 3 starter prompts",
+       "sub": "Per project"
+      },
+      {
+       "icon": "clock",
+       "text": "Review in a month",
+       "sub": "Keep what saved time"
+      }
+     ],
+     "say": [
+      "Here is a setup you can finish in twenty minutes.",
+      "Write short custom instructions: your role, the style you like, and a request to skip filler.",
+      "Create one project per area of work, each with its own instructions and one to three reference files.",
+      "Open the memory list, and delete anything wrong or outdated.",
+      "Save three starter prompts in each project for the tasks you repeat most.",
+      "And put a reminder in your calendar to review it all in a month, keeping only what actually saved time."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Custom instructions that help",
+     "lang": "txt",
+     "file": "custom instructions",
+     "lines": [
+      "I'm a senior engineer and team lead.",
+      "Be direct. Lead with the answer.",
+      "Use numbered steps for procedures.",
+      "Say when you are unsure or guessing.",
+      "Ask one question if my request is ambiguous."
+     ],
+     "say": [
+      "Here is an example of custom instructions that genuinely help.",
+      "Who you are, in one line.",
+      "How you want answers: direct, leading with the answer, and numbered steps for procedures.",
+      "And two honesty rules: say when you are unsure, and ask one question when a request is ambiguous. Those two lines prevent more bad answers than any amount of clever phrasing."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Instructions for you, projects for each area of work",
+      "Audit memory monthly; stale facts bend answers",
+      "GPTs are for others; never put secrets in them",
+      "Scope deep research tightly, then check sources",
+      "Agents must ask before consequential actions",
+      "Let data analysis compute, not guess"
+     ],
+     "say": [
+      "Let us recap.",
+      "Use custom instructions for general preferences, and projects for each area of work.",
+      "Audit memory monthly, because a stale fact bends every answer.",
+      "Custom GPTs are for other people, so never put secrets in them.",
+      "Scope deep research tightly, then check the sources behind your key claims.",
+      "Agents must ask before consequential actions.",
+      "And let data analysis compute numbers instead of guessing them. Next video: how to compare AI tools fairly."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Why review ChatGPT's memory regularly?",
+    "options": [
+     "It expires",
+     "Stale or wrong memories silently shape answers",
+     "It costs tokens you pay for directly",
+     "It is required by law"
+    ],
+    "answer": 1,
+    "why": "Remembered facts are injected into context; outdated ones mislead."
+   },
+   {
+    "q": "You want colleagues to use the same configured assistant. Best fit?",
+    "options": [
+     "Send them your chat link",
+     "A custom GPT",
+     "Custom instructions",
+     "Memory"
+    ],
+    "answer": 1,
+    "why": "Custom GPTs package instructions, knowledge and actions for others to use."
+   },
+   {
+    "q": "What must never go into a shared custom GPT?",
+    "options": [
+     "A role description",
+     "An output format",
+     "Secrets or private data",
+     "Example answers"
+    ],
+    "answer": 2,
+    "why": "Assume users can extract a GPT's instructions and files."
+   },
+   {
+    "q": "Which task suits deep research best?",
+    "options": [
+     "Fix a typo",
+     "A cited overview of tools released in the last three years",
+     "Convert units",
+     "Rewrite an email"
+    ],
+    "answer": 1,
+    "why": "Multi-step, current, source-heavy questions are what deep research is for."
+   },
+   {
+    "q": "Why ask data analysis to show its code?",
+    "options": [
+     "Code is prettier",
+     "So you can check the computation, not just the answer",
+     "It is faster",
+     "It lowers cost"
+    ],
+    "answer": 1,
+    "why": "Visible code lets you verify how numbers were produced."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Custom instructions (ChatGPT)",
+    "def": "Standing preferences applied to every chat: role, style, how you like answers."
+   },
+   {
+    "term": "Memory (ChatGPT)",
+    "def": "Facts ChatGPT saves about you and re-injects into later chats. Review and prune it."
+   },
+   {
+    "term": "Custom GPT",
+    "def": "A shareable assistant with instructions, knowledge files and optional actions."
+   },
+   {
+    "term": "Deep research",
+    "def": "Multi-step web research that produces a cited report in minutes."
+   },
+   {
+    "term": "Agent mode",
+    "def": "ChatGPT operating a browser and tools for multi-step tasks, asking before consequential actions."
+   },
+   {
+    "term": "Codex",
+    "def": "OpenAI's coding agent for tasks in a code repository."
+   }
+  ],
+  "tryIt": {
+   "title": "Map your setup across both assistants",
+   "deliverable": "A table: each recurring task → Claude building block and ChatGPT building block, with the instructions to paste.",
+   "prompt": "Here are my recurring AI tasks:\n1. \n2. \n3. \n4. \n\nFor each one, recommend the right building block in ChatGPT (custom instructions, project, custom GPT, deep research, agent mode, data analysis) and the equivalent in Claude (project, artifact, connector, research, skill, Claude Code). Give one line of reasoning each, then draft the project or GPT instructions for the task that would save me the most time. Don't assume features I haven't mentioned; flag anything I should check in the current help pages."
+  },
+  "interactive": "platform-matrix"
+ }
+}

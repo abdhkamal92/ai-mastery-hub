@@ -1,0 +1,680 @@
+{
+ "id": "v01",
+ "module": "a1",
+ "n": 1,
+ "title": "Automation vs AI, and what a model is",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 1 · Module 1 · Foundations",
+     "title": "Automation vs AI",
+     "sub": "And what a model physically is",
+     "say": [
+      "Every AI system you will ever build, from a simple chatbot to a team of agents, rests on one decision that most people skip.",
+      "Should this job be done by AI at all? Or by plain, boring, reliable software?",
+      "In this video, you will learn how to answer that question, and what is actually inside the thing we call a model."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "scale",
+       "text": "Who writes the rules",
+       "sub": "Four kinds of system"
+      },
+      {
+       "icon": "gear",
+       "text": "When AI is wrong",
+       "sub": "And the hybrid that wins"
+      },
+      {
+       "icon": "brain",
+       "text": "Inside a model",
+       "sub": "Architecture and weights"
+      },
+      {
+       "icon": "chart",
+       "text": "The next-token loop",
+       "sub": "One function, again and again"
+      },
+      {
+       "icon": "laptop",
+       "text": "Five doors",
+       "sub": "One model behind them"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "We start with one question that sorts every system: who writes the rules?",
+      "Then we look at when AI is the wrong tool, and the hybrid pattern that beats both extremes.",
+      "Next, what a model physically is, and what you can and cannot change about it.",
+      "Then the simple loop that produces every answer you have ever read from a chatbot.",
+      "And finally, the five doors through which you reach the very same model."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who writes the rules?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Who writes the rules?",
+     "sub": "One question that sorts every system",
+     "say": [
+      "Chapter one. Who writes the rules?"
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Four kinds of system",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "user",
+       "text": "Rule-based automation",
+       "sub": "An engineer writes the rules"
+      },
+      {
+       "icon": "chart",
+       "text": "Machine learning",
+       "sub": "Rules learned from examples"
+      },
+      {
+       "icon": "spark",
+       "text": "Generative AI",
+       "sub": "Produces new content"
+      },
+      {
+       "icon": "robot",
+       "text": "Agentic system",
+       "sub": "A model in a loop with tools"
+      }
+     ],
+     "say": [
+      "The cleanest way into AI is to ask who writes the rules.",
+      "In rule-based automation, an engineer writes them. Think of a script that groups design rule violations by layer, or a macro that fills a report template.",
+      "In machine learning, you supply examples, and an algorithm finds the rules for you. The rules end up stored as numbers, called weights.",
+      "Generative AI uses those learned models to produce new content, like text, code, or images, instead of just a label or a score.",
+      "And an agentic system puts a generative model in a loop with tools, so it can act, look at the result, and decide what to do next."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "gears",
+     "title": "Automation is a machine you designed",
+     "caption": "Every step is written, testable and repeatable.",
+     "lead": 1,
+     "labels": [
+      "Same input, same output",
+      "Cheap to run, easy to audit",
+      "Breaks on input it never expected"
+     ],
+     "say": [
+      "Picture automation as a machine you designed yourself. Every gear is placed on purpose.",
+      "Give it the same input, and you get exactly the same output, every single time.",
+      "It is cheap to run, fast, and easy to audit. When it fails, you can point to the line that failed.",
+      "Its weakness is surprise. Feed it a format it never expected, and it simply breaks."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "neural",
+     "side": "right",
+     "title": "AI is a pattern you trained",
+     "caption": "Flexible with messy input, but never guaranteed.",
+     "lead": 1,
+     "labels": [
+      "Handles messy, varied input",
+      "Gives a likely answer, not a proven one",
+      "Can be confidently wrong"
+     ],
+     "say": [
+      "A model is different. Nobody placed its gears. Its behaviour was learned from enormous amounts of examples.",
+      "That makes it flexible. It reads a messy email, a scanned table, or a half finished note, and still makes sense of it.",
+      "But what it gives you is a likely answer, not a proven one.",
+      "And when it is wrong, it sounds exactly as confident as when it is right."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A script that checks every net name against a naming rule. Automation or AI?",
+     "options": [
+      "AI, because there are thousands of nets",
+      "Automation, because the rule is known and exact",
+      "AI, because naming is language",
+      "Either, it makes no difference"
+     ],
+     "answer": 1,
+     "why": "The rule is known and must be applied exactly. Volume alone is never a reason for AI.",
+     "say": [
+      "Quick checkpoint. A script checks every net name in a design against a naming rule. Should that be automation or AI? Make your choice.",
+      "It is automation. The rule is known and must be applied exactly, every time. Thousands of nets is a volume problem, and software handles volume perfectly well."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "When AI is the wrong tool",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "When AI is the wrong tool",
+     "sub": "And the hybrid that beats both",
+     "say": [
+      "Chapter two. When AI is the wrong tool."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Pick the right tool",
+     "left": {
+      "h": "Write the rule",
+      "icon": "gear",
+      "items": [
+       "The rule is known",
+       "Exactness matters",
+       "An auditor will ask why"
+      ]
+     },
+     "right": {
+      "h": "Use AI",
+      "icon": "spark",
+      "items": [
+       "Messy, unstructured input",
+       "Rules too fuzzy or too many",
+       "A first draft an expert corrects"
+      ]
+     },
+     "verdict": "If you can write the rule, write the rule.",
+     "say": [
+      "So here is the first rule of thumb in this course. If you can write the rule, write the rule.",
+      "Deterministic software wins wherever the rule is known, exactness matters, and someone will one day ask you why. Rule checks, arithmetic, and unit conversions belong here.",
+      "AI earns its place on messy input, on rules that are too fuzzy or too many to write down, and on first drafts that an expert will correct.",
+      "Using AI for arithmetic is like hiring a poet to do your taxes. Possible, but you will check every line anyway."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "The hybrid pattern",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Messy input",
+       "sub": "Emails, notes, reports"
+      },
+      {
+       "icon": "spark",
+       "text": "AI proposes",
+       "sub": "Extracts, drafts, classifies"
+      },
+      {
+       "icon": "check",
+       "text": "Software verifies",
+       "sub": "Schema, rules, arithmetic"
+      },
+      {
+       "icon": "user",
+       "text": "Human decides",
+       "sub": "Where it matters"
+      }
+     ],
+     "say": [
+      "The best systems do not choose one side. They combine both.",
+      "Messy input comes in: emails, meeting notes, test reports.",
+      "The AI proposes. It extracts the fields, drafts the summary, or classifies the issue.",
+      "Then deterministic software verifies. It checks the format, the rules, and every number.",
+      "And a human decides, wherever the decision really matters. AI proposes, tools verify, people decide."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "The hybrid in real work",
+     "lead": 1,
+     "art": "pipeline",
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Test report triage",
+       "sub": "AI groups failures, a script recounts them"
+      },
+      {
+       "icon": "chat",
+       "text": "Customer emails",
+       "sub": "AI extracts fields, a schema rejects bad ones"
+      },
+      {
+       "icon": "chart",
+       "text": "Weekly status",
+       "sub": "AI drafts, numbers come from the tracker"
+      }
+     ],
+     "say": [
+      "Here is what that looks like in everyday work.",
+      "A test report with hundreds of failures. The AI groups them by likely cause, and a script recounts every group so nothing is lost.",
+      "A stream of customer emails. The AI extracts the part number and the problem, and a schema rejects any record with a missing field.",
+      "A weekly status update. The AI drafts the text, but every number is pulled straight from the project tracker, never typed by the model."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "“Agentic” is a property of the system, not of the model.",
+     "say": [
+      "One more idea worth keeping. Agentic is not a property of a model.",
+      "A language model only becomes an agent when software puts it in a loop and hands it tools. The same model can be a chatbot in one product and an agent in another."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What a model physically is",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "What a model physically is",
+     "sub": "Architecture, weights and context",
+     "say": [
+      "Chapter three. What a model physically is."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Two artefacts, one model",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "layers",
+       "text": "Architecture",
+       "sub": "The structure: layers and attention, a few thousand lines of code"
+      },
+      {
+       "icon": "chip",
+       "text": "Weights",
+       "sub": "Billions of learned numbers, frozen at run time"
+      },
+      {
+       "icon": "gear",
+       "text": "Hyperparameters",
+       "sub": "Chosen by people before training"
+      }
+     ],
+     "say": [
+      "A model is really two different things stored together.",
+      "The architecture is the structure of the computation: the layers, and the attention mechanism that lets each word look at the others. It is only a few thousand lines of code.",
+      "The weights are the billions of numbers inside that structure, learned in training and then frozen. An eight billion parameter model has eight billion of them.",
+      "Hyperparameters, like the number of layers or the learning rate, are chosen by people before training even starts."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "What changes what?",
+     "left": {
+      "h": "Training changes",
+      "icon": "chip",
+      "items": [
+       "The weights",
+       "Slow, expensive, done by the provider"
+      ]
+     },
+     "right": {
+      "h": "Your call changes",
+      "icon": "doc",
+      "items": [
+       "Only the context",
+       "Prompts, files, retrieval, tool results"
+      ]
+     },
+     "verdict": "A conversation, however long, never teaches the model anything.",
+     "say": [
+      "This leads to the most important distinction in the whole course.",
+      "Training changes the weights. That is slow, expensive, and done by the provider, months before you ever use the model.",
+      "Everything you do, your prompt, your files, retrieved documents, tool results, changes only the context: the text the model sees on this one call.",
+      "So a conversation, however long, never teaches the model anything. When a chat app seems to remember you, software is quietly adding notes back into the context."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "You correct the model five times in one chat. What has changed?",
+     "options": [
+      "Its weights, slightly",
+      "Only the context of this conversation",
+      "Its training data",
+      "Its architecture"
+     ],
+     "answer": 1,
+     "why": "Corrections live in this conversation's context. Open a new chat and they are gone, unless a memory feature re-inserts them.",
+     "say": [
+      "Checkpoint. You correct the model five times in one chat. What has actually changed?",
+      "Only the context of this conversation. The weights are untouched. Open a fresh chat and your corrections are gone, unless a memory feature writes them back in."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The next-token loop",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "The next-token loop",
+     "sub": "One function, called again and again",
+     "say": [
+      "Chapter four. The next-token loop."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "One function, called again and again",
+     "lead": 1,
+     "loop": true,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Tokens in"
+      },
+      {
+       "icon": "brain",
+       "text": "Model"
+      },
+      {
+       "icon": "chart",
+       "text": "Next-token odds"
+      },
+      {
+       "icon": "target",
+       "text": "Pick one, append it"
+      }
+     ],
+     "say": [
+      "Here is the surprising part. A language model does exactly one thing.",
+      "It takes a sequence of tokens, which are pieces of words, as input.",
+      "It runs them through the network, once.",
+      "Out comes a probability for every possible next token.",
+      "One token is picked, appended to the input, and the whole thing runs again. Every essay, every program, every answer is built one token at a time."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Watch it build an answer",
+     "lead": 1,
+     "messages": [
+      {
+       "role": "user",
+       "text": "Finish this: the main risk in this tapeout is"
+      },
+      {
+       "role": "ai",
+       "text": "the"
+      },
+      {
+       "role": "ai",
+       "text": "the late metal fill change"
+      },
+      {
+       "role": "ai",
+       "text": "the late metal fill change, which has not been re-verified."
+      }
+     ],
+     "say": [
+      "Watch what that looks like.",
+      "You give it the start of a sentence.",
+      "It predicts one likely next token. Here, the word the.",
+      "Then a few more, each one chosen with all the previous ones in view.",
+      "Until the sentence is complete. Fluent, plausible, and possibly wrong, because likely is not the same as true."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "The model predicts what is *likely*.",
+      "Only a source tells you what is *true*."
+     ],
+     "say": [
+      "Hold on to this sentence for the rest of the course.",
+      "The model predicts what is likely. Only a source tells you what is true."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Five doors, one model",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Five doors, one model",
+     "sub": "The software around it makes the difference",
+     "say": [
+      "Chapter five. Five doors, one model."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Same weights, five interfaces",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chat",
+       "text": "Chat app",
+       "sub": "GUI, files and connectors"
+      },
+      {
+       "icon": "terminal",
+       "text": "AI CLI",
+       "sub": "An agent harness in your terminal"
+      },
+      {
+       "icon": "ide",
+       "text": "IDE agent",
+       "sub": "Inside your editor"
+      },
+      {
+       "icon": "api",
+       "text": "Raw API",
+       "sub": "Full control, you build the rest"
+      },
+      {
+       "icon": "sdk",
+       "text": "SDK",
+       "sub": "A library around the API"
+      }
+     ],
+     "say": [
+      "The same weights can be reached through five different doors.",
+      "A chat app, with a graphical interface, file uploads and connectors.",
+      "An AI command line tool, like Claude Code or Codex, running in your terminal.",
+      "An agent built into your code editor.",
+      "A raw API call, or an SDK library that wraps that API for your programming language.",
+      "The model can be identical behind all five. What changes is the software around it: its instructions, files, tools, and permissions."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "window",
+     "title": "The harness around the model",
+     "caption": "What it may read, run and change is your choice.",
+     "lead": 1,
+     "labels": [
+      "Where it runs",
+      "Sandbox: files, commands, network",
+      "Permissions and approvals",
+      "Secrets never in prompts"
+     ],
+     "say": [
+      "That surrounding software is called a harness, and it matters as much as the model.",
+      "First, where it runs. A hosted model can still drive commands on your own machine.",
+      "A sandbox limits which files, commands, and network the agent can touch.",
+      "Permissions decide what is readable, what is writable, and what needs your approval first.",
+      "And API keys live in environment variables, never pasted into prompts or chats."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "“The tool let me upload it” is not approval.",
+     "source": "Check which providers and data classes your company has approved",
+     "say": [
+      "A warning for engineers. Design kits, rule decks, and customer data are usually covered by agreements and export rules.",
+      "Confirm what your company has approved before any file goes to a hosted model. The tool letting you upload it is not approval."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Hosted or open weights?",
+     "left": {
+      "h": "Proprietary",
+      "icon": "cloud",
+      "items": [
+       "Runs only as a service",
+       "GPT, Claude, Gemini families"
+      ]
+     },
+     "right": {
+      "h": "Open-weight",
+      "icon": "laptop",
+      "items": [
+       "Weights published, licence may restrict",
+       "Llama, Qwen, Mistral, Gemma families"
+      ]
+     },
+     "verdict": "Local memory ≈ parameters × bytes per parameter: 8B ≈ 16 GB at 16-bit, ≈ 4 GB at 4-bit.",
+     "say": [
+      "Last, two families of models. Proprietary models, like the GPT, Claude and Gemini families, run only as a service.",
+      "Open-weight models, like Llama, Qwen and Mistral, publish their weights, though the licence may still restrict how you use them.",
+      "Running one locally takes memory of roughly parameters times bytes per parameter. An eight billion parameter model needs about sixteen gigabytes at sixteen bit, and about four at four bit."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "If you can write the rule, write the rule",
+      "AI proposes, software verifies, people decide",
+      "Agentic describes the system, not the model",
+      "Chatting changes the context, never the weights",
+      "The model predicts what is likely, not what is true",
+      "Five doors, one model: the harness makes the difference"
+     ],
+     "say": [
+      "Let us recap.",
+      "If you can write the rule, write the rule, and let AI handle what rules cannot.",
+      "In the best systems, AI proposes, software verifies, and people decide.",
+      "Agentic describes the system around a model, not the model itself.",
+      "A conversation changes the context, never the weights.",
+      "The model predicts what is likely. Only a source tells you what is true.",
+      "And five doors lead to one model: the harness makes the difference. Next, try the practice below, then watch video two, on tokens, sampling and stop reasons."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which job is the best fit for plain rule-based automation?",
+    "options": [
+     "Summarising a long design review",
+     "Checking every net name against a fixed naming rule",
+     "Drafting replies to customer emails",
+     "Grouping free-text bug reports by theme"
+    ],
+    "answer": 1,
+    "why": "The rule is known and must be applied exactly. Summaries, drafts and fuzzy grouping are where AI helps."
+   },
+   {
+    "q": "What turns a language model into an agent?",
+    "options": [
+     "A bigger model",
+     "Software that runs it in a loop with tools",
+     "A lower temperature",
+     "Fine-tuning on your data"
+    ],
+    "answer": 1,
+    "why": "Agentic is a property of the system: a loop, tools, and permissions around the model."
+   },
+   {
+    "q": "You paste your team's style guide into a chat. What changes?",
+    "options": [
+     "The model's weights",
+     "The context for this conversation only",
+     "The model's architecture",
+     "The provider's training data, immediately"
+    ],
+    "answer": 1,
+    "why": "Your call only changes the context. Weights change only in training."
+   },
+   {
+    "q": "In the hybrid pattern, who checks the numbers in an AI-drafted status report?",
+    "options": [
+     "The model, by re-reading its answer",
+     "Deterministic software pulling from the source",
+     "Nobody, the draft is final",
+     "A second chat with the same model"
+    ],
+    "answer": 1,
+    "why": "AI proposes, software verifies. Numbers should come from the tracker, not from the model's text."
+   },
+   {
+    "q": "Roughly how much memory does an 8-billion-parameter model need at 4-bit?",
+    "options": [
+     "About 1 GB",
+     "About 4 GB",
+     "About 16 GB",
+     "About 64 GB"
+    ],
+    "answer": 1,
+    "why": "Parameters × bytes per parameter: 8B × 0.5 byte ≈ 4 GB, plus some overhead."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Rule-based automation",
+    "def": "Software whose rules an engineer writes explicitly. Same input, same output, easy to audit."
+   },
+   {
+    "term": "Weights",
+    "def": "The billions of numbers a model learned in training. Frozen when you use it; only training changes them."
+   },
+   {
+    "term": "Architecture (of a model)",
+    "def": "The structure of the computation, such as layers and attention. A few thousand lines of code."
+   },
+   {
+    "term": "Context",
+    "def": "Everything the model sees on one call: instructions, files, history, tool results. The only thing your call can change."
+   },
+   {
+    "term": "Agentic system",
+    "def": "A model run in a loop with tools, so it can act, observe the result, and decide again."
+   },
+   {
+    "term": "Harness",
+    "def": "The software around a model that sets its instructions, tools, sandbox and permissions."
+   }
+  ],
+  "tryIt": {
+   "title": "Sort your own week: rule or AI?",
+   "deliverable": "A table of 8 recurring tasks, each marked Automate, AI-assist or Hybrid, with one reason.",
+   "prompt": "Here are 8 tasks I do every week:\n1. \n2. \n3. \n4. \n5. \n6. \n7. \n8. \n\nFor each task, classify it as Automate (rules are known and exactness matters), AI-assist (messy input, fuzzy rules, or a draft I will correct) or Hybrid (AI proposes, software verifies). Give a one-line reason and, for Hybrid, say what the deterministic check would be. Return a table. Do not invent details about my tasks; ask me if something is unclear."
+  },
+  "interactive": "request-lifecycle"
+ }
+}

@@ -1,0 +1,633 @@
+{
+ "id": "v36",
+ "module": "c1",
+ "n": 36,
+ "title": "Rolling AI out to a team",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 36 · Module 19 · Architecture & Leadership",
+     "title": "Rolling AI out to a team",
+     "sub": "From one expert user to a capable team",
+     "say": [
+      "A team does not become AI-capable because its lead is. You can be the most skilled AI user in the building and still lead a team where half the engineers are afraid to use it, a quarter use it carelessly, and nobody shares what works.",
+      "Adoption fails for predictable reasons: unclear data rules make people afraid, a lack of shared examples makes people slow, and the wrong metrics reward activity instead of value.",
+      "This video gives you a practical rollout plan for an engineering team: a short playbook, a few measured pilots, AI-assisted onboarding, and the people side that decides whether any of it sticks."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "warn",
+       "text": "Why adoption fails",
+       "sub": "Fear, friction, wrong metrics"
+      },
+      {
+       "icon": "doc",
+       "text": "The playbook",
+       "sub": "Two pages, not twenty"
+      },
+      {
+       "icon": "flag",
+       "text": "Pilots",
+       "sub": "Run them like experiments"
+      },
+      {
+       "icon": "user",
+       "text": "Onboarding and knowledge",
+       "sub": "Where AI pays most"
+      },
+      {
+       "icon": "team",
+       "text": "The people side",
+       "sub": "Trust, credit, skill"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, why adoption usually fails.",
+      "Then a short team playbook.",
+      "Then pilots, run like experiments.",
+      "Then onboarding and knowledge capture, where AI often pays the most.",
+      "And finally, the people side, which decides whether any of it lasts."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why adoption fails",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Why adoption fails",
+     "sub": "Three predictable causes",
+     "say": [
+      "Chapter one. Why adoption fails."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Three causes",
+     "lead": 1,
+     "art": "team",
+     "items": [
+      {
+       "icon": "lock",
+       "text": "Unclear data rules",
+       "sub": "People freeze, or take risks"
+      },
+      {
+       "icon": "clock",
+       "text": "No shared examples",
+       "sub": "Everyone starts from zero"
+      },
+      {
+       "icon": "chart",
+       "text": "Activity metrics",
+       "sub": "Prompts counted, value ignored"
+      }
+     ],
+     "say": [
+      "There are three predictable causes.",
+      "Unclear data rules. When nobody knows what may go into which tool, careful engineers freeze, and careless ones take risks. Both outcomes are bad.",
+      "No shared examples. Every engineer starts from zero, writes weak prompts, gets mediocre results, and concludes that AI is overrated.",
+      "And activity metrics. Counting prompts or activated licences rewards visible usage, not useful outcomes, and people quickly learn to game them."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Mandate vs enable",
+     "left": {
+      "h": "Mandate",
+      "icon": "warn",
+      "items": [
+       "'Everyone must use AI'",
+       "Usage targets",
+       "Quiet resistance, shallow use"
+      ]
+     },
+     "right": {
+      "h": "Enable",
+      "icon": "check",
+      "items": [
+       "Clear rules and approved tools",
+       "Tested starter prompts",
+       "Shared wins and failures"
+      ]
+     },
+     "verdict": "Make the right use easy and safe; let results spread it.",
+     "say": [
+      "Leaders often respond with a mandate: everyone must use AI, with usage targets. That produces quiet resistance and shallow use.",
+      "Enabling works better. Publish clear rules and approved tools. Provide tested starter prompts for real tasks. And share wins and failures openly.",
+      "Make the right use easy and safe, and let visible results spread it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The playbook",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "The playbook",
+     "sub": "Two pages, not twenty",
+     "say": [
+      "Chapter two. The playbook."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "What goes in the team playbook",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "lock",
+       "text": "Approved tools and data rules",
+       "sub": "What may go where"
+      },
+      {
+       "icon": "layers",
+       "text": "Five starter use cases",
+       "sub": "With tested prompts"
+      },
+      {
+       "icon": "check",
+       "text": "Quality rule",
+       "sub": "AI output is a draft; the submitter owns it"
+      },
+      {
+       "icon": "chat",
+       "text": "Where to share",
+       "sub": "Good prompts and failures"
+      }
+     ],
+     "say": [
+      "The playbook should fit on two pages.",
+      "Approved tools and plans, and exactly what data may go into each. This is the section that removes fear.",
+      "Five starter use cases with tested prompts. For an engineering team, good candidates are design review preparation, specification questions, meeting actions, test plan drafts, and documentation.",
+      "One quality rule: AI output is a draft, and the engineer who submits it owns it, exactly as if they had written it.",
+      "And where to share good prompts and failures, such as a channel or a shared folder."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A starter use case (playbook entry)",
+     "lang": "markdown",
+     "file": "playbook/review-prep.md",
+     "lines": [
+      "## Design review prep",
+      "Tool: approved assistant · Data: internal OK",
+      "Prompt: 'Here is the block spec and my review slides. List the 10 questions",
+      "a skeptical reviewer will ask, ranked by risk, with the slide each relates to.'",
+      "Check: every question maps to a real slide; discard generic ones.",
+      "Owner of this entry: <name> · last tested: <month>"
+     ],
+     "say": [
+      "Here is what one playbook entry looks like.",
+      "A clear title, and which tool and data level it uses.",
+      "A tested prompt, written for a real task.",
+      "A simple check, so people know how to judge the output.",
+      "And an owner and a last-tested date. Prompts drift as tools change, so each entry needs someone who re-tests it now and then."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Engineers avoid AI because they're unsure what data is allowed. What fixes this fastest?",
+     "options": [
+      "A usage target",
+      "A clear one-page data rule with approved tools",
+      "A longer training course",
+      "Banning AI"
+     ],
+     "answer": 1,
+     "why": "Fear comes from ambiguity; a clear rule removes it.",
+     "say": [
+      "Predict. Engineers avoid AI because they are unsure what data is allowed. What fixes that fastest?",
+      "A clear, one-page data rule listing approved tools and what may go into each. The hesitation comes from ambiguity, and clarity removes it in a day. Training and targets do not."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pilots",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Pilots",
+     "sub": "Run them like experiments",
+     "say": [
+      "Chapter three. Pilots."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A pilot as an experiment",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "chart",
+       "text": "Baseline",
+       "sub": "Measure the current state"
+      },
+      {
+       "icon": "gear",
+       "text": "Change one thing",
+       "sub": "One use case, a few volunteers"
+      },
+      {
+       "icon": "clock",
+       "text": "Same metric, 4–6 weeks",
+       "sub": "Measured the same way"
+      },
+      {
+       "icon": "chat",
+       "text": "Share honestly",
+       "sub": "Including small or no gain"
+      }
+     ],
+     "say": [
+      "Run each pilot like an experiment.",
+      "Measure a baseline first, for example the current review cycle time.",
+      "Change one thing: one use case, with a few volunteers.",
+      "Measure the same metric the same way for four to six weeks.",
+      "And share the result honestly, including when the gain is small or zero. A team that sees honest results trusts the next recommendation."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Pilot: spec review cycle time (example)",
+     "unit": " days",
+     "bars": [
+      {
+       "label": "Baseline (8 reviews)",
+       "value": 6.5
+      },
+      {
+       "label": "With AI prep (8 reviews)",
+       "value": 4.8
+      }
+     ],
+     "note": "Illustrative; small samples, so report it as promising, not proven",
+     "say": [
+      "Here is an illustrative pilot result.",
+      "Before the pilot, eight specification reviews took six and a half days on average from first draft to sign-off.",
+      "With AI-assisted preparation, eight reviews took four point eight days. Promising. But with eight reviews each, report it as a promising early result, not proof, exactly as module thirteen taught. Then extend the pilot."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Onboarding and knowledge",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Onboarding and knowledge",
+     "sub": "Where AI often pays most",
+     "say": [
+      "Chapter four. Onboarding and knowledge."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "AI-assisted onboarding",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Grounded Q&A",
+       "sub": "Over the team's own docs"
+      },
+      {
+       "icon": "loop",
+       "text": "Explain this flow",
+       "sub": "Scripts and repos, read-only"
+      },
+      {
+       "icon": "check",
+       "text": "Practice questions",
+       "sub": "Generated, then verified by a senior"
+      },
+      {
+       "icon": "user",
+       "text": "A human buddy still",
+       "sub": "AI supplements, never replaces"
+      }
+     ],
+     "say": [
+      "Onboarding is where AI often pays the most for a growing team.",
+      "A grounded question-answering assistant over the team's own documents lets new engineers ask the questions they are embarrassed to ask twice.",
+      "Coding agents in read-only mode can explain scripts and flows in the team's repositories.",
+      "AI can generate practice questions, which a senior engineer verifies before use.",
+      "And every new hire still gets a human buddy. AI supplements mentoring. It does not replace it."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "docs",
+     "side": "right",
+     "title": "Capture knowledge as you go",
+     "caption": "Turn meetings, reviews and fixes into searchable notes.",
+     "lead": 1,
+     "labels": [
+      "Review findings → a lessons file",
+      "Recurring questions → an FAQ",
+      "Fixes → skills and rules files"
+     ],
+     "say": [
+      "Use AI to capture knowledge as a side effect of normal work.",
+      "Turn review findings into a lessons file.",
+      "Turn recurring questions into an FAQ that the onboarding assistant can search.",
+      "And turn repeated fixes into skills and rules files, from module ten. Over a year, this becomes the team's memory, and it survives people moving on."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Champions and cadence",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Champions and cadence",
+     "sub": "Keep it alive after launch",
+     "say": [
+      "Chapter five. Champions and cadence."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Champions, not a central team",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "user",
+       "text": "One champion per sub-team",
+       "sub": "A respected engineer, not a manager"
+      },
+      {
+       "icon": "clock",
+       "text": "A few hours a month",
+       "sub": "Test prompts, help colleagues"
+      },
+      {
+       "icon": "doc",
+       "text": "Owns playbook entries",
+       "sub": "Keeps them current"
+      }
+     ],
+     "say": [
+      "Rollouts fade after launch unless someone keeps them alive. A few champions work better than a central AI team.",
+      "Choose one champion per sub-team: a respected engineer whose colleagues already ask them for help, not necessarily a manager.",
+      "Give them a few hours a month, officially, to test prompts and help colleagues.",
+      "And make them the owners of playbook entries, so the examples stay current as tools change."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "A light monthly cadence",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "chat",
+       "text": "15-minute show and tell",
+       "sub": "One win, one failure"
+      },
+      {
+       "icon": "doc",
+       "text": "Update the playbook",
+       "sub": "Add, retire, re-test"
+      },
+      {
+       "icon": "chart",
+       "text": "Check one metric",
+       "sub": "Is the pilot holding?"
+      },
+      {
+       "icon": "search",
+       "text": "One new tool check",
+       "sub": "Only if relevant"
+      }
+     ],
+     "say": [
+      "Then keep a light monthly cadence.",
+      "A fifteen-minute show and tell in an existing team meeting: one win and one failure, shared by different people each month.",
+      "Update the playbook: add entries that worked, retire ones that did not, and re-test the old ones.",
+      "Check one metric from your pilots, to see whether gains are holding.",
+      "And look at one new tool or feature, only if it is relevant to a real job. That is about an hour of team time a month, and it keeps adoption growing instead of fading."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The people side",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 6,
+     "title": "The people side",
+     "sub": "Trust, credit, skill",
+     "say": [
+      "Chapter six. The people side."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What decides whether it lasts",
+     "lead": 1,
+     "art": "team",
+     "items": [
+      {
+       "icon": "shield",
+       "text": "Psychological safety",
+       "sub": "Sharing failures is rewarded"
+      },
+      {
+       "icon": "flag",
+       "text": "Credit",
+       "sub": "Recognise people who share prompts"
+      },
+      {
+       "icon": "brain",
+       "text": "Skill, not dependence",
+       "sub": "Juniors still learn fundamentals"
+      },
+      {
+       "icon": "chat",
+       "text": "Honest worries",
+       "sub": "Talk about jobs and roles openly"
+      }
+     ],
+     "say": [
+      "The people side decides whether any of this lasts.",
+      "Psychological safety: people must be able to share AI failures without looking foolish. Share your own first.",
+      "Credit: recognise people who contribute good prompts and playbook entries, in reviews and in public.",
+      "Skill, not dependence: juniors still need to learn the fundamentals, so design tasks where they reason first and use AI to check or extend.",
+      "And honest worries. People wonder what AI means for their roles. Talk about it openly instead of pretending the question does not exist."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Clear rules. Shared examples.",
+      "Honest results. *People first.*"
+     ],
+     "say": [
+      "Here is the whole rollout in four phrases.",
+      "Clear rules. Shared examples. Honest results. And people first. The tools will change every few months. A team that has these four habits adapts to each change without starting over."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Adoption follows usefulness: find each person's most annoying weekly task and solve that.",
+     "source": "Mandates create usage; usefulness creates habits",
+     "say": [
+      "The fastest route to real adoption is personal usefulness. Find each person's most annoying weekly task, and help them solve that one with AI.",
+      "Mandates create usage numbers. Usefulness creates habits that last."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Three months in, usage is high but nobody can name a task that improved. What does that suggest?",
+     "options": [
+      "Success",
+      "Activity without value: revisit use cases and measure outcomes",
+      "Buy more licences",
+      "Ban AI"
+     ],
+     "answer": 1,
+     "why": "Usage is an input; improved outcomes are the goal.",
+     "say": [
+      "Quick check. Three months in, usage is high, but nobody can name a task that clearly improved. What does that suggest?",
+      "Activity without value. Revisit the use cases, pick a few that matter, and measure outcomes, not logins. Usage is an input. Better outcomes are the goal."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Adoption fails on unclear rules, no examples, activity metrics",
+      "Enable, don't mandate",
+      "Two-page playbook: tools + data, 5 use cases, ownership, sharing",
+      "Pilots: baseline, one change, same metric, honest report",
+      "Onboarding and knowledge capture pay most",
+      "Safety, credit, real skill, honest conversations"
+     ],
+     "say": [
+      "Let us recap.",
+      "Adoption fails on unclear rules, missing examples, and activity metrics.",
+      "Enable people rather than mandating usage.",
+      "Write a two-page playbook: tools and data rules, five use cases, the ownership rule, and where to share.",
+      "Run pilots with a baseline, one change, the same metric, and an honest report.",
+      "Use AI heavily for onboarding and knowledge capture.",
+      "And look after the people side: safety, credit, real skill, and honest conversations. Next: KPIs that measure real value."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which is a common reason AI adoption fails in teams?",
+    "options": [
+     "Too many GPUs",
+     "Unclear data rules",
+     "Too much documentation",
+     "Fast internet"
+    ],
+    "answer": 1,
+    "why": "Ambiguity makes careful people freeze and careless ones take risks."
+   },
+   {
+    "q": "What should a team playbook's quality rule say?",
+    "options": [
+     "AI output is final",
+     "AI output is a draft; the submitter owns it",
+     "Never check AI output",
+     "Only seniors may use AI"
+    ],
+    "answer": 1,
+    "why": "Ownership doesn't change with the tool."
+   },
+   {
+    "q": "How should a pilot be run?",
+    "options": [
+     "Roll out to everyone at once",
+     "Baseline, change one thing, same metric for weeks, honest report",
+     "Count prompts",
+     "Skip measurement"
+    ],
+    "answer": 1,
+    "why": "Like an experiment."
+   },
+   {
+    "q": "8 reviews before vs 8 after show a gain. How to report it?",
+    "options": [
+     "Proven",
+     "Promising, not yet proven; extend the pilot",
+     "Failed",
+     "Hide it"
+    ],
+    "answer": 1,
+    "why": "Small samples carry wide uncertainty."
+   },
+   {
+    "q": "Best way to protect junior engineers' skill growth?",
+    "options": [
+     "Ban AI for juniors",
+     "Tasks where they reason first, then use AI to check or extend",
+     "Let AI do everything",
+     "No onboarding"
+    ],
+    "answer": 1,
+    "why": "Build fundamentals, then amplify."
+   }
+  ],
+  "cards": [
+   {
+    "term": "AI playbook",
+    "def": "A short team document: approved tools and data rules, starter use cases, quality rule, where to share."
+   },
+   {
+    "term": "Pilot",
+    "def": "A small, measured trial: baseline, one change, same metric, honest report."
+   },
+   {
+    "term": "Enable vs mandate",
+    "def": "Making safe, useful AI use easy instead of setting usage targets."
+   },
+   {
+    "term": "Knowledge capture",
+    "def": "Turning reviews, questions and fixes into searchable team notes, FAQs and skills."
+   },
+   {
+    "term": "Ownership rule",
+    "def": "Whoever submits AI-assisted work owns it as if they wrote it."
+   }
+  ],
+  "tryIt": {
+   "title": "Draft your team's AI playbook",
+   "deliverable": "A two-page playbook and one pilot plan with a baseline metric.",
+   "prompt": "Help me draft a two-page AI playbook for my engineering team.\n<team>\n(size, kind of work, approved tools and plans, data sensitivity, current AI use)\n</team>\n\nInclude: 1) approved tools and a clear data table (what may go where); 2) five starter use cases from our real work, each with a tested-style prompt and a check; 3) the ownership rule; 4) where to share prompts and failures. Then design one 6-week pilot: baseline metric, the one change, how we measure, and how we'll report results honestly. Ask me about anything you'd otherwise have to assume."
+  },
+  "interactive": "eval-playground"
+ }
+}

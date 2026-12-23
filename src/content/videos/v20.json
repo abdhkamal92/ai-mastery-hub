@@ -1,0 +1,584 @@
+{
+ "id": "v20",
+ "module": "a6",
+ "n": 20,
+ "title": "Skills, plugins and rules files",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 20 · Module 10 · Applied Systems",
+     "title": "Skills, plugins and rules files",
+     "sub": "Customising an agent with files",
+     "say": [
+      "Most of the difference between a generic agent and one that works well on your project comes from a handful of files.",
+      "A rules file that explains how your project works. Skills that teach repeatable procedures. Hooks that enforce what must never happen. Subagents for delegated work. And plugins that bundle all of these so a team can share them.",
+      "The vocabulary is confusing because vendors use different names for similar ideas. By the end of this video you will have one clear mental map, and you will know which piece to reach for."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Rules files",
+       "sub": "CLAUDE.md, AGENTS.md"
+      },
+      {
+       "icon": "layers",
+       "text": "Skills",
+       "sub": "Know-how that loads on demand"
+      },
+      {
+       "icon": "shield",
+       "text": "Hooks",
+       "sub": "Rules the model can't override"
+      },
+      {
+       "icon": "robot",
+       "text": "Subagents",
+       "sub": "Delegated work, separate context"
+      },
+      {
+       "icon": "gear",
+       "text": "Plugins and the map",
+       "sub": "How it all fits"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, rules files, the standing instructions an agent loads every session.",
+      "Then skills, which load only when a task needs them.",
+      "Then hooks, the deterministic rules.",
+      "Then subagents.",
+      "And finally plugins, connectors, and extensions, with one sentence that ties them all together."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rules files",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Rules files",
+     "sub": "Standing instructions, versioned like code",
+     "say": [
+      "Chapter one. Rules files."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A good project rules file",
+     "lang": "markdown",
+     "file": "CLAUDE.md / AGENTS.md",
+     "lines": [
+      "# Project notes for agents",
+      "- Build: `make sim`; tests: `pytest -q`. Keep both green.",
+      "- Netlists in `gen/` are generated: never edit them by hand.",
+      "- Units in all reports: mV, ps, fF. No 'about' numbers.",
+      "- Ask before touching anything under `pdk/`."
+     ],
+     "say": [
+      "Coding agents read a rules file at the start of every session. Claude Code uses CLAUDE dot M D. Codex and many other tools use AGENTS dot M D, which is now an open format under the Agentic A I Foundation, alongside MCP.",
+      "A good rules file is short and specific. It gives the exact build and test commands.",
+      "It names what must not be edited, and why.",
+      "It fixes conventions, like units, that the agent would otherwise guess.",
+      "And it says what needs a human. Because it lives in the repository, it is reviewed and versioned like code."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What does not belong in a rules file",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "warn",
+       "text": "Long tutorials",
+       "sub": "Move them into skills"
+      },
+      {
+       "icon": "lock",
+       "text": "Secrets",
+       "sub": "Never, in any file the agent reads"
+      },
+      {
+       "icon": "stop",
+       "text": "Hard safety rules alone",
+       "sub": "Back them with hooks"
+      }
+     ],
+     "say": [
+      "Three things do not belong in a rules file.",
+      "Long tutorials and procedures. They cost tokens every session. Move them into skills, which load only when needed.",
+      "Secrets, ever. Anything an agent reads can end up in a log or an output.",
+      "And hard safety rules on their own. A rules file is advice the model usually follows. If something must never happen, back it with a hook."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skills",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Skills",
+     "sub": "Know-how that loads on demand",
+     "say": [
+      "Chapter two. Skills."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Progressive disclosure",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "doc",
+       "text": "Name + description",
+       "sub": "Always in context: a few dozen tokens"
+      },
+      {
+       "icon": "layers",
+       "text": "SKILL.md body",
+       "sub": "Loads when a task matches"
+      },
+      {
+       "icon": "tool",
+       "text": "Scripts and references",
+       "sub": "Opened only if the steps need them"
+      }
+     ],
+     "say": [
+      "A skill is a folder with a file called SKILL dot M D, containing a name, a description, and instructions, plus optional scripts and reference files. It is an open specification used by Claude Code, Codex, and others.",
+      "The clever part is progressive disclosure. Only the short name and description sit in the context all the time, costing a few dozen tokens each.",
+      "When a task matches the description, the full instructions load.",
+      "And scripts or reference documents are opened only if the steps need them. Twenty skills can cost a few hundred tokens until one is actually used."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A skill folder",
+     "lang": "markdown",
+     "file": ".claude/skills/lvs-triage/SKILL.md",
+     "highlight": [
+      2,
+      3
+     ],
+     "lines": [
+      "---",
+      "name: lvs-triage",
+      "description: Triage an LVS report: group mismatches by cause, propose fixes. Use for any LVS log.",
+      "---",
+      "1. Run scripts/parse_lvs.py on the report.",
+      "2. Group by: shorts, opens, device mismatches, property errors.",
+      "3. For each group: likely cause, evidence line, suggested fix.",
+      "4. Never edit the layout; output a fix list only."
+     ],
+     "say": [
+      "Here is a skill for an analog layout team.",
+      "The name identifies it.",
+      "The description is what the agent matches against tasks, so it says both what the skill does and when to use it.",
+      "The body is a numbered procedure, including a helper script that ships inside the folder.",
+      "And it ends with a boundary: produce a fix list, never edit the layout. A person can also start it directly as a slash command, here slash L V S triage."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "You have a 3-page procedure the agent needs once a week. Rules file or skill?",
+     "options": [
+      "Rules file: it should always be in context",
+      "Skill: it loads only when the task matches",
+      "Neither: paste it each time",
+      "A hook"
+     ],
+     "answer": 1,
+     "why": "A weekly procedure in the rules file wastes tokens every session; a skill loads on demand.",
+     "say": [
+      "Predict. You have a three-page procedure the agent needs about once a week. Should it go in the rules file or in a skill?",
+      "A skill. In the rules file it would cost tokens in every session. As a skill, it costs a short description until the weekly task arrives."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hooks and subagents",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Hooks and subagents",
+     "sub": "Enforcement and delegation",
+     "say": [
+      "Chapter three. Hooks and subagents."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A PreToolUse hook",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "brain",
+       "text": "Model proposes",
+       "sub": "write gen/netlist.sp"
+      },
+      {
+       "icon": "shield",
+       "text": "Hook checks",
+       "sub": "Path matches gen/ ?"
+      },
+      {
+       "icon": "stop",
+       "text": "Blocked",
+       "sub": "Reason returned to the model"
+      },
+      {
+       "icon": "loop",
+       "text": "Model adapts",
+       "sub": "Edits the generator instead"
+      }
+     ],
+     "say": [
+      "A hook is deterministic code that the harness runs at a lifecycle event, for example just before a tool call.",
+      "The model proposes writing a generated netlist directly.",
+      "A pre tool use hook sees the proposed call and checks the path.",
+      "It blocks the call, and returns the reason to the model.",
+      "The model adapts and edits the generator instead. The rule held, whatever the model intended. That is the difference between advice and enforcement."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Subagents",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "robot",
+       "text": "Own context",
+       "sub": "Reads 50 files; returns 1 page"
+      },
+      {
+       "icon": "tool",
+       "text": "Own tools",
+       "sub": "A reviewer with read-only access"
+      },
+      {
+       "icon": "target",
+       "text": "Own instructions",
+       "sub": "A narrow, specialised role"
+      }
+     ],
+     "say": [
+      "A subagent is a specialised helper that the main agent delegates to.",
+      "It has its own context window. It can read fifty files and return a one-page summary, so the main context stays clean.",
+      "It can have its own tools, for example a reviewer that may only read.",
+      "And its own instructions, for a narrow role. Use subagents for broad searches and independent reviews, and module twelve covers when splitting work across agents actually pays."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Knows how ≠ allowed to ≠ able to.",
+     "source": "Skills and rules = know-how · permissions and hooks = allowed · tools and MCP = able",
+     "say": [
+      "Here is the distinction people most often blur.",
+      "What the agent knows how to do comes from training, rules, and skills. What it is allowed to do comes from permissions, hooks, and approvals. And what it is able to do comes from its tools, MCP servers, and sandbox.",
+      "A skill that explains how to run a sign-off check gives no permission to run it. A permission is useless without a tool. And a tool is dangerous without a permission."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Plugins and the map",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Plugins and the map",
+     "sub": "Bundles, connectors, extensions",
+     "say": [
+      "Chapter four. Plugins and the map."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Three product words",
+     "lead": 1,
+     "art": "gears",
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Plugin",
+       "sub": "An installable bundle of skills, agents, hooks, MCP"
+      },
+      {
+       "icon": "cloud",
+       "text": "Connector / app",
+       "sub": "A connected service, usually an MCP server"
+      },
+      {
+       "icon": "laptop",
+       "text": "Extension",
+       "sub": "The agent inside another application"
+      }
+     ],
+     "say": [
+      "Three product words cause most of the confusion.",
+      "A plugin is an installable bundle. A Claude Code plugin, for example, is a folder of skills, subagents, hooks, and MCP definitions with a manifest, installed from a marketplace. An enabled plugin runs its hooks and servers with your privileges, so review it like third-party code.",
+      "A connector, or app, is a connected service you sign in to. In Claude's apps, connectors are MCP servers, and in ChatGPT the equivalent is called apps, built on MCP too.",
+      "And an extension carries the agent into another application, like an IDE extension or a browser extension."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Tools *do*. MCP *reaches*.",
+      "Skills *teach*. Hooks *enforce*.",
+      "Plugins *ship* it all."
+     ],
+     "say": [
+      "Here is the one sentence to remember, in three lines.",
+      "Tools are what can be done, and MCP is how tools are reached.",
+      "Skills say how to do a task, and hooks enforce rules the model cannot override.",
+      "And plugins ship all of these together, so a team can install one thing and get the same setup."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A rule says 'never push to main'. The agent pushed anyway. What was missing?",
+     "options": [
+      "A longer rules file",
+      "A hook or a deny permission",
+      "A new skill",
+      "A bigger context window"
+     ],
+     "answer": 1,
+     "why": "Rules files are advice; a hook or deny rule makes the action impossible.",
+     "say": [
+      "Checkpoint. A rules file says never push to main. The agent pushed anyway. What was missing?",
+      "A hook or a deny permission. The rules file was advice. Only deterministic enforcement makes the action impossible."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Putting it together",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Putting it together",
+     "sub": "One team's setup",
+     "say": [
+      "Chapter five. Putting it together."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A skill in action",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Here's tonight's LVS log for the bandgap. What's wrong?"
+      },
+      {
+       "role": "sys",
+       "text": "Skill matched: lvs-triage (description fits). Loading SKILL.md."
+      },
+      {
+       "role": "tool",
+       "text": "parse_lvs.py → 3 groups: 2 opens, 1 property mismatch (W=1.2u vs 1.0u)"
+      },
+      {
+       "role": "ai",
+       "text": "Fix list: reconnect VBG net at M3 via; check device W on Q4. No layout edits made."
+      }
+     ],
+     "say": [
+      "Here is the setup working on a real request.",
+      "An engineer pastes last night's L V S log and asks what is wrong.",
+      "The agent matches the request against skill descriptions, and loads the L V S triage skill.",
+      "It runs the parsing script bundled with the skill and groups the problems.",
+      "And it returns a fix list, respecting the skill's boundary: no layout edits. Nobody had to remember the procedure or paste it in."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "A sensible team setup",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "doc",
+       "text": "Rules file",
+       "sub": "Commands, conventions, no-go areas"
+      },
+      {
+       "icon": "layers",
+       "text": "3–5 skills",
+       "sub": "The procedures you repeat weekly"
+      },
+      {
+       "icon": "shield",
+       "text": "2–3 hooks",
+       "sub": "Protected paths, no force-push"
+      },
+      {
+       "icon": "db",
+       "text": "1–2 MCP servers",
+       "sub": "Tracker, docs; read-only first"
+      },
+      {
+       "icon": "gear",
+       "text": "One team plugin",
+       "sub": "Everyone installs the same thing"
+      }
+     ],
+     "say": [
+      "A sensible starting setup for a team is small.",
+      "One rules file with commands, conventions, and no-go areas.",
+      "Three to five skills for the procedures you repeat every week.",
+      "Two or three hooks for the rules that must never break, like protected paths and no force-pushing.",
+      "One or two MCP servers, read-only at first.",
+      "And once it works, package it as one team plugin, so a new engineer installs one thing on day one and gets the same agent as everyone else."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Keep rules files short and specific; move long procedures into skills.",
+     "source": "Every line of a rules file is loaded into context on every task",
+     "say": [
+      "One last tip. Keep rules files short and specific, because every line is loaded into context on every single task.",
+      "Move long procedures into skills, which load only when they are needed."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Rules files: short, specific, versioned; no secrets",
+      "Skills load on demand: progressive disclosure",
+      "Hooks enforce; rules files only advise",
+      "Subagents keep the main context clean",
+      "Knows how ≠ allowed to ≠ able to",
+      "Plugins bundle it all; review them like third-party code"
+     ],
+     "say": [
+      "Let us recap.",
+      "Rules files should be short, specific, and versioned, with no secrets.",
+      "Skills load on demand, thanks to progressive disclosure.",
+      "Hooks enforce, while rules files only advise.",
+      "Subagents keep the main context clean.",
+      "Knowing how, being allowed to, and being able to are three different things.",
+      "And plugins bundle it all, so review them like any third-party code. Next module: coding agents on real work."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Where should a long weekly procedure live?",
+    "options": [
+     "Rules file",
+     "A skill",
+     "A hook",
+     "The system prompt of every chat"
+    ],
+    "answer": 1,
+    "why": "Skills load on demand; rules files cost tokens every session."
+   },
+   {
+    "q": "Which can block an action whatever the model intends?",
+    "options": [
+     "A rules file",
+     "A skill",
+     "A PreToolUse hook",
+     "A subagent"
+    ],
+    "answer": 2,
+    "why": "Hooks are deterministic code run by the harness."
+   },
+   {
+    "q": "What is progressive disclosure in skills?",
+    "options": [
+     "Showing users more UI",
+     "Only name and description stay in context until a task matches",
+     "Releasing features slowly",
+     "Compressing files"
+    ],
+    "answer": 1,
+    "why": "The body loads only when needed, keeping context lean."
+   },
+   {
+    "q": "In Claude's apps, connectors are…",
+    "options": [
+     "Browser extensions",
+     "MCP servers",
+     "Skills",
+     "Fine-tuned models"
+    ],
+    "answer": 1,
+    "why": "Connectors are product names for connected MCP servers."
+   },
+   {
+    "q": "Why use a subagent for a broad code search?",
+    "options": [
+     "It is always cheaper",
+     "It reads many files in its own context and returns a summary",
+     "It has no permissions",
+     "It avoids tools"
+    ],
+    "answer": 1,
+    "why": "It protects the main agent's context."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Rules file",
+    "def": "CLAUDE.md or AGENTS.md: standing project instructions loaded every session."
+   },
+   {
+    "term": "Skill",
+    "def": "A folder with SKILL.md (name, description, instructions) plus optional scripts; loads on demand."
+   },
+   {
+    "term": "Progressive disclosure",
+    "def": "Keeping only short descriptions in context and loading full instructions when a task matches."
+   },
+   {
+    "term": "Hook",
+    "def": "Deterministic code the harness runs on lifecycle events; can block tool calls."
+   },
+   {
+    "term": "Subagent",
+    "def": "A specialised helper with its own context, tools and instructions."
+   },
+   {
+    "term": "Plugin",
+    "def": "An installable bundle of skills, subagents, hooks and MCP definitions."
+   }
+  ],
+  "tryIt": {
+   "title": "Write a rules file and one skill for your project",
+   "deliverable": "A CLAUDE.md/AGENTS.md under 30 lines and one SKILL.md for a procedure you repeat.",
+   "prompt": "Help me customise a coding agent for this project:\n<project>\n(what it is, build/test commands, conventions, what must never be edited)\n</project>\n\n1) Draft a rules file under 30 lines: exact commands, conventions, no-go areas, what needs a human. 2) Pick the procedure I repeat most and draft it as a SKILL.md with a description that says what it does and when to use it. 3) List which of my rules must be enforced by a hook or deny permission instead of advice. Ask me about anything you would otherwise have to assume."
+  },
+  "interactive": "extension-sorter"
+ }
+}

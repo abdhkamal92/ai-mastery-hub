@@ -1,0 +1,627 @@
+{
+ "id": "v30",
+ "module": "a10",
+ "n": 30,
+ "title": "Routing and latency",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 30 · Module 15 · Applied Systems",
+     "title": "Routing and latency",
+     "sub": "The right model for each request, and answers that feel fast",
+     "say": [
+      "Not every request deserves your most powerful model. Classifying a ticket, extracting a date, or reformatting a table can be done just as well by a model a fraction of the price and several times faster.",
+      "And not every slow system needs a faster model. Often the delay comes from long outputs, calls made one after another, or a user staring at a blank screen while the whole answer is generated.",
+      "This video covers model routing, the arithmetic behind it, and the tactics that make AI systems feel fast. As before, all prices and speeds are illustrative."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "scale",
+       "text": "Model routing",
+       "sub": "Easy to small, hard to large"
+      },
+      {
+       "icon": "coin",
+       "text": "The blended cost",
+       "sub": "The arithmetic"
+      },
+      {
+       "icon": "check",
+       "text": "Routing safely",
+       "sub": "Evals per slice"
+      },
+      {
+       "icon": "clock",
+       "text": "Where latency hides",
+       "sub": "Prefill, output, sequence"
+      },
+      {
+       "icon": "bolt",
+       "text": "Latency tactics",
+       "sub": "Stream, shorten, parallelise"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, model routing: sending easy requests to a small model and hard ones to a large one.",
+      "Then the blended cost arithmetic.",
+      "Then how to route safely, with evals.",
+      "Then where latency actually comes from.",
+      "And finally, the tactics that cut it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model routing",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Model routing",
+     "sub": "Easy to small, hard to large",
+     "say": [
+      "Chapter one. Model routing."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A simple router",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "chat",
+       "text": "Request",
+       "sub": "Any incoming task"
+      },
+      {
+       "icon": "gear",
+       "text": "Router",
+       "sub": "Rules, classifier, or confidence"
+      },
+      {
+       "icon": "bolt",
+       "text": "Small model",
+       "sub": "Fast, cheap: most traffic"
+      },
+      {
+       "icon": "brain",
+       "text": "Large model",
+       "sub": "Hard cases only"
+      }
+     ],
+     "say": [
+      "A router sits in front of your models.",
+      "Every request arrives at the router first.",
+      "The router decides, using simple rules, a cheap classifier, or a confidence check.",
+      "Easy requests go to a small, fast, cheap model. Often that is most of the traffic.",
+      "Hard requests go to the large model. Users never need to know which one answered."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Three ways to decide",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "terminal",
+       "text": "Rules",
+       "sub": "Task type, length, keywords"
+      },
+      {
+       "icon": "robot",
+       "text": "A classifier",
+       "sub": "A small model labels difficulty"
+      },
+      {
+       "icon": "loop",
+       "text": "Escalation",
+       "sub": "Try small; escalate if it fails a check"
+      }
+     ],
+     "say": [
+      "There are three common ways to decide.",
+      "Rules: route by task type, input length, or keywords. Extraction always goes small; design reviews always go large. Simple and predictable.",
+      "A classifier: a small model labels each request's difficulty first.",
+      "Escalation: try the small model first, and if its answer fails a check, such as schema validation or a confidence threshold, retry with the large one. You pay twice for those cases, so escalation works best when most first attempts succeed."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Escalation in a few lines",
+     "lang": "python",
+     "file": "router.py",
+     "highlight": [
+      3
+     ],
+     "lines": [
+      "def answer(req):",
+      "    out = small_model(req)",
+      "    if Schema.is_valid(out) and out.confidence >= 0.8:",
+      "        return out",
+      "    log('escalated', req.kind)",
+      "    return large_model(req)"
+     ],
+     "say": [
+      "Here is escalation as code.",
+      "Every request goes to the small model first.",
+      "If the output passes the schema check and reports enough confidence, it is returned immediately.",
+      "Otherwise the escalation is logged, which tells you which kinds of request the small model struggles with,",
+      "and the large model answers. Watch the escalation rate. If it climbs above a third or so, routing those requests straight to the large model is probably cheaper."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Blended cost with routing share r",
+     "tex": "C = (1-r)\\,C_{large} + r\\,C_{small}",
+     "parts": [
+      {
+       "label": "r",
+       "text": "share of traffic sent to the small model"
+      },
+      {
+       "label": "C_large",
+       "text": "cost per request, large model"
+      },
+      {
+       "label": "C_small",
+       "text": "cost per request, small model"
+      }
+     ],
+     "say": [
+      "Here is the arithmetic.",
+      "Blended cost equals the share going to the large model times its cost, plus the share going to the small model times its cost.",
+      "r is the share routed to the small model.",
+      "Let us try a realistic case."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Route 60% to a model at 1/10 the price",
+     "unit": "% of cost",
+     "bars": [
+      {
+       "label": "All large",
+       "value": 100
+      },
+      {
+       "label": "40% large",
+       "value": 40
+      },
+      {
+       "label": "60% small",
+       "value": 6
+      },
+      {
+       "label": "Blended",
+       "value": 46
+      }
+     ],
+     "note": "0.4 × 1 + 0.6 × 0.1 = 0.46 → a 54% cut",
+     "say": [
+      "Suppose everything goes to the large model today. Call that a hundred percent.",
+      "Now route sixty percent of traffic to a model at one tenth of the price. The forty percent still on the large model costs forty.",
+      "The sixty percent on the small model costs only six.",
+      "The blend is forty-six percent of the original. More than half the cost is gone, as long as quality holds on that sixty percent slice."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "You route 80% to a model at 1/5 the price. What's the blended cost vs all-large?",
+     "options": [
+      "80%",
+      "36%",
+      "20%",
+      "16%"
+     ],
+     "answer": 1,
+     "why": "0.2 × 1 + 0.8 × 0.2 = 0.36.",
+     "say": [
+      "Predict. You route eighty percent of traffic to a model at one fifth of the price. What is the blended cost compared with sending everything to the large model?",
+      "Thirty-six percent. Twenty percent of traffic at full cost gives twenty, plus eighty percent at one fifth gives sixteen. Thirty-six in total."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Routing safely",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Routing safely",
+     "sub": "Evals per slice",
+     "say": [
+      "Chapter two. Routing safely."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Same eval, split by slice (example)",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Extraction: large",
+       "value": 97
+      },
+      {
+       "label": "Extraction: small",
+       "value": 96
+      },
+      {
+       "label": "Design review: large",
+       "value": 88
+      },
+      {
+       "label": "Design review: small",
+       "value": 61
+      }
+     ],
+     "note": "Illustrative: route extraction small; keep design reviews large",
+     "say": [
+      "Routing is only safe if quality holds on each slice you route, so run your eval separately per slice.",
+      "In this example, extraction with the large model passes ninety-seven percent.",
+      "With the small model, ninety-six. Essentially the same, so route extraction small.",
+      "Design reviews with the large model pass eighty-eight percent.",
+      "With the small model, sixty-one. Keep those on the large model. An average across both slices would have hidden this completely."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Re-run the per-slice eval whenever a model version changes.",
+     "source": "Providers update and retire models; a slice that was safe can drift",
+     "say": [
+      "One warning. Providers update and retire models regularly. A slice that was safe on one version can drift on the next.",
+      "Re-run your per-slice evals whenever a model version changes, and pin model versions in production where the provider allows it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Where latency hides",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Where latency hides",
+     "sub": "Prefill, output, sequence",
+     "say": [
+      "Chapter three. Where latency hides."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "The parts of a response time",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "cloud",
+       "text": "Network and queueing",
+       "sub": "Usually small"
+      },
+      {
+       "icon": "doc",
+       "text": "Prefill",
+       "sub": "Processing the input; caching helps"
+      },
+      {
+       "icon": "brain",
+       "text": "Thinking",
+       "sub": "Reasoning models think first"
+      },
+      {
+       "icon": "chat",
+       "text": "Output generation",
+       "sub": "One token at a time: often the biggest"
+      }
+     ],
+     "say": [
+      "A response time has several parts.",
+      "Network and queueing, usually small.",
+      "Prefill, where the model processes your input. Long inputs take longer, and caching helps here.",
+      "Thinking, for reasoning models, which work through a problem before answering. Great for hard problems, wasteful for simple ones.",
+      "And output generation, one token at a time. For long answers, this is often the largest part by far.",
+      "Before optimising, find out which part dominates for your requests. Many API responses and tracing tools report time to first token and total time separately, which tells you whether input, thinking, or output is the problem."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Output length drives time (illustrative 50 tokens/s)",
+     "unit": " s",
+     "bars": [
+      {
+       "label": "800-token essay",
+       "value": 16
+      },
+      {
+       "label": "150-token answer",
+       "value": 3
+      }
+     ],
+     "note": "800 ÷ 50 = 16 s · 150 ÷ 50 = 3 s",
+     "say": [
+      "Here is why output length matters so much.",
+      "At an illustrative fifty tokens per second, an eight hundred token essay takes sixteen seconds just to generate.",
+      "A focused hundred and fifty token answer takes three. Asking for the format you need is a latency fix as well as a cost fix."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Latency tactics",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Latency tactics",
+     "sub": "Make it feel fast",
+     "say": [
+      "Chapter four. Latency tactics."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Five tactics",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chat",
+       "text": "Stream",
+       "sub": "Perceived wait = time to first token"
+      },
+      {
+       "icon": "doc",
+       "text": "Shorten outputs",
+       "sub": "Ask for exactly what you need"
+      },
+      {
+       "icon": "layers",
+       "text": "Parallelise",
+       "sub": "Independent calls at once"
+      },
+      {
+       "icon": "bolt",
+       "text": "Cache prefixes",
+       "sub": "Less prefill work"
+      },
+      {
+       "icon": "brain",
+       "text": "Right-size thinking",
+       "sub": "Reasoning only when needed"
+      }
+     ],
+     "say": [
+      "Five tactics cover most latency problems.",
+      "Stream tokens to the user as they are generated. The perceived wait becomes the time to the first token, not the whole answer.",
+      "Shorten outputs by asking for exactly what you need.",
+      "Parallelise independent calls instead of running them one after another.",
+      "Cache stable prefixes to cut prefill time.",
+      "And right-size thinking: use reasoning models or extended thinking only where the problem needs it."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Sequential vs parallel calls",
+     "left": {
+      "h": "Sequential",
+      "icon": "clock",
+      "items": [
+       "Summarise doc A: 2 s",
+       "then doc B: 2 s",
+       "then doc C: 2 s → 6 s"
+      ]
+     },
+     "right": {
+      "h": "Parallel",
+      "icon": "bolt",
+      "items": [
+       "A, B and C at once",
+       "Slowest one: ~2 s",
+       "Then combine: +1 s → ~3 s"
+      ]
+     },
+     "verdict": "Independent work should never wait in line.",
+     "say": [
+      "Here is parallelisation in a simple case.",
+      "Sequentially, summarising three documents at two seconds each takes six seconds.",
+      "In parallel, all three run at once, so you wait only for the slowest, about two seconds, plus a second to combine. Roughly half the time.",
+      "Independent work should never wait in line. Check your provider's rate limits before you parallelise heavily."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Users complain a report assistant 'feels slow'; answers take 20 s and are 900 tokens. First fix?",
+     "options": [
+      "Buy a faster GPU",
+      "Stream the output and ask for a shorter format",
+      "Add more agents",
+      "Raise temperature"
+     ],
+     "answer": 1,
+     "why": "Streaming cuts perceived wait; a shorter format cuts real generation time.",
+     "say": [
+      "Checkpoint. Users complain that a report assistant feels slow. Answers take twenty seconds, and they are nine hundred tokens long. What is the first fix?",
+      "Stream the output, and ask for a shorter format. Streaming fixes how slow it feels, and the shorter format fixes how slow it actually is."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Measure the tail, not just the average",
+     "left": {
+      "h": "Median (p50)",
+      "icon": "chart",
+      "items": [
+       "Half of requests are faster",
+       "Looks good in demos",
+       "Hides the slow cases"
+      ]
+     },
+     "right": {
+      "h": "95th percentile (p95)",
+      "icon": "warn",
+      "items": [
+       "1 in 20 requests is slower",
+       "What frustrated users feel",
+       "Where retries and long outputs show up"
+      ]
+     },
+     "verdict": "Set latency targets on p95, and track them per feature.",
+     "say": [
+      "When you measure latency, look at the tail, not just the average.",
+      "The median, or p fifty, means half of requests are faster than this. It looks good in demos and hides the slow cases.",
+      "The ninety-fifth percentile, or p ninety-five, means one request in twenty is slower. That is what frustrated users remember, and it is where retries, long outputs, and overloaded moments show up.",
+      "Set your targets on p ninety-five, and track them per feature."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Cheaper: *route*.",
+      "Faster: *stream, shorten, parallelise*.",
+      "Always: *measure*."
+     ],
+     "say": [
+      "Here is the whole video in three lines.",
+      "To make it cheaper, route requests to the smallest model that handles them well.",
+      "To make it faster, stream, shorten, and parallelise.",
+      "And always measure, per slice and per feature, because your workload is not anyone else's."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Measure latency at the 95th percentile, not just the average.",
+     "source": "Users remember the slowest responses",
+     "say": [
+      "One measurement habit matters for latency. Look at the ninety-fifth percentile, not just the average.",
+      "Users remember the slowest responses, and the average hides them. A system that averages two seconds but often takes fifteen feels slow."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Route easy requests to small models, hard ones to large",
+      "Blended cost: (1−r)·C_large + r·C_small",
+      "Run evals per slice; re-run when models change",
+      "Output generation often dominates latency",
+      "Stream, shorten, parallelise, cache, right-size thinking",
+      "Prices and speeds change: measure your own"
+     ],
+     "say": [
+      "Let us recap.",
+      "Route easy requests to small models and hard ones to large models.",
+      "Blended cost is the large share times the large cost, plus the small share times the small cost.",
+      "Run evals per slice, and re-run them whenever a model changes.",
+      "Output generation often dominates latency.",
+      "Stream, shorten, parallelise, cache, and right-size the thinking.",
+      "And measure your own numbers, because prices and speeds change. That completes Applied Systems. Next: choosing platforms, and how models are made."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Route 60% of traffic to a model at 1/10 the price. Blended cost vs all-large?",
+    "options": [
+     "60%",
+     "46%",
+     "10%",
+     "90%"
+    ],
+    "answer": 1,
+    "why": "0.4 × 1 + 0.6 × 0.1 = 0.46."
+   },
+   {
+    "q": "Why run evals per slice before routing?",
+    "options": [
+     "It's faster",
+     "An average can hide a slice where the small model fails",
+     "Providers require it",
+     "To use more tokens"
+    ],
+    "answer": 1,
+    "why": "Quality must hold on each routed slice."
+   },
+   {
+    "q": "What does streaming improve?",
+    "options": [
+     "Total cost",
+     "Perceived latency: users see the first tokens quickly",
+     "Accuracy",
+     "Context length"
+    ],
+    "answer": 1,
+    "why": "The wait becomes time-to-first-token."
+   },
+   {
+    "q": "Which part of response time is often largest for long answers?",
+    "options": [
+     "DNS lookup",
+     "Output generation",
+     "TLS handshake",
+     "Logging"
+    ],
+    "answer": 1,
+    "why": "Tokens are generated one at a time."
+   },
+   {
+    "q": "When is escalation routing (try small, then large) a good fit?",
+    "options": [
+     "When most first attempts fail",
+     "When most first attempts pass a cheap check",
+     "Always",
+     "Never"
+    ],
+    "answer": 1,
+    "why": "You pay twice for escalated cases."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Model routing",
+    "def": "Sending each request to the cheapest model that handles it well."
+   },
+   {
+    "term": "Escalation",
+    "def": "Trying a small model first and retrying with a larger one if a check fails."
+   },
+   {
+    "term": "Blended cost",
+    "def": "(1−r)·C_large + r·C_small for routing share r."
+   },
+   {
+    "term": "Streaming",
+    "def": "Sending tokens to the user as they are generated."
+   },
+   {
+    "term": "Prefill",
+    "def": "The model's processing of the input before generating output."
+   }
+  ],
+  "tryIt": {
+   "title": "Design a router for one of your AI workloads",
+   "deliverable": "Slices, routing rule, per-slice eval plan, blended-cost estimate and latency fixes.",
+   "prompt": "Help me design model routing for this workload:\n<workload>\n(request types and rough share of each, current model, latency complaints)\n</workload>\n\n1) Split requests into slices and propose which could go to a smaller model. 2) Choose rules, a classifier, or escalation, with reasons. 3) Compute the blended cost from prices I'll paste from current pricing pages: <prices> (show the arithmetic; don't invent prices). 4) Write a per-slice eval plan. 5) List latency fixes: streaming, output format, parallel calls, caching, thinking settings."
+  },
+  "interactive": "cost-latency"
+ }
+}

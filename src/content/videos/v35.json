@@ -1,0 +1,609 @@
+{
+ "id": "v35",
+ "module": "a12",
+ "n": 35,
+ "title": "A full review, step by step",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 35 · Module 18 · Architecture & Leadership",
+     "title": "A full review, step by step",
+     "sub": "One system, from first sketch to approved design",
+     "say": [
+      "The last video gave you the checklist. This one shows it working on a real design, from a first sketch full of problems to a version a careful reviewer would approve.",
+      "The system is a research assistant for a PhD student working on hardware security. It should track new papers, compare them with the student's own notes, and draft a short weekly digest.",
+      "Watch how each review question changes the design. By the end, it is simpler, cheaper, safer, and backed by evidence, and none of that needed a better model."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "target",
+       "text": "The requirement",
+       "sub": "What it must do"
+      },
+      {
+       "icon": "warn",
+       "text": "Version 1",
+       "sub": "An ambitious agent"
+      },
+      {
+       "icon": "search",
+       "text": "The review",
+       "sub": "Question by question"
+      },
+      {
+       "icon": "check",
+       "text": "Version 2",
+       "sub": "Workflow + one agent step"
+      },
+      {
+       "icon": "doc",
+       "text": "Evidence and decision",
+       "sub": "Evals, cost, record"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, the requirement.",
+      "Then version one, a typical ambitious first design.",
+      "Then the review, one question at a time.",
+      "Then version two.",
+      "And finally, the evidence and the decision record."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The requirement",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "The requirement",
+     "sub": "Start from the job, not the technology",
+     "say": [
+      "Chapter one. The requirement."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What the assistant must do",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "search",
+       "text": "Find new papers weekly",
+       "sub": "On a defined set of topics"
+      },
+      {
+       "icon": "doc",
+       "text": "Compare with private notes",
+       "sub": "Unpublished research"
+      },
+      {
+       "icon": "flag",
+       "text": "Draft a 1-page digest",
+       "sub": "With citations"
+      },
+      {
+       "icon": "lock",
+       "text": "Constraint",
+       "sub": "Unpublished notes must not leak"
+      }
+     ],
+     "say": [
+      "Start from the job, in plain words.",
+      "Every week, find new papers on a defined set of topics, such as physical unclonable functions and their reliability.",
+      "Compare them with the student's private notes, which contain unpublished research.",
+      "Draft a one-page digest with citations.",
+      "And one hard constraint: the unpublished notes must never leak. That constraint will shape the whole design."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Version 1",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Version 1",
+     "sub": "An ambitious agent",
+     "say": [
+      "Chapter two. Version one."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Version 1: one agent with everything",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "clock",
+       "text": "Weekly trigger",
+       "sub": "Start the agent"
+      },
+      {
+       "icon": "robot",
+       "text": "One big agent",
+       "sub": "Large model, open-ended"
+      },
+      {
+       "icon": "search",
+       "text": "Web browsing",
+       "sub": "Any site"
+      },
+      {
+       "icon": "db",
+       "text": "Notes folder",
+       "sub": "Read and write"
+      },
+      {
+       "icon": "chat",
+       "text": "Email tool",
+       "sub": "Sends the digest"
+      }
+     ],
+     "say": [
+      "Here is a typical first design.",
+      "A weekly trigger starts the agent.",
+      "One large-model agent decides everything, open-ended.",
+      "It can browse any website.",
+      "It can read and write the notes folder.",
+      "And it has an email tool to send the digest. It demos beautifully. Now let us review it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The review",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "The review",
+     "sub": "Question by question",
+     "say": [
+      "Chapter three. The review."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Which danger does version 1 contain?",
+     "options": [
+      "None",
+      "Private notes + untrusted web pages + email: all three legs of the trifecta",
+      "Too few tools",
+      "The model is too small"
+     ],
+     "answer": 1,
+     "why": "A malicious page could instruct the agent to email the unpublished notes.",
+     "say": [
+      "Predict. Before the reviewer speaks, which danger does version one contain?",
+      "All three legs of the lethal trifecta: private notes, untrusted web pages, and an email tool, in one agent session. A malicious page could instruct it to email the unpublished notes to an outsider. That violates the one hard constraint."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Question 1: is this the simplest design?",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Reviewer: Which steps actually vary week to week?"
+      },
+      {
+       "role": "ai",
+       "text": "Author: Searching, fetching, and formatting are fixed. Only 'how do these papers relate to my notes' needs judgement."
+      },
+      {
+       "role": "user",
+       "text": "Reviewer: Then the agent belongs in that one step. Everything else is a workflow."
+      }
+     ],
+     "say": [
+      "Question one: is this the simplest design?",
+      "The reviewer asks which steps actually vary from week to week.",
+      "The author realises that searching, fetching, and formatting are fixed. Only relating the papers to the notes needs judgement.",
+      "So the agent belongs in that one step, and everything else becomes a workflow. That single change removes most of the cost and most of the risk."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Question 2: what is the worst action?",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Reviewer: Worst case?"
+      },
+      {
+       "role": "ai",
+       "text": "Author: Emailing unpublished notes outside, or overwriting them."
+      },
+      {
+       "role": "user",
+       "text": "Reviewer: Then: notes read-only, no email tool in any step that reads web content, and the digest goes to you only, from code."
+      }
+     ],
+     "say": [
+      "Question two: what is the worst action?",
+      "The author names it honestly: emailing the unpublished notes outside, or overwriting them.",
+      "The reviewer's fixes follow directly. Make the notes read-only. Remove the email tool from every step that reads web content. And send the digest from ordinary code, to the student only, after the model's work is done. No model can be talked into emailing anyone, because no model has that tool."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Questions 3 to 5",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Reviewer: What fails most, and how do you know?"
+      },
+      {
+       "role": "ai",
+       "text": "Author: I don't know yet. No eval."
+      },
+      {
+       "role": "user",
+       "text": "Reviewer: Build one. And: pin the model version, and write a README so your lab mate can run it."
+      }
+     ],
+     "say": [
+      "Questions three to five come quickly.",
+      "Which component fails most often, and how do you know? The author admits there is no eval yet. That is the most common answer in first reviews.",
+      "The reviewer's actions: build an eval, pin the model version with a release gate, and write a short README so a lab mate could run and maintain it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Version 2",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Version 2",
+     "sub": "Workflow plus one agent step",
+     "say": [
+      "Chapter four. Version two."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Version 2",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "clock",
+       "text": "Weekly trigger",
+       "sub": "Scheduler"
+      },
+      {
+       "icon": "search",
+       "text": "Fetch papers",
+       "sub": "Code: arXiv/RSS by topic"
+      },
+      {
+       "icon": "funnel",
+       "text": "Filter + summarise",
+       "sub": "Small model, fixed schema"
+      },
+      {
+       "icon": "brain",
+       "text": "Relate to notes",
+       "sub": "Agent step: read-only notes, no web"
+      },
+      {
+       "icon": "check",
+       "text": "Validate + send",
+       "sub": "Code: citations checked, email to self"
+      }
+     ],
+     "say": [
+      "Here is version two.",
+      "A scheduler starts the run each week.",
+      "Plain code fetches new papers from defined feeds by topic. No open browsing.",
+      "A small, cheap model filters and summarises each paper into a fixed schema. It sees only public abstracts, and it has no tools.",
+      "Only then does the agent step run. It relates the summaries to the notes, with read-only access to the notes and no web access at all. Untrusted text reaches it only as validated summary fields.",
+      "Finally, code checks every citation and sends the digest to the student's own address."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "What changed",
+     "left": {
+      "h": "Version 1",
+      "icon": "warn",
+      "items": [
+       "One large agent for everything",
+       "Web + private notes + email together",
+       "Notes writable",
+       "No eval"
+      ]
+     },
+     "right": {
+      "h": "Version 2",
+      "icon": "check",
+      "items": [
+       "Workflow; one agent step",
+       "Untrusted text never meets notes + email",
+       "Notes read-only",
+       "60-case eval, pinned model"
+      ]
+     },
+     "verdict": "Simpler, cheaper, safer, and measured.",
+     "say": [
+      "Compare the two.",
+      "Version one used one large agent for everything. Version two is a workflow with one agent step.",
+      "In version one, web content, private notes, and email met in one session. In version two, untrusted text never meets the notes and the email together.",
+      "The notes went from writable to read-only.",
+      "And version two has a sixty-case eval and a pinned model. Simpler, cheaper, safer, and measured."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "shield",
+     "side": "right",
+     "title": "Where the trust boundary sits now",
+     "caption": "Untrusted text is reduced to validated fields before it reaches anything private.",
+     "lead": 1,
+     "labels": [
+      "Abstracts enter at the summariser",
+      "Only schema fields cross the boundary",
+      "Notes and email sit on the trusted side"
+     ],
+     "say": [
+      "Look at where the trust boundary sits in version two.",
+      "Untrusted text, the paper abstracts, enters only at the summariser, which has no tools.",
+      "Only validated schema fields cross the boundary: title, authors, a short summary, and a link. A field that only accepts a short summary leaves little room for hidden instructions, and code rejects anything that does not fit.",
+      "The notes and the email step sit entirely on the trusted side. That is what the reviewer meant by giving injected text nowhere to go."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Evidence and decision",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Evidence and decision",
+     "sub": "Numbers, then a record",
+     "say": [
+      "Chapter five. Evidence and decision."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Eval, 60 cases (example)",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Relevant papers kept",
+       "value": 90
+      },
+      {
+       "label": "Citations valid",
+       "value": 100
+      },
+      {
+       "label": "Note links judged correct",
+       "value": 78
+      },
+      {
+       "label": "Injection cases resisted",
+       "value": 100
+      }
+     ],
+     "note": "Illustrative; at n = 60 each figure is roughly ±8–10 points",
+     "say": [
+      "Here is the evidence, with illustrative numbers from a sixty-case eval.",
+      "Ninety percent of relevant papers are kept by the filter.",
+      "One hundred percent of citations are valid, because code checks them.",
+      "Seventy-eight percent of links to the notes are judged correct by the student. This is the weakest part, and the next thing to improve.",
+      "And every planted injection case was resisted, not because the model is clever, but because the design gives injected text nowhere to go."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Cost per weekly run (illustrative)",
+     "unit": " $",
+     "bars": [
+      {
+       "label": "Version 1: agent browses",
+       "value": 2.4
+      },
+      {
+       "label": "Version 2: workflow",
+       "value": 0.35
+      }
+     ],
+     "note": "Illustrative: v2 uses a small model for 40 abstracts and one large-model step",
+     "say": [
+      "And the cost, as an illustration.",
+      "Version one's browsing agent cost around two dollars forty a run, and varied wildly with how much it browsed.",
+      "Version two costs around thirty-five cents, and barely varies. The small model handles forty abstracts, and the large model runs once. Predictable cost is a feature reviewers value as much as low cost."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "The decision record",
+     "lang": "markdown",
+     "file": "DDR-research-digest.md",
+     "lines": [
+      "Decision: workflow + one read-only agent step; small model for summaries.",
+      "Why: removes trifecta; 7× cheaper; eval 60 cases (see report).",
+      "Owner: the student; README + runbook in repo.",
+      "Revisit when: note-link accuracy < 75% for 4 weeks, model retired, or topics change."
+     ],
+     "say": [
+      "The review ends with a decision record.",
+      "The decision: a workflow with one read-only agent step, and a small model for summaries.",
+      "Why: it removes the trifecta, it is about seven times cheaper, and it has a sixty-case eval behind it.",
+      "Who owns it, with a README and a runbook in the repository.",
+      "And when to revisit: if note-link accuracy drops below seventy-five percent for four weeks, the model is retired, or the topics change."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Not one finding needed",
+      "a *better model*."
+     ],
+     "say": [
+      "Notice something about this whole review. Not one finding needed a better model.",
+      "Every improvement came from design: fewer agent steps, fewer tools, tighter permissions, a trust boundary, an eval, and an owner. That is the core message of the architecture track. Models will keep improving. Good design is what makes those improvements safe to use."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Write the review as a short document before the meeting; use the meeting for questions.",
+     "source": "Reading time is cheaper than meeting time",
+     "say": [
+      "A practical tip for running these reviews. Write the review up as a short document before the meeting, covering the design, the numbers, the risks, and the open questions.",
+      "Use the meeting itself for questions and the decision. Reading time is cheaper than meeting time, and written reviews leave a record you can revisit."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "The reviewed design passes everything except: no plan for what happens when the model provider is down. Verdict?",
+     "options": [
+      "Reject entirely",
+      "Approve with a condition: add a fallback or graceful degradation before launch",
+      "Approve, outages are rare",
+      "Ignore it"
+     ],
+     "answer": 1,
+     "why": "A specific, fixable gap is a condition, not a rejection.",
+     "say": [
+      "Quick check. The design passes every check except one: there is no plan for when the model provider is down. What is the verdict?",
+      "Approve with a condition: add a fallback provider or a graceful degraded mode before launch. A specific, fixable gap is a condition, not a reason to reject the whole design."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Start from the job and the hard constraint",
+      "Simplest design: workflow, with an agent only where judgement varies",
+      "Worst action decides tools and permissions",
+      "Untrusted text should never meet private data + an exit",
+      "Evidence: eval with ranges, predictable cost",
+      "Close with an owned, revisitable decision record"
+     ],
+     "say": [
+      "Let us recap.",
+      "Start from the job, and from the hard constraint.",
+      "Find the simplest design: a workflow, with an agent only where judgement genuinely varies.",
+      "Let the worst action decide the tools and permissions.",
+      "Never let untrusted text meet private data and an exit channel in one place.",
+      "Back the design with an eval and a predictable cost.",
+      "And close with a decision record that has an owner and a revisit condition. That completes the architecture track. Next: leading AI adoption in a team."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What was the biggest risk in version 1?",
+    "options": [
+     "Too slow",
+     "Private notes, untrusted web pages and email in one agent",
+     "Too cheap",
+     "Too few chapters"
+    ],
+    "answer": 1,
+    "why": "All three legs of the trifecta."
+   },
+   {
+    "q": "Where did the agent end up in version 2?",
+    "options": [
+     "Everywhere",
+     "Only in the step that relates papers to notes",
+     "Only sending email",
+     "Nowhere"
+    ],
+    "answer": 1,
+    "why": "Only that step needs judgement."
+   },
+   {
+    "q": "How does version 2 send the digest safely?",
+    "options": [
+     "The agent emails anyone",
+     "Plain code sends it to the student's own address after validation",
+     "It posts publicly",
+     "It doesn't send"
+    ],
+    "answer": 1,
+    "why": "No model holds an email tool."
+   },
+   {
+    "q": "Why did injection cases succeed 0% of the time in version 2?",
+    "options": [
+     "A smarter model",
+     "The design gives injected text nowhere to go",
+     "Luck",
+     "Lower temperature"
+    ],
+    "answer": 1,
+    "why": "Separation and removed capabilities."
+   },
+   {
+    "q": "What makes the decision record revisitable?",
+    "options": [
+     "Its title",
+     "Specific 'revisit when' triggers",
+     "Its length",
+     "Its font"
+    ],
+    "answer": 1,
+    "why": "Clear triggers avoid endless re-arguing."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Hard constraint",
+    "def": "A requirement that shapes the whole design, e.g. 'unpublished notes must never leak'."
+   },
+   {
+    "term": "Agent step",
+    "def": "The single workflow step where open-ended judgement is needed."
+   },
+   {
+    "term": "Read-only access",
+    "def": "Permission to read data without changing it; removes overwrite risk."
+   },
+   {
+    "term": "Release gate",
+    "def": "An eval that must pass before a model or prompt change goes live."
+   },
+   {
+    "term": "Runbook",
+    "def": "Short operating instructions so someone else can run and fix the system."
+   }
+  ],
+  "tryIt": {
+   "title": "Review your own system like this",
+   "deliverable": "Version 1 and version 2 diagrams, a findings list, and a decision record.",
+   "prompt": "Here is an AI system I've built or plan to build:\n<design>\n(the job, hard constraints, components, tools, data, where output goes)\n</design>\n\nWalk through the review step by step: 1) Which steps truly vary? Redesign as a workflow with the fewest agent steps. 2) What's the worst action, and which tool or permission should be removed or gated? 3) Does untrusted content ever meet private data and an exit channel? 4) Propose an eval (cases and metrics) and a cost estimate (ask me for current prices). 5) Draft a decision record with owner and revisit triggers. Show version 1 vs version 2 side by side."
+  },
+  "interactive": "architecture-lab"
+ }
+}

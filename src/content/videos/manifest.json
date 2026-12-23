@@ -1,12 +1,146 @@
 {
- "a1": {
-  "duration": 553.1,
-  "hash": "5ca9f2de",
-  "bytes": 2203776
+ "v01": {
+  "module": "a1",
+  "n": 1,
+  "title": "Automation vs AI, and what a model is",
+  "chapters": 7,
+  "duration": 598.0,
+  "hash": "a4dc6095",
+  "bytes": 2445750
  },
- "a2": {
-  "duration": 517.5,
-  "hash": "cecaae2b",
-  "bytes": 2058404
+ "v02": {
+  "module": "a1",
+  "n": 2,
+  "title": "Tokens, sampling and stop reasons",
+  "chapters": 7,
+  "duration": 557.1,
+  "hash": "6cceb353",
+  "bytes": 2271664
+ },
+ "v03": {
+  "module": "a2",
+  "n": 3,
+  "title": "Prompts that work",
+  "chapters": 7,
+  "duration": 495.6,
+  "hash": "a6e41749",
+  "bytes": 2010283
+ },
+ "v04": {
+  "module": "a2",
+  "n": 4,
+  "title": "Context budgets, memory and compaction",
+  "chapters": 7,
+  "duration": 513.0,
+  "hash": "ca179a36",
+  "bytes": 2088840
+ },
+ "v05": {
+  "module": "b1",
+  "n": 5,
+  "title": "The Claude workspace",
+  "chapters": 7,
+  "duration": 497.1,
+  "hash": "c296dc70",
+  "bytes": 2019463
+ },
+ "v06": {
+  "module": "b1",
+  "n": 6,
+  "title": "From chat to system: skills and Claude Code",
+  "chapters": 7,
+  "duration": 490.7,
+  "hash": "b054a1b8",
+  "bytes": 1991740
+ },
+ "v07": {
+  "module": "b2",
+  "n": 7,
+  "title": "ChatGPT building blocks",
+  "chapters": 7,
+  "duration": 505.9,
+  "hash": "381d2482",
+  "bytes": 2067864
+ },
+ "v08": {
+  "module": "b2",
+  "n": 8,
+  "title": "Comparing AI tools fairly",
+  "chapters": 8,
+  "duration": 494.3,
+  "hash": "d1a83472",
+  "bytes": 2005121
+ },
+ "v09": {
+  "module": "b3",
+  "n": 9,
+  "title": "Gemini and Notebook",
+  "chapters": 7,
+  "duration": 499.4,
+  "hash": "d792630e",
+  "bytes": 2035862
+ },
+ "v10": {
+  "module": "b4",
+  "n": 10,
+  "title": "Microsoft 365 Copilot",
+  "chapters": 7,
+  "duration": 487.4,
+  "hash": "dd5fab12",
+  "bytes": 1983891
+ },
+ "v11": {
+  "module": "a3",
+  "n": 11,
+  "title": "Structured outputs",
+  "chapters": 7,
+  "duration": 483.1,
+  "hash": "d008c721",
+  "bytes": 1960983
+ },
+ "v12": {
+  "module": "a3",
+  "n": 12,
+  "title": "The tool-use loop",
+  "chapters": 7,
+  "duration": 501.8,
+  "hash": "3fe16104",
+  "bytes": 2043688
+ },
+ "v13": {
+  "module": "a4",
+  "n": 13,
+  "title": "Embeddings and chunking",
+  "chapters": 7,
+  "duration": 497.1,
+  "hash": "9ce4e741",
+  "bytes": 2031218
+ },
+ "v14": {
+  "module": "a4",
+  "n": 14,
+  "title": "Hybrid search, reranking and sizing",
+  "chapters": 7,
+  "duration": 495.0,
+  "hash": "3ebc1f23",
+  "bytes": 2014332
+ },
+ "v15": {
+  "module": "a5",
+  "n": 15,
+  "title": "Workflow patterns before agents",
+  "chapters": 7,
+  "duration": 512.8,
+  "hash": "cc400578",
+  "bytes": 2088616
+ },
+ "v16": {
+  "module": "a5",
+  "n": 16,
+  "title": "Controlling an agent",
+  "chapters": 7,
+  "duration": 499.3,
+  "hash": "2698dacf",
+  "bytes": 2036185
  }
 }

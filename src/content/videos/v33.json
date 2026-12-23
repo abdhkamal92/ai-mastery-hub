@@ -1,0 +1,574 @@
+{
+ "id": "v33",
+ "module": "a11",
+ "n": 33,
+ "title": "Prompt, RAG, tools or training?",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 33 · Module 17 · Architecture & Leadership",
+     "title": "Prompt, RAG, tools or training?",
+     "sub": "Choosing the right lever, cheapest first",
+     "say": [
+      "When an AI system is not good enough, there are several levers you can pull: improve the prompt, add retrieval, give it tools, switch to a stronger model, or train it.",
+      "Teams often reach for the most impressive lever first, usually fine-tuning, because it sounds like real engineering. It is usually the most expensive choice and frequently the wrong one.",
+      "This video gives you an escalation ladder, cheapest lever first, plus the numbers you need when training really is the answer: how big a LoRA adapter is, and how much GPU memory a model needs. It ends with a one-page decision record."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "layers",
+       "text": "The escalation ladder",
+       "sub": "Cheapest lever first"
+      },
+      {
+       "icon": "search",
+       "text": "Diagnose the gap",
+       "sub": "Facts, reasoning, or behaviour?"
+      },
+      {
+       "icon": "gear",
+       "text": "Fine-tuning and LoRA",
+       "sub": "When and how big"
+      },
+      {
+       "icon": "chip",
+       "text": "Open-weight vs API",
+       "sub": "Control vs capability"
+      },
+      {
+       "icon": "doc",
+       "text": "Decision record",
+       "sub": "One page, revisitable"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, the escalation ladder.",
+      "Then how to diagnose what kind of gap you actually have.",
+      "Then fine-tuning and LoRA, with real sizing arithmetic.",
+      "Then open-weight versus API models.",
+      "And finally, the design decision record that captures your choice."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The escalation ladder",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "The escalation ladder",
+     "sub": "Cheapest lever first",
+     "say": [
+      "Chapter one. The escalation ladder."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Climb only as far as your evals require",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "chat",
+       "text": "1. Prompt better",
+       "sub": "Structure, examples, criteria"
+      },
+      {
+       "icon": "search",
+       "text": "2. Add retrieval",
+       "sub": "When facts are missing"
+      },
+      {
+       "icon": "tool",
+       "text": "3. Add tools",
+       "sub": "When it must look up or act"
+      },
+      {
+       "icon": "brain",
+       "text": "4. Stronger or reasoning model",
+       "sub": "When reasoning falls short"
+      },
+      {
+       "icon": "gear",
+       "text": "5. Fine-tune",
+       "sub": "Consistent behaviour, or a small model on a narrow job"
+      }
+     ],
+     "say": [
+      "Here is the ladder. Climb only as far as your evals say you must.",
+      "One: prompt better. Clear structure, a few examples, and explicit criteria. Cheapest and fastest, and it solves more problems than people expect.",
+      "Two: add retrieval when the model lacks facts that are private, recent, or niche.",
+      "Three: add tools when it must look something up live, calculate exactly, or take an action.",
+      "Four: use a stronger or reasoning model when the task genuinely needs more reasoning.",
+      "Five: fine-tune, for consistent style or format, narrow classification, or to make a small model do a big model's narrow job more cheaply."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Every rung up costs *more*",
+      "and changes *slower*."
+     ],
+     "say": [
+      "Each rung up the ladder costs more, and is slower to change.",
+      "You can rewrite a prompt in a minute. Re-indexing documents takes an hour. A fine-tuned model takes days to retrain, and must be retrained again when the base model is replaced. So start low, and climb with evidence."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Diagnose the gap",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Diagnose the gap",
+     "sub": "What is actually missing?",
+     "say": [
+      "Chapter two. Diagnose the gap."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Match the symptom to the lever",
+     "left": {
+      "h": "Symptom",
+      "icon": "warn",
+      "items": [
+       "Wrong or invented facts",
+       "Can't do live lookups or exact maths",
+       "Muddled multi-step reasoning",
+       "Right content, inconsistent format"
+      ]
+     },
+     "right": {
+      "h": "Lever",
+      "icon": "check",
+      "items": [
+       "Retrieval with citations",
+       "Tools (APIs, calculator, code)",
+       "Stronger / reasoning model",
+       "Better prompt, then fine-tuning"
+      ]
+     },
+     "verdict": "Fine-tuning fixes behaviour, not missing knowledge.",
+     "say": [
+      "Before pulling any lever, diagnose the gap by reading the failing cases in your eval.",
+      "Wrong or invented facts point to retrieval with citations.",
+      "An inability to do live lookups or exact calculations points to tools.",
+      "Muddled multi-step reasoning points to a stronger or reasoning model.",
+      "And right content in an inconsistent format points to a better prompt first, and fine-tuning only if prompting cannot get it consistent.",
+      "Notice that fine-tuning is the answer to behaviour problems, not to missing knowledge."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "An assistant gives outdated values from last year's spec revision. Which lever?",
+     "options": [
+      "Fine-tune on the new spec",
+      "Retrieval over the current spec, with revision-aware citations",
+      "Higher temperature",
+      "A longer system prompt"
+     ],
+     "answer": 1,
+     "why": "Missing or changing facts call for retrieval; fine-tuning is unreliable for facts and goes stale.",
+     "say": [
+      "Predict. An assistant keeps giving values from last year's revision of a specification. Which lever should you pull?",
+      "Retrieval over the current specification, with citations that name the revision. Fine-tuning would be unreliable for facts, and it would go stale again at the next revision."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fine-tuning and LoRA",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Fine-tuning and LoRA",
+     "sub": "When it is right, and how big",
+     "say": [
+      "Chapter three. Fine-tuning and LoRA."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Good reasons to fine-tune",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Strict, consistent format",
+       "sub": "Thousands of outputs, same shape"
+      },
+      {
+       "icon": "target",
+       "text": "Narrow classification",
+       "sub": "Your own labels"
+      },
+      {
+       "icon": "coin",
+       "text": "Cheaper small model",
+       "sub": "Doing a big model's narrow job"
+      },
+      {
+       "icon": "lock",
+       "text": "Self-hosted requirement",
+       "sub": "Data can't leave"
+      }
+     ],
+     "say": [
+      "There are good reasons to fine-tune.",
+      "A strict, consistent output format across thousands of outputs, where prompting gets close but not close enough.",
+      "Narrow classification with your own labels.",
+      "Making a small, cheap model do one narrow job as well as a big model, which pays off at high volume.",
+      "And situations where data cannot leave your infrastructure, so you must adapt an open-weight model you host yourself. In every case, you need a few hundred to a few thousand good examples, and an eval to prove the result."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "LoRA: train a small low-rank update",
+     "tex": "W' = W + BA,\\quad B \\in \\mathbb{R}^{d\\times r},\\; A \\in \\mathbb{R}^{r\\times k}",
+     "parts": [
+      {
+       "label": "W",
+       "text": "frozen original weights (d × k)"
+      },
+      {
+       "label": "r",
+       "text": "rank: small, e.g. 8"
+      },
+      {
+       "label": "r(d + k)",
+       "text": "trainable weights per matrix"
+      }
+     ],
+     "say": [
+      "Most practical fine-tuning today is parameter-efficient. The base model's weights are frozen, and only a few new weights are trained.",
+      "The most common method is LoRA, low-rank adaptation. For selected weight matrices W, it adds a product of two thin matrices, B times A.",
+      "The rank r is small, often eight or sixteen.",
+      "So each matrix needs only r times d plus k trainable weights, instead of d times k. The result is a small adapter file you can swap in and out."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "One 4096 × 4096 matrix",
+     "unit": "k weights",
+     "bars": [
+      {
+       "label": "Full matrix",
+       "value": 16777
+      },
+      {
+       "label": "LoRA rank 8",
+       "value": 66
+      }
+     ],
+     "note": "8 × (4096 + 4096) = 65,536 = 0.39% of 16,777,216",
+     "say": [
+      "Here is the arithmetic for one matrix of four thousand and ninety-six by four thousand and ninety-six.",
+      "The full matrix has about sixteen point eight million weights.",
+      "A rank eight LoRA update trains eight times eight thousand one hundred and ninety-two, which is sixty-five thousand five hundred and thirty-six weights. That is zero point three nine percent. The LoRA calculator in this module lets you try other ranks and sizes."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "GPU memory just for the weights of a 7B model",
+     "unit": " GB",
+     "bars": [
+      {
+       "label": "16-bit",
+       "value": 14
+      },
+      {
+       "label": "8-bit",
+       "value": 7
+      },
+      {
+       "label": "4-bit",
+       "value": 3.5
+      }
+     ],
+     "note": "params × bytes per param; training and long contexts need much more",
+     "say": [
+      "And here is a quick memory estimate, which you need for self-hosting or training.",
+      "The weights alone take the number of parameters times the bytes per parameter. A seven billion parameter model at sixteen bits, two bytes each, needs about fourteen gigabytes.",
+      "At eight bits, about seven.",
+      "At four bits, about three and a half. That is quantization: fewer bits per weight. Training needs much more memory than this, for gradients and optimiser state, which is why Q LoRA keeps the frozen base in four bits while training the adapter."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Open-weight vs API",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Open-weight vs API",
+     "sub": "Control vs capability",
+     "say": [
+      "Chapter four. Open-weight versus API models."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two ways to get a model",
+     "left": {
+      "h": "Open-weight, self-hosted",
+      "icon": "chip",
+      "items": [
+       "Data stays on your hardware",
+       "Fixed cost at high volume",
+       "You run the operations",
+       "Usually lower peak quality"
+      ]
+     },
+     "right": {
+      "h": "API model",
+      "icon": "cloud",
+      "items": [
+       "Strongest capabilities",
+       "No infrastructure",
+       "Pay per token",
+       "Data terms set by the provider"
+      ]
+     },
+     "verdict": "For employer-confidential data, self-hosting may be the only approved option.",
+     "say": [
+      "There are two ways to get a model.",
+      "Open-weight models, run on your own hardware or a cloud you control, keep data in your hands and give fixed costs at high volume. In exchange, you run the operations, and peak quality is usually lower than the best API models.",
+      "API models give the strongest capabilities with no infrastructure, priced per token, under the provider's data terms.",
+      "For employer-confidential data, a self-hosted open-weight model may be the only approved option, even if it is less capable. That decision belongs to data policy, not to benchmarks."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Choosing a model: a loop, not a leaderboard",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "layers",
+       "text": "Shortlist 2–3",
+       "sub": "Fit data rules and budget"
+      },
+      {
+       "icon": "check",
+       "text": "Run your evals",
+       "sub": "Your cases, your data"
+      },
+      {
+       "icon": "scale",
+       "text": "Compare",
+       "sub": "Quality, cost, latency"
+      },
+      {
+       "icon": "loop",
+       "text": "Re-run on new releases",
+       "sub": "Keep the decision fresh"
+      }
+     ],
+     "say": [
+      "Model selection is a loop, not a leaderboard lookup.",
+      "Shortlist two or three candidates that fit your data rules and budget.",
+      "Run your own evals, on your cases and your data.",
+      "Compare quality, cost, and latency together.",
+      "And re-run when new models ship. Public leaderboards measure someone else's task. Your eval set is the only benchmark that matters."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Decision record",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Decision record",
+     "sub": "One page, revisitable",
+     "say": [
+      "Chapter five. The decision record."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A design decision record",
+     "lang": "markdown",
+     "file": "DDR-007.md",
+     "lines": [
+      "## Context",
+      "Spec Q&A assistant; data: public standards + internal notes (confidential).",
+      "## Options (eval: 120 cases)",
+      "Prompt only 71% · +RAG 88% · +RAG, larger model 90% (2.4× cost)",
+      "## Decision",
+      "RAG on mid-size model, self-hosted for internal notes.",
+      "## Revisit when",
+      "A new model passes 90% at ≤ current cost, or data policy changes."
+     ],
+     "say": [
+      "Capture the choice in a one-page design decision record.",
+      "The context: the problem and its constraints, including data sensitivity.",
+      "The options you considered, each with eval results, cost, and latency. Here, retrieval jumped from seventy-one to eighty-eight percent, while a larger model added only two more points at nearly two and a half times the cost.",
+      "The decision, and why.",
+      "And, most importantly, what would make you revisit it. That last line turns a decision into something the team can update calmly instead of re-arguing every month."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Your assistant answers well but in the wrong tone and format for your team. Cheapest fix to try first?",
+     "options": [
+      "Fine-tune a model",
+      "A clearer prompt with examples of the desired format",
+      "Build RAG",
+      "Train from scratch"
+     ],
+     "answer": 1,
+     "why": "Format and tone are prompt problems first; try the cheapest lever.",
+     "say": [
+      "Predict. Your assistant gives correct answers, but in the wrong tone and format for your team. What is the cheapest fix to try first?",
+      "A clearer prompt, with two or three examples of the format you want. Tone and format are prompt problems first. Fine-tuning comes later, only if prompting clearly fails at scale."
+     ],
+     "predict": true
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Climb the ladder one rung at a time, and measure at each rung.",
+     "source": "Prompt → RAG → tools → fine-tuning, each justified by an eval",
+     "say": [
+      "The practical rule is to climb the ladder one rung at a time: prompt first, then retrieval, then tools, and fine-tuning last.",
+      "Measure at each rung with the same eval set, and move up only when the data shows the current rung has reached its limit."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Ladder: prompt → retrieval → tools → stronger model → fine-tune",
+      "Diagnose from failing cases before choosing a lever",
+      "Fine-tuning fixes behaviour, not missing facts",
+      "LoRA rank 8 on 4096×4096 trains 0.39% of the weights",
+      "Weights memory ≈ params × bytes; 7B at 16-bit ≈ 14 GB",
+      "Write a decision record with 'revisit when'"
+     ],
+     "say": [
+      "Let us recap.",
+      "The ladder runs from prompting, to retrieval, to tools, to a stronger model, and only then to fine-tuning.",
+      "Diagnose from your failing cases before choosing a lever.",
+      "Fine-tuning fixes behaviour, not missing facts.",
+      "A rank eight LoRA on a four thousand by four thousand matrix trains less than half a percent of its weights.",
+      "Weight memory is roughly parameters times bytes, so a seven billion parameter model at sixteen bits needs about fourteen gigabytes.",
+      "And write a decision record, with a clear revisit-when line. Next: the architecture review."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "An assistant gives facts from an outdated document revision. Best lever?",
+    "options": [
+     "Fine-tune",
+     "Retrieval over the current revision with citations",
+     "Higher temperature",
+     "A bigger font"
+    ],
+    "answer": 1,
+    "why": "Facts belong in retrieval; fine-tuning goes stale."
+   },
+   {
+    "q": "LoRA rank 8 on a 4096×4096 matrix trains how many weights?",
+    "options": [
+     "8",
+     "4,096",
+     "65,536",
+     "16.8 million"
+    ],
+    "answer": 2,
+    "why": "r(d + k) = 8 × 8,192."
+   },
+   {
+    "q": "Approximate memory for the weights of a 7B model at 16-bit?",
+    "options": [
+     "1.4 GB",
+     "7 GB",
+     "14 GB",
+     "70 GB"
+    ],
+    "answer": 2,
+    "why": "7B × 2 bytes ≈ 14 GB."
+   },
+   {
+    "q": "Which is a good reason to fine-tune?",
+    "options": [
+     "To teach the model your latest price list",
+     "Strict consistent format at high volume, or a cheaper small model on a narrow task",
+     "Because it sounds advanced",
+     "To avoid writing evals"
+    ],
+    "answer": 1,
+    "why": "Fine-tuning shapes behaviour."
+   },
+   {
+    "q": "What makes a decision record useful later?",
+    "options": [
+     "Its length",
+     "A clear 'revisit when' condition",
+     "Fancy formatting",
+     "Leaving out costs"
+    ],
+    "answer": 1,
+    "why": "It lets the team update the decision calmly."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Escalation ladder",
+    "def": "Prompt → retrieval → tools → stronger model → fine-tune; climb with eval evidence."
+   },
+   {
+    "term": "LoRA",
+    "def": "Training a low-rank update BA to frozen weights; produces a small swappable adapter."
+   },
+   {
+    "term": "Quantization",
+    "def": "Storing weights in fewer bits (e.g. 4-bit) to cut memory."
+   },
+   {
+    "term": "QLoRA",
+    "def": "LoRA training with the frozen base model held in 4-bit."
+   },
+   {
+    "term": "Open-weight model",
+    "def": "A model whose weights you can run on hardware you control."
+   },
+   {
+    "term": "Design decision record",
+    "def": "Context, options with evidence, decision, and when to revisit."
+   }
+  ],
+  "tryIt": {
+   "title": "Pick the lever for one underperforming AI task",
+   "deliverable": "A diagnosis of failing cases, the chosen lever, and a one-page decision record.",
+   "prompt": "This AI task isn't good enough:\n<task>\n(what it does, current setup, and 5 failing examples with what was wrong)\n</task>\n\n1) Classify each failure: missing facts, needs live lookup/action, weak reasoning, or inconsistent behaviour/format. 2) Recommend the lowest rung on the ladder (prompt, retrieval, tools, stronger model, fine-tune) that addresses most failures, and say why higher rungs aren't needed yet. 3) If fine-tuning or self-hosting is on the table, estimate LoRA size and weight memory with the arithmetic shown. 4) Draft a decision record with a 'revisit when' line."
+  },
+  "interactive": "approach-matrix"
+ }
+}

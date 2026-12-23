@@ -34,7 +34,14 @@ const P: Record<IconName, string> = {
   stop: 'M8 3h8l5 5v8l-5 5H8l-5-5V8zM9 9h6v6H9z',
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
+  team: 'M9 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM2 20a7 7 0 0 1 14 0M16.5 4.5a3 3 0 0 1 0 5.5M18 14a6 6 0 0 1 4 6',
+  rocket: 'M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 16l-3 3v-4M15 16l3 3v-4M10 20h4',
+  pipeline: 'M2 6h5v5H2zM9.5 13h5v5h-5zM17 6h5v5h-5zM7 8.5h2.5v7M14.5 15.5H17V8.5',
+  funnel: 'M3 4h18l-7 8v7l-4 2v-9z',
+  neural: 'M5 6a2 2 0 1 0 0 .01M5 18a2 2 0 1 0 0 .01M12 12a2 2 0 1 0 0 .01M19 6a2 2 0 1 0 0 .01M19 18a2 2 0 1 0 0 .01M6.7 7l3.6 3.6M6.7 17l3.6-3.6M13.7 10.6L17.3 7M13.7 13.4l3.6 3.6',
 };
+
+export const ICON_NAMES = Object.keys(P) as IconName[];
 
 export default function Icon({ name, className, style }: { name: IconName; className?: string; style?: React.CSSProperties }) {
   return (

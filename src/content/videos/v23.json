@@ -1,0 +1,600 @@
+{
+ "id": "v23",
+ "module": "a7",
+ "n": 23,
+ "title": "Workflows and integrations",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 23 · Module 12 · Applied Systems",
+     "title": "Workflows and integrations",
+     "sub": "Fixed paths, flexible steps, and how AI reaches your systems",
+     "say": [
+      "Two design questions decide most of the cost, reliability, and risk of an AI system, long before you choose a model.",
+      "First: is the order of steps known in advance, or does it depend on what is found along the way? That decides between a workflow and an agent.",
+      "Second: how does the AI reach the systems it needs, through an API, a command line, an MCP server, a browser, or the screen itself? This video answers both, with a simple rule for each."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "pipeline",
+       "text": "Workflow or agent?",
+       "sub": "Is the order known?"
+      },
+      {
+       "icon": "gear",
+       "text": "Automation + one model call",
+       "sub": "The underrated design"
+      },
+      {
+       "icon": "layers",
+       "text": "The integration ladder",
+       "sub": "API → CLI → MCP → browser → screen"
+      },
+      {
+       "icon": "warn",
+       "text": "Screen-driven agents",
+       "sub": "Powerful, slow, fragile"
+      },
+      {
+       "icon": "loop",
+       "text": "Connecting your tools",
+       "sub": "One server, many hosts"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, how to decide between a workflow and an agent.",
+      "Then the most underrated design in AI: plain automation with one model call inside.",
+      "Then the integration ladder, from APIs at the top to screen control at the bottom.",
+      "Then the real limits of screen-driven agents.",
+      "And finally, how to connect your AI tools to each other without building everything twice."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Workflow or agent?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Workflow or agent?",
+     "sub": "Is the order known?",
+     "say": [
+      "Chapter one. Workflow or agent?"
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two ways to organise steps",
+     "left": {
+      "h": "Workflow",
+      "icon": "pipeline",
+      "items": [
+       "Order known in advance",
+       "Cheap, testable, auditable",
+       "An orchestrator runs the steps"
+      ]
+     },
+     "right": {
+      "h": "Agent",
+      "icon": "robot",
+      "items": [
+       "Path depends on findings",
+       "Flexible, but costlier",
+       "The model chooses each step"
+      ]
+     },
+     "verdict": "Most good systems are workflows with an agent inside one step.",
+     "say": [
+      "A workflow is a defined sequence, or graph, of steps. Some steps may call a model, or even an agent. An orchestrator, which is ordinary code or an automation tool, runs them in order.",
+      "Because the order is fixed, a workflow is cheap, easy to test, and easy to audit.",
+      "An agent decides its own next step from what it finds. That flexibility is valuable when the path really cannot be known in advance, and it costs more calls, more tokens, and more risk.",
+      "The pattern you will see again and again: most good systems are workflows, with an agent inside just the one step that genuinely needs judgement."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A weekly report: workflow with one AI step",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "clock",
+       "text": "Monday 8:00",
+       "sub": "Scheduled trigger"
+      },
+      {
+       "icon": "db",
+       "text": "Export",
+       "sub": "Pull regression results"
+      },
+      {
+       "icon": "brain",
+       "text": "Summarise",
+       "sub": "One model call, fixed format"
+      },
+      {
+       "icon": "check",
+       "text": "Validate",
+       "sub": "Schema and numbers check"
+      },
+      {
+       "icon": "chat",
+       "text": "Post",
+       "sub": "Team channel"
+      }
+     ],
+     "say": [
+      "Here is a typical example.",
+      "Every Monday at eight, a scheduled trigger starts the run.",
+      "A plain script exports last week's regression results.",
+      "One model call summarises them in a fixed format.",
+      "Code validates the output: the schema, and that every number in the summary appears in the data.",
+      "And the result is posted to the team channel. Only one step out of five uses AI, and that is exactly why it is reliable."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Every new support email must be classified, routed, and logged. Workflow or agent?",
+     "options": [
+      "An autonomous agent",
+      "A workflow with one classification call",
+      "Two debating agents",
+      "No AI at all, ever"
+     ],
+     "answer": 1,
+     "why": "The order is fixed: classify, route, log. Only classification needs a model.",
+     "say": [
+      "Predict. Every new support email must be classified, routed to a team, and logged. Workflow or agent?",
+      "A workflow with one classification call. The order is fixed: classify, route, log. Only the classification needs a model, and its output can be a single label from a fixed list."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Automation plus one call",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Automation plus one call",
+     "sub": "The underrated design",
+     "say": [
+      "Chapter two. Automation plus one call."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Where the automation lives",
+     "lead": 1,
+     "art": "gears",
+     "items": [
+      {
+       "icon": "terminal",
+       "text": "A script + scheduler",
+       "sub": "cron, CI jobs, task scheduler"
+      },
+      {
+       "icon": "gear",
+       "text": "An automation platform",
+       "sub": "Power Automate, Zapier, n8n and similar"
+      },
+      {
+       "icon": "cloud",
+       "text": "Built-in product features",
+       "sub": "Scheduled tasks inside AI apps"
+      }
+     ],
+     "say": [
+      "The automation part can live in several places.",
+      "A script plus a scheduler: a cron job, a C I job, or the operating system's task scheduler. This is often the simplest and most controllable option for engineers.",
+      "An automation platform, such as Power Automate in the Microsoft world, Zapier, or n8n. These connect hundreds of services with little code, and many now include an AI step.",
+      "Or built-in features of AI products themselves, some of which can now run a prompt on a schedule. Check what your plan includes, because these features change often."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "The AI is not the automation",
+     "left": {
+      "h": "Automation does",
+      "icon": "gear",
+      "items": [
+       "Triggers and schedules",
+       "Moving data between systems",
+       "Retries, logging, alerts"
+      ]
+     },
+     "right": {
+      "h": "The model does",
+      "icon": "brain",
+      "items": [
+       "Reading messy text",
+       "Classifying, extracting, drafting",
+       "Judgement inside one step"
+      ]
+     },
+     "verdict": "Use each for what it is good at.",
+     "say": [
+      "Keep the division of labour clear.",
+      "Automation handles triggers, schedules, moving data between systems, retries, logging, and alerts. It is deterministic and cheap.",
+      "The model handles the parts that need reading and judgement: messy text, classification, extraction, and drafting.",
+      "Asking a model to do the automation's job, like remembering to run every Monday, is expensive and unreliable. Asking automation to read a messy email is impossible. Use each for what it is good at."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Validate the one AI step",
+     "lang": "python",
+     "file": "weekly_report.py",
+     "highlight": [
+      3,
+      4
+     ],
+     "lines": [
+      "summary = model.summarise(results, schema=ReportSchema)",
+      "ReportSchema.validate(summary)              # structure",
+      "for n in numbers_in(summary.text):            # every number",
+      "    assert n in results.all_values(), n      # must come from data",
+      "post(channel, summary.text)"
+     ],
+     "say": [
+      "The one AI step deserves its own checks, written in ordinary code.",
+      "The model returns a summary in a fixed schema, which you validate first.",
+      "Then every number that appears in the text is checked against the source data.",
+      "If the model invents or mistypes a number, the run stops before anything is posted.",
+      "Ten lines of validation turn a clever demo into something you can leave running every week."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The integration ladder",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "The integration ladder",
+     "sub": "How AI reaches other systems",
+     "say": [
+      "Chapter three. The integration ladder."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Prefer the highest rung that works",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "api",
+       "text": "API",
+       "sub": "Wrapped as a narrow tool: fast, precise"
+      },
+      {
+       "icon": "terminal",
+       "text": "CLI",
+       "sub": "Inside a sandboxed harness"
+      },
+      {
+       "icon": "db",
+       "text": "MCP server",
+       "sub": "Reusable by every MCP host"
+      },
+      {
+       "icon": "search",
+       "text": "Browser use",
+       "sub": "Web pages, via page structure"
+      },
+      {
+       "icon": "laptop",
+       "text": "Computer use",
+       "sub": "Screenshots, clicks, keystrokes"
+      }
+     ],
+     "say": [
+      "When an AI system needs to reach another system, there is a ladder of options. Prefer the highest rung that works.",
+      "An API, wrapped as a narrow tool. Fast, precise, and easy to permission.",
+      "A command line tool, run inside a sandboxed harness. Coding agents are very good at this.",
+      "An MCP server, which packages access so that every MCP host can reuse it.",
+      "Browser use, where the agent operates web pages, often through their structure rather than pixels.",
+      "And computer use, where the model sees screenshots and answers with mouse clicks and keystrokes. It works on almost anything, and it is the last resort."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Each rung down: more general, slower, less reliable, harder to secure.",
+     "source": "Going down the ladder trades precision for reach",
+     "say": [
+      "The pattern behind the ladder is a trade-off. Each rung down reaches more systems, and each rung down is slower, less reliable, and harder to secure.",
+      "So when someone shows you a screen-driving agent doing something an API could do, the right question is why the API was not used."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A design tool has a documented scripting interface and a GUI. How should an agent drive it?",
+     "options": [
+      "Computer use on the GUI",
+      "The scripting interface, wrapped as narrow tools",
+      "Browser use",
+      "Copy-paste by a person"
+     ],
+     "answer": 1,
+     "why": "The scripting interface is higher on the ladder: faster, precise, and it doesn't break when the layout changes.",
+     "say": [
+      "Checkpoint. A design tool has a documented scripting interface and a graphical interface. How should an agent drive it?",
+      "Through the scripting interface, wrapped as a few narrow tools. It is faster and more precise than clicking, and it does not break when someone moves a button."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screen-driven agents",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Screen-driven agents",
+     "sub": "Powerful, slow, fragile",
+     "say": [
+      "Chapter four. Screen-driven agents."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Why computer use is the last rung",
+     "lead": 1,
+     "art": "robot",
+     "items": [
+      {
+       "icon": "clock",
+       "text": "Slow",
+       "sub": "A screenshot and a model call per action"
+      },
+      {
+       "icon": "warn",
+       "text": "Fragile",
+       "sub": "Breaks when a layout changes"
+      },
+      {
+       "icon": "user",
+       "text": "Acts as you",
+       "sub": "Whatever account is logged in"
+      },
+      {
+       "icon": "eye",
+       "text": "Reads hostile pages",
+       "sub": "Every screen is untrusted input"
+      }
+     ],
+     "say": [
+      "Screen-driven agents are impressive, and their limits are real.",
+      "They are slow, because every action needs a screenshot and a model call.",
+      "They are fragile, because a moved button or a new pop-up can derail them.",
+      "They act with whatever account is logged in, with all of its permissions.",
+      "And they read every page they see, which makes every page a possible prompt injection. Use them for occasional tasks with no better path, in a separate browser profile or virtual machine, and watch them."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "window",
+     "side": "right",
+     "title": "When the screen is the only door",
+     "caption": "Contain it: separate profile, limited account, a person watching.",
+     "lead": 1,
+     "labels": [
+      "A legacy web portal with no API",
+      "A one-off data entry task",
+      "Testing your own UI"
+     ],
+     "say": [
+      "There are good uses.",
+      "A legacy portal with no API that you must use once a month.",
+      "A one-off data entry task that would take an afternoon by hand.",
+      "Or testing your own application's interface. In each case, contain it: a separate browser profile, an account with limited rights, and a person watching the first runs."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connecting your tools",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Connecting your tools",
+     "sub": "Build once, use everywhere",
+     "say": [
+      "Chapter five. Connecting your tools."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "One server, many hosts",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "db",
+       "text": "Your system",
+       "sub": "Tracker, docs, results"
+      },
+      {
+       "icon": "tool",
+       "text": "One MCP server",
+       "sub": "Narrow, read-only first"
+      },
+      {
+       "icon": "chat",
+       "text": "Chat apps",
+       "sub": "Connectors / apps"
+      },
+      {
+       "icon": "ide",
+       "text": "Coding agents",
+       "sub": "Claude Code, Codex, IDEs"
+      },
+      {
+       "icon": "gear",
+       "text": "Your workflows",
+       "sub": "Scripts and automations"
+      }
+     ],
+     "say": [
+      "Here is how to connect your AI tools to each other without duplicating work.",
+      "Start from the system that matters, such as your tracker or results database.",
+      "Build or adopt one MCP server for it, narrow and read-only at first.",
+      "Chat apps can use it as a connector.",
+      "Coding agents can use it from the terminal or the editor.",
+      "And your own workflows can call it too. One integration, maintained once, serving every tool you use. Check each product's current MCP support before you rely on it."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Known order? *Workflow.*",
+      "Unknown path? *Agent.*",
+      "Reach systems from the *top* of the ladder."
+     ],
+     "say": [
+      "If you remember three lines, remember these.",
+      "When the order is known, build a workflow.",
+      "When the path genuinely depends on what is found, use an agent, inside one step if you can.",
+      "And reach other systems from the top of the ladder, going down only when you must."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Make every automated step idempotent: running it twice must not double the effect.",
+     "source": "Retries are normal in integrations; duplicates are expensive",
+     "say": [
+      "A final engineering tip. Make every automated step idempotent, meaning that running it twice has the same effect as running it once.",
+      "Retries are normal in integrations, and without idempotency a retry can send two emails or create two records."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Known order → workflow; unknown path → agent",
+      "Most good systems: a workflow with one agent step",
+      "Automation moves data; the model reads and judges",
+      "Ladder: API → CLI → MCP → browser → computer use",
+      "Contain screen-driven agents; they read hostile pages",
+      "One MCP server can serve chat, coding agents and workflows"
+     ],
+     "say": [
+      "Let us recap.",
+      "If the order is known, build a workflow. If the path depends on findings, use an agent.",
+      "Most good systems are workflows with one agent step.",
+      "Automation moves data and keeps schedules. The model reads and judges.",
+      "Climb the integration ladder from the top: API, command line, MCP, browser, and computer use last.",
+      "Contain screen-driven agents, because every page they read is untrusted.",
+      "And one MCP server can serve your chat apps, coding agents, and workflows. Next: multi-agent patterns, and how they fail."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "When should you prefer a workflow over an agent?",
+    "options": [
+     "Never",
+     "When the order of steps is known in advance",
+     "When you want more tokens",
+     "Only for coding"
+    ],
+    "answer": 1,
+    "why": "Workflows are cheaper, testable and auditable when the path is known."
+   },
+   {
+    "q": "Which integration path is the last resort?",
+    "options": [
+     "API",
+     "CLI",
+     "MCP server",
+     "Computer use (screenshots and clicks)"
+    ],
+    "answer": 3,
+    "why": "It is slow, fragile, acts as the logged-in user and reads untrusted pages."
+   },
+   {
+    "q": "In 'automation plus one model call', what does the automation handle?",
+    "options": [
+     "Judgement on messy text",
+     "Triggers, schedules, moving data, retries",
+     "Writing the summary",
+     "Nothing"
+    ],
+    "answer": 1,
+    "why": "Deterministic plumbing belongs to automation; reading and judging to the model."
+   },
+   {
+    "q": "A design tool offers a scripting interface. How should an agent use it?",
+    "options": [
+     "Click through the GUI",
+     "Wrap the scripting interface as narrow tools",
+     "Ignore it",
+     "Use OCR"
+    ],
+    "answer": 1,
+    "why": "Higher on the ladder: faster, precise, robust to layout changes."
+   },
+   {
+    "q": "Why build one MCP server instead of per-tool integrations?",
+    "options": [
+     "It's required by law",
+     "Every MCP host can reuse it",
+     "It avoids all security issues",
+     "It removes the need for tests"
+    ],
+    "answer": 1,
+    "why": "Build once, use from chat apps, coding agents and workflows."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Workflow",
+    "def": "A defined sequence or graph of steps run by an orchestrator; some steps may call a model."
+   },
+   {
+    "term": "Orchestrator",
+    "def": "The code or tool that runs a workflow's steps in order."
+   },
+   {
+    "term": "Integration ladder",
+    "def": "API → CLI → MCP server → browser use → computer use; prefer the highest rung that works."
+   },
+   {
+    "term": "Computer use",
+    "def": "A model operating a computer from screenshots with clicks and keystrokes."
+   },
+   {
+    "term": "Browser use",
+    "def": "An agent operating web pages, often via page structure rather than pixels."
+   }
+  ],
+  "tryIt": {
+   "title": "Redesign one AI task as a workflow",
+   "deliverable": "A step list marking which steps are automation and which need a model, plus the integration rung for each system.",
+   "prompt": "Here is a recurring task I do or want to automate with AI:\n<task>\n(what triggers it, which systems it touches, what the output is)\n</task>\n\n1) Is the order of steps known? If yes, design it as a workflow and mark which steps are plain automation and which need a model call (aim for as few model calls as possible). 2) For each system it touches, pick the highest integration rung that works (API, CLI, MCP, browser, computer use) and say why. 3) Add validation for each model output. 4) Where would an agent genuinely be needed, if anywhere? Ask me about anything you would otherwise have to assume."
+  },
+  "interactive": "integration-ladder"
+ }
+}

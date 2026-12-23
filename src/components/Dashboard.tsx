@@ -9,6 +9,7 @@ import { estimateFinish, heatmap, overallMastery, todaysMission, weakest } from 
 import { useActivity, useReading, streak } from '../lib/progress';
 import { useSettings } from '../lib/settings';
 import { addDays, isDue, todayIso } from '../lib/srs';
+import { videoCards } from '../lib/videos';
 import { useActivityLog, useMastery, useMasteryHistory, useMistakes, useSrs } from '../lib/useLearning';
 import { usePlan, useProgress } from '../lib/usePlan';
 import { Ring } from './Fx';
@@ -47,7 +48,7 @@ export default function Dashboard() {
   }, [history, today]);
 
   const touched = new Set(mastery.filter((m) => m.touched).map((m) => m.chapter));
-  const dueCards = GLOSSARY.filter((g) => srs[g.term] && isDue(srs[g.term], today)).length;
+  const dueCards = [...new Set([...GLOSSARY, ...videoCards()].map((g) => g.term))].filter((term) => srs[term] && isDue(srs[term], today)).length;
   const newCards = GLOSSARY.filter((g) => !srs[g.term] && touched.has(g.chapter)).length;
   const academy = useAcademy();
   const nxCh = academy.next ? chapterById(academy.next) : undefined;

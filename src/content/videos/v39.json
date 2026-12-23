@@ -1,0 +1,665 @@
+{
+ "id": "v39",
+ "module": "c3",
+ "n": 39,
+ "title": "AI in a startup",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 39 · Module 21 · Architecture & Leadership",
+     "title": "AI in a startup",
+     "sub": "Moats, margins and the risks you rent",
+     "say": [
+      "Building a startup around AI has never been easier to begin, and never been harder to defend. The same models you use are available to every competitor, often at the same price, on the same day.",
+      "So the important questions are not about which model to use. They are about what you own that a competitor cannot rent, whether each customer makes you money after the AI bill, and which risks come with depending on someone else's model.",
+      "This video gives you a founder's checklist: moats, unit economics, provider dependency, compliance, and quality liability. All numbers are illustrative."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "shield",
+       "text": "Moat or feature?",
+       "sub": "What models can't copy"
+      },
+      {
+       "icon": "coin",
+       "text": "Unit economics",
+       "sub": "Gross margin per user"
+      },
+      {
+       "icon": "warn",
+       "text": "Heavy users",
+       "sub": "Margin compression"
+      },
+      {
+       "icon": "cloud",
+       "text": "Provider dependency",
+       "sub": "Prices, deprecations, limits"
+      },
+      {
+       "icon": "scale",
+       "text": "Compliance and liability",
+       "sub": "When the AI is wrong"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, how to tell a moat from a feature.",
+      "Then unit economics, and the gross margin of an AI product.",
+      "Then the heavy-user problem.",
+      "Then dependency on model providers.",
+      "And finally, compliance and quality liability."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Moat or feature?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Moat or feature?",
+     "sub": "What models can't copy",
+     "say": [
+      "Chapter one. Moat or feature?"
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Rented vs owned",
+     "left": {
+      "h": "Rented (everyone has it)",
+      "icon": "cloud",
+      "items": [
+       "Model capabilities",
+       "Generic prompts",
+       "A chat interface"
+      ]
+     },
+     "right": {
+      "h": "Owned (hard to copy)",
+      "icon": "lock",
+      "items": [
+       "Proprietary data and feedback loops",
+       "Distribution and customer trust",
+       "Deep workflow integration",
+       "Evaluated quality in a niche"
+      ]
+     },
+     "verdict": "A thin wrapper around a chat API is a feature, not a company.",
+     "say": [
+      "Separate what you rent from what you own.",
+      "You rent model capabilities, and so does every competitor. Generic prompts and a chat interface are trivially copied.",
+      "What is hard to copy: proprietary data and the feedback loops that grow it, distribution and customer trust, deep integration into a workflow people depend on, and quality you have measured and proven in a specific niche.",
+      "A thin wrapper around a chat API is a feature, not a company. The next model release, or a button inside a big platform, can erase it overnight."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Your product summarises datasheets using a public model and a good prompt. What's the moat?",
+     "options": [
+      "The prompt",
+      "None yet: build owned data, integration or proven niche quality",
+      "The model choice",
+      "The logo"
+     ],
+     "answer": 1,
+     "why": "Prompts and models are copyable; durable advantage needs something competitors can't rent.",
+     "say": [
+      "Predict. Your product summarises datasheets using a public model and a good prompt. What is the moat?",
+      "None yet. The prompt and the model can be copied in a week. A moat would come from owned data, such as verified, structured specifications built up over time, from deep integration into engineers' design flows, or from proven, measured accuracy in that niche."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "rocket",
+     "side": "right",
+     "title": "Build a data flywheel",
+     "caption": "Every customer interaction should make the product better in ways others can't copy.",
+     "lead": 1,
+     "labels": [
+      "Corrections become labelled data",
+      "Labelled data improves evals and retrieval",
+      "Better quality wins more customers"
+     ],
+     "say": [
+      "The strongest AI moat is a data flywheel.",
+      "Every correction a customer makes becomes labelled data, with their permission and within your terms.",
+      "That data improves your evals, your retrieval, and eventually your fine-tuned models.",
+      "Better quality wins more customers, who generate more corrections. Competitors can rent the same model. They cannot rent your loop."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Unit economics",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Unit economics",
+     "sub": "Does each customer make money?",
+     "say": [
+      "Chapter two. Unit economics."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Gross margin per user",
+     "tex": "GM = \\frac{P - (C_{AI} + C_{infra})}{P}",
+     "parts": [
+      {
+       "label": "P",
+       "text": "price per user per month"
+      },
+      {
+       "label": "C_AI",
+       "text": "model costs for that user"
+      },
+      {
+       "label": "C_infra",
+       "text": "hosting, storage, support per user"
+      }
+     ],
+     "say": [
+      "Classic software has very high gross margins, because serving one more user costs almost nothing. AI products are different: every request has a real model cost.",
+      "Gross margin per user is the price, minus the AI cost and infrastructure cost for that user, divided by the price.",
+      "The AI cost depends on how much each user actually uses the product, which varies enormously.",
+      "The Unit economics calculator in this module lets you try your own numbers."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Average user: $20/month plan (illustrative)",
+     "unit": " $",
+     "bars": [
+      {
+       "label": "Price",
+       "value": 20
+      },
+      {
+       "label": "AI cost (300 req × $0.01)",
+       "value": 3
+      },
+      {
+       "label": "Infra + support",
+       "value": 1
+      },
+      {
+       "label": "Gross profit",
+       "value": 16
+      }
+     ],
+     "note": "(20 − 3 − 1) / 20 = 80% gross margin",
+     "say": [
+      "Here is an average user on an illustrative twenty dollar monthly plan.",
+      "They make three hundred requests a month at about one cent each, three dollars of AI cost.",
+      "Infrastructure and support add about a dollar.",
+      "Gross profit is sixteen dollars, an eighty percent margin. Healthy."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Heavy users",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Heavy users",
+     "sub": "Margin compression",
+     "say": [
+      "Chapter three. Heavy users."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Heavy user: same $20 plan (illustrative)",
+     "unit": " $",
+     "bars": [
+      {
+       "label": "Price",
+       "value": 20
+      },
+      {
+       "label": "AI cost (3,000 req × $0.01)",
+       "value": 30
+      },
+      {
+       "label": "Infra + support",
+       "value": 1
+      },
+      {
+       "label": "Loss",
+       "value": 11
+      }
+     ],
+     "note": "(20 − 30 − 1) / 20 = −55%: this user costs more than they pay",
+     "say": [
+      "Now a heavy user on the same plan.",
+      "They make three thousand requests a month, thirty dollars of AI cost.",
+      "Plus a dollar of infrastructure.",
+      "That is an eleven dollar loss every month, a margin of minus fifty-five percent. A few hundred users like this can sink a company that looks profitable on average."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Your average margin is 70%, but 5% of users cost more than they pay. What do you check first?",
+     "options": [
+      "Nothing, the average is fine",
+      "The cost distribution per user, then tiers or routing for the heavy tail",
+      "Raise prices for everyone",
+      "Remove the feature"
+     ],
+     "answer": 1,
+     "why": "Averages hide the tail; margins live or die by the distribution.",
+     "say": [
+      "Predict. Your average gross margin is seventy percent, but five percent of users cost more than they pay. What do you check first?",
+      "Look at the cost distribution per user, not the average. Then decide on tiers, quotas, or routing for the heavy tail. Averages hide the users who quietly sink the business."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Protecting margins",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Tiers and quotas",
+       "sub": "Usage limits per plan"
+      },
+      {
+       "icon": "scale",
+       "text": "Routing",
+       "sub": "Small models for easy requests"
+      },
+      {
+       "icon": "bolt",
+       "text": "Caching and batching",
+       "sub": "Module 15 levers"
+      },
+      {
+       "icon": "coin",
+       "text": "Usage-based pricing",
+       "sub": "For the heaviest workloads"
+      }
+     ],
+     "say": [
+      "There are four main protections.",
+      "Tiers and quotas: usage limits per plan, with higher tiers for heavy users.",
+      "Routing: send easy requests to small, cheap models, as in video thirty.",
+      "Caching and batching, from video twenty-nine.",
+      "And usage-based pricing for the heaviest workloads, so cost and revenue grow together."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Provider dependency",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Provider dependency",
+     "sub": "The risks you rent",
+     "say": [
+      "Chapter four. Provider dependency."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What can change under you",
+     "lead": 1,
+     "art": "cloud",
+     "items": [
+      {
+       "icon": "coin",
+       "text": "Prices",
+       "sub": "Up or down, on their schedule"
+      },
+      {
+       "icon": "clock",
+       "text": "Deprecations",
+       "sub": "Models retired; behaviour shifts"
+      },
+      {
+       "icon": "stop",
+       "text": "Rate limits and outages",
+       "sub": "Your uptime depends on theirs"
+      },
+      {
+       "icon": "warn",
+       "text": "Competition",
+       "sub": "The provider builds your feature"
+      }
+     ],
+     "say": [
+      "When your product runs on someone else's model, several things can change under you.",
+      "Prices, up or down, on the provider's schedule.",
+      "Deprecations: models are retired, and their replacements behave differently.",
+      "Rate limits and outages: your uptime depends on theirs.",
+      "And competition: the provider, or a large platform, may build your feature into their own product."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Stay portable",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "layers",
+       "text": "Provider abstraction",
+       "sub": "One interface, swappable backends"
+      },
+      {
+       "icon": "check",
+       "text": "Evals as a gate",
+       "sub": "Prove a switch is safe"
+      },
+      {
+       "icon": "loop",
+       "text": "A tested second provider",
+       "sub": "Failover for outages"
+      },
+      {
+       "icon": "chip",
+       "text": "Open-weight option",
+       "sub": "For cost or data control"
+      }
+     ],
+     "say": [
+      "The defence is portability.",
+      "Put a thin provider abstraction between your product and any one model, so backends can be swapped.",
+      "Keep an eval suite that acts as a gate, so you can prove a switch is safe in hours, not weeks.",
+      "Keep a second provider tested and ready, for outages.",
+      "And keep an open-weight option in mind for cost control at scale, or for customers whose data cannot leave their environment."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Build vs buy",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Build vs buy",
+     "sub": "Spend engineering where it differentiates",
+     "say": [
+      "Chapter five. Build versus buy."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "What to build, what to buy",
+     "left": {
+      "h": "Buy or rent",
+      "icon": "cloud",
+      "items": [
+       "Foundation models",
+       "Vector databases, hosting",
+       "Auth, billing, observability"
+      ]
+     },
+     "right": {
+      "h": "Build",
+      "icon": "tool",
+      "items": [
+       "Your evals and test sets",
+       "Domain data pipelines",
+       "The workflow integration customers pay for"
+      ]
+     },
+     "verdict": "Build what makes you different; rent everything else.",
+     "say": [
+      "A small team must spend engineering time only where it differentiates.",
+      "Buy or rent the commodity layers: foundation models, vector databases, hosting, authentication, billing, and observability tools.",
+      "Build what makes you different: your evals and test sets, your domain data pipelines, and the deep workflow integration customers actually pay for.",
+      "Training your own foundation model is almost never the right move for an early startup. Fine-tuning a small model can be, once you have data and evals that prove it pays."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A sensible sequence",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "chat",
+       "text": "Prototype on an API",
+       "sub": "Weeks, not months"
+      },
+      {
+       "icon": "check",
+       "text": "Build the eval set",
+       "sub": "From real customer cases"
+      },
+      {
+       "icon": "coin",
+       "text": "Optimise unit costs",
+       "sub": "Routing, caching, batching"
+      },
+      {
+       "icon": "chip",
+       "text": "Specialise",
+       "sub": "Fine-tune or self-host when proven"
+      }
+     ],
+     "say": [
+      "Here is a sensible sequence for an AI startup.",
+      "Prototype on the best available API, in weeks rather than months, to learn whether customers care.",
+      "Build an eval set from real customer cases as early as possible. It becomes your most valuable technical asset.",
+      "Optimise unit costs with routing, caching, and batching once usage grows.",
+      "And only then specialise, fine-tuning or self-hosting where the evals and the economics clearly justify it."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Your eval set is a company asset: it lets you change models, prices and prompts without fear.",
+     "source": "Built from real, consented customer cases with expected outcomes",
+     "say": [
+      "One point deserves emphasis. Your eval set is a company asset, not a testing chore.",
+      "Built from real customer cases, used with consent, each with an expected outcome, it lets you switch models, cut costs, and change prompts without fear of silently breaking what customers rely on.",
+      "Investors and enterprise buyers increasingly ask how you measure quality. A good eval set is the answer."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Compliance and liability",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 6,
+     "title": "Compliance and liability",
+     "sub": "Price it in early",
+     "say": [
+      "Chapter six. Compliance and liability."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Risks to price in from day one",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "lock",
+       "text": "Data and privacy",
+       "sub": "Residency, retention, customer contracts"
+      },
+      {
+       "icon": "scale",
+       "text": "AI-specific regulation",
+       "sub": "e.g. the EU AI Act if you sell there"
+      },
+      {
+       "icon": "shield",
+       "text": "Security",
+       "sub": "Prompt injection, data isolation between customers"
+      },
+      {
+       "icon": "warn",
+       "text": "Quality liability",
+       "sub": "What happens when the AI is wrong?"
+      }
+     ],
+     "say": [
+      "Price these risks in from the first day.",
+      "Data and privacy: where data is stored, how long it is kept, and what your customers' contracts require.",
+      "AI-specific regulation, such as the European Union's AI Act if you sell into Europe. Obligations depend on the use case and risk category, so get proper legal advice for your product.",
+      "Security: prompt injection, and strict isolation so one customer's data never reaches another's results.",
+      "And quality liability: what happens when the AI is wrong for a customer? Your terms, your user interface, and your evals all need an answer."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "For B2B customers, a clear answer on data handling often decides the sale.",
+     "source": "Enterprise buyers ask early: where does our data go, is it used for training, who can see it?",
+     "say": [
+      "A practical note for selling to businesses. Enterprise buyers ask early where their data goes, whether it is used for training, and who can see it.",
+      "A clear, written answer, backed by your providers' terms, often decides the sale before features are even discussed."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Rent the models.",
+      "*Own* the loop."
+     ],
+     "say": [
+      "In one line: rent the models, and own the loop of data, evals, and customer trust that makes your product better every month."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Models are rented; moats are data, distribution, integration, proven niche quality",
+      "A thin wrapper is a feature, not a company",
+      "GM = (price − AI cost − infra) / price, per user",
+      "Heavy users can make margins negative: tiers, routing, caching",
+      "Stay portable: abstraction, eval gate, second provider",
+      "Price in privacy, regulation, security and liability early"
+     ],
+     "say": [
+      "Let us recap.",
+      "Models are rented. Moats come from data, distribution, integration, and proven quality in a niche.",
+      "A thin wrapper is a feature, not a company.",
+      "Gross margin per user is price minus AI and infrastructure cost, over price.",
+      "Heavy users can push margins negative, so use tiers, routing, and caching.",
+      "Stay portable, with an abstraction, an eval gate, and a second provider.",
+      "And price in privacy, regulation, security, and liability early. Next, the final video: your AI operating system."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which is most likely a durable AI moat?",
+    "options": [
+     "A clever prompt",
+     "Proprietary data with a feedback loop",
+     "Using the newest model",
+     "A chat UI"
+    ],
+    "answer": 1,
+    "why": "Competitors can rent models and copy prompts."
+   },
+   {
+    "q": "$20 plan, $3 AI cost, $1 infra per user. Gross margin?",
+    "options": [
+     "15%",
+     "80%",
+     "95%",
+     "60%"
+    ],
+    "answer": 1,
+    "why": "(20 − 3 − 1) / 20 = 80%."
+   },
+   {
+    "q": "A heavy user costs $31/month on a $20 plan. Best response?",
+    "options": [
+     "Ignore",
+     "Tiers/quotas, routing, caching, or usage-based pricing",
+     "Raise prices for everyone",
+     "Remove AI"
+    ],
+    "answer": 1,
+    "why": "Align cost and revenue for heavy usage."
+   },
+   {
+    "q": "How do you reduce provider dependency?",
+    "options": [
+     "Hard-code one model",
+     "Provider abstraction, eval gate, tested second provider",
+     "Avoid evals",
+     "Never update"
+    ],
+    "answer": 1,
+    "why": "Portability makes switching safe and fast."
+   },
+   {
+    "q": "What do enterprise buyers often ask first?",
+    "options": [
+     "Your logo colour",
+     "Where their data goes and whether it's used for training",
+     "Your favourite model",
+     "Office location"
+    ],
+    "answer": 1,
+    "why": "Data handling often decides the sale."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Moat",
+    "def": "A durable advantage competitors can't easily copy or rent."
+   },
+   {
+    "term": "Thin wrapper",
+    "def": "A product that adds little beyond a public model and a prompt."
+   },
+   {
+    "term": "Gross margin",
+    "def": "(Price − cost of serving) / price; for AI, model costs per user matter."
+   },
+   {
+    "term": "Data flywheel",
+    "def": "Customer use produces data that improves the product, attracting more customers."
+   },
+   {
+    "term": "Provider abstraction",
+    "def": "A thin interface that lets you swap model providers."
+   },
+   {
+    "term": "Margin compression",
+    "def": "Heavy usage driving cost per user above revenue per user."
+   }
+  ],
+  "tryIt": {
+   "title": "Stress-test an AI product idea",
+   "deliverable": "A moat assessment, a per-user margin table for average and heavy users, and a risk list.",
+   "prompt": "Stress-test this AI product idea as a skeptical investor and operator:\n<idea>\n(what it does, target customer, price, which models it uses)\n</idea>\n\n1) Moat: what is rented vs owned? Is it a thin wrapper? What would a data flywheel look like? 2) Unit economics: compute gross margin for an average and a heavy user using request volumes and current prices I'll paste: <prices> (show the arithmetic; don't invent prices). 3) Provider dependency and how to stay portable. 4) Compliance, security and liability questions I must answer before selling. Be direct."
+  },
+  "interactive": "unit-economics"
+ }
+}

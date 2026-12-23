@@ -5,6 +5,12 @@ import { GLOSSARY } from '../content';
 import { useStored } from '../lib/store';
 import { isDue, NEW_CARD, review, todayIso, type CardState } from '../lib/srs';
 import { useLogActivity } from '../lib/useLogActivity';
+import { videoCards } from '../lib/videos';
+
+const ALL_CARDS = (() => {
+  const seen = new Set(GLOSSARY.map((g) => g.term.toLowerCase()));
+  return [...GLOSSARY, ...videoCards().filter((c) => !seen.has(c.term.toLowerCase()) && (seen.add(c.term.toLowerCase()), true))];
+})();
 
 export default function Flashcards() {
   const [states, setStates] = useStored<Record<string, CardState>>('srs', {});
@@ -12,7 +18,7 @@ export default function Flashcards() {
   const log = useLogActivity();
   const [filter, setFilter] = useState('all');
   const today = todayIso();
-  const deck = useMemo(() => GLOSSARY.filter((g) => filter === 'all' || g.chapter.startsWith(filter)), [filter]);
+  const deck = useMemo(() => ALL_CARDS.filter((g) => filter === 'all' || g.chapter.startsWith(filter)), [filter]);
   const due = deck.filter((g) => isDue(states[g.term], today));
   const card = due[0];
   const grade = (g: 0 | 3 | 4 | 5) => {

@@ -1,0 +1,580 @@
+{
+ "id": "v31",
+ "module": "b6",
+ "n": 31,
+ "title": "Your platform router",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 31 · Module 16 · Architecture & Leadership",
+     "title": "Your platform router",
+     "sub": "Which tool for which job, based on your own evidence",
+     "say": [
+      "By now you have used Claude, ChatGPT, Gemini and NotebookLM, Microsoft 365 Copilot, and coding agents on real tasks. You have probably noticed that each one is better at some jobs and worse at others, and that the ranking keeps changing as new versions ship.",
+      "Expert users do not pick one favourite and use it for everything. They keep a simple, personal routing card: for each recurring job, the default tool, the backup, and the data rule that overrides both.",
+      "In this video you will build that card from your own evidence, check whether each subscription is earning its cost, and set up a habit that keeps the card current without turning tool-watching into a hobby."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "shield",
+       "text": "Data rules first",
+       "sub": "They override preference"
+      },
+      {
+       "icon": "layers",
+       "text": "List your jobs",
+       "sub": "Recurring, not one-off"
+      },
+      {
+       "icon": "scale",
+       "text": "Test side by side",
+       "sub": "Evidence, not reviews"
+      },
+      {
+       "icon": "doc",
+       "text": "The routing card",
+       "sub": "Default, backup, rule"
+      },
+      {
+       "icon": "coin",
+       "text": "Subscription value",
+       "sub": "Is each one paying off?"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, the data rules, because they override every preference.",
+      "Then listing your recurring jobs.",
+      "Then testing tools side by side on those jobs.",
+      "Then writing the routing card itself.",
+      "And finally, checking whether each subscription earns its price."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Data rules first",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Data rules first",
+     "sub": "They override preference",
+     "say": [
+      "Chapter one. Data rules first."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Three tiers of data",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "lock",
+       "text": "Employer-confidential",
+       "sub": "Only employer-approved tools and plans"
+      },
+      {
+       "icon": "doc",
+       "text": "Personal research",
+       "sub": "Tools whose data terms you've read"
+      },
+      {
+       "icon": "cloud",
+       "text": "Public material",
+       "sub": "Any tool"
+      }
+     ],
+     "say": [
+      "Before any question of which tool is best, decide which tools are allowed for which data.",
+      "Employer-confidential material, like designs, layouts, and customer data: only tools and plans your employer has approved. No exceptions for convenience.",
+      "Personal research, such as unpublished thesis work: only tools whose data terms you have actually read. Where a provider lets you opt out of training on your conversations, consider using that option.",
+      "Public material, such as published papers and documentation: any tool.",
+      "These tiers sit above everything else on the card. The best tool for a job is irrelevant if the data is not allowed to go there."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Your favourite chat tool is best at summarising, but your company hasn't approved it. A layout review needs summarising. What do you do?",
+     "options": [
+      "Use it anyway, quickly",
+      "Use the approved tool, even if it's a bit worse",
+      "Paste only half the data",
+      "Rename the files first"
+     ],
+     "answer": 1,
+     "why": "Data rules override tool preference; partial or renamed data is still confidential.",
+     "say": [
+      "Predict. Your favourite chat tool is the best at summarising, but your company has not approved it. A confidential layout review needs summarising. What do you do?",
+      "Use the approved tool, even if it is a little worse. Pasting half the data or renaming files does not change what the data is. Data rules override preference."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "List your jobs",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "List your jobs",
+     "sub": "Recurring work, in your words",
+     "say": [
+      "Chapter two. List your jobs."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Typical recurring jobs (examples)",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Long-document Q&A",
+       "sub": "Specs, standards, papers"
+      },
+      {
+       "icon": "chat",
+       "text": "Writing and editing",
+       "sub": "Emails, reports, slides"
+      },
+      {
+       "icon": "search",
+       "text": "Research with sources",
+       "sub": "Current, cited answers"
+      },
+      {
+       "icon": "terminal",
+       "text": "Scripts and tools",
+       "sub": "Python, Tcl, automation"
+      },
+      {
+       "icon": "team",
+       "text": "Meetings and mail",
+       "sub": "Inside your work suite"
+      }
+     ],
+     "say": [
+      "List the jobs you do again and again, in your own words. Here are typical examples.",
+      "Question answering over long documents: specifications, standards, and papers.",
+      "Writing and editing: emails, reports, and slides.",
+      "Research that needs current, cited answers.",
+      "Writing scripts and small tools.",
+      "And meeting and mail work inside your company's office suite, where an integrated assistant may have access to your files and calendar that a separate chat tool never will.",
+      "Five to ten jobs is plenty. One-off tasks do not belong on the card.",
+      "Notice that some jobs are defined as much by where the data lives as by the task. If your mail, calendar, and files live in one suite, the assistant built into that suite starts with an advantage no separate tool can match, whatever the benchmarks say."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "docs",
+     "side": "right",
+     "title": "Describe each job precisely",
+     "caption": "Inputs, output, and what 'good' means.",
+     "lead": 1,
+     "labels": [
+      "Typical input and its size",
+      "The output you actually use",
+      "Two or three checkable criteria"
+     ],
+     "say": [
+      "For each job, write three short lines.",
+      "The typical input and how large it is.",
+      "The output you actually use, not just what is nice to read.",
+      "And two or three checkable criteria for good, exactly like the evals in module thirteen. These lines turn vague impressions into a test you can run."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Test side by side",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Test side by side",
+     "sub": "Evidence, not reviews",
+     "say": [
+      "Chapter three. Test side by side."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A fair comparison",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Same 3–5 real inputs",
+       "sub": "Per job"
+      },
+      {
+       "icon": "chat",
+       "text": "Same prompt",
+       "sub": "In each tool"
+      },
+      {
+       "icon": "check",
+       "text": "Score blind",
+       "sub": "Against your criteria"
+      },
+      {
+       "icon": "clock",
+       "text": "Note time and friction",
+       "sub": "Not just quality"
+      }
+     ],
+     "say": [
+      "A fair comparison is simple, and it is the same discipline as video eight.",
+      "Pick three to five real inputs for one job.",
+      "Use the same prompt in each tool. The app's open-in buttons help here: one prompt, sent to Claude, ChatGPT, Gemini, or Copilot.",
+      "Score the outputs against your criteria, ideally without looking at which tool produced which.",
+      "And note the time and friction too: uploads, limits, copying results out. A slightly better answer that takes twice as long to get may lose."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Long-document Q&A, 5 cases (example scores)",
+     "unit": "/10",
+     "bars": [
+      {
+       "label": "Tool A",
+       "value": 8.6
+      },
+      {
+       "label": "Tool B",
+       "value": 7.9
+      },
+      {
+       "label": "Tool C",
+       "value": 8.2
+      },
+      {
+       "label": "Tool D",
+       "value": 6.4
+      }
+     ],
+     "note": "Illustrative: your results on your documents are what count",
+     "say": [
+      "Here is what a result might look like for one job, as an illustration.",
+      "Tool A scores eight point six out of ten across five cases.",
+      "Tool B, seven point nine.",
+      "Tool C, eight point two.",
+      "Tool D, six point four. With only five cases, A and C are effectively tied, as module thirteen taught you. Choose between them on friction and data rules, and keep the other as backup."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Public leaderboards and reviews measure someone else's tasks.",
+     "source": "Your own test cases on your own documents are the benchmark that matters",
+     "say": [
+      "A warning about shortcuts. Public leaderboards, benchmark tables, and online reviews measure other people's tasks, often in English, on general topics, with different documents.",
+      "They are useful for building a shortlist. They are not a substitute for five real inputs from your own work."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The routing card",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "The routing card",
+     "sub": "One page, kept current",
+     "say": [
+      "Chapter four. The routing card."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A routing card (example)",
+     "lang": "markdown",
+     "file": "routing-card.md",
+     "lines": [
+      "| Job                    | Default        | Backup     | Data rule           |",
+      "| Spec / standard Q&A    | Tool A project | Tool C     | Public docs only    |",
+      "| Confidential design Q&A| Approved tool  | —          | Employer-approved   |",
+      "| Research with sources  | Tool C search  | Tool B     | Public              |",
+      "| Scripts                | Coding agent   | Tool A     | No PDK / NDA files  |",
+      "| Mail + meetings        | Work suite AI  | —          | Work account only   |"
+     ],
+     "say": [
+      "Here is what a routing card looks like. Tool names are placeholders. Yours come from your own tests.",
+      "Specification and standard questions go to a project in tool A, with tool C as backup, and only for public documents.",
+      "Confidential design questions go only to the employer-approved tool. No backup outside it.",
+      "Research with sources goes to the tool whose search performed best for you.",
+      "Scripts go to a coding agent, never with licensed or confidential files.",
+      "And mail and meetings stay inside your work suite's assistant, on your work account."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "Keep it current without obsessing",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "clock",
+       "text": "Quarterly review",
+       "sub": "One hour"
+      },
+      {
+       "icon": "search",
+       "text": "Major release flagged",
+       "sub": "News tab"
+      },
+      {
+       "icon": "check",
+       "text": "Re-run your cases",
+       "sub": "Same inputs"
+      },
+      {
+       "icon": "doc",
+       "text": "Update the card",
+       "sub": "Only if evidence changed"
+      }
+     ],
+     "say": [
+      "Keep the card current, without making tool-watching a hobby.",
+      "Review it once a quarter. An hour is enough.",
+      "Also review a job when the News tab flags a major release that is relevant to it.",
+      "Re-run your same test inputs.",
+      "And update the card only if the evidence changed. Most months, nothing needs to change, and that is fine."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Chaining tools on one job",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Search tool: find 2024–2026 papers on PUF reliability at low voltage, with links."
+      },
+      {
+       "role": "ai",
+       "text": "8 papers found, each with a link and one-line finding."
+      },
+      {
+       "role": "user",
+       "text": "Notebook tool: load the 5 open-access PDFs; list conflicting results with page numbers."
+      },
+      {
+       "role": "ai",
+       "text": "3 conflicts found, each cited to page."
+      }
+     ],
+     "say": [
+      "Sometimes the best route for a job uses two tools in sequence.",
+      "Here, a search-focused tool finds recent papers with links.",
+      "It returns a list, which you check by opening the links.",
+      "Then a notebook-style tool, grounded in the actual PDFs, compares them and cites page numbers.",
+      "It finds three conflicts. Each tool does what it is best at, and the card simply records the chain: search here, then analyse there."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Subscription value",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Subscription value",
+     "sub": "Is each one paying off?",
+     "say": [
+      "Chapter five. Subscription value."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Value of a subscription per month",
+     "tex": "V = H_{saved} \\times R - P",
+     "parts": [
+      {
+       "label": "H_saved",
+       "text": "hours saved per month (measured)"
+      },
+      {
+       "label": "R",
+       "text": "value of one hour of your time"
+      },
+      {
+       "label": "P",
+       "text": "monthly price"
+      }
+     ],
+     "say": [
+      "Each subscription should earn its place. A simple model helps.",
+      "Value equals the hours it saves you per month, times what an hour of your time is worth, minus its price.",
+      "The hard part is measuring hours saved honestly, including the time spent checking and fixing output, as video twenty-two showed.",
+      "If two subscriptions do the same jobs on your card, one of them is probably not earning its price. The Subscription value calculator in this module does this arithmetic for you."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Data rules *first*.",
+      "Your evidence *second*.",
+      "Habit and hype *last*."
+     ],
+     "say": [
+      "Here is the order of priority in three lines.",
+      "Data rules first.",
+      "Your own evidence second.",
+      "And habit, hype, and other people's opinions last. That order is what separates an expert user from a fan of one product."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Keep the routing card to one page; if it grows, you're routing too finely.",
+     "source": "A card you can't read in a minute won't be used",
+     "say": [
+      "Keep your routing card to a single page. If it grows longer, you are probably routing too finely, and a card you cannot read in a minute will not get used.",
+      "Pin it where you work, and update it at your quarterly review."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Gemini is already open, but your routing card says Claude for this job. When is it fine to ignore the card?",
+     "options": [
+      "Never",
+      "For low-stakes tasks where any good tool will do",
+      "Always",
+      "Only on weekends"
+     ],
+     "answer": 1,
+     "why": "The card is for jobs where the choice matters; don't overthink trivial tasks.",
+     "say": [
+      "Quick check. One tool is already open, but your routing card names a different one for this job. When is it fine to ignore the card?",
+      "For low-stakes tasks where any good tool will do. The card exists for jobs where the choice really matters. For a quick rephrase or a simple question, use whatever is open."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Data tiers override every tool preference",
+      "List 5–10 recurring jobs with checkable criteria",
+      "Same inputs, same prompt, blind scoring, note friction",
+      "Card: job → default, backup, data rule",
+      "Review quarterly or on a relevant major release",
+      "Value = hours saved × hourly value − price"
+     ],
+     "say": [
+      "Let us recap.",
+      "Data tiers override every tool preference.",
+      "List five to ten recurring jobs, each with checkable criteria.",
+      "Compare tools with the same inputs and the same prompt, score blind, and note the friction.",
+      "Write the card: for each job, a default, a backup, and a data rule.",
+      "Review it quarterly, or when a relevant major release appears.",
+      "And check that each subscription's hours saved justify its price. Next: how a modern language model is actually made."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What overrides tool preference on a routing card?",
+    "options": [
+     "Price",
+     "Data rules",
+     "Popularity",
+     "Speed"
+    ],
+    "answer": 1,
+    "why": "If the data isn't allowed there, the best tool is irrelevant."
+   },
+   {
+    "q": "How should you compare tools for a job?",
+    "options": [
+     "Read reviews",
+     "Same real inputs and same prompt, scored against your criteria",
+     "Ask each tool which is best",
+     "Use the newest"
+    ],
+    "answer": 1,
+    "why": "Your evidence on your tasks is the benchmark that matters."
+   },
+   {
+    "q": "Two tools score 8.6 and 8.2 on 5 cases. Conclusion?",
+    "options": [
+     "A is clearly better",
+     "Effectively tied; decide on friction and data rules",
+     "B is better",
+     "Run zero more tests"
+    ],
+    "answer": 1,
+    "why": "Small samples can't separate close scores."
+   },
+   {
+    "q": "When should you update the routing card?",
+    "options": [
+     "Daily",
+     "Quarterly or when a relevant major release appears, if evidence changes",
+     "Never",
+     "Whenever a friend recommends a tool"
+    ],
+    "answer": 1,
+    "why": "Avoid churn; act on evidence."
+   },
+   {
+    "q": "Monthly subscription value is…",
+    "options": [
+     "Price only",
+     "Hours saved × hourly value − price",
+     "Number of features",
+     "Tokens included"
+    ],
+    "answer": 1,
+    "why": "Measure hours saved honestly, including checking time."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Routing card",
+    "def": "A one-page table: for each recurring job, the default tool, the backup, and the data rule."
+   },
+   {
+    "term": "Data tiers",
+    "def": "Employer-confidential, personal research, public: each with allowed tools."
+   },
+   {
+    "term": "Side-by-side test",
+    "def": "The same real inputs and prompt run in each tool, scored against fixed criteria."
+   },
+   {
+    "term": "Friction",
+    "def": "Time and effort beyond answer quality: uploads, limits, copying results."
+   },
+   {
+    "term": "Subscription value",
+    "def": "Hours saved × value of an hour − monthly price."
+   }
+  ],
+  "tryIt": {
+   "title": "Build your routing card",
+   "deliverable": "A routing card for 5–10 jobs, with evidence notes and data rules.",
+   "prompt": "Help me build my personal AI routing card. My recurring jobs:\n<jobs>\n(5–10 jobs, typical input, the output I use)\n</jobs>\nTools I have: <tools and plans>. My data constraints: <employer rules, research data, public>.\n\n1) For each job, write 2–3 checkable criteria and propose 3 real-style test inputs. 2) Give me one identical prompt per job to run in each tool. 3) Give me a scoring sheet. 4) After I paste scores, fill in default, backup and data rule per job. Don't claim which tool is best before I have results."
+  },
+  "interactive": "platform-matrix"
+ }
+}

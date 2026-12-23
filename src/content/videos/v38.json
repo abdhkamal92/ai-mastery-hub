@@ -1,0 +1,614 @@
+{
+ "id": "v38",
+ "module": "c2",
+ "n": 38,
+ "title": "Teaching AI and teaching with AI",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 38 · Module 20 · Architecture & Leadership",
+     "title": "Teaching AI and teaching with AI",
+     "sub": "Building real skill when every student has an assistant",
+     "say": [
+      "Your students already use AI. Some use it well, to understand faster. Some use it to skip the thinking an assignment was meant to build. Most are somewhere in between, and unsure what is allowed.",
+      "An assignment that a chatbot can complete unseen now measures access to a chatbot, not skill. The answer is not better detection. It is better design.",
+      "This video covers both sides: designing courses and assessments that build real skill in a world with AI, and using AI yourself to prepare teaching material faster, without letting errors reach students."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "warn",
+       "text": "Why detection fails",
+       "sub": "Unreliable and unfair"
+      },
+      {
+       "icon": "doc",
+       "text": "A clear policy",
+       "sub": "Per assignment"
+      },
+      {
+       "icon": "check",
+       "text": "Assessment design",
+       "sub": "Process, AI-visible, live"
+      },
+      {
+       "icon": "rocket",
+       "text": "Teaching AI skills",
+       "sub": "Critical use as a learning goal"
+      },
+      {
+       "icon": "gear",
+       "text": "Preparing with AI",
+       "sub": "Faster, verified"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, why AI detection is the wrong foundation.",
+      "Then a clear policy students can follow.",
+      "Then assessment design that still measures skill.",
+      "Then teaching AI skills themselves, as part of the course.",
+      "And finally, using AI to prepare material, safely."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why detection fails",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Why detection fails",
+     "sub": "Unreliable and unfair",
+     "say": [
+      "Chapter one. Why detection fails."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Problems with AI-text detectors",
+     "lead": 1,
+     "art": "robot",
+     "items": [
+      {
+       "icon": "warn",
+       "text": "False accusations",
+       "sub": "Human writing flagged as AI"
+      },
+      {
+       "icon": "user",
+       "text": "Uneven errors",
+       "sub": "Non-native writers flagged more often in studies"
+      },
+      {
+       "icon": "loop",
+       "text": "Easy to evade",
+       "sub": "Light paraphrasing defeats them"
+      }
+     ],
+     "say": [
+      "AI-text detectors are a weak foundation for academic integrity.",
+      "They produce false accusations, flagging genuine human writing as AI-generated.",
+      "Studies have found they flag non-native English writers more often, which makes them unfair as well as unreliable.",
+      "And they are easy to evade with light paraphrasing. Accusing a student on the basis of a detector score is risky for the student and for you. Design is the better tool."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Detect vs design",
+     "left": {
+      "h": "Detect",
+      "icon": "eye",
+      "items": [
+       "Police the final text",
+       "Arms race with paraphrasing",
+       "Damages trust when wrong"
+      ]
+     },
+     "right": {
+      "h": "Design",
+      "icon": "check",
+      "items": [
+       "Assess thinking you can see",
+       "Works whatever tools exist",
+       "Builds trust and skill"
+      ]
+     },
+     "verdict": "Spend effort on assessments, not on surveillance.",
+     "say": [
+      "Compare the two approaches.",
+      "Detection polices the final text. It becomes an arms race with paraphrasing tools, and it damages trust every time it is wrong.",
+      "Design assesses thinking you can actually see: process, critique, and live explanation. It keeps working whatever tools appear next year, and it builds trust and skill at the same time.",
+      "Spend your effort on assessments, not on surveillance."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A clear policy",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "A clear policy",
+     "sub": "Per assignment, not per course",
+     "say": [
+      "Chapter two. A clear policy."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Three levels, stated on every assignment",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "stop",
+       "text": "Not allowed",
+       "sub": "Skill must be shown unaided (e.g. in-class checks)"
+      },
+      {
+       "icon": "doc",
+       "text": "Allowed with disclosure",
+       "sub": "Say what you used it for; you own the result"
+      },
+      {
+       "icon": "rocket",
+       "text": "Required",
+       "sub": "Using and critiquing AI is the task"
+      }
+     ],
+     "say": [
+      "Students need a clear rule for each assignment, not one vague statement for the whole course.",
+      "Not allowed: for tasks where the skill must be shown unaided, best enforced through in-class work.",
+      "Allowed with disclosure: students may use AI, but must state what they used it for, and they own the result, mistakes included.",
+      "Required: using and critiquing AI is itself the task.",
+      "Put the level on every assignment sheet. Ambiguity is what pushes honest students into grey areas."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A disclosure note students attach",
+     "lang": "markdown",
+     "file": "ai-disclosure.md",
+     "lines": [
+      "Tool: <assistant name>  ·  Level: allowed with disclosure",
+      "Used for: explaining LDE effects; checking my matching argument.",
+      "Not used for: the floorplan or the final report text.",
+      "What I changed: rejected its claim about dummy placement (wrong for this layout)."
+     ],
+     "say": [
+      "Here is a simple disclosure note.",
+      "Which tool, and at what level.",
+      "What it was used for.",
+      "What it was not used for.",
+      "And what the student changed or rejected. That last line is gold for teaching: it shows critical judgement, which is exactly the skill you want to grade."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Assessment design",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Assessment design",
+     "sub": "Measure skill, not access",
+     "say": [
+      "Chapter three. Assessment design."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Four design moves",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "loop",
+       "text": "Process over product",
+       "sub": "Design logs, iterations"
+      },
+      {
+       "icon": "search",
+       "text": "AI-visible tasks",
+       "sub": "Critique and fix AI output"
+      },
+      {
+       "icon": "user",
+       "text": "Live components",
+       "sub": "Short checks, demos, viva"
+      },
+      {
+       "icon": "target",
+       "text": "Personal data",
+       "sub": "Their own measurements, their own designs"
+      }
+     ],
+     "say": [
+      "Four design moves keep assessment meaningful.",
+      "Process over product: grade design logs, iterations, and the reasoning behind decisions, not only the final answer.",
+      "AI-visible tasks: build AI into the task, and grade the critique.",
+      "Live components: short in-class checks, lab demonstrations, and oral questions, where understanding shows directly.",
+      "And personal data: tasks built on the student's own measurements or designs, which no assistant has seen before."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "An AI-visible assignment",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Task: Ask an AI to propose a floorplan for this differential pair and current mirror."
+      },
+      {
+       "role": "ai",
+       "text": "(The AI proposes a floorplan with a common-centroid pair but no dummies and asymmetric routing.)"
+      },
+      {
+       "role": "user",
+       "text": "Task: Find and fix its three worst decisions. Justify each with matching and LDE principles."
+      },
+      {
+       "role": "sys",
+       "text": "Graded on: the critique and the fixes, not the AI's draft."
+      }
+     ],
+     "say": [
+      "Here is an AI-visible assignment for an analog layout course.",
+      "Students ask an AI to propose a floorplan for a differential pair and a current mirror.",
+      "The AI produces something plausible, with typical weaknesses, such as missing dummy devices and asymmetric routing.",
+      "Students must find and fix its three worst decisions, and justify each with matching and layout-dependent-effect principles.",
+      "The grade is for the critique and the fixes. A student who cannot judge layout cannot do this task, with or without AI."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A take-home essay asks students to 'explain the causes of mismatch'. What's the problem?",
+     "options": [
+      "Too hard",
+      "An assistant can write it unseen, so it measures access, not skill",
+      "Too short",
+      "Nothing"
+     ],
+     "answer": 1,
+     "why": "Generic explanation tasks are exactly what chatbots do well; redesign toward process, critique or live components.",
+     "say": [
+      "Predict. A take-home essay asks students to explain the causes of mismatch. What is the problem?",
+      "Any assistant can write it unseen, so it measures access, not skill. Redesign it: give students a flawed explanation to critique, ask them to apply it to their own layout, or check understanding live with a few oral questions."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teaching AI skills",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Teaching AI skills",
+     "sub": "Critical use is a learning goal",
+     "say": [
+      "Chapter four. Teaching AI skills."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Skills worth teaching explicitly",
+     "lead": 1,
+     "art": "neural",
+     "items": [
+      {
+       "icon": "chat",
+       "text": "Asking well",
+       "sub": "Context, constraints, criteria"
+      },
+      {
+       "icon": "search",
+       "text": "Verifying",
+       "sub": "Against sources and first principles"
+      },
+      {
+       "icon": "warn",
+       "text": "Spotting confident errors",
+       "sub": "Especially in niche technical detail"
+      },
+      {
+       "icon": "lock",
+       "text": "Data judgement",
+       "sub": "What not to paste where"
+      }
+     ],
+     "say": [
+      "Using AI well is itself a professional skill your graduates will need. Teach it on purpose.",
+      "Asking well: giving context, constraints, and criteria, as in module two.",
+      "Verifying: checking claims against sources and first principles.",
+      "Spotting confident errors, especially in niche technical detail, where models are weakest.",
+      "And data judgement: knowing what must never be pasted into which tool. Employers will value this as much as any technical skill."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A verification exercise",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Exercise: Ask an AI for the EM current limit of a 0.2 µm metal-2 line, then verify."
+      },
+      {
+       "role": "ai",
+       "text": "(The AI gives a confident number with no source.)"
+      },
+      {
+       "role": "user",
+       "text": "Student finds: the limit depends on the process, temperature and lifetime target; the real value is in the design manual."
+      },
+      {
+       "role": "sys",
+       "text": "Lesson: a confident number without a source is a question, not an answer."
+      }
+     ],
+     "say": [
+      "Here is a short exercise that teaches verification in fifteen minutes.",
+      "Students ask an AI for the electromigration current limit of a specific metal line.",
+      "The AI gives a confident number, with no source.",
+      "Students then find that the real limit depends on the process, temperature, and lifetime target, and lives in the design manual. The model's number may be close or far off. They cannot know without the manual.",
+      "The lesson sticks: a confident number without a source is a question, not an answer."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Preparing with AI",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Preparing with AI",
+     "sub": "Faster, but verified",
+     "say": [
+      "Chapter five. Preparing with AI."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A safe preparation workflow",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Ground it",
+       "sub": "Your notes, textbook sections"
+      },
+      {
+       "icon": "brain",
+       "text": "Draft",
+       "sub": "Questions, examples, outlines"
+      },
+      {
+       "icon": "check",
+       "text": "Verify every item",
+       "sub": "Numbers, rules, figures"
+      },
+      {
+       "icon": "flag",
+       "text": "Publish",
+       "sub": "Only after your check"
+      }
+     ],
+     "say": [
+      "AI can cut preparation time a lot, if you keep a safe workflow.",
+      "Ground it in your own notes and the textbook sections you teach from, rather than its general knowledge.",
+      "Let it draft: quiz questions, worked examples, lecture outlines, and alternative explanations for students who are stuck.",
+      "Verify every item: every number, every design rule, every figure.",
+      "And publish only after your check. You are responsible for what students learn, whoever drafted it."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Never paste identifiable student work or grades into tools whose terms you haven't checked.",
+     "source": "Use your institution's approved tools; anonymise where you can",
+     "say": [
+      "A word on student privacy before we use AI for preparation and feedback.",
+      "Never paste identifiable student work, names, or grades into a tool whose data terms you have not checked. Use the tools your institution has approved, and anonymise where you can.",
+      "If you use AI to draft feedback, the judgement and the grade remain yours, and students deserve to know how AI was used in assessing their work."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A grounded question-bank prompt",
+     "lang": "markdown",
+     "file": "prompt.md",
+     "lines": [
+      "Using ONLY the attached lecture notes (week 6: matching), write 10 questions:",
+      "4 conceptual, 4 applied to the attached layout figure, 2 'spot the error'.",
+      "For each: answer, the note section it comes from, and a common wrong answer.",
+      "If the notes don't cover something, say so instead of inventing it."
+     ],
+     "say": [
+      "Here is a grounded prompt for a question bank.",
+      "It restricts the model to your own lecture notes for that week.",
+      "It asks for a deliberate mix: conceptual questions, applied questions on a real figure, and spot-the-error questions.",
+      "For each one, it asks for the answer, the section of the notes it came from, and a common wrong answer, which makes your review fast and gives you good distractors.",
+      "And it tells the model to admit gaps instead of inventing material."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Matching, LDE and EM rules are exactly where models confidently go wrong.",
+     "source": "Verify every AI-generated question, figure and worked example before students see it",
+     "say": [
+      "A specific warning for layout teaching. The details of matching, layout-dependent effects, and electromigration rules are exactly where models confidently go wrong, because they are niche, process-specific, and often confidential.",
+      "Verify every AI-generated question, figure, and worked example before it reaches students. A wrong rule taught confidently is worse than no example at all."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Good and risky uses in teaching",
+     "left": {
+      "h": "Good uses",
+      "icon": "check",
+      "items": [
+       "Draft question banks to review",
+       "Alternative explanations",
+       "Rubric first drafts",
+       "Summarise anonymous feedback"
+      ]
+     },
+     "right": {
+      "h": "Risky uses",
+      "icon": "warn",
+      "items": [
+       "Unchecked numerical examples",
+       "Grading without review",
+       "Student data in unapproved tools",
+       "Process rules from memory"
+      ]
+     },
+     "verdict": "Use AI to draft and explain; keep judgement and grading human.",
+     "say": [
+      "To sum up the teaching side.",
+      "Good uses: drafting question banks you then review, generating alternative explanations, first drafts of rubrics, and summarising anonymous course feedback.",
+      "Risky uses: numerical examples you did not check, grading without human review, putting identifiable student data into tools your university has not approved, and process-specific rules taken from a model's memory.",
+      "Use AI to draft and explain. Keep judgement and grading human."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "AI changes how students *produce* work.",
+      "Your job is to assess how they *think*."
+     ],
+     "say": [
+      "Hold on to one idea from this video. AI changes how students produce work.",
+      "Your job is to assess and develop how they think, and that is something good teaching has always done."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Design, not detection: detectors are unreliable and unfair",
+      "State a policy level on every assignment",
+      "Grade process, critique of AI output, and live understanding",
+      "Teach asking, verifying and data judgement explicitly",
+      "Ground, draft, verify every item, then publish",
+      "Keep grading and judgement human"
+     ],
+     "say": [
+      "Let us recap.",
+      "Rely on design, not detection, because detectors are unreliable and unfair.",
+      "State a policy level on every assignment.",
+      "Grade process, critique of AI output, and live understanding.",
+      "Teach asking, verifying, and data judgement as explicit skills.",
+      "When preparing material, ground it, draft, verify every item, and only then publish.",
+      "And keep grading and judgement human. Next: AI in a startup."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Why shouldn't academic integrity rest on AI-text detectors?",
+    "options": [
+     "They're expensive",
+     "They're unreliable, can falsely accuse, and are easy to evade",
+     "They're too accurate",
+     "Students like them"
+    ],
+    "answer": 1,
+    "why": "Design is the better tool."
+   },
+   {
+    "q": "What should every assignment state?",
+    "options": [
+     "The lecturer's favourite tool",
+     "Its AI policy level: not allowed, allowed with disclosure, or required",
+     "Nothing about AI",
+     "A ban on computers"
+    ],
+    "answer": 1,
+    "why": "Ambiguity pushes honest students into grey areas."
+   },
+   {
+    "q": "Which is an AI-visible task?",
+    "options": [
+     "Write an essay at home",
+     "Critique and fix an AI-proposed floorplan, with justification",
+     "Copy the textbook",
+     "Multiple choice at home"
+    ],
+    "answer": 1,
+    "why": "It grades judgement, not access."
+   },
+   {
+    "q": "Where do models most often go wrong in layout teaching?",
+    "options": [
+     "Spelling",
+     "Niche, process-specific rules like matching, LDE and EM",
+     "Basic arithmetic always",
+     "Formatting"
+    ],
+    "answer": 1,
+    "why": "Niche and often confidential details."
+   },
+   {
+    "q": "Best role for AI in course preparation?",
+    "options": [
+     "Publishing directly",
+     "Drafting material that you verify before students see it",
+     "Grading alone",
+     "Replacing lectures"
+    ],
+    "answer": 1,
+    "why": "You remain responsible for accuracy."
+   }
+  ],
+  "cards": [
+   {
+    "term": "AI policy levels",
+    "def": "Not allowed / allowed with disclosure / required, stated per assignment."
+   },
+   {
+    "term": "AI-visible task",
+    "def": "An assignment that builds AI into the task and grades the student's critique."
+   },
+   {
+    "term": "Process over product",
+    "def": "Grading logs, iterations and reasoning rather than only final answers."
+   },
+   {
+    "term": "Disclosure note",
+    "def": "A short statement of which AI was used, for what, and what the student changed."
+   },
+   {
+    "term": "Live component",
+    "def": "In-class checks, demos or oral questions that show understanding directly."
+   }
+  ],
+  "tryIt": {
+   "title": "Redesign one assignment for the AI era",
+   "deliverable": "A redesigned assignment with a policy level, an AI-visible part, a live check, and a rubric.",
+   "prompt": "Help me redesign this assignment for a course where students have AI:\n<assignment>\n(current task, learning goals, level of students)\n</assignment>\n\n1) Explain how an assistant could complete it unseen. 2) Choose a policy level and justify it. 3) Add an AI-visible component (critique/fix AI output) tied to the learning goals. 4) Add a short live check (oral or in-class). 5) Write a rubric that rewards reasoning and critique. Flag any technical details I must verify myself."
+  },
+  "interactive": "prompt-sandbox"
+ }
+}

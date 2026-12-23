@@ -1,0 +1,587 @@
+{
+ "id": "v09",
+ "module": "b3",
+ "n": 9,
+ "title": "Gemini and Notebook",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 9 · Module 5 · Foundations",
+     "title": "Gemini and Notebook",
+     "sub": "Long context, multimodal, and source-grounded study",
+     "say": [
+      "Google's assistant family has two very different tools that experts use for different jobs.",
+      "The Gemini app, a general assistant with long context, strong handling of images, audio and video, and ties into Google Workspace.",
+      "And Gemini Notebook, formerly called NotebookLM, which answers only from the sources you give it, with citations. For teaching and research, it may be the most useful AI tool you are not using yet."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "NotebookLM was renamed Gemini Notebook in July 2026.",
+     "source": "Features depend on your plan; check Gemini Apps Help for current details",
+     "say": [
+      "A quick naming note. NotebookLM was renamed Gemini Notebook in July 2026. It is still its own product, and it can also be reached from the Gemini app.",
+      "As always, features depend on your plan, so check the help pages for current details."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "eye",
+       "text": "Gemini's strengths",
+       "sub": "Long context and multimodal"
+      },
+      {
+       "icon": "robot",
+       "text": "Gems",
+       "sub": "Reusable assistants"
+      },
+      {
+       "icon": "doc",
+       "text": "Notebook",
+       "sub": "Answers only from your sources"
+      },
+      {
+       "icon": "user",
+       "text": "Teaching and research",
+       "sub": "Real workflows"
+      },
+      {
+       "icon": "warn",
+       "text": "Grounded is not correct",
+       "sub": "Click the citations"
+      }
+     ],
+     "say": [
+      "Here is the plan, in five parts.",
+      "First, where the Gemini app is strongest, and how to use those strengths on purpose.",
+      "Then Gems, its reusable configured assistants.",
+      "Then Notebook, and what source-grounded really means.",
+      "Then workflows for teaching, research, and onboarding.",
+      "And finally, the limit you must remember: grounded does not mean correct."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Where Gemini is strong",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Where Gemini is strong",
+     "sub": "Long context, many media, Workspace",
+     "say": [
+      "Chapter one. Where Gemini is strong."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Three strengths to use deliberately",
+     "lead": 1,
+     "art": "window",
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Long context",
+       "sub": "Many long documents in one chat"
+      },
+      {
+       "icon": "eye",
+       "text": "Multimodal input",
+       "sub": "Images, audio, video, PDFs"
+      },
+      {
+       "icon": "doc",
+       "text": "Workspace",
+       "sub": "Gmail, Docs, Sheets, Drive, by plan"
+      }
+     ],
+     "say": [
+      "The Gemini app has three strengths worth using on purpose.",
+      "Long context: you can give it several long documents in one conversation and ask questions across them. Lost in the middle still applies, so put your question last.",
+      "Multimodal input: it reads images, audio, video, and PDFs. A photo of a whiteboard, a recorded lecture, a scanned datasheet.",
+      "And Workspace integration: depending on your plan, it works inside Gmail, Docs, Sheets, and Drive, close to where your files already live.",
+      "If your team already lives in Google's tools, that last one matters most. The best assistant is often the one that already sits next to your data."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Multimodal in practice",
+     "messages": [
+      {
+       "role": "user",
+       "text": "[photo of a whiteboard] Turn this into a clean block diagram description and a list of open questions."
+      },
+      {
+       "role": "ai",
+       "text": "Blocks: CTLE → DFE → CDR → deserializer. Open: 1. DFE tap count? 2. Who owns CDR bandwidth?"
+      },
+      {
+       "role": "user",
+       "text": "Good. Now draft the follow-up message to the team with those questions."
+      }
+     ],
+     "say": [
+      "Here is a small multimodal workflow that saves real time.",
+      "You photograph the whiteboard after a design discussion, and ask for a clean description and a list of open questions.",
+      "It reads the sketch and pulls out the blocks and the unresolved points. Check it, because handwriting and arrows are easy to misread.",
+      "Then it drafts the follow-up message. Five minutes instead of thirty."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "You upload a 2-hour lecture recording and ask for every formula mentioned. What should you expect?",
+     "options": [
+      "A perfect list",
+      "A useful draft that may miss or garble some formulas",
+      "A refusal",
+      "Only the first ten minutes"
+     ],
+     "answer": 1,
+     "why": "Long multimodal input is powerful but lossy. Treat the output as a draft and spot-check against the recording.",
+     "say": [
+      "Predict. You upload a two hour lecture recording and ask for every formula the lecturer mentions. What should you expect?",
+      "A useful draft that may miss or garble a few formulas. Long audio and video are powerful inputs, but transcription and attention are not perfect. Spot-check the important ones against the recording."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gems",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Gems",
+     "sub": "Reusable configured assistants",
+     "say": [
+      "Chapter two. Gems."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "robot",
+     "title": "A Gem is a saved assistant",
+     "caption": "Instructions you write once and reuse.",
+     "lead": 1,
+     "labels": [
+      "A role and its rules",
+      "An output format",
+      "Reused from the side panel"
+     ],
+     "say": [
+      "A Gem is a reusable assistant with saved instructions. It is Gemini's equivalent of a custom GPT, or of project instructions.",
+      "You give it a role and its rules. For example, a reviewer that checks lab reports against your marking scheme.",
+      "You give it an output format, so every result looks the same.",
+      "And you reuse it whenever that job comes up, instead of retyping the setup."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A Gem for lab report feedback",
+     "lang": "txt",
+     "file": "Gem instructions",
+     "lines": [
+      "You review 3rd-year analog layout lab reports.",
+      "Check: matching, guard rings, DRC summary.",
+      "Output: 3 strengths, 3 fixes, a mark /10.",
+      "Quote the report for every fix.",
+      "Never invent measurements."
+     ],
+     "say": [
+      "Here is an example for a lecturer.",
+      "The role: a reviewer of third year analog layout lab reports.",
+      "What to check: matching, guard rings, and the design rule check summary.",
+      "The format: three strengths, three fixes, and a mark out of ten.",
+      "And two honesty rules: quote the report for every fix, and never invent measurements. You still read every mark before it goes to a student."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Notebook",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Notebook",
+     "sub": "Answers only from your sources",
+     "say": [
+      "Chapter three. Notebook."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "How a notebook works",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Add sources",
+       "sub": "PDFs, Docs, slides, links, videos"
+      },
+      {
+       "icon": "search",
+       "text": "Ask a question"
+      },
+      {
+       "icon": "spark",
+       "text": "Grounded answer",
+       "sub": "Built from your sources"
+      },
+      {
+       "icon": "check",
+       "text": "Click the citation",
+       "sub": "Jumps to the passage"
+      }
+     ],
+     "say": [
+      "Here is how a notebook works.",
+      "You add sources: PDFs, Google Docs, slides, web links, even videos.",
+      "You ask a question.",
+      "The answer is built from those sources, rather than from the model's general knowledge.",
+      "And every claim carries a citation. Click it, and you jump to the exact passage it came from. That one click is what makes the tool trustworthy enough for teaching."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Study aids it can generate",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chat",
+       "text": "Audio overviews",
+       "sub": "A spoken summary of your sources"
+      },
+      {
+       "icon": "brain",
+       "text": "Mind maps",
+       "sub": "How the ideas connect"
+      },
+      {
+       "icon": "layers",
+       "text": "Flashcards",
+       "sub": "Key terms for review"
+      },
+      {
+       "icon": "check",
+       "text": "Quizzes",
+       "sub": "Questions with answers"
+      }
+     ],
+     "say": [
+      "Beyond questions and answers, it can generate study aids from your sources.",
+      "Audio overviews: a spoken, conversational summary you can listen to on the way to work.",
+      "Mind maps, showing how the main ideas connect.",
+      "Flashcards for key terms.",
+      "And quizzes with answers. All of them are drafts, built from your material, for you to check."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Gemini app or Notebook?",
+     "left": {
+      "h": "Gemini app",
+      "icon": "spark",
+      "items": [
+       "Open questions, drafting, brainstorming",
+       "Uses general knowledge and the web",
+       "Deep Research for cited web reports"
+      ]
+     },
+     "right": {
+      "h": "Notebook",
+      "icon": "doc",
+      "items": [
+       "Questions about your own material",
+       "Stays inside your sources",
+       "Study aids for you or your students"
+      ]
+     },
+     "verdict": "Need the world? Use the app. Need your documents? Use a notebook.",
+     "say": [
+      "So which one do you open?",
+      "The Gemini app is for open questions, drafting, and brainstorming. It draws on general knowledge and the web, and its Deep Research mode writes cited reports from web sources.",
+      "A notebook is for questions about your own material. It stays inside your sources, and it builds study aids for you or your students.",
+      "The rule of thumb: if you need the world, use the app. If you need your documents, use a notebook."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "No public consumer API for notebooks.",
+     "source": "Use it in the app; don't plan an automated pipeline around it",
+     "say": [
+      "One boundary to know. There is no public consumer API for notebooks.",
+      "So use it as an app, for study and teaching. Do not design an automated pipeline that depends on it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teaching and research workflows",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Teaching and research",
+     "sub": "Three workflows worth copying",
+     "say": [
+      "Chapter four. Teaching and research workflows."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "One notebook per purpose",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "laptop",
+       "text": "Teaching",
+       "sub": "Your notes and chapters → quizzes and study guides"
+      },
+      {
+       "icon": "brain",
+       "text": "Research",
+       "sub": "One literature cluster → cross-paper questions"
+      },
+      {
+       "icon": "user",
+       "text": "Onboarding",
+       "sub": "Team design guides → a tutor for new hires"
+      }
+     ],
+     "say": [
+      "Three workflows are worth copying, each with its own notebook.",
+      "Teaching: load one module of your own lecture notes and textbook chapters. Generate a study guide and a quiz for students, then check every question.",
+      "Research: one notebook per literature cluster, like one family of security primitives. Ask questions across papers, with citations back to each one.",
+      "Onboarding: load your team's design guides, and new engineers get a tutor that answers only from your documents."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A cross-paper question",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Across these 12 papers, which attack types are evaluated, and on which device families? Table with citations."
+      },
+      {
+       "role": "ai",
+       "text": "Modelling attacks: 7 papers [3][5]… Side-channel: 3 papers [8]… Not evaluated anywhere: ageing effects."
+      },
+      {
+       "role": "user",
+       "text": "Show me the passages behind the ageing claim."
+      }
+     ],
+     "say": [
+      "Here is the research workflow in action.",
+      "You ask a question across twelve papers, and request a table with citations.",
+      "The answer maps the field, and it also points out what no paper covered. That gap could be your next contribution.",
+      "But a claim that something is missing is the riskiest kind. So you ask for the passages, and check them yourself."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Measure your fix rate",
+     "unit": "%",
+     "note": "Example from one check: 10 generated quiz questions",
+     "bars": [
+      {
+       "label": "Usable as is",
+       "value": 60
+      },
+      {
+       "label": "Needed a fix",
+       "value": 30
+      },
+      {
+       "label": "Discarded",
+       "value": 10
+      }
+     ],
+     "say": [
+      "Here is a habit that turns impressions into evidence. Measure your fix rate.",
+      "Generate ten quiz questions, and sort them: usable as is, needed a fix, or discarded.",
+      "These numbers are just an example. Your own rate is your quality baseline.",
+      "Track it as you improve your sources and prompts. If the fix rate drops, your setup is getting better.",
+      "And tell your students how the material was made, and that you checked it. Being open about AI use builds trust instead of eroding it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Grounded is not correct",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Grounded is not correct",
+     "sub": "The limit to remember",
+     "say": [
+      "Chapter five. Grounded is not correct."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "shield",
+     "side": "right",
+     "title": "Three ways a grounded answer fails",
+     "caption": "Sources reduce invention; they don't remove error.",
+     "lead": 1,
+     "labels": [
+      "It misreads a table or figure",
+      "It merges two sources that disagree",
+      "Your source itself is outdated"
+     ],
+     "say": [
+      "Grounding reduces invention. It does not remove error. Here are three ways a grounded answer still goes wrong.",
+      "It misreads a table or a figure, especially in scanned PDFs.",
+      "It blends two sources that disagree, and presents the mix as one answer.",
+      "Or your source itself is outdated. The citation is perfect, and the fact is wrong."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A notebook answer has a citation. When must you click it?",
+     "options": [
+      "Never, it's grounded",
+      "For anything you will publish, teach, or decide on",
+      "Only for numbers above 100",
+      "Only if the answer seems odd"
+     ],
+     "answer": 1,
+     "why": "Citations make checking cheap. For anything that matters, use them.",
+     "say": [
+      "Checkpoint. A notebook answer has a citation. When must you click it?",
+      "For anything you will publish, teach, or base a decision on. Citations make checking cheap, so there is no excuse to skip it when it matters."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Gemini: long context, multimodal, Workspace",
+      "Gems save an assistant you reuse",
+      "Notebook answers only from your sources",
+      "One notebook per purpose",
+      "Measure your fix rate",
+      "Grounded is not correct: click the citations"
+     ],
+     "say": [
+      "Let us recap.",
+      "Use the Gemini app for long context, multimodal input, and work inside Workspace.",
+      "Gems save an assistant you reuse.",
+      "Notebook answers only from your sources, with citations.",
+      "Keep one notebook per purpose: teaching, research, onboarding.",
+      "Measure your fix rate, so you know how much to trust the output.",
+      "And remember: grounded is not correct. Click the citations for anything that matters. Next video: Microsoft 365 Copilot."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What does “source-grounded” mean in Gemini Notebook?",
+    "options": [
+     "Answers come from your uploaded sources, with citations",
+     "Answers are always correct",
+     "It searches the whole web",
+     "It never makes mistakes with tables"
+    ],
+    "answer": 0,
+    "why": "Grounded answers are built from your sources. They can still misread them."
+   },
+   {
+    "q": "Which job suits a Gem best?",
+    "options": [
+     "A one-off question",
+     "Feedback on lab reports in a fixed format, every week",
+     "Browsing the web",
+     "Editing code in a repository"
+    ],
+    "answer": 1,
+    "why": "Gems save instructions for a job you repeat."
+   },
+   {
+    "q": "Why not build an automated pipeline on notebooks?",
+    "options": [
+     "They are too slow",
+     "There is no public consumer API for notebooks",
+     "They forget sources",
+     "They only accept PDFs"
+    ],
+    "answer": 1,
+    "why": "Use notebooks as an app; there is no public consumer API to automate them."
+   },
+   {
+    "q": "A cited answer says “no paper studies ageing effects.” What should you do?",
+    "options": [
+     "Put it in your thesis",
+     "Ask for the passages and check, because absence claims are risky",
+     "Ignore it",
+     "Ask a different notebook"
+    ],
+    "answer": 1,
+    "why": "Claims that something is missing are the easiest to get wrong."
+   },
+   {
+    "q": "What is a fix rate?",
+    "options": [
+     "The model's error code",
+     "The share of generated items you had to fix or discard",
+     "A Google pricing metric",
+     "Upload speed"
+    ],
+    "answer": 1,
+    "why": "It's your own quality baseline for generated material."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Gemini Notebook (formerly NotebookLM)",
+    "def": "A Google tool that answers only from sources you add, with citations, and makes study aids. Renamed in July 2026."
+   },
+   {
+    "term": "Gem",
+    "def": "A reusable Gemini assistant with saved instructions."
+   },
+   {
+    "term": "Source-grounded answer",
+    "def": "An answer built from provided sources with citations. Reduces invention; doesn't guarantee correctness."
+   },
+   {
+    "term": "Multimodal input",
+    "def": "Giving a model images, audio, video or PDFs, not just text."
+   },
+   {
+    "term": "Fix rate",
+    "def": "The share of AI-generated items (like quiz questions) you had to fix or discard."
+   }
+  ],
+  "tryIt": {
+   "title": "Build a checked quiz from your own material",
+   "deliverable": "A 10-question quiz checked against your sources, plus your fix rate.",
+   "prompt": "From the course material in this notebook, create 10 multiple-choice questions for third-year students on this topic: [topic]. Mix difficulty, give the correct answer, explain why each wrong option is wrong, and cite the source passage for every question. Flag any question where the sources are thin or ambiguous."
+  },
+  "interactive": "platform-matrix"
+ }
+}

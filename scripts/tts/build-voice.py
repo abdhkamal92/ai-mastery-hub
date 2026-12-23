@@ -45,15 +45,17 @@ def spoken(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('model'); ap.add_argument('voices'); ap.add_argument('ids', nargs='*')
-    ap.add_argument('--voice', default='af_heart'); ap.add_argument('--speed', type=float, default=0.95)
+    ap.add_argument('--voice', default='am_michael'); ap.add_argument('--speed', type=float, default=1.0)
     a = ap.parse_args()
     from kokoro_onnx import Kokoro
     k = Kokoro(a.model, a.voices)
-    ids = a.ids or sorted(f[:-5] for f in os.listdir(VID) if f.endswith('.json') and f != 'manifest.json')
+    ids = a.ids or sorted(f[:-5] for f in os.listdir(VID) if f.endswith('.json') and f not in ('manifest.json', 'practice.json'))
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(os.path.join(CACHE, a.voice), exist_ok=True)
     man_path = os.path.join(VID, 'manifest.json')
     manifest = json.load(open(man_path)) if os.path.exists(man_path) else {}
+    qz_path = os.path.join(VID, 'practice.json')
+    quizzes = json.load(open(qz_path)) if os.path.exists(qz_path) else {}
     for vid in ids:
         v = json.load(open(os.path.join(VID, vid + '.json')))
         pcm, t, scenes, beats_all = [], 0.0, [], []
@@ -91,9 +93,12 @@ def main():
                         '-ar', '48000', '-ac', '1', '-c:a', 'libopus', '-b:a', '32k', '-application', 'voip', ogg], check=True)
         timing = {'id': vid, 'voice': a.voice, 'duration': round(t, 3), 'hash': script_hash(beats_all), 'scenes': scenes}
         json.dump(timing, open(os.path.join(OUT, vid + '.timing.json'), 'w'), separators=(',', ':'))
-        manifest[vid] = {'duration': round(t, 1), 'hash': timing['hash'], 'bytes': os.path.getsize(ogg)}
+        manifest[vid] = {'module': v['module'], 'n': v['n'], 'title': v['title'], 'chapters': len(v['chapters']), 'duration': round(t, 1), 'hash': timing['hash'], 'bytes': os.path.getsize(ogg)}
+        if v.get('activities'):
+            quizzes[vid] = {'quiz': v['activities']['quiz'], 'cards': v['activities']['cards']}
         print(f'{vid}: {t / 60:.1f} min, {len(scenes)} scenes, {len(beats_all)} beats, {os.path.getsize(ogg) / 1e6:.1f} MB', flush=True)
     json.dump(dict(sorted(manifest.items())), open(man_path, 'w'), indent=1)
+    json.dump(dict(sorted(quizzes.items())), open(qz_path, 'w'), ensure_ascii=False, separators=(',', ':'))
 
 
 if __name__ == '__main__':

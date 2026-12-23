@@ -1,0 +1,620 @@
+{
+ "id": "v12",
+ "module": "a3",
+ "n": 12,
+ "title": "The tool-use loop",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 12 · Module 7 · Foundations",
+     "title": "The tool-use loop",
+     "sub": "How a model asks your code to act",
+     "say": [
+      "A language model can only produce text. It cannot look up a database, run a simulation, or send an email.",
+      "Yet AI assistants do all of those things every day. The trick is called tool use, or function calling.",
+      "In this video you will see exactly how it works, who executes what, and where the real security boundary sits. Everything in the agent modules builds on this loop."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "loop",
+       "text": "The loop",
+       "sub": "Request, run, return"
+      },
+      {
+       "icon": "shield",
+       "text": "Who executes",
+       "sub": "Your code, never the model"
+      },
+      {
+       "icon": "doc",
+       "text": "Writing tools",
+       "sub": "Names and descriptions"
+      },
+      {
+       "icon": "warn",
+       "text": "Errors",
+       "sub": "Messages the model can act on"
+      },
+      {
+       "icon": "lock",
+       "text": "Dangerous actions",
+       "sub": "Checks and confirmations"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, the loop itself: request, run, return.",
+      "Then the most important fact: who actually executes the tool.",
+      "Then how to write tools the model uses well.",
+      "Then how to return errors the model can recover from.",
+      "And finally, how to keep dangerous actions safe."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The loop",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "The loop",
+     "sub": "Request, run, return",
+     "say": [
+      "Chapter one. The loop."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "One turn of tool use",
+     "lead": 1,
+     "loop": true,
+     "steps": [
+      {
+       "icon": "user",
+       "text": "Question + tool list",
+       "sub": "Names, descriptions, schemas"
+      },
+      {
+       "icon": "brain",
+       "text": "Model requests a call",
+       "sub": "Tool name + JSON arguments"
+      },
+      {
+       "icon": "tool",
+       "text": "Your code runs it",
+       "sub": "Validate, execute"
+      },
+      {
+       "icon": "doc",
+       "text": "Result goes back",
+       "sub": "Model continues"
+      }
+     ],
+     "say": [
+      "Here is one turn of the loop.",
+      "Your application sends the question, plus a list of tools: each with a name, a description, and a schema for its arguments.",
+      "The model decides a tool would help. It stops and returns a request: this tool name, with these arguments, as JSON. The stop reason is tool use.",
+      "Your code validates the request, and runs the function.",
+      "The result is sent back to the model, which continues. It may answer now, or request another tool. That repetition is what makes an agent.",
+      "Notice that the tool list itself is part of the context. Every tool you offer costs tokens on every call, which is another reason to keep the list short."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "The loop, as messages",
+     "messages": [
+      {
+       "role": "user",
+       "text": "What is the eye margin for lot L-42 at 32 Gb/s?"
+      },
+      {
+       "role": "ai",
+       "text": "tool_use → get_eye_margin({\"lot\": \"L-42\", \"rate_gbps\": 32})"
+      },
+      {
+       "role": "tool",
+       "text": "result → {\"margin_ui\": 0.18, \"corner\": \"SS, 125 C\"}"
+      },
+      {
+       "role": "ai",
+       "text": "Lot L-42 has 0.18 UI of eye margin at 32 Gb/s, measured at the slow corner, 125 °C."
+      }
+     ],
+     "say": [
+      "Here is the same loop as messages.",
+      "The user asks about eye margin for one lot.",
+      "The model does not guess. It requests the get eye margin tool, with the lot and the data rate as arguments.",
+      "Your code runs the query and returns a small result.",
+      "And the model writes the answer from that result, including the condition it was measured under."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What tools are for",
+     "lead": 1,
+     "art": "gears",
+     "items": [
+      {
+       "icon": "db",
+       "text": "Fresh or private data",
+       "sub": "Databases, files, today's numbers"
+      },
+      {
+       "icon": "chart",
+       "text": "Exact computation",
+       "sub": "Arithmetic, simulation, code"
+      },
+      {
+       "icon": "tool",
+       "text": "Actions",
+       "sub": "Create, update, notify"
+      }
+     ],
+     "say": [
+      "Why give a model tools at all? Three reasons.",
+      "Fresh or private data: things the model was never trained on, like your database, your files, or today's numbers.",
+      "Exact computation: arithmetic, simulations, and code, where a likely answer is not good enough.",
+      "And actions: creating a ticket, updating a record, notifying someone. Remember video one. The model proposes, and deterministic tools do the exact work."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who executes",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Who executes",
+     "sub": "Your code, never the model",
+     "say": [
+      "Chapter two. Who executes."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "shield",
+     "title": "The model only asks",
+     "caption": "Your code decides whether and how to act.",
+     "lead": 1,
+     "labels": [
+      "The model returns a request",
+      "Your code validates and runs it",
+      "Permissions live in code, not the prompt"
+     ],
+     "say": [
+      "This is the single most important fact about tool use. The model never executes anything.",
+      "It only returns a request, a piece of JSON that says what it would like to happen.",
+      "Your code decides whether to run it, with which limits, and on whose behalf.",
+      "So permissions, rate limits, and confirmations belong in your code. A line in the prompt saying please do not delete things is a wish. A check in code is a wall."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "The model requests delete_records(all=true). What happens?",
+     "options": [
+      "The records are deleted instantly",
+      "Nothing, unless your code chooses to run it",
+      "The provider deletes them",
+      "The model is blocked automatically"
+     ],
+     "answer": 1,
+     "why": "The request is just JSON. Your code decides. That's why destructive tools need checks or confirmations.",
+     "say": [
+      "Predict. The model requests a tool call that deletes all records. What happens?",
+      "Nothing, unless your code chooses to run it. The request is just JSON. That is both reassuring and a responsibility, because if your code runs every request blindly, the model's mistake becomes your outage."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Prompt rules or code rules?",
+     "left": {
+      "h": "In the prompt",
+      "icon": "chat",
+      "items": [
+       "“Only read, never write”",
+       "Can be ignored or injected away",
+       "Fine for style and preference"
+      ]
+     },
+     "right": {
+      "h": "In code",
+      "icon": "lock",
+      "items": [
+       "Read-only credentials",
+       "Allow-lists and rate limits",
+       "Required confirmation for risky calls"
+      ]
+     },
+     "verdict": "Instructions guide. Code enforces.",
+     "say": [
+      "Compare the two places a rule can live.",
+      "In the prompt, a rule like only read, never write can be ignored, misread, or overridden by a malicious document.",
+      "In code, the same rule becomes read-only credentials, allow-lists of permitted operations, rate limits, and a required confirmation for risky calls.",
+      "Instructions guide the model. Code enforces the rules."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Writing tools the model uses well",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Writing good tools",
+     "sub": "Names and descriptions are prompts",
+     "say": [
+      "Chapter three. Writing tools the model uses well."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Five rules for tool design",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "flag",
+       "text": "Name by intent",
+       "sub": "get_eye_margin, not api_v2_call"
+      },
+      {
+       "icon": "doc",
+       "text": "Say when, and when not",
+       "sub": "Like docs for a new hire"
+      },
+      {
+       "icon": "layers",
+       "text": "Fewer, sharper tools",
+       "sub": "Overlap confuses selection"
+      },
+      {
+       "icon": "target",
+       "text": "Compact results",
+       "sub": "Every byte costs context"
+      },
+      {
+       "icon": "warn",
+       "text": "Actionable errors",
+       "sub": "What went wrong, how to fix"
+      }
+     ],
+     "say": [
+      "Five rules make tools work well.",
+      "Name tools by intent. Get eye margin tells the model what it does. API v2 call tells it nothing.",
+      "Describe when to use the tool, and when not to, like documentation for a new hire.",
+      "Prefer fewer, sharper tools. Three overlapping search tools confuse the model about which to choose.",
+      "Return compact results. Every byte of tool output costs context tokens.",
+      "And return errors the model can act on. That one deserves its own chapter."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A description that triggers correctly",
+     "lang": "json",
+     "file": "tools.json",
+     "highlight": [
+      2
+     ],
+     "lines": [
+      "{ \"name\": \"get_eye_margin\",",
+      "  \"description\": \"Measured eye margin for one lot and data rate. Use for silicon results, NOT simulations.\",",
+      "  \"input_schema\": { \"type\": \"object\",",
+      "    \"required\": [\"lot\", \"rate_gbps\"],",
+      "    \"properties\": { \"lot\": {\"type\": \"string\", \"description\": \"Format L + digits, e.g. L-42\"},",
+      "      \"rate_gbps\": {\"type\": \"number\"} } } }"
+     ],
+     "say": [
+      "Here is what a good tool definition looks like.",
+      "The description says what it returns, and when to use it: measured silicon results, not simulations. That one negative clause prevents a whole class of wrong calls.",
+      "The arguments have a schema, with required fields and types.",
+      "And the lot field describes its own format, so the model sends L dash forty two rather than lot forty two."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "The model keeps calling search_docs when it should call search_tickets. Best fix?",
+     "options": [
+      "Add more tools",
+      "Sharpen both descriptions with when-to-use and when-not-to-use",
+      "Raise the temperature",
+      "Rename both to search"
+     ],
+     "answer": 1,
+     "why": "Tool selection is driven by names and descriptions. Make the boundary between them explicit.",
+     "say": [
+      "Checkpoint. The model keeps calling search docs when it should call search tickets. What is the best fix?",
+      "Sharpen both descriptions, with when to use and when not to use. Tool selection is driven almost entirely by names and descriptions, so make the boundary between the two tools explicit."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Errors the model can act on",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Errors the model can act on",
+     "sub": "Fail informatively",
+     "say": [
+      "Chapter four. Errors the model can act on."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two ways to fail",
+     "left": {
+      "h": "Useless error",
+      "icon": "warn",
+      "items": [
+       "“Error 500”",
+       "“Invalid input”",
+       "Model retries the same call"
+      ]
+     },
+     "right": {
+      "h": "Actionable error",
+      "icon": "check",
+      "items": [
+       "“Lot L42 not found.”",
+       "“Valid format: L- plus digits, e.g. L-42.”",
+       "Model fixes and retries once"
+      ]
+     },
+     "verdict": "Write errors for the model the way you'd write them for a colleague.",
+     "say": [
+      "When a tool fails, the error message is a prompt.",
+      "A useless error, like error five hundred or invalid input, gives the model nothing to work with. It often retries the same call, and fails again.",
+      "An actionable error says what went wrong and how to fix it: lot L forty two not found, the valid format is L dash plus digits.",
+      "Now the model corrects the argument and retries once. Write errors for the model the way you would write them for a colleague."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Guard the loop",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "check",
+       "text": "Validate arguments",
+       "sub": "Against the schema"
+      },
+      {
+       "icon": "clock",
+       "text": "Timeouts",
+       "sub": "No call hangs forever"
+      },
+      {
+       "icon": "loop",
+       "text": "Retry limits",
+       "sub": "Stop after a few tries"
+      },
+      {
+       "icon": "chart",
+       "text": "Log every call",
+       "sub": "Name, args, result, time"
+      }
+     ],
+     "say": [
+      "Around every tool call, your code needs four guards.",
+      "Validate the arguments against the schema before running anything.",
+      "Put a timeout on every call, so nothing hangs forever.",
+      "Limit retries, so a confused model cannot loop all night and run up a bill.",
+      "And log every call: the tool name, the arguments, the result, and the time it took. When something goes wrong, the log is how you find out why."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dangerous actions",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Dangerous actions",
+     "sub": "Send, delete, pay, publish",
+     "say": [
+      "Chapter five. Dangerous actions."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Match the guard to the risk",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "search",
+       "text": "Read",
+       "sub": "Run freely, log it"
+      },
+      {
+       "icon": "doc",
+       "text": "Write internally",
+       "sub": "Validate, keep an undo"
+      },
+      {
+       "icon": "warn",
+       "text": "Outward-facing",
+       "sub": "Send, publish: human confirmation"
+      },
+      {
+       "icon": "lock",
+       "text": "Irreversible",
+       "sub": "Delete, pay: confirmation plus limits"
+      }
+     ],
+     "say": [
+      "Match the guard to the risk.",
+      "Read-only tools can run freely, as long as you log them.",
+      "Internal writes, like updating a draft, need validation and a way to undo.",
+      "Outward-facing actions, like sending an email or publishing a page, need a human confirmation in your code.",
+      "And irreversible actions, like deleting data or making a payment, need confirmation plus hard limits. Never let the model take these on its own.",
+      "Label every tool with its risk level when you define it. Then the guard can be applied automatically, instead of remembered case by case."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A confirmation step in practice",
+     "messages": [
+      {
+       "role": "ai",
+       "text": "tool_use → send_email(to: \"supplier@…\", subject: \"Lot L-42 rejection\")"
+      },
+      {
+       "role": "sys",
+       "text": "Your code pauses: outward-facing action. Showing the draft to the user."
+      },
+      {
+       "role": "user",
+       "text": "Change the tone, remove the internal yield numbers, then send."
+      }
+     ],
+     "say": [
+      "Here is what a confirmation step looks like.",
+      "The model requests to send an email to a supplier about a rejected lot.",
+      "Your code recognises an outward-facing action, pauses, and shows the draft to the user instead of sending it.",
+      "The user catches something the model could not know: internal yield numbers must not go to a supplier. One pause, one embarrassing mistake avoided."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Never let a tool send, delete, pay or publish without a deterministic check or a human yes.",
+     "say": [
+      "If you remember one rule from this module, make it this one.",
+      "Never let a tool send, delete, pay, or publish without a deterministic check or a human confirmation, written in your code."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "The model requests; your code executes",
+      "Permissions live in code, not the prompt",
+      "Name tools by intent; say when and when not",
+      "Fewer, sharper tools with compact results",
+      "Errors should tell the model how to fix it",
+      "Confirm anything that sends, deletes, pays or publishes"
+     ],
+     "say": [
+      "Let us recap.",
+      "The model only requests a tool call. Your code decides and executes.",
+      "So permissions, limits, and confirmations live in code, not in the prompt.",
+      "Name tools by intent, and say when to use them and when not to.",
+      "Prefer fewer, sharper tools that return compact results.",
+      "Write errors that tell the model how to fix the call.",
+      "And confirm anything that sends, deletes, pays, or publishes. That completes the Foundations stage. Next, Applied Systems, starting with retrieval."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Who executes a tool call?",
+    "options": [
+     "The model",
+     "The provider",
+     "Your application code",
+     "The user's browser, always"
+    ],
+    "answer": 2,
+    "why": "The model returns a request; your code validates and runs it."
+   },
+   {
+    "q": "Where should a rule like “read-only” be enforced?",
+    "options": [
+     "Only in the system prompt",
+     "In code: read-only credentials and allow-lists",
+     "In the tool's name",
+     "In the temperature"
+    ],
+    "answer": 1,
+    "why": "Instructions guide; code enforces."
+   },
+   {
+    "q": "Which tool name is best?",
+    "options": [
+     "api_v2_call",
+     "tool1",
+     "get_eye_margin",
+     "doStuff"
+    ],
+    "answer": 2,
+    "why": "Name by intent so the model knows what it does."
+   },
+   {
+    "q": "A tool fails. Which error helps the model most?",
+    "options": [
+     "Error 500",
+     "Invalid input",
+     "Lot L42 not found; valid format is L- plus digits, e.g. L-42",
+     "Something went wrong"
+    ],
+    "answer": 2,
+    "why": "Actionable errors let the model fix and retry once."
+   },
+   {
+    "q": "Which action needs a human confirmation in code?",
+    "options": [
+     "Reading a file",
+     "Searching tickets",
+     "Sending an email to a customer",
+     "Listing tools"
+    ],
+    "answer": 2,
+    "why": "Outward-facing and irreversible actions need a deterministic check or a human yes."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Tool use (function calling)",
+    "def": "The model returns a request to call a named function with JSON arguments; your code runs it and returns the result."
+   },
+   {
+    "term": "Tool description",
+    "def": "Text that tells the model what a tool does and when (not) to use it. Drives tool selection."
+   },
+   {
+    "term": "Actionable error",
+    "def": "A tool error that says what went wrong and how to fix it, so the model can retry correctly."
+   },
+   {
+    "term": "Allow-list",
+    "def": "An explicit list of permitted operations or targets, enforced in code."
+   },
+   {
+    "term": "Human confirmation",
+    "def": "A required yes from a person before an outward-facing or irreversible action runs."
+   },
+   {
+    "term": "Retry limit",
+    "def": "A cap on repeated tool calls so a confused model cannot loop indefinitely."
+   }
+  ],
+  "tryIt": {
+   "title": "Design two tools for your own system",
+   "deliverable": "Two tool definitions with intent names, when/when-not descriptions, argument schemas, error messages, and a risk level.",
+   "prompt": "I want an assistant that can help with this job:\n<job>\n\n</job>\n\nDesign the two most useful tools for it. For each, give: an intent-based name, a description saying when to use it and when not to, a JSON Schema for its arguments, two example actionable error messages, and its risk level (read / internal write / outward-facing / irreversible) with the guard my code should enforce. Do not invent systems I haven't mentioned; ask me instead."
+  },
+  "interactive": "tool-loop"
+ }
+}
