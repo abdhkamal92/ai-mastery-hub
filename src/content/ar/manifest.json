@@ -119,17 +119,35 @@
   "hash": "259f626e",
   "bytes": 1808068
  },
+ "v23": {
+  "title": "الـ Workflows والـ integrations",
+  "duration": 452.2,
+  "hash": "71ef5b1d",
+  "bytes": 1779049
+ },
  "v25": {
   "title": "الـ Test sets والـ graders",
   "duration": 456.2,
   "hash": "85c1e511",
   "bytes": 1789296
  },
+ "v26": {
+  "title": "الإحصاء اللي محتاجه",
+  "duration": 449.5,
+  "hash": "dd4be917",
+  "bytes": 1757940
+ },
  "v27": {
   "title": "الـ Hallucination",
   "duration": 462.9,
   "hash": "8015305f",
   "bytes": 1809056
+ },
+ "v28": {
+  "title": "الـ Prompt injection والـ controls",
+  "duration": 460.9,
+  "hash": "0972f1f7",
+  "bytes": 1814247
  },
  "v30": {
   "title": "الـ Routing والـ latency",
@@ -143,6 +161,12 @@
   "hash": "71d6dfea",
   "bytes": 1824247
  },
+ "v34": {
+  "title": "الـ Architecture review",
+  "duration": 449.3,
+  "hash": "1243aba4",
+  "bytes": 1762347
+ },
  "v35": {
   "title": "مراجعة كاملة، خطوة بخطوة",
   "duration": 464.1,
@@ -155,11 +179,23 @@
   "hash": "2f8b322c",
   "bytes": 1847231
  },
+ "v38": {
+  "title": "تدريس الـ AI والتدريس بالـ AI",
+  "duration": 474.8,
+  "hash": "64b37f01",
+  "bytes": 1861580
+ },
  "v39": {
   "title": "الـ AI في startup",
   "duration": 492.4,
   "hash": "ecebdec5",
   "bytes": 1937023
+ },
+ "v40": {
+  "title": "الـ AI operating system بتاعك",
+  "duration": 442.4,
+  "hash": "3bc535b7",
+  "bytes": 1733588
  },
  "v41": {
   "title": "جوه الـ LLM",
@@ -191,10 +227,28 @@
   "hash": "94e03df7",
   "bytes": 1590688
  },
+ "v46": {
+  "title": "الـ agent frameworks و A2A",
+  "duration": 447.9,
+  "hash": "6b703b77",
+  "bytes": 1745898
+ },
+ "v47": {
+  "title": "الـ LLMOps: نظام سليم بعد الإطلاق",
+  "duration": 425.7,
+  "hash": "05e5ac29",
+  "bytes": 1651790
+ },
  "v48": {
   "title": "الـ Responsible AI على أرض الواقع",
   "duration": 429.5,
   "hash": "90f3b09c",
   "bytes": 1677336
+ },
+ "v49": {
+  "title": "علّم أداة AI واتحكم فيها",
+  "duration": 440.9,
+  "hash": "36087484",
+  "bytes": 1712804
  }
 }
