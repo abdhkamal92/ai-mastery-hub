@@ -11,7 +11,7 @@ import { useStatus } from '../lib/progress';
 const W = 360;
 const ROW = 86;
 const R = 21;
-const STAGE_COLOR: Record<number, string> = { 1: '#38bdf8', 2: '#2563eb', 3: '#8b5cf6' };
+const STAGE_COLOR: Record<number, string> = { 1: '#38bdf8', 2: '#2563eb', 3: '#8b5cf6', 4: '#06b6d4' };
 
 function color(score: number, touched: boolean): string {
   if (!touched) return '#cbd5e1';
@@ -26,17 +26,20 @@ export default function KnowledgeMap() {
   const [status] = useStatus();
   const ids = CHAPTERS.map((c) => c.id);
   const { layers } = useMemo(() => layered(PREREQS, ids), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const xy = useMemo(() => {
+  const { xy, H } = useMemo(() => {
     const out: Record<string, { x: number; y: number }> = {};
-    layers.forEach((layer, li) => {
-      const pad = 36;
+    const pad = 36;
+    let y = 40;
+    layers.forEach((layer) => {
+      // a crowded layer zigzags over two half rows so its nodes never overlap
+      const zig = layer.length > 7 ? 52 : 0;
       layer.forEach((id, i) => {
-        out[id] = { x: layer.length === 1 ? W / 2 : pad + (i * (W - 2 * pad)) / (layer.length - 1), y: 40 + li * ROW };
+        out[id] = { x: layer.length === 1 ? W / 2 : pad + (i * (W - 2 * pad)) / (layer.length - 1), y: y + (i % 2 ? zig : 0) };
       });
+      y += ROW + zig;
     });
-    return out;
+    return { xy: out, H: y - ROW + 50 };
   }, [layers]);
-  const H = 40 + (layers.length - 1) * ROW + 50;
   const mastered = (id: string) => (byId[id]?.score ?? 0) >= 0.5 || status[id] === 'done';
   const [sel, setSel] = useState<string>(() => ids.find((id) => !mastered(id) && isReady(id, PREREQS, mastered)) ?? 'a1');
   const [only, setOnly] = useState<StageId | 'all'>('all');
@@ -59,7 +62,7 @@ export default function KnowledgeMap() {
       </div>
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="card overflow-hidden !p-2">
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Knowledge map of the 22 modules">
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Knowledge map of the ${CHAPTERS.length} modules`}>
             <defs>
               <linearGradient id="km-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor="#2563eb" /></linearGradient>
             </defs>

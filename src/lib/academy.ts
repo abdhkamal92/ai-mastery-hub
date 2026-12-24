@@ -114,12 +114,12 @@ export function issueCertificate(stage: StageId, name: string, score: number, da
 
 /** Checks that an ID matches the name, stage, score and date printed with it. It catches typos and edits, not forgery. */
 export function verifyCertificate(c: Certificate): boolean {
-  return /^AMH-[FAL]-\d{8}-[0-9A-Z]{6}$/.test(c.id) && certificateId(c.stage, c.name, c.score, c.date) === c.id;
+  return /^AMH-[FALS]-\d{8}-[0-9A-Z]{6}$/.test(c.id) && certificateId(c.stage, c.name, c.score, c.date) === c.id;
 }
 
 /** Parse an ID back into its stage and date. */
 export function parseCertificateId(id: string): { stage: StageId; date: string } | null {
-  const m = /^AMH-([FAL])-(\d{4})(\d{2})(\d{2})-[0-9A-Z]{6}$/.exec(id.trim().toUpperCase());
+  const m = /^AMH-([FALS])-(\d{4})(\d{2})(\d{2})-[0-9A-Z]{6}$/.exec(id.trim().toUpperCase());
   if (!m) return null;
   const stage = STAGES.find((s) => s.code === m[1])!.id;
   return { stage, date: `${m[2]}-${m[3]}-${m[4]}` };

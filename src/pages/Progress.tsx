@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { chapterById } from '../content';
-import { moduleNo, RULES, STAGES, stageOf } from '../content/academy';
+import { MODULE_ORDER, moduleNo, RULES, STAGES, stageOf } from '../content/academy';
 import { usePlan, useProgress } from '../lib/usePlan';
 import { useSettings } from '../lib/settings';
 import { todayIso } from '../lib/srs';
@@ -11,12 +11,13 @@ import { useMastery } from '../lib/useLearning';
 import { useWatched } from '../components/VideoLesson';
 import { overallMastery } from '../lib/learning';
 
-const STAGE_BAR: Record<number, string> = { 1: 'bg-sky-500/60', 2: 'bg-brand-500/60', 3: 'bg-violet-500/60' };
+const STAGE_BAR: Record<number, string> = { 1: 'bg-sky-500/60', 2: 'bg-brand-500/60', 3: 'bg-violet-500/60', 4: 'bg-cyan-500/60' };
 
 const MILESTONES = [
   { after: 'a3', label: 'Stage 1 exam' },
   { after: 'a10', label: 'Stage 2 exam' },
   { after: 'c4', label: 'Stage 3 exam' },
+  { after: 'd9', label: 'Stage 4 exam' },
 ];
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -40,9 +41,9 @@ export default function Progress() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="card !p-3"><div className="text-xs text-slate-500">Overall</div><div className="text-2xl font-extrabold">{overall}%</div><div className="text-[11px] text-slate-500">reading, quizzes, labs</div></div>
-        <div className="card !p-3"><div className="text-xs text-slate-500">Modules complete</div><div className="text-2xl font-extrabold">{done}/22</div></div>
+        <div className="card !p-3"><div className="text-xs text-slate-500">Modules complete</div><div className="text-2xl font-extrabold">{done}/{MODULE_ORDER.length}</div></div>
         <div className="card !p-3"><div className="text-xs text-slate-500">Mastery</div><div className="text-2xl font-extrabold">{overallMastery(list)}%</div><div className="text-[11px] text-slate-500">quizzes, reading, labs, cards</div></div>
-        <div className="card !p-3"><div className="text-xs text-slate-500">Certificates</div><div className="text-2xl font-extrabold">{stages.filter((x) => x.passed).length}/3</div></div>
+        <div className="card !p-3"><div className="text-xs text-slate-500">Certificates</div><div className="text-2xl font-extrabold">{stages.filter((x) => x.passed).length}/{stages.length}</div></div>
       </div>
 
       {stages.map((st) => {

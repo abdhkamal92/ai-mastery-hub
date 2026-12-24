@@ -107,17 +107,18 @@ function MultiplierArt() {
 }
 
 export function TrackArt({ track }: { track: TrackId }) {
-  return track === 'A' ? <ArchitectArt /> : track === 'B' ? <OperatorArt /> : <MultiplierArt />;
+  return track === 'A' ? <ArchitectArt /> : track === 'B' ? <OperatorArt /> : track === 'C' ? <MultiplierArt /> : <ArchitectArt />;
 }
 
-/** The three-stage path with a marker at the learner's position. */
+/** The path through the stages with a marker at the learner's position. */
 export function PathArt({ pct }: { pct: number }) {
   const d = 'M20 120 C 90 20, 150 150, 220 70 S 320 40, 380 30';
   const stops = [
     { x: 20, y: 120, l: 'Start' },
-    { x: 150, y: 96, l: 'Foundations' },
-    { x: 290, y: 46, l: 'Applied' },
-    { x: 380, y: 30, l: 'Leadership' },
+    { x: 128, y: 95, l: 'Foundations' },
+    { x: 220, y: 70, l: 'Applied' },
+    { x: 300, y: 45, l: 'Leadership' },
+    { x: 380, y: 30, l: 'Specialist' },
   ];
   return (
     <svg viewBox="0 0 400 150" className="h-full w-full" aria-hidden>
@@ -151,6 +152,7 @@ type Motif = 'tokens' | 'context' | 'json' | 'rag' | 'agent' | 'mcp' | 'workflow
 export const CHAPTER_MOTIF: Record<string, Motif> = {
   a1: 'tokens', a2: 'context', a3: 'json', a4: 'rag', a5: 'agent', a6: 'mcp', a7: 'workflow', a8: 'eval', a9: 'shield', a10: 'cost', a11: 'train', a12: 'blueprint',
   b1: 'chat', b2: 'chat', b3: 'chat', b4: 'chat', b5: 'code', b6: 'router', c1: 'team', c2: 'teach', c3: 'rocket', c4: 'os',
+  d1: 'context', d2: 'tokens', d3: 'chat', d4: 'blueprint', d5: 'rag', d6: 'workflow', d7: 'eval', d8: 'shield', d9: 'code',
 };
 
 const S = { stroke: '#fff', strokeWidth: 2, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };

@@ -155,13 +155,13 @@ describe('plan and progress', () => {
   it('starts weeks on Monday', () => {
     expect(weekStart('2026-12-19')).toBe('2026-12-14'); // a Saturday → Monday
   });
-  it('lays all chapters over 12 weeks and finds the next item', () => {
+  it('lays all chapters over 17 weeks and finds the next item', () => {
     const items = planSchedule(CHAPTERS, '2026-12-14', { a1: 'done', a2: 'in-progress' });
     expect(items).toHaveLength(CHAPTERS.length);
     expect(items[0].start).toBe('2026-12-14');
     const days = (Date.parse(items[items.length - 1].end) - Date.parse('2026-12-14')) / 864e5;
-    expect(days).toBeGreaterThanOrEqual(80);
-    expect(days).toBeLessThanOrEqual(86); // about 12 weeks at the default 5 h/week
+    expect(days).toBeGreaterThanOrEqual(112);
+    expect(days).toBeLessThanOrEqual(122); // about 17 weeks at the default 5 h/week
     expect(nextItem(items)!.chapter.id).toBe('a2');
     expect(scheduleSlip(items, '2026-12-30')).toBeGreaterThan(0);
   });

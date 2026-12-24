@@ -5,7 +5,7 @@ import type { VideoActivities } from '../lib/mg';
 import { useSettings } from '../lib/settings';
 import { useStored } from '../lib/store';
 import { fmtClock } from '../lib/mg';
-import { loadScript, videoLang, videosForModule } from '../lib/videos';
+import { VIDEO_MANIFEST, loadScript, videoLang, videosForModule } from '../lib/videos';
 import OpenIn from './OpenIn';
 import Quiz from './Quiz';
 import { useWatched } from './VideoLesson';
@@ -58,7 +58,7 @@ export default function ModuleVideos({ moduleId, onAllWatched }: { moduleId: str
                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold ${on ? 'bg-white/20' : 'bg-brand-50 text-brand-700 dark:bg-slate-800 dark:text-sky-300'}`}>{watched[v.id] ? '✓' : i + 1}</span>
                 <span className="min-w-0">
                   <span dir={videoLang(v.id, lang) === 'ar' ? 'rtl' : undefined} className="block truncate text-sm font-semibold">{v.title}</span>
-                  <span className={`block text-xs ${on ? 'text-blue-100' : 'text-slate-500'}`}>Video {v.n} of 40 · {fmtClock(v.duration)}</span>
+                  <span className={`block text-xs ${on ? 'text-blue-100' : 'text-slate-500'}`}>Video {v.n} of {Object.keys(VIDEO_MANIFEST).length} · {fmtClock(v.duration)}</span>
                 </span>
               </button>
             );

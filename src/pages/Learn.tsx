@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { chapterById } from '../content';
-import { moduleNo, RULES } from '../content/academy';
+import { MODULE_ORDER, moduleNo, RULES, STAGES } from '../content/academy';
 import { CRASH_MAP } from '../content/topics';
 import { moduleComplete } from '../lib/academy';
 import { useAcademy } from '../lib/useAcademy';
@@ -29,12 +29,12 @@ export default function Learn() {
       <section className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#000208_0%,#06123d_40%,#1035b8_80%,#2f8cff_100%)] p-5 text-white shadow-[0_30px_60px_-30px_rgba(16,53,184,.8)] sm:p-7">
         <div className="grid items-center gap-4 md:grid-cols-[1fr_1.1fr]">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-sky-300">Self-paced · 3 stages · 22 modules</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-sky-300">Self-paced · {STAGES.length} stages · {MODULE_ORDER.length} modules</div>
             <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">AI Academy</motion.h1>
             <p className="mt-2 text-sm text-blue-100">Study in any order at your own speed. Each module has a short video lesson, a reading, interactives, a quiz and a lab on your own work. Pass a stage exam to earn its certificate of completion.</p>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
               <div><div className="text-3xl font-extrabold">{pct}%</div><div className="text-xs text-blue-200">of the path done</div></div>
-              <div><div className="text-3xl font-extrabold">{passed}/3</div><div className="text-xs text-blue-200">certificates</div></div>
+              <div><div className="text-3xl font-extrabold">{passed}/{stages.length}</div><div className="text-xs text-blue-200">certificates</div></div>
             </div>
             {nx && (
               <Link to={`/learn/${nx.id}`} className="btn shine mt-4 bg-white font-semibold text-brand-700 hover:bg-blue-50">

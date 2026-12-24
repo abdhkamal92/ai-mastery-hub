@@ -34,7 +34,8 @@ describe('the 40-video course', () => {
     expect(ns).toEqual(Array.from({ length: 40 }, (_, i) => i + 1));
     const modules = new Set(ids.map((id) => load(id).module));
     for (const m of modules) expect(CHAPTERS.some((c) => c.id === m)).toBe(true);
-    for (const c of CHAPTERS) expect(modules.has(c.id)).toBe(true);
+    // stage 4 (track D) plays the short lesson until its own videos are recorded
+    for (const c of CHAPTERS.filter((c) => c.track !== 'D')) expect(modules.has(c.id), c.id).toBe(true);
   });
 });
 

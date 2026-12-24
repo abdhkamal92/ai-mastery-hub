@@ -615,5 +615,255 @@ export const GLOSSARY: GlossaryTerm[] = [
     "term": "DPO",
     "def": "Direct Preference Optimization: training on preferred/rejected answer pairs without a separate reward model.",
     "chapter": "a11"
+  },
+  {
+    "term": "Transformer",
+    "def": "The network design behind current LLMs: repeated layers of attention and feed-forward networks.",
+    "chapter": "d1"
+  },
+  {
+    "term": "Attention",
+    "def": "The step where each token reads from other tokens, weighted by how well its query matches their keys.",
+    "chapter": "d1"
+  },
+  {
+    "term": "Causal mask",
+    "def": "A rule that lets a token see earlier tokens only, never later ones.",
+    "chapter": "d1"
+  },
+  {
+    "term": "Grouped-query attention",
+    "def": "Several query heads share one key/value head, which makes the KV cache smaller.",
+    "chapter": "d1"
+  },
+  {
+    "term": "Mixture of experts (MoE)",
+    "def": "A model whose layers hold several experts, with a router that uses only a few of them for each token.",
+    "chapter": "d1"
+  },
+  {
+    "term": "Active parameters",
+    "def": "The weights used for one token. In an MoE model they are fewer than the total.",
+    "chapter": "d1"
+  },
+  {
+    "term": "Test-time compute",
+    "def": "Computation spent on one question while answering it, for example on longer thinking.",
+    "chapter": "d2"
+  },
+  {
+    "term": "Thinking tokens",
+    "def": "Tokens of private working-out before the answer, normally billed as output tokens.",
+    "chapter": "d2"
+  },
+  {
+    "term": "Effort level",
+    "def": "A setting that controls how much a reasoning model thinks.",
+    "chapter": "d2"
+  },
+  {
+    "term": "Self-consistency",
+    "def": "Asking the same question several times and taking the most common answer.",
+    "chapter": "d2"
+  },
+  {
+    "term": "Multimodal model",
+    "def": "A model that accepts or produces more than text, such as images, audio or video.",
+    "chapter": "d3"
+  },
+  {
+    "term": "Image patch",
+    "def": "A small square of an image that becomes one or more tokens.",
+    "chapter": "d3"
+  },
+  {
+    "term": "Speech-to-speech model",
+    "def": "One model that hears audio and answers in audio, with no separate text step.",
+    "chapter": "d3"
+  },
+  {
+    "term": "Chained voice agent",
+    "def": "A voice agent built from speech to text, a text model, and text to speech.",
+    "chapter": "d3"
+  },
+  {
+    "term": "Turn detection",
+    "def": "Deciding when a speaker has finished, so that the agent may answer.",
+    "chapter": "d3"
+  },
+  {
+    "term": "Quantization",
+    "def": "Storing weights with fewer bits to save memory, with some loss of accuracy.",
+    "chapter": "d4"
+  },
+  {
+    "term": "GGUF",
+    "def": "A file format for quantized models, used by llama.cpp and Ollama.",
+    "chapter": "d4"
+  },
+  {
+    "term": "Ollama",
+    "def": "A tool for running open-weight models on your own computer.",
+    "chapter": "d4"
+  },
+  {
+    "term": "vLLM",
+    "def": "A server for giving one model to many simultaneous users on a GPU.",
+    "chapter": "d4"
+  },
+  {
+    "term": "Continuous batching",
+    "def": "Adding new requests to a batch that is already running, so the GPU stays busy.",
+    "chapter": "d4"
+  },
+  {
+    "term": "Vector database",
+    "def": "A database that stores embeddings and finds the nearest ones quickly, with filters.",
+    "chapter": "d5"
+  },
+  {
+    "term": "HNSW",
+    "def": "A graph index for fast approximate nearest-neighbour search.",
+    "chapter": "d5"
+  },
+  {
+    "term": "Recall@k",
+    "def": "The share of the correct items that appear in the first k results.",
+    "chapter": "d5"
+  },
+  {
+    "term": "Reciprocal rank fusion",
+    "def": "Merging result lists by position: each list adds 1 / (k + rank).",
+    "chapter": "d5"
+  },
+  {
+    "term": "Contextual retrieval",
+    "def": "Adding a short explanation to each chunk before indexing, so it makes sense alone.",
+    "chapter": "d5"
+  },
+  {
+    "term": "GraphRAG",
+    "def": "Retrieval over a graph of entities and community summaries, for questions about a whole collection.",
+    "chapter": "d5"
+  },
+  {
+    "term": "Agentic RAG",
+    "def": "Retrieval as a tool: the model decides what to search for and may search again.",
+    "chapter": "d5"
+  },
+  {
+    "term": "LangChain",
+    "def": "A framework with model and tool connections and a standard agent loop.",
+    "chapter": "d6"
+  },
+  {
+    "term": "LangGraph",
+    "def": "A runtime that runs agent work as a graph and saves the state after each step.",
+    "chapter": "d6"
+  },
+  {
+    "term": "Middleware (agents)",
+    "def": "Code that runs before or after model and tool calls, for rules that must always hold.",
+    "chapter": "d6"
+  },
+  {
+    "term": "Checkpoint",
+    "def": "The saved state of a run, used to pause, resume or replay it.",
+    "chapter": "d6"
+  },
+  {
+    "term": "Idempotent step",
+    "def": "A step that has the same effect whether it runs once or twice.",
+    "chapter": "d6"
+  },
+  {
+    "term": "A2A (Agent2Agent)",
+    "def": "An open protocol for passing tasks between agents of different owners.",
+    "chapter": "d6"
+  },
+  {
+    "term": "Agent Card",
+    "def": "The JSON description that says what an A2A agent can do and how to reach it.",
+    "chapter": "d6"
+  },
+  {
+    "term": "LLMOps",
+    "def": "The practices that keep an AI system observable, tested and safe to change after launch.",
+    "chapter": "d7"
+  },
+  {
+    "term": "Trace",
+    "def": "The record of every step taken for one request.",
+    "chapter": "d7"
+  },
+  {
+    "term": "Span",
+    "def": "One timed step inside a trace, such as a model call or a tool call.",
+    "chapter": "d7"
+  },
+  {
+    "term": "Canary release",
+    "def": "Giving a new version to a small share of users first.",
+    "chapter": "d7"
+  },
+  {
+    "term": "Shadow deployment",
+    "def": "Running a new version on real traffic without showing its answers.",
+    "chapter": "d7"
+  },
+  {
+    "term": "95th percentile (p95)",
+    "def": "The value that 95% of requests stay below. It shows what slow users experience.",
+    "chapter": "d7"
+  },
+  {
+    "term": "NIST AI RMF",
+    "def": "A voluntary framework for AI risk with four functions: Govern, Map, Measure, Manage.",
+    "chapter": "d8"
+  },
+  {
+    "term": "Red teaming",
+    "def": "Attacking your own system, with permission, to find failures before others do.",
+    "chapter": "d8"
+  },
+  {
+    "term": "Matched-pair test",
+    "def": "The same case with one attribute changed, used to find bias.",
+    "chapter": "d8"
+  },
+  {
+    "term": "Automation bias",
+    "def": "The tendency of people to accept what a machine proposes.",
+    "chapter": "d8"
+  },
+  {
+    "term": "Permission rule",
+    "def": "An allow, ask or deny rule that the program enforces, whatever the model decides.",
+    "chapter": "d9"
+  },
+  {
+    "term": "Permission mode",
+    "def": "The setting that decides what happens to actions no rule covers.",
+    "chapter": "d9"
+  },
+  {
+    "term": "Plan mode",
+    "def": "A mode in which the tool explores and proposes without editing your files.",
+    "chapter": "d9"
+  },
+  {
+    "term": "Cloud environment",
+    "def": "The settings of the remote machine where a session runs: network, variables, secrets, setup.",
+    "chapter": "d9"
+  },
+  {
+    "term": "Network secret",
+    "def": "A key stored outside the session and added to requests after they leave it.",
+    "chapter": "d9"
+  },
+  {
+    "term": "Sandbox",
+    "def": "Operating-system limits on what commands can write or connect to.",
+    "chapter": "d9"
   }
 ];

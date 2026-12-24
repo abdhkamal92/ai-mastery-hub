@@ -61,7 +61,7 @@ export interface Lab {
   deliverable: string;
 }
 
-export type TrackId = 'A' | 'B' | 'C';
+export type TrackId = 'A' | 'B' | 'C' | 'D';
 
 export interface Chapter {
   id: string; // e.g. "a1"
@@ -89,4 +89,5 @@ export const TRACKS: Record<TrackId, { name: string; blurb: string; weeks: strin
   A: { name: 'Architect', blurb: 'How LLM systems are built, chosen, measured and paid for.', weeks: 'Weeks 1 to 6' },
   B: { name: 'Operator', blurb: 'Expert use of each platform you pay for, and which one fits which job.', weeks: 'Weeks 7 to 10' },
   C: { name: 'Multiplier', blurb: 'Turn skill into team playbooks, teaching and startup assets.', weeks: 'Weeks 11 to 12' },
+  D: { name: 'Specialist', blurb: 'Inside the models, advanced retrieval, frameworks, operations, governance and control of AI tools.', weeks: 'Weeks 13 to 17' },
 };

@@ -163,7 +163,7 @@ export default function ChapterPage() {
       <header className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#1035b8_60%,#2f8cff_100%)] p-6 text-white shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)]">
         <div className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 animate-drift rounded-full bg-[radial-gradient(circle,rgba(125,211,252,.45),transparent_68%)]" />
         <div className="relative mb-2 flex flex-wrap items-center gap-2 [&_.chip]:!bg-white/15 [&_.chip]:!text-white [&_.chip]:!ring-white/25">
-          <span className="chip">Module {mod} of 22</span>
+          <span className="chip">Module {mod} of {CHAPTERS.length}</span>
           <span className="chip">Stage {stage?.n} · {stage?.name}</span>
           <span className="chip">~{ch.minutes} min</span>
           {ch.asOf && <span className="chip !bg-sky-100 !text-sky-800 dark:!bg-sky-500/20 dark:!text-sky-200">Snapshot {ch.asOf}</span>}

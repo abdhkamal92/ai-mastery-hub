@@ -8,9 +8,9 @@ An interactive learning hub for mastering **AI system architecture** (RAG, agent
 
 | Module | Status | Notes |
 | --- | --- | --- |
-| Self-paced AI Academy: 22 modules in 3 stages | Done | Foundations (M1–7), Applied Systems (M8–15), Architecture & Leadership (M16–22), ordered by prerequisites. Equations, worked examples, sources and a lab per module |
+| Self-paced AI Academy: 31 modules in 4 stages | Done | Foundations (M1–7), Applied Systems (M8–15), Architecture & Leadership (M16–22), Specialist Topics (M23–31), ordered by prerequisites. Equations, worked examples, sources and a lab per module |
 | Stage exams + certificates | Done | Exam unlocks when every module quiz in the stage is ≥70%; 2 random questions per module, pass ≥80%, unlimited retakes. Certificate of completion (name, score, checksum ID, verify page); not an accredited qualification |
-| 22 video lessons | Done | Animated lessons drawn in the app from scripts (`src/content/lessons.ts`): work offline, seek, speed, captions, full screen, narration with the device voice. Learning mode Text / Video / Both |
+| 31 short video lessons | Done | Animated lessons drawn in the app from scripts (`src/content/lessons.ts`): work offline, seek, speed, captions, full screen, narration with the device voice. Learning mode Text / Video / Both |
 | 34 interactives covering all 10 types | Done | Animated scenarios, parameter sims, calculators, 3D models, attack sim, walkthroughs, drag-and-drop builders, data playground, prompt sandbox, decision matrices |
 | Quizzes | Done | Per module (4–8 questions), options shuffled each attempt, best score tracked |
 | Flashcards + glossary | Done | 103 terms, SM-2 spaced repetition |
@@ -19,7 +19,7 @@ An interactive learning hub for mastering **AI system architecture** (RAG, agent
 | Document library | Done (local) | PDFs, links and text in IndexedDB on the device; categories, tags, reading status, notes |
 | Global search | Done | One box (Ctrl K, or the search icon on mobile) over chapters, sections, interactives and glossary terms |
 | AI tutor side panel | Done | Floating button on every page; Gemini answers with the open chapter as context. Without a key: hand-off to your subscriptions |
-| Knowledge map | Done | Prerequisite graph of the 22 modules, coloured by mastery, filterable by stage |
+| Knowledge map | Done | Prerequisite graph of the 31 modules, coloured by mastery, filterable by stage |
 | AI chat over documents | Done | Client-side RAG: pdf.js text → chunks → Gemini embeddings → hybrid cosine + keyword retrieval → cited answer. Without a key: keyword search + hand-off to your subscriptions |
 | News feed | Done | 8 RSS/Atom sources (`src/content/newsSources.json`). The Android app reads them directly with native HTTP; the website uses a daily snapshot written by a GitHub Action. Last update cached for offline; on/off switch in Settings |
 | About + privacy policy | Done | `/about` and `/privacy`; erase-all-data in Settings |

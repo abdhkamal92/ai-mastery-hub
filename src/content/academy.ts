@@ -1,12 +1,12 @@
 import type { TrackId } from './types';
 
-/** The self-paced AI Academy: the 22 chapters are the 22 modules, grouped into three stages in teaching order. */
-export type StageId = 'foundations' | 'applied' | 'leadership';
+/** The self-paced AI Academy: every chapter is one module, grouped into stages in teaching order. New modules go at the end, because the recorded videos say module numbers aloud. */
+export type StageId = 'foundations' | 'applied' | 'leadership' | 'specialist';
 
 export interface Stage {
   id: StageId;
-  n: 1 | 2 | 3;
-  code: 'F' | 'A' | 'L';
+  n: 1 | 2 | 3 | 4;
+  code: 'F' | 'A' | 'L' | 'S';
   name: string;
   blurb: string;
   outcome: string;
@@ -41,6 +41,14 @@ export const STAGES: Stage[] = [
     learn: ['A routing card for your platforms', 'Prompt, RAG, tools or training: choosing the lever', 'Capstone architecture review', 'AI for a team, for teaching and for a startup'],
     modules: ['b6', 'a11', 'a12', 'c1', 'c2', 'c3', 'c4'],
     art: 'C',
+  },
+  {
+    id: 'specialist', n: 4, code: 'S', name: 'Specialist Topics',
+    blurb: 'Go deeper: what is inside a model, advanced retrieval, frameworks, operations, governance, and full control of an AI tool.',
+    outcome: 'You can explain how models work inside, run and operate AI systems responsibly, and teach and control a tool such as Claude.',
+    learn: ['Transformers, reasoning models, multimodal and voice', 'Local models, vector databases, GraphRAG and agentic RAG', 'LangChain, LangGraph, agent frameworks and A2A', 'LLMOps, responsible AI, and controlling Claude and its environments'],
+    modules: ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'],
+    art: 'D',
   },
 ];
 

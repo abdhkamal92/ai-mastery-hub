@@ -5,7 +5,7 @@ export interface Settings {
   geminiKey: string;
   chatModel: string;
   embedModel: string;
-  startDate: string; // ISO date the 12-week plan starts
+  startDate: string; // ISO date the study plan starts
   hoursPerWeek: number;
   fontScale: number; // reading text size multiplier, 0.9..1.4
   lineHeight: number; // reading line height, 1.5..2.1
