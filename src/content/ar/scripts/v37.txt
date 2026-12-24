@@ -84,7 +84,7 @@ leading signal واحدة لكل نتيجة
 صافي الوقت اللي اتوفّر لكل مهمة
 T_before
 الوقت من غير AI (baseline)
-T_review و T_fix
+T_prompt و T_review و T_fix
 مراجعة الـ output وتصليحه
 T_rework
 مشاكل بتظهر بعدين

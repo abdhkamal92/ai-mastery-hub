@@ -155,7 +155,7 @@
       "Every request goes to the small model first.",
       "If the output passes the schema check and reports enough confidence, it is returned immediately.",
       "Otherwise the escalation is logged, which tells you which kinds of request the small model struggles with,",
-      "and the large model answers. Watch the escalation rate. If it climbs above a third or so, routing those requests straight to the large model is probably cheaper."
+      "and the large model answers. Watch the escalation rate. Every escalated request costs two calls and makes the user wait twice. If one kind of request keeps failing, send that kind straight to the large model."
      ]
     },
     {

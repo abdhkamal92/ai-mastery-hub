@@ -478,7 +478,7 @@
      "lead": 1,
      "points": [
       "MCP turns N × M integrations into N + M",
-      "Host runs the app; one client per server; a server exposes one system",
+      "The host is the app; one client per server; a server exposes one system",
       "Tools: model calls. Resources: app attaches. Prompts: user picks",
       "Every message is JSON-RPC 2.0; it starts with initialize",
       "Tool descriptions are prompts; schemas are contracts",

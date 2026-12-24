@@ -387,7 +387,7 @@
      "messages": [
       {
        "role": "user",
-       "text": "Here's tonight's LVS log for the bandgap. What's wrong?"
+       "text": "Here's last night's LVS log for the bandgap. What's wrong?"
       },
       {
        "role": "sys",

@@ -201,13 +201,13 @@
        "value": 80
       }
      ],
-     "note": "Illustrative; 95% ranges roughly ±5–7 points at n = 140",
+     "note": "Illustrative; most 95% ranges are roughly ±5–7 points at n = 140",
      "say": [
       "Here is an example summary over a hundred and forty cases.",
       "Retrieval finds the right passage in its top five, ninety-two percent of the time.",
       "Answers are fully faithful to their sources eighty-seven percent of the time.",
       "Format is valid ninety-nine percent of the time.",
-      "And the system correctly says not in sources for eighty percent of out-of-scope questions. With a hundred and forty cases, each of these numbers carries a range of roughly five to seven points. The weakest line, abstention, is where the review should push."
+      "And the system correctly says not in sources for eighty percent of out-of-scope questions. With a hundred and forty cases, most of these numbers carry a range of roughly five to seven points. The weakest line, abstention, is where the review should push."
      ]
     }
    ]
