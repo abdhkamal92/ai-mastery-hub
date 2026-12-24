@@ -1,0 +1,627 @@
+{
+ "id": "v08",
+ "module": "b2",
+ "n": 8,
+ "title": "Comparing AI tools fairly",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 8 · Module 4 · Foundations",
+     "title": "Comparing AI tools fairly",
+     "sub": "Evidence beats loyalty",
+     "say": [
+      "Ask ten people which AI assistant is best, and you will get ten confident answers, most of them based on a single memorable chat.",
+      "That is not evidence. It is an anecdote with good marketing.",
+      "In this video, you will learn to compare tools the way an engineer compares two designs: same conditions, clear criteria, and enough samples to trust the result.",
+      "It takes about an hour, once. And it can save you months of using the wrong tool for an important job."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "warn",
+       "text": "Why gut feel fails",
+       "sub": "Four traps"
+      },
+      {
+       "icon": "scale",
+       "text": "A fair setup",
+       "sub": "Hold everything else constant"
+      },
+      {
+       "icon": "target",
+       "text": "A rubric",
+       "sub": "Score what matters to you"
+      },
+      {
+       "icon": "eye",
+       "text": "Blind judging",
+       "sub": "And position bias"
+      },
+      {
+       "icon": "chart",
+       "text": "Your router",
+       "sub": "Which tool for which job"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, why gut feel is a poor judge of AI tools.",
+      "Then how to set up a fair test.",
+      "Then a rubric that scores what actually matters to you.",
+      "Then blind judging, and a bias that fools even AI judges.",
+      "And finally, how to turn results into a simple router: which tool for which job."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why gut feel fails",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Why gut feel fails",
+     "sub": "Four traps",
+     "say": [
+      "Chapter one. Why gut feel fails."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Four traps",
+     "lead": 1,
+     "art": "scale",
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Length looks like quality",
+       "sub": "Longer answers feel smarter"
+      },
+      {
+       "icon": "spark",
+       "text": "Fluency looks like truth",
+       "sub": "Confident tone, wrong number"
+      },
+      {
+       "icon": "clock",
+       "text": "One great chat",
+       "sub": "Remembered, the bad ones forgotten"
+      },
+      {
+       "icon": "layers",
+       "text": "Unequal setups",
+       "sub": "Rich project vs empty chat"
+      }
+     ],
+     "say": [
+      "Four traps catch almost everyone.",
+      "Length looks like quality. A longer answer feels more thorough, even when half of it is padding.",
+      "Fluency looks like truth. A confident, polished tone hides a wrong number very well.",
+      "One great chat is remembered, and ten mediocre ones are forgotten.",
+      "And unequal setups. Comparing one tool inside a well briefed project against another in an empty chat measures your setup, not the tool.",
+      "Every one of these traps feels like a real difference while you are in it. That is exactly why you need a method."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Tool A gave a brilliant answer yesterday. Tool B gave a weak one today. What can you conclude?",
+     "options": [
+      "Tool A is better",
+      "Almost nothing yet: one task, different days, maybe different setups",
+      "Tool B is broken",
+      "Switch everything to Tool A"
+     ],
+     "answer": 1,
+     "why": "One task on different days with different context is an anecdote. You need the same inputs and several tasks.",
+     "say": [
+      "Checkpoint. Tool A gave a brilliant answer yesterday. Tool B gave a weak one today. What can you conclude?",
+      "Almost nothing yet. One task, on different days, possibly with different context, is an anecdote. Outputs also vary from run to run. You need the same inputs and several tasks before the difference means anything."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A fair setup",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "A fair setup",
+     "sub": "Change one thing at a time",
+     "say": [
+      "Chapter two. A fair setup."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Hold everything else constant",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Same prompt",
+       "sub": "Copied exactly"
+      },
+      {
+       "icon": "layers",
+       "text": "Same files",
+       "sub": "Same versions"
+      },
+      {
+       "icon": "chat",
+       "text": "Fresh chats",
+       "sub": "No old history"
+      },
+      {
+       "icon": "clock",
+       "text": "Same day",
+       "sub": "Models get updated"
+      }
+     ],
+     "say": [
+      "A fair comparison changes one thing only: the tool.",
+      "Use the same prompt, copied exactly.",
+      "Attach the same files, in the same versions.",
+      "Start fresh chats, so old history and memory do not tilt the result. If one tool has a project set up, give the other an equivalent one.",
+      "And run them on the same day, because providers update models quietly, and last month's result may no longer hold."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "chart",
+     "side": "right",
+     "title": "Five tasks, not one",
+     "caption": "Pick tasks that represent your real week.",
+     "lead": 1,
+     "labels": [
+      "One writing task",
+      "One analysis of your files",
+      "One question needing current facts",
+      "One reasoning problem",
+      "One task you do weekly"
+     ],
+     "say": [
+      "How many tasks? At least five, and they should look like your real week.",
+      "One writing task, like a status update.",
+      "One analysis of your own files.",
+      "One question that needs current facts.",
+      "One hard reasoning problem.",
+      "And one task you genuinely do every week. Five representative tasks tell you more than fifty random ones."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Run each task twice. If the two answers differ a lot, one run proves nothing.",
+     "say": [
+      "A quick tip. Run each task twice in each tool.",
+      "If the two answers from the same tool differ a lot, you have learned that one run proves nothing, and that consistency itself is something to score."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A rubric that fits you",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "A rubric that fits you",
+     "sub": "Score what matters, not what impresses",
+     "say": [
+      "Chapter three. A rubric that fits you."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Four criteria, scored 1 to 5",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "check",
+       "text": "Accuracy",
+       "sub": "Every claim checkable and right"
+      },
+      {
+       "icon": "layers",
+       "text": "Completeness",
+       "sub": "Covers what the task needs"
+      },
+      {
+       "icon": "eye",
+       "text": "Clarity",
+       "sub": "Easy for the real reader"
+      },
+      {
+       "icon": "target",
+       "text": "Usefulness",
+       "sub": "How much editing before you'd use it"
+      }
+     ],
+     "say": [
+      "Score each answer on four criteria, from one to five.",
+      "Accuracy: are the claims right, and can you check them?",
+      "Completeness: does it cover what the task needs, without padding?",
+      "Clarity: would the real reader, your manager or your students, understand it quickly?",
+      "And usefulness: how much editing would it take before you would actually send it? That last one often decides everything."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Write the rubric down",
+     "lang": "md",
+     "file": "rubric.md",
+     "lines": [
+      "Accuracy 5: every number matches the source",
+      "Accuracy 1: one invented fact = fail",
+      "Usefulness 5: send after a 1-minute edit",
+      "Usefulness 1: faster to write it myself",
+      "Tie-break: shorter answer wins"
+     ],
+     "say": [
+      "Write the rubric down before you look at any answers, so you cannot bend it towards a favourite.",
+      "Describe what a five and a one look like for each criterion. For example: one invented fact is an automatic fail on accuracy.",
+      "And add a tie-break rule, like the shorter answer wins. That alone cancels the length trap.",
+      "Keep the rubric next to your router. When you retest in three months, you score with the same ruler, so the results are comparable."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Answer A is twice as long as B. They score the same on accuracy. Who should win on usefulness?",
+     "options": [
+      "A, it covers more",
+      "Usually B, if it needs less editing",
+      "Neither, it's a tie",
+      "Whichever came first"
+     ],
+     "answer": 1,
+     "why": "Usefulness is about the editing you'd need. Extra length often means extra work.",
+     "say": [
+      "Predict. Answer A is twice as long as answer B, and they score the same on accuracy. Who should win on usefulness?",
+      "Usually B, if it needs less editing to use. Extra length is often extra work for you. Score the work you would have to do, not the effort it appears to show."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Blind judging",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Blind judging",
+     "sub": "And position bias",
+     "say": [
+      "Chapter four. Blind judging."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Score without knowing which is which",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Strip names",
+       "sub": "Answer 1, Answer 2"
+      },
+      {
+       "icon": "scale",
+       "text": "Score with the rubric"
+      },
+      {
+       "icon": "loop",
+       "text": "Swap the order",
+       "sub": "Score again"
+      },
+      {
+       "icon": "chart",
+       "text": "Average",
+       "sub": "Then reveal"
+      }
+     ],
+     "say": [
+      "If you can, judge blind.",
+      "Strip the tool names and label the answers one and two. Formatting habits can still give them away, so paste them as plain text.",
+      "Score both against your rubric.",
+      "Then swap the order and score again.",
+      "Average the two rounds, and only then reveal which tool wrote which."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Position bias in AI judges",
+     "unit": "",
+     "note": "Illustrative: the same pair judged in both orders",
+     "bars": [
+      {
+       "label": "Prefers whichever is shown first",
+       "value": 6
+      },
+      {
+       "label": "Consistent in both orders",
+       "value": 4
+      }
+     ],
+     "say": [
+      "Why swap the order? Because judges, human and AI, tend to favour an answer just for its position.",
+      "Language model judges are known to be sensitive to order, often preferring the first or the second answer regardless of content.",
+      "If a judge picks a different winner when you swap the order, that verdict was noise. Only count the ones that hold both ways. Module thirteen measures this properly."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Using a third model as judge",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Score Answer 1 and Answer 2 against this rubric. Do not prefer the longer answer. Justify each score in one line."
+      },
+      {
+       "role": "ai",
+       "text": "Accuracy: 1 = 4/5 (one unsupported figure), 2 = 5/5. Usefulness: 1 = 3/5, 2 = 4/5."
+      },
+      {
+       "role": "user",
+       "text": "Now the same, with the answers in reverse order."
+      }
+     ],
+     "say": [
+      "You can use a third model as a judge to save time.",
+      "Give it the rubric, tell it not to prefer length, and ask for one line of justification per score.",
+      "Read the justifications. They reveal whether the judge noticed the things you care about.",
+      "Then run it again in reverse order. And spot-check a few verdicts yourself, because the judge is a model too."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Benchmarks vs your tests",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Benchmarks vs your tests",
+     "sub": "Public scores answer a different question",
+     "say": [
+      "Chapter five. Benchmarks versus your own tests."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "What each one tells you",
+     "left": {
+      "h": "Public benchmarks",
+      "icon": "chart",
+      "items": [
+       "Broad ability on standard tasks",
+       "Comparable across models",
+       "May not resemble your work"
+      ]
+     },
+     "right": {
+      "h": "Your five-task test",
+      "icon": "target",
+      "items": [
+       "Performance on your real work",
+       "Includes your files and setup",
+       "Small, so retest regularly"
+      ]
+     },
+     "verdict": "Use benchmarks to shortlist. Use your tests to decide.",
+     "say": [
+      "Model providers publish benchmark scores, and they are useful, within limits.",
+      "Benchmarks measure broad ability on standard tasks, and they let you compare many models at once.",
+      "But they may not resemble your work at all, and models can be tuned to do well on popular benchmarks.",
+      "Your own test measures what you actually care about, with your files and your setup. It is small, so you retest it regularly.",
+      "So use benchmarks to build a shortlist, and your own tests to decide."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Your platform router",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 6,
+     "title": "Your platform router",
+     "sub": "Which tool for which job",
+     "say": [
+      "Chapter five. Your platform router."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Turn results into a router",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "doc",
+       "text": "Task type",
+       "sub": "Writing, analysis, research, code"
+      },
+      {
+       "icon": "check",
+       "text": "Winner and margin",
+       "sub": "From your scores"
+      },
+      {
+       "icon": "shield",
+       "text": "Data rules",
+       "sub": "Which tool is approved for this data"
+      },
+      {
+       "icon": "clock",
+       "text": "Retest date",
+       "sub": "Every few months"
+      }
+     ],
+     "say": [
+      "Finally, turn your results into a router: a one-page table that says which tool to use for which job.",
+      "Each row is a task type: writing, analysis of files, research, code.",
+      "Then the winner, and by how much. A narrow win means either is fine.",
+      "Then the data rules: which tool is approved for this kind of data. That can overrule the scores.",
+      "And a retest date. Tools change every few months, so your router should too. We build the full version in module sixteen."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Three rows of a real router",
+     "lang": "md",
+     "file": "router.md",
+     "lines": [
+      "| Task            | Use       | Margin | Data rule        |",
+      "| Status digest   | Copilot   | wide   | work data: OK    |",
+      "| Paper summaries | Notebook  | narrow | public papers    |",
+      "| Script fixes    | Claude Code| wide  | no customer data |"
+     ],
+     "say": [
+      "Here is what a few rows can look like.",
+      "Status digests go to the assistant inside your company's tools, because the data lives there and it is approved.",
+      "Paper summaries go to a source-grounded notebook, by a narrow margin, so either would do.",
+      "Script fixes go to a coding agent, with a clear data rule attached. Your rows will differ. The point is that they come from your evidence."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Tool A wins on your 20 cases, but you wrote the prompts while using tool A. What's the risk?",
+     "options": [
+      "None",
+      "The prompts are tuned to A, so the comparison is biased",
+      "Tool B is broken",
+      "20 cases is too many"
+     ],
+     "answer": 1,
+     "why": "Give each tool a fair chance: adapt prompts for each, or use neutral prompts.",
+     "say": [
+      "Quick check. Tool A wins on your twenty cases, but you wrote and refined the prompts while working in tool A. What is the risk?",
+      "The prompts are tuned to tool A, so the comparison is biased in its favour. Give each tool a fair attempt, with prompts adapted to each one, or with neutral prompts written before testing either."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Length and fluency are not quality",
+      "Change only the tool: same prompt, files, day",
+      "At least five tasks from your real week",
+      "Write the rubric before reading answers",
+      "Judge blind and swap the order",
+      "Keep a router, and retest every few months"
+     ],
+     "say": [
+      "Let us recap.",
+      "Length and fluency are not quality.",
+      "In a fair test, only the tool changes: same prompt, same files, fresh chats, same day.",
+      "Use at least five tasks from your real week.",
+      "Write the rubric before you read any answers.",
+      "Judge blind, and swap the order.",
+      "And keep a simple router, retested every few months. Next, module five: Gemini and Notebook."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "How many tasks before concluding one platform is better for you?",
+    "options": [
+     "1",
+     "At least 5 representative tasks",
+     "Only benchmark scores matter",
+     "50 random tasks"
+    ],
+    "answer": 1,
+    "why": "One task is an anecdote; a handful of representative tasks gives a usable signal."
+   },
+   {
+    "q": "Which setup is a fair comparison?",
+    "options": [
+     "Your longest existing chat in each tool",
+     "Same prompt and files, fresh chats, same day, scored with a rubric",
+     "Whichever answer you read first",
+     "One task you already know the answer to"
+    ],
+    "answer": 1,
+    "why": "Hold everything constant except the tool, and score against a rubric."
+   },
+   {
+    "q": "Why write the rubric before reading the answers?",
+    "options": [
+     "It is faster",
+     "So you can't bend it towards a favourite",
+     "Rubrics expire",
+     "AI judges require it"
+    ],
+    "answer": 1,
+    "why": "A rubric written afterwards tends to reward whatever you already liked."
+   },
+   {
+    "q": "An AI judge picks Answer 1, then picks Answer 1 again after you swap the order (now it's the other text). What does that suggest?",
+    "options": [
+     "Strong evidence",
+     "Position bias: the verdict follows the slot, not the content",
+     "The answers are identical",
+     "The rubric is perfect"
+    ],
+    "answer": 1,
+    "why": "If the winner follows the position, the verdict is noise."
+   },
+   {
+    "q": "What can overrule your scores in the router?",
+    "options": [
+     "Nothing",
+     "Data rules about which tool is approved for that data",
+     "The tool's logo",
+     "Answer length"
+    ],
+    "answer": 1,
+    "why": "Compliance comes first: an unapproved tool is not an option for that data."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Fair comparison",
+    "def": "Same prompt, same files, fresh chats, same day: only the tool changes."
+   },
+   {
+    "term": "Rubric",
+    "def": "Written criteria with descriptions of good and bad scores, fixed before judging."
+   },
+   {
+    "term": "Blind judging",
+    "def": "Scoring answers without knowing which tool wrote them."
+   },
+   {
+    "term": "Position bias",
+    "def": "A judge favouring an answer because of its order. Swap order and keep only consistent verdicts."
+   },
+   {
+    "term": "Platform router",
+    "def": "A table mapping task types to the best tool, data rules, and a retest date."
+   }
+  ],
+  "tryIt": {
+   "title": "Run a five-task comparison",
+   "deliverable": "A filled rubric table for five tasks across two tools, with winners and margins.",
+   "prompt": "Help me run a fair comparison of two AI assistants on my real work.\nMy five tasks:\n1. \n2. \n3. \n4. \n5. \n\nFirst, write a rubric (accuracy, completeness, clarity, usefulness) with what a 5 and a 1 look like for each, plus a tie-break rule. Then give me a test protocol (same prompt, files, fresh chats, same day, two runs each, blind scoring with order swap). Finally, give me an empty results table I can fill in. Do not pick a winner for me."
+  },
+  "interactive": "judge-bias"
+ }
+}

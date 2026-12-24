@@ -1,0 +1,579 @@
+{
+ "id": "v22",
+ "module": "b5",
+ "n": 22,
+ "title": "Coding agents on a real repo",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 22 · Module 11 · Applied Systems",
+     "title": "Coding agents on a real repo",
+     "sub": "From demo to daily tool",
+     "say": [
+      "Demos of coding agents usually start from an empty folder. Real work does not. It starts in a repository with years of history, odd conventions, slow tests, and parts nobody fully understands.",
+      "In this video, you will take a coding agent into that kind of repository: how to onboard it, which tasks to give it, how to set it up safely, how to run it in parallel and in the background, and how to tell whether it is actually saving time.",
+      "The examples use the kind of tooling an engineering team really has: Python and Tcl scripts, report parsers, and flows around design tools."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "search",
+       "text": "Onboard the agent",
+       "sub": "Explore before editing"
+      },
+      {
+       "icon": "target",
+       "text": "Pick the right tasks",
+       "sub": "Where agents shine"
+      },
+      {
+       "icon": "lock",
+       "text": "Safe setup",
+       "sub": "Permissions, sandbox, data"
+      },
+      {
+       "icon": "layers",
+       "text": "Parallel and background",
+       "sub": "Worktrees and PRs"
+      },
+      {
+       "icon": "chart",
+       "text": "Measure it",
+       "sub": "Is it really faster?"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, onboarding the agent to an existing repository.",
+      "Then choosing the tasks where agents shine, and the ones to avoid.",
+      "Then a safe setup: permissions, sandbox, and what data may go where.",
+      "Then running several agents in parallel, and in the background.",
+      "And finally, measuring whether any of this saves real time."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Onboard the agent",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Onboard the agent",
+     "sub": "Explore before you edit",
+     "say": [
+      "Chapter one. Onboard the agent."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A first session: read-only",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Don't edit anything. Map this repo: entry points, how a regression run flows, where results are parsed."
+      },
+      {
+       "role": "ai",
+       "text": "Entry: run_regress.tcl → launch.py → parsers/*.py. Results land in out/<date>/summary.json. Tests: pytest in tests/, ~4 min."
+      },
+      {
+       "role": "user",
+       "text": "Which parts look fragile or undocumented?"
+      },
+      {
+       "role": "ai",
+       "text": "parsers/legacy_corner.py has no tests and three regex variants. The Tcl wrapper hard-codes a license path."
+      }
+     ],
+     "say": [
+      "Treat the first session like onboarding a new colleague, and keep it read-only.",
+      "Ask the agent to map the repository: the entry points, how a typical run flows, and where results are parsed.",
+      "It answers with a map you can check against what you know.",
+      "Then ask where the code looks fragile or undocumented.",
+      "This costs a few minutes, teaches you how well the agent understands the code, and often surfaces real problems you had stopped noticing."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Turn the map into lasting context",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "search",
+       "text": "Explore",
+       "sub": "Read-only session"
+      },
+      {
+       "icon": "check",
+       "text": "Correct it",
+       "sub": "Fix what it got wrong"
+      },
+      {
+       "icon": "doc",
+       "text": "Write the rules file",
+       "sub": "Commands, layout, no-go areas"
+      },
+      {
+       "icon": "loop",
+       "text": "Reuse every session",
+       "sub": "No re-explaining"
+      }
+     ],
+     "say": [
+      "Then turn that map into lasting context.",
+      "Explore in a read-only session.",
+      "Correct whatever the agent misunderstood.",
+      "Ask it to draft the rules file from the corrected map: commands, layout, and no-go areas. Review it like code.",
+      "From then on, every session starts with that context, and you stop explaining the same things again."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pick the right tasks",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Pick the right tasks",
+     "sub": "Where agents shine",
+     "say": [
+      "Chapter two. Pick the right tasks."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Good first tasks vs poor ones",
+     "left": {
+      "h": "Great fit",
+      "icon": "check",
+      "items": [
+       "Add tests to untested code",
+       "Parsers, converters, report scripts",
+       "Refactors with tests in place",
+       "Docs and comments from code"
+      ]
+     },
+     "right": {
+      "h": "Poor fit (for now)",
+      "icon": "warn",
+      "items": [
+       "No tests and no way to check",
+       "Vague 'make it better' goals",
+       "Confidential data in a cloud tool",
+       "Changes you can't review"
+      ]
+     },
+     "verdict": "Start where correctness is easy to check.",
+     "say": [
+      "Agents do best where correctness is easy to check.",
+      "Great first tasks: adding tests to untested code, writing parsers, converters and report scripts, refactoring code that already has tests, and generating documentation from code.",
+      "Poor tasks, at least at first: anything with no tests and no way to check, vague goals like make it better, anything that would send confidential data to a tool your company has not approved, and changes too large for you to review.",
+      "A useful trick: the first task in any untested area is to have the agent write tests for current behaviour. That makes every later task safer."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "scale",
+     "side": "right",
+     "title": "Size the task to your review",
+     "caption": "If you can't review it in 15 minutes, split it.",
+     "lead": 1,
+     "labels": [
+      "One function or one file",
+      "A diff under ~200 lines",
+      "Tests you can run in minutes"
+     ],
+     "say": [
+      "Size each task to what you can review well.",
+      "Think one function, or one file.",
+      "A diff of a couple of hundred lines at most.",
+      "And tests that run in minutes, so the agent can check itself many times. If you could not review the result properly in about fifteen minutes, split the task before you start."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A legacy parser has no tests and you need to change it. What's the best first agent task?",
+     "options": [
+      "Rewrite it from scratch",
+      "Write tests that capture its current behaviour",
+      "Change it and hope",
+      "Delete it"
+     ],
+     "answer": 1,
+     "why": "Characterisation tests give the agent (and you) a signal to check later changes against.",
+     "say": [
+      "Predict. A legacy parser has no tests, and you need to change it. What is the best first task for the agent?",
+      "Write tests that capture its current behaviour, often called characterisation tests. They give both you and the agent a signal to check every later change against."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Safe setup",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Safe setup",
+     "sub": "Permissions, sandbox, data",
+     "say": [
+      "Chapter three. Safe setup."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "A safe default setup",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "check",
+       "text": "Allow",
+       "sub": "Read files, run tests, git diff/status"
+      },
+      {
+       "icon": "user",
+       "text": "Ask",
+       "sub": "Edit files, install packages, network"
+      },
+      {
+       "icon": "stop",
+       "text": "Deny",
+       "sub": "Secrets, force-push, PDK/NDA folders"
+      },
+      {
+       "icon": "lock",
+       "text": "Sandbox",
+       "sub": "Limit files and network the agent can reach"
+      }
+     ],
+     "say": [
+      "Here is a safe default setup for a real repository.",
+      "Allow the safe, frequent actions: reading files, running tests, and viewing the git status and diff.",
+      "Ask before editing files, installing packages, or using the network. You can loosen this as trust grows.",
+      "Deny secrets, force-pushing, and folders with licensed or confidential material, such as P D K files or anything under an N D A.",
+      "And use the tool's sandbox to limit which files and network the agent can reach at all."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Check your company's rules before any proprietary code or data reaches an AI tool.",
+     "source": "Consumer plans, business plans and local tools have different data terms",
+     "say": [
+      "A firm rule for work repositories. Before any proprietary code or data reaches an AI tool, check your company's policy and the tool's data terms.",
+      "Consumer plans, business plans, and locally hosted tools have very different terms about retention and training. The approved path at your company decides, not convenience."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Parallel and background",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Parallel and background",
+     "sub": "More than one agent at a time",
+     "say": [
+      "Chapter four. Parallel and background work."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "One worktree per agent",
+     "lang": "bash",
+     "file": "terminal",
+     "lines": [
+      "git worktree add ../repo-csv  -b feat/csv-export",
+      "git worktree add ../repo-tests -b test/legacy-parser",
+      "# run one agent in each folder; review and merge separately"
+     ],
+     "say": [
+      "To run two agents at once on the same repository, give each one its own git worktree.",
+      "A worktree is a second working folder on its own branch, sharing the same history.",
+      "One agent adds the CSV export in one folder, while another writes tests for the legacy parser in the other.",
+      "They cannot overwrite each other's files, and you review and merge each branch separately. Two or three in parallel is plenty. Your review time, not the agents, becomes the limit."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Background agents",
+     "lead": 1,
+     "art": "cloud",
+     "items": [
+      {
+       "icon": "cloud",
+       "text": "Runs in its own environment",
+       "sub": "No laptop needed"
+      },
+      {
+       "icon": "flag",
+       "text": "Returns a pull request",
+       "sub": "Reviewed like any PR"
+      },
+      {
+       "icon": "check",
+       "text": "Needs acceptance tests",
+       "sub": "Nobody watches it work"
+      }
+     ],
+     "say": [
+      "Several tools can also run an agent in the background, in a cloud environment, and return a pull request.",
+      "It runs without your laptop, often started from an issue or a chat.",
+      "It returns a pull request, which you review exactly like a colleague's.",
+      "Because nobody watches it work, everything must be decided up front: the permissions, the network access, and above all the acceptance tests. Keep confidential tools and data out of these environments, as video seventeen explained."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "An agent as a first reviewer",
+     "messages": [
+      {
+       "role": "sys",
+       "text": "CI: headless review job started on PR #214 (read-only permissions)"
+      },
+      {
+       "role": "ai",
+       "text": "1) parse_corner() now returns None on bad rows; callers don't check. 2) Test for 'ff' corner removed. 3) Hard-coded path /home/ak/pdk."
+      },
+      {
+       "role": "user",
+       "text": "Good catches. Restoring the test and fixing the path."
+      }
+     ],
+     "say": [
+      "Agents are also useful on the other side of the review.",
+      "A headless job in your C I pipeline can run an agent with read-only permissions on every pull request.",
+      "It checks the change against the rules file and the review checklist, and posts findings: a silent None return, a removed test, and a hard-coded personal path.",
+      "A person still decides. But a first pass that never gets tired catches the boring problems, so human review can focus on design."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Measure it",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Measure it",
+     "sub": "Is it really faster?",
+     "say": [
+      "Chapter five. Measure it."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "One task, honestly timed (example)",
+     "unit": " min",
+     "bars": [
+      {
+       "label": "By hand",
+       "value": 120
+      },
+      {
+       "label": "Agent: prompting",
+       "value": 15
+      },
+      {
+       "label": "Agent: waiting",
+       "value": 20
+      },
+      {
+       "label": "Agent: review + fixes",
+       "value": 40
+      }
+     ],
+     "note": "Illustrative: count review and fix time, not just generation",
+     "say": [
+      "Measure honestly, because it is easy to fool yourself in both directions.",
+      "Here is an illustrative example. By hand, the task took two hours.",
+      "With the agent, prompting took fifteen minutes.",
+      "Waiting took twenty, though you could do other work meanwhile.",
+      "And review and fixes took forty. Seventy-five minutes in total instead of a hundred and twenty: a real gain, but much smaller than the moment the code appeared suggested. Always count the review."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Keep a simple log",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "clock",
+       "text": "Time per task",
+       "sub": "Including review"
+      },
+      {
+       "icon": "warn",
+       "text": "Issues caught in review",
+       "sub": "What kind, how often"
+      },
+      {
+       "icon": "loop",
+       "text": "Rework after merge",
+       "sub": "The hidden cost"
+      }
+     ],
+     "say": [
+      "Keep a simple log for a month.",
+      "Time per task, including review.",
+      "Issues you caught in review, and what kind they were.",
+      "And rework after merging, which is the hidden cost people forget. After a month, you will know exactly which kinds of tasks to hand over, and which to keep."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Faster to *write* is not",
+      "the same as faster to *ship*."
+     ],
+     "say": [
+      "The trap to avoid is confusing speed of writing with speed of shipping.",
+      "Code that appears in two minutes but needs an hour of review, and breaks something next week, was not fast. Code that appears in ten minutes with tests that pass and a diff you can read in five, was.",
+      "Optimise for the second kind. That usually means smaller tasks, better tests, and a sharper rules file, not a different model."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "The agent's change passes all tests but touches 40 files for a small bug. What do you do?",
+     "options": [
+      "Merge, tests pass",
+      "Ask for a smaller diff scoped to the bug, then review",
+      "Delete the tests",
+      "Merge and fix later"
+     ],
+     "answer": 1,
+     "why": "Small, scoped diffs are reviewable; large ones hide problems.",
+     "say": [
+      "Quick check. The agent's change passes every test, but it touches forty files to fix a small bug. What do you do?",
+      "Ask for a smaller change scoped to the bug, then review it. Small diffs are reviewable. Large ones hide problems, and passing tests only prove what the tests check."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Onboard read-only first; turn the map into a rules file",
+      "Start where correctness is easy to check",
+      "Characterisation tests before changing legacy code",
+      "Allow / ask / deny + sandbox; follow company data rules",
+      "One worktree per parallel agent; background agents return PRs",
+      "Measure including review and rework"
+     ],
+     "say": [
+      "Let us recap.",
+      "Onboard the agent in a read-only session, then turn its map into a rules file.",
+      "Start with tasks where correctness is easy to check.",
+      "Before changing legacy code, have the agent write characterisation tests.",
+      "Use allow, ask, and deny rules with a sandbox, and follow your company's data rules.",
+      "Give each parallel agent its own worktree, and treat background agents' pull requests like anyone else's.",
+      "And measure honestly, including review and rework. Next module: workflows, integrations, and multi-agent systems."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Best first session with a coding agent in an unfamiliar repo?",
+    "options": [
+     "Large refactor",
+     "Read-only exploration and a map",
+     "Delete dead code",
+     "Upgrade every dependency"
+    ],
+    "answer": 1,
+    "why": "Exploration teaches you what the agent understands and produces context for a rules file."
+   },
+   {
+    "q": "Before changing an untested legacy parser, ask the agent to…",
+    "options": [
+     "Rewrite it",
+     "Write characterisation tests of current behaviour",
+     "Remove error handling",
+     "Add comments only"
+    ],
+    "answer": 1,
+    "why": "Tests give a signal to check later changes against."
+   },
+   {
+    "q": "Why give each parallel agent its own git worktree?",
+    "options": [
+     "It is faster to type",
+     "So they can't overwrite each other's files and branches stay separate",
+     "Git requires it",
+     "To save disk"
+    ],
+    "answer": 1,
+    "why": "Separate working folders on separate branches."
+   },
+   {
+    "q": "What must be decided up front for a background agent?",
+    "options": [
+     "Nothing",
+     "Permissions, network access and acceptance tests",
+     "The font",
+     "Only the model"
+    ],
+    "answer": 1,
+    "why": "Nobody is watching it work."
+   },
+   {
+    "q": "When measuring time saved, you must include…",
+    "options": [
+     "Only generation time",
+     "Review, fixes and later rework",
+     "Nothing; it's obviously faster",
+     "Only prompt length"
+    ],
+    "answer": 1,
+    "why": "Review and rework are where hidden costs live."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Characterisation tests",
+    "def": "Tests that capture existing behaviour of legacy code before changing it."
+   },
+   {
+    "term": "Git worktree",
+    "def": "An extra working folder on its own branch sharing one repository's history; one per parallel agent."
+   },
+   {
+    "term": "Background agent",
+    "def": "An agent running in a cloud environment that returns a pull request for review."
+   },
+   {
+    "term": "Read-only onboarding",
+    "def": "A first agent session that maps a repository without editing anything."
+   },
+   {
+    "term": "Rework",
+    "def": "Fixes needed after merging; a hidden cost of agent-written code."
+   }
+  ],
+  "tryIt": {
+   "title": "Onboard an agent to one of your repos",
+   "deliverable": "A repo map, a corrected rules file, and a ranked list of 5 good first agent tasks.",
+   "prompt": "Do not edit anything. Explore this repository and give me: 1) entry points and how a typical run flows; 2) where results are produced and parsed; 3) the test command and roughly how long it takes; 4) fragile or untested areas; 5) a draft rules file (CLAUDE.md / AGENTS.md) under 30 lines; 6) five good first tasks for a coding agent here, ranked by how easy correctness is to check. Mark anything you are unsure about."
+  },
+  "interactive": "agent-story"
+ }
+}

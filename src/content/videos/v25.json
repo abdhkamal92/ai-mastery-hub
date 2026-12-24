@@ -1,0 +1,608 @@
+{
+ "id": "v25",
+ "module": "a8",
+ "n": 25,
+ "title": "Test sets and graders",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 25 · Module 13 · Applied Systems",
+     "title": "Test sets and graders",
+     "sub": "Turning 'seems better' into a number",
+     "say": [
+      "Every time you change a prompt, a model, or a retrieval setting, you are making a bet that the system got better. Without evaluations, you never find out whether you won.",
+      "An eval is three things: a fixed set of inputs, a definition of a good output, and a grader that checks each output against that definition.",
+      "It turns 'this seems better' into 'this passes eighty-four percent versus seventy-one percent on the same one hundred and twenty cases'. Of all the habits in this course, this is the one most worth building, and this video shows you how to start this week."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Build the test set",
+       "sub": "Real inputs, edge cases"
+      },
+      {
+       "icon": "check",
+       "text": "Define 'good'",
+       "sub": "Checklists, not vibes"
+      },
+      {
+       "icon": "terminal",
+       "text": "Code graders",
+       "sub": "Cheap, objective"
+      },
+      {
+       "icon": "brain",
+       "text": "LLM judges",
+       "sub": "Scale, with biases"
+      },
+      {
+       "icon": "user",
+       "text": "Human labels",
+       "sub": "Calibrate everything"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, building a test set from real use.",
+      "Then defining what a good output is, precisely enough to check.",
+      "Then the three kinds of grader: code, a language model acting as judge, and humans.",
+      "And how to combine them into an eval you can run in minutes."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Build the test set",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Build the test set",
+     "sub": "Real inputs first",
+     "say": [
+      "Chapter one. Build the test set."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Where test cases come from",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "user",
+       "text": "Real inputs",
+       "sub": "20–50 from actual use"
+      },
+      {
+       "icon": "warn",
+       "text": "Edge cases",
+       "sub": "Empty, conflicting, out of scope"
+      },
+      {
+       "icon": "shield",
+       "text": "Adversarial",
+       "sub": "Injection, tricky phrasing"
+      },
+      {
+       "icon": "loop",
+       "text": "Every bug",
+       "sub": "Becomes a new test"
+      }
+     ],
+     "say": [
+      "Start with twenty to fifty real inputs from actual use. Real questions your team asked, real documents, real logs. Invented examples are always too clean.",
+      "Add edge cases: empty input, documents that contradict each other, questions outside the system's scope.",
+      "Add a few adversarial cases, like prompt injection attempts and deliberately tricky phrasing.",
+      "And then the most important rule: every failure you find in real use becomes a new test case. Your test set grows with your experience, and the same bug never surprises you twice."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A test case file",
+     "lang": "json",
+     "file": "cases.jsonl",
+     "lines": [
+      "{\"id\": 17, \"input\": \"What is the max supply for the LDO in rev C?\",",
+      " \"must\": [\"1.98 V\", \"cites datasheet rev C\"], \"must_not\": [\"rev B value\"]}",
+      "{\"id\": 18, \"input\": \"What's our Q3 revenue?\",",
+      " \"must\": [\"says it's out of scope\"], \"must_not\": [\"any number\"]}"
+     ],
+     "say": [
+      "Here is what test cases look like in practice: one line per case.",
+      "Case seventeen asks for a specific value from a specific revision of a datasheet.",
+      "Its expected behaviour is a checklist: the right value, and a citation to revision C. And a must-not: the older revision's value.",
+      "Case eighteen is out of scope on purpose. The right behaviour is to say so, and never to produce a number.",
+      "You do not need perfect reference answers. A checklist of must-haves and must-nots is enough to start."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Your test set is 40 questions you wrote yourself on a quiet afternoon. What's the biggest risk?",
+     "options": [
+      "Too many cases",
+      "They're cleaner than real use, so scores look too good",
+      "JSON is slow",
+      "None"
+     ],
+     "answer": 1,
+     "why": "Invented cases miss the messiness, ambiguity and edge cases of real inputs.",
+     "say": [
+      "Predict. Your test set is forty questions you wrote yourself on a quiet afternoon. What is the biggest risk?",
+      "They are cleaner than real use. Real inputs are ambiguous, misspelled, and full of edge cases you did not think of, so a self-written set makes scores look too good. Mix in real inputs as soon as you can."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Define good",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Define good",
+     "sub": "Criteria you can check",
+     "say": [
+      "Chapter two. Define good."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Vague vs checkable criteria",
+     "left": {
+      "h": "Vague",
+      "icon": "warn",
+      "items": [
+       "'Accurate'",
+       "'Helpful'",
+       "'Good tone'"
+      ]
+     },
+     "right": {
+      "h": "Checkable",
+      "icon": "check",
+      "items": [
+       "Every number appears in the source",
+       "Answers the question in the first sentence",
+       "No hedging words; under 120 words"
+      ]
+     },
+     "verdict": "If two people would grade it differently, rewrite the criterion.",
+     "say": [
+      "The hardest part of an eval is defining good precisely.",
+      "Accurate, helpful, and good tone are wishes, not criteria. Two graders will disagree about them.",
+      "Rewrite each one as something checkable. Every number appears in the source. The first sentence answers the question. No hedging words, and under a hundred and twenty words.",
+      "A useful test: if two careful people would grade the same answer differently, the criterion needs rewriting."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Score components separately",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "search",
+       "text": "Retrieval recall",
+       "sub": "Was the right passage found?"
+      },
+      {
+       "icon": "doc",
+       "text": "Faithfulness",
+       "sub": "Is every claim supported?"
+      },
+      {
+       "icon": "check",
+       "text": "Format validity",
+       "sub": "Does it parse?"
+      },
+      {
+       "icon": "clock",
+       "text": "Latency",
+       "sub": "Seconds per answer"
+      },
+      {
+       "icon": "coin",
+       "text": "Cost",
+       "sub": "Per answer"
+      }
+     ],
+     "say": [
+      "Score each part of the system separately.",
+      "Retrieval recall: was the right passage found at all?",
+      "Faithfulness: is every claim supported by what was retrieved?",
+      "Format validity: does the output parse?",
+      "And latency and cost per answer.",
+      "One blended score hides which part broke. Separate scores tell you exactly where to look."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Three kinds of grader",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Three kinds of grader",
+     "sub": "Code, model, human",
+     "say": [
+      "Chapter three. Three kinds of grader."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Code graders first",
+     "lang": "python",
+     "file": "graders.py",
+     "highlight": [
+      2,
+      4
+     ],
+     "lines": [
+      "def grade(case, out):",
+      "    ok_schema = Schema.is_valid(out)",
+      "    ok_must = all(m.lower() in out.text.lower() for m in case['must'])",
+      "    ok_nums = all(n in source_numbers(case) for n in numbers_in(out.text))",
+      "    return ok_schema and ok_must and ok_nums"
+     ],
+     "say": [
+      "Use code graders wherever you can. They are cheap, fast, and perfectly consistent.",
+      "Check that the output matches its schema.",
+      "Check that the must-have items appear.",
+      "Check that every number in the answer exists in the source material.",
+      "Exact matches, regular expressions, schema checks, and numeric tolerances cover far more criteria than people expect."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "An LLM judge with a rubric",
+     "lang": "markdown",
+     "file": "judge_prompt.md",
+     "lines": [
+      "Grade the ANSWER against the SOURCES. Output JSON only.",
+      "criteria:",
+      "  supported: every factual claim appears in SOURCES (yes/no + quote)",
+      "  complete: answers all parts of the QUESTION (yes/no + missing part)",
+      "Do not reward length. Do not guess; if unsure, answer 'unsure'."
+     ],
+     "say": [
+      "For fuzzy criteria like completeness, a language model can act as a judge.",
+      "Give it a strict rubric and ask for structured output.",
+      "Each criterion is a yes or no, with evidence, such as a supporting quote.",
+      "Tell it explicitly not to reward length, and allow it to say unsure.",
+      "Judges scale to thousands of cases, but they have biases, which the next scene covers, so they must be checked against human labels."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Known judge biases",
+     "lead": 1,
+     "art": "scale",
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Position bias",
+       "sub": "Prefers the first (or second) answer"
+      },
+      {
+       "icon": "doc",
+       "text": "Verbosity bias",
+       "sub": "Prefers longer answers"
+      },
+      {
+       "icon": "robot",
+       "text": "Self-preference",
+       "sub": "Prefers its own model family's style"
+      }
+     ],
+     "say": [
+      "Language model judges have well-documented biases.",
+      "Position bias: when comparing two answers, they tend to favour one position. Fix it by running each comparison twice with the order swapped.",
+      "Verbosity bias: they tend to prefer longer answers. Fix it in the rubric, and by checking whether scores simply track length.",
+      "And self-preference: a judge may favour answers in its own model family's style. Where it matters, use a judge from a different provider than the system being tested."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Calibrate the judge with humans",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "user",
+       "text": "Label 30–50",
+       "sub": "Humans grade a sample"
+      },
+      {
+       "icon": "brain",
+       "text": "Judge the same",
+       "sub": "Same rubric"
+      },
+      {
+       "icon": "chart",
+       "text": "Measure agreement",
+       "sub": "Where do they differ?"
+      },
+      {
+       "icon": "loop",
+       "text": "Fix the rubric",
+       "sub": "Until agreement is high"
+      }
+     ],
+     "say": [
+      "Humans are the gold standard, but expensive, so use them to calibrate.",
+      "Have people grade a sample of thirty to fifty outputs.",
+      "Run the judge on the same outputs with the same rubric.",
+      "Measure how often they agree, and look at every disagreement.",
+      "Fix the rubric until agreement is high. Then you can trust the judge on the thousands of cases no human will read."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Your judge prefers answer A in 70% of comparisons, but only when A is shown first. What's happening?",
+     "options": [
+      "A is better",
+      "Position bias: swap the order and average",
+      "Verbosity bias",
+      "The test set is too small"
+     ],
+     "answer": 1,
+     "why": "A preference that depends on order is position bias; run both orders.",
+     "say": [
+      "Checkpoint. Your judge prefers answer A in seventy percent of comparisons, but only when A is shown first. What is happening?",
+      "Position bias. The preference depends on the order, not the content. Run every comparison in both orders and count only consistent wins."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Run it",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Run it",
+     "sub": "Minutes, not days",
+     "say": [
+      "Chapter four. Run it."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Same 120 cases, two prompt versions (example)",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "v1 supported",
+       "value": 71
+      },
+      {
+       "label": "v2 supported",
+       "value": 84
+      },
+      {
+       "label": "v1 format OK",
+       "value": 97
+      },
+      {
+       "label": "v2 format OK",
+       "value": 92
+      }
+     ],
+     "note": "Illustrative: v2 improved faithfulness but broke formatting on some cases",
+     "say": [
+      "Here is an illustrative result: two prompt versions on the same hundred and twenty cases.",
+      "Version one: seventy-one percent of answers fully supported.",
+      "Version two: eighty-four percent. A clear gain.",
+      "But look at format validity. Version one: ninety-seven percent.",
+      "Version two: ninety-two. The change that improved faithfulness also broke formatting on some cases. With one blended score, you would never have noticed. The next video shows whether differences like these are real or noise."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "Evals in the daily loop",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "gear",
+       "text": "Change",
+       "sub": "Prompt, model, retrieval"
+      },
+      {
+       "icon": "terminal",
+       "text": "Run the eval",
+       "sub": "Minutes, automatically"
+      },
+      {
+       "icon": "chart",
+       "text": "Compare",
+       "sub": "Per metric, per case"
+      },
+      {
+       "icon": "check",
+       "text": "Ship or revert",
+       "sub": "Based on evidence"
+      },
+      {
+       "icon": "eye",
+       "text": "Sample production",
+       "sub": "New failures → new cases"
+      }
+     ],
+     "say": [
+      "Evals pay off when they are part of the daily loop, not a one-time project.",
+      "You make a change: a prompt, a model, or a retrieval setting.",
+      "The eval runs automatically, in minutes.",
+      "You compare per metric and per case, looking especially at cases that changed from pass to fail.",
+      "You ship or revert based on that evidence.",
+      "And you keep sampling real production outputs, turning every new failure into a new test case. Over months, the test set becomes one of your team's most valuable assets."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "chart",
+     "side": "right",
+     "title": "Start small, today",
+     "caption": "A spreadsheet and twenty cases beat a perfect framework next quarter.",
+     "lead": 1,
+     "labels": [
+      "20 cases in a spreadsheet",
+      "A column per criterion",
+      "Re-run on every change"
+     ],
+     "say": [
+      "You do not need a framework to begin.",
+      "Twenty cases in a spreadsheet.",
+      "A column for each criterion, filled by code checks, a judge, or by hand.",
+      "And a habit of re-running it on every change. The Eval playground in this app does exactly this, and tells you whether a difference is real. Move to a dedicated tool when the spreadsheet starts to hurt, not before."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Never tune prompts on the same cases you report.",
+     "source": "Keep a held-out set to avoid overfitting your eval",
+     "say": [
+      "One warning. If you keep tuning a prompt until it passes your test cases, you can overfit to those exact cases, just like overfitting a model.",
+      "Keep a held-out set of cases you never look at while tuning, and report your final numbers on that set."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Write the expected outcome before you see the model's answer.",
+     "source": "Otherwise you grade toward whatever the model produced",
+     "say": [
+      "One discipline makes test sets honest: write the expected outcome for each case before you see the model's answer.",
+      "If you write it afterwards, you tend to grade toward whatever the model produced, and the test set quietly loses its value."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "An eval = fixed inputs + definition of good + grader",
+      "Start with 20–50 real inputs; every bug becomes a test",
+      "Rewrite vague criteria into checkable ones",
+      "Code graders first; LLM judges for fuzzy criteria",
+      "Swap order, watch length, cross-provider judges",
+      "Calibrate judges against human labels"
+     ],
+     "say": [
+      "Let us recap.",
+      "An eval is fixed inputs, a definition of good, and a grader.",
+      "Start with twenty to fifty real inputs, and turn every bug into a test.",
+      "Rewrite vague criteria into checkable ones.",
+      "Use code graders first, and language model judges for fuzzy criteria.",
+      "Counter judge biases by swapping order, watching length, and using a judge from another provider.",
+      "And calibrate every judge against human labels. Next: the statistics you need to read eval results honestly."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What are the three parts of an eval?",
+    "options": [
+     "Model, GPU, budget",
+     "Fixed inputs, a definition of good, a grader",
+     "Prompt, temperature, seed",
+     "Users, logs, dashboards"
+    ],
+    "answer": 1,
+    "why": "That's what turns 'seems better' into a number."
+   },
+   {
+    "q": "Where should test cases come from first?",
+    "options": [
+     "Invented examples",
+     "Real inputs from actual use",
+     "Benchmarks only",
+     "Marketing copy"
+    ],
+    "answer": 1,
+    "why": "Real inputs carry the messiness invented ones miss."
+   },
+   {
+    "q": "Which grader should you use wherever possible?",
+    "options": [
+     "Human",
+     "LLM judge",
+     "Code (schema, regex, exact match, numeric checks)",
+     "None"
+    ],
+    "answer": 2,
+    "why": "Cheap, fast and consistent."
+   },
+   {
+    "q": "How do you counter position bias in pairwise judging?",
+    "options": [
+     "Use longer answers",
+     "Run both orders and count consistent wins",
+     "Use one order only",
+     "Lower temperature"
+    ],
+    "answer": 1,
+    "why": "Order-dependent preferences cancel out."
+   },
+   {
+    "q": "Why score retrieval, faithfulness and format separately?",
+    "options": [
+     "It looks impressive",
+     "A blended score hides which part broke",
+     "It's cheaper",
+     "Judges require it"
+    ],
+    "answer": 1,
+    "why": "Separate metrics point to the failing component."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Eval",
+    "def": "A fixed set of inputs, a definition of a good output, and a grader."
+   },
+   {
+    "term": "LLM-as-judge",
+    "def": "Using a model with a rubric to grade outputs on fuzzy criteria."
+   },
+   {
+    "term": "Position bias",
+    "def": "A judge's tendency to favour an answer because of its position; swap order to counter."
+   },
+   {
+    "term": "Verbosity bias",
+    "def": "A judge's tendency to favour longer answers."
+   },
+   {
+    "term": "Calibration (judge)",
+    "def": "Checking a judge's grades against human labels and fixing the rubric until they agree."
+   },
+   {
+    "term": "Faithfulness",
+    "def": "Whether every claim in an answer is supported by the provided sources."
+   }
+  ],
+  "tryIt": {
+   "title": "Build a 20-case eval for one AI task you use",
+   "deliverable": "20 cases with must/must-not checklists, code checks where possible, and a judge rubric for the rest.",
+   "prompt": "Help me build a small eval for this AI task:\n<task>\n(what the system does, and 5 real example inputs)\n</task>\n\n1) Propose 20 test cases: mostly real-style inputs, plus edge cases (empty, conflicting, out of scope) and 2 adversarial ones. 2) For each, write must-have and must-not checklists. 3) Mark which checks can be done in code (schema, regex, numbers) and write those checks. 4) Write a strict judge rubric for the rest, with yes/no + evidence per criterion and anti-verbosity instructions. 5) Suggest how I should calibrate the judge with my own labels."
+  },
+  "interactive": "eval-playground"
+ }
+}

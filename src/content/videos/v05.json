@@ -1,0 +1,625 @@
+{
+ "id": "v05",
+ "module": "b1",
+ "n": 5,
+ "title": "The Claude workspace",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 5 · Module 3 · Foundations",
+     "title": "The Claude workspace",
+     "sub": "Stop re-explaining yourself",
+     "say": [
+      "Most people use an AI assistant the same way every day. Open a chat, explain who they are, paste the same files, and start again tomorrow.",
+      "Expert users do the opposite. They set up their context once, and every conversation starts already briefed.",
+      "This video shows you how to do that in Claude. The same ideas carry over to every other assistant.",
+      "By the end, you will know how to build a workspace that saves you real time on every recurring task, week after week."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Feature names and limits change often.",
+     "source": "Check the Claude Help Center for the current details",
+     "say": [
+      "One note before we start. Product features, names, and limits change every few months.",
+      "So we focus on the ideas that last, and you check the help center for the current details."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Projects",
+       "sub": "Persistent context"
+      },
+      {
+       "icon": "doc",
+       "text": "Artifacts",
+       "sub": "Outputs you iterate on"
+      },
+      {
+       "icon": "tool",
+       "text": "Connectors",
+       "sub": "Your tools, with permission"
+      },
+      {
+       "icon": "search",
+       "text": "Research",
+       "sub": "Current sources, cited"
+      },
+      {
+       "icon": "check",
+       "text": "Daily habits",
+       "sub": "That compound"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "Projects, which carry your standing context into every chat.",
+      "Artifacts, for outputs you shape over several rounds.",
+      "Connectors, which let Claude reach your other tools.",
+      "Research, for questions that need current sources.",
+      "And the daily habits that make all of it pay off."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Projects",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Projects",
+     "sub": "Persistent context, set up once",
+     "say": [
+      "Chapter one. Projects."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "docs",
+     "title": "A project is a briefed workspace",
+     "caption": "Instructions and files shared by every chat inside it.",
+     "lead": 1,
+     "labels": [
+      "Custom instructions: who you are, what good looks like",
+      "Knowledge files: the references you keep pasting",
+      "Every new chat starts briefed"
+     ],
+     "say": [
+      "A project is a workspace with its own standing context.",
+      "It holds custom instructions: who you are, who you write for, what good looks like, and what to avoid.",
+      "It holds knowledge files: the templates, standards, and reference documents you used to paste again and again.",
+      "And every chat you open inside the project starts already briefed. That is the whole trick."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "One project per role",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "user",
+       "text": "Team lead",
+       "sub": "Status digests, reviews, one-on-ones"
+      },
+      {
+       "icon": "chip",
+       "text": "Design work",
+       "sub": "Specs, test plans, reports"
+      },
+      {
+       "icon": "brain",
+       "text": "Research",
+       "sub": "Papers, notes, drafts"
+      },
+      {
+       "icon": "laptop",
+       "text": "Teaching",
+       "sub": "Lectures, exercises, grading rubrics"
+      }
+     ],
+     "say": [
+      "A good rule is one project per role you play.",
+      "A team lead project, for status digests, reviews, and one-on-one notes.",
+      "A design project, for specs, test plans, and reports.",
+      "A research project, for papers, reading notes, and drafts.",
+      "A teaching project, for lectures, exercises, and grading rubrics. Each one carries the right audience and standards automatically."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Instructions like a briefing",
+     "lang": "md",
+     "file": "project instructions",
+     "lines": [
+      "You support a SerDes team lead (21 engineers).",
+      "Audience: engineers and managers; be direct.",
+      "Good = short, numbered, risks first.",
+      "Use our terms: CTLE, DFE, eye margin.",
+      "Say 'not stated' if the files don't say.",
+      "Never invent specs, dates or names."
+     ],
+     "say": [
+      "Write project instructions like a briefing for a smart new colleague.",
+      "Who you are, and who reads the output.",
+      "What good looks like: short, numbered, risks first.",
+      "Your team's vocabulary, so it never has to guess an abbreviation.",
+      "And the hard rules: say not stated when the files are silent, and never invent specifications, dates, or names."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What belongs in knowledge files",
+     "lead": 1,
+     "art": "funnel",
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Templates",
+       "sub": "The report or review format you always use"
+      },
+      {
+       "icon": "check",
+       "text": "Standards",
+       "sub": "Checklists, style guides, naming rules"
+      },
+      {
+       "icon": "chat",
+       "text": "Good examples",
+       "sub": "Two past outputs you were proud of"
+      },
+      {
+       "icon": "warn",
+       "text": "Not: everything",
+       "sub": "Whole drives dilute the signal"
+      }
+     ],
+     "say": [
+      "What should go into the knowledge files? Less than you think.",
+      "Templates: the exact report or review format you always use.",
+      "Standards: checklists, style guides, and naming rules.",
+      "Good examples: two past outputs you were genuinely proud of. They teach tone and depth better than any instruction.",
+      "And not everything. Uploading a whole drive dilutes the signal, costs context, and invites the model to quote the wrong document."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Your project has an old spec and the current spec in its files. What happens?",
+     "options": [
+      "Claude always picks the newest one",
+      "Answers can mix the two; keep files current and few",
+      "Nothing, files are ignored",
+      "The project refuses to answer"
+     ],
+     "answer": 1,
+     "why": "The model can't tell which version you meant. Stale or contradictory files hurt more than they help.",
+     "say": [
+      "Checkpoint. Your project holds an old specification and the current one. What happens?",
+      "Answers can quietly mix the two. The model has no way to know which one you meant. So keep knowledge files current and few. Remove a file the day it goes stale."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Artifacts and connectors",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Artifacts and connectors",
+     "sub": "Outputs beside the chat, tools within reach",
+     "say": [
+      "Chapter two. Artifacts and connectors."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Iterate on an artifact",
+     "lead": 1,
+     "loop": true,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "First version",
+       "sub": "A doc, code, a diagram"
+      },
+      {
+       "icon": "eye",
+       "text": "You review",
+       "sub": "Point at what is wrong"
+      },
+      {
+       "icon": "spark",
+       "text": "Targeted edit",
+       "sub": "Only that part changes"
+      },
+      {
+       "icon": "check",
+       "text": "Share or export"
+      }
+     ],
+     "say": [
+      "Artifacts are standalone outputs shown beside the chat: a document, some code, a diagram, or a small app.",
+      "Claude produces a first version.",
+      "You review it and point at exactly what is wrong: this table, that paragraph, the colour of that chart.",
+      "Claude edits just that part, instead of regenerating everything and breaking what was already right.",
+      "When it is done, you share or export it. Think of it as a document you co-write, not a reply you scroll past."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "pipeline",
+     "side": "right",
+     "title": "Connectors reach your tools",
+     "caption": "Many are built on MCP, the open protocol in Module 10.",
+     "lead": 1,
+     "labels": [
+      "Search your mail, files and code",
+      "Act with your permission",
+      "Only connect what the task needs"
+     ],
+     "say": [
+      "Connectors let Claude reach your other tools, like your files, your calendar, or your code host. Many are built on MCP, the open protocol we cover in module ten.",
+      "With a connector, Claude can search your mail, documents, or repositories instead of waiting for you to paste them.",
+      "It can also take actions, but only with the permissions you grant.",
+      "So connect only what the task needs. Every extra connector is more context, more cost, and more risk."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "A connector gives the model your access. Treat it like a new team member's login.",
+     "say": [
+      "A warning worth repeating. A connector gives the model your access, not some safer copy of it.",
+      "Treat it like giving a new team member your login. Start read-only, and widen access only when you trust the workflow.",
+      "And check your company's policy first. Some data must never leave approved systems, whatever the tool allows."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Research with sources",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Research with sources",
+     "sub": "For questions that need current facts",
+     "say": [
+      "Chapter three. Research with sources."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Plain chat or research?",
+     "left": {
+      "h": "Plain chat",
+      "icon": "chat",
+      "items": [
+       "Stable knowledge",
+       "Reasoning about your own files",
+       "Fast and cheap"
+      ]
+     },
+     "right": {
+      "h": "Research / web search",
+      "icon": "search",
+      "items": [
+       "Anything that changes: prices, releases, rules",
+       "Multi-step searching with citations",
+       "Slower, so ask once, ask well"
+      ]
+     },
+     "verdict": "If the answer could have changed this year, ask for sources.",
+     "say": [
+      "When should you switch from plain chat to research?",
+      "Plain chat is fine for stable knowledge, and for reasoning about files you provide. It is fast.",
+      "Research mode, or web search, is for anything that changes: prices, product releases, regulations, recent papers. It searches in several steps and cites what it finds.",
+      "A simple test: if the answer could have changed this year, ask for sources."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A research request that works",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "target",
+       "text": "The decision",
+       "sub": "What you will do with the answer"
+      },
+      {
+       "icon": "layers",
+       "text": "Scope",
+       "sub": "Dates, regions, source types"
+      },
+      {
+       "icon": "doc",
+       "text": "Output",
+       "sub": "A table with a source per row"
+      },
+      {
+       "icon": "warn",
+       "text": "Unknowns",
+       "sub": "List what could not be confirmed"
+      }
+     ],
+     "say": [
+      "A good research request has four parts.",
+      "The decision it serves. For example, choosing between two simulation tools for a team of twenty.",
+      "The scope: the date range, the regions, and which kinds of sources count, such as official documentation over blogs.",
+      "The output: a comparison table with a source link on every row.",
+      "And the unknowns: ask it to list what it could not confirm. That list is often the most valuable part."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A research report cites five sources. What is your next step?",
+     "options": [
+      "Paste it into your report",
+      "Open the two sources your key claims rely on",
+      "Ask the model if it is sure",
+      "Run it again for a second opinion"
+     ],
+     "answer": 1,
+     "why": "Citations make checking possible, not unnecessary. Verify the sources behind your load-bearing claims.",
+     "say": [
+      "Predict. A research report comes back with five citations. What is your next step?",
+      "Open the sources behind your key claims. Citations make checking possible, not unnecessary. Sometimes a citation is real but says something slightly different, and only you can catch that."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pick the right effort",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Pick the right effort",
+     "sub": "Model and thinking settings",
+     "say": [
+      "Chapter four. Pick the right effort."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Fast or deep?",
+     "left": {
+      "h": "Faster model, no extended thinking",
+      "icon": "bolt",
+      "items": [
+       "Rewrites, summaries, formatting",
+       "Quick lookups in your files",
+       "Lots of small calls"
+      ]
+     },
+     "right": {
+      "h": "Strongest model, more thinking",
+      "icon": "brain",
+      "items": [
+       "Multi-step reasoning and planning",
+       "Tricky debugging or analysis",
+       "Decisions with real consequences"
+      ]
+     },
+     "verdict": "Start fast; step up only when the answer is not good enough.",
+     "say": [
+      "Assistants usually offer a choice of models, and an option to let the model think longer before it answers.",
+      "Use a faster setting for rewrites, summaries, formatting, and quick lookups in your own files.",
+      "Step up to the strongest model and more thinking for multi-step reasoning, tricky debugging, or a decision with real consequences.",
+      "The rule of thumb: start fast, and step up only when the answer is not good enough. Thinking longer costs time, and on paid plans, usage."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "More thinking helps *reasoning*.",
+      "It does not create *facts*."
+     ],
+     "say": [
+      "One caution. Longer thinking helps the model reason through what it has.",
+      "It does not create facts it does not have. For facts, give it the source, or turn on search."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Habits that compound",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Habits that compound",
+     "sub": "Small moves, big returns",
+     "say": [
+      "Chapter four. Habits that compound."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Four daily habits",
+     "lead": 1,
+     "art": "rocket",
+     "items": [
+      {
+       "icon": "target",
+       "text": "Ask for the critique",
+       "sub": "“List the three weakest points”"
+      },
+      {
+       "icon": "loop",
+       "text": "Branch long chats",
+       "sub": "Fresh chat plus a short summary"
+      },
+      {
+       "icon": "doc",
+       "text": "Save what worked",
+       "sub": "Good prompts go into the project"
+      },
+      {
+       "icon": "clock",
+       "text": "Track minutes saved",
+       "sub": "Evidence for what to keep"
+      }
+     ],
+     "say": [
+      "Four habits make the biggest difference.",
+      "Ask for the critique, not the compliment. List the three weakest points in this argument is far more useful than what do you think.",
+      "Branch long chats. When a thread passes fifty turns, start a fresh one with a short summary.",
+      "Save what worked. When a prompt gives a great result, put it in the project instructions or a starter file.",
+      "And track the minutes you save on recurring tasks. That evidence tells you what to keep and what to drop."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A critique request",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Here is my design review summary. List the three weakest points, and what evidence would fix each."
+      },
+      {
+       "role": "ai",
+       "text": "1. The jitter budget assumes the old PLL. 2. No corner data for the ESD cell. 3. Risk 4 has no owner."
+      },
+      {
+       "role": "user",
+       "text": "Good. Draft the two questions I should ask the PLL owner."
+      }
+     ],
+     "say": [
+      "Here is what a critique request looks like.",
+      "You ask for the weakest points, and what evidence would fix each one.",
+      "The answer is specific and uncomfortable, which is exactly what makes it useful.",
+      "And you turn it straight into action. The assistant becomes a reviewer, not a flatterer."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Set up context once: one project per role",
+      "Write instructions like a briefing",
+      "Keep knowledge files current and few",
+      "Iterate on artifacts with targeted edits",
+      "Connect only what the task needs",
+      "If it could have changed this year, ask for sources"
+     ],
+     "say": [
+      "Let us recap.",
+      "Set up your context once, with one project per role you play.",
+      "Write project instructions like a briefing for a smart new colleague.",
+      "Keep knowledge files current and few.",
+      "Iterate on artifacts with targeted edits instead of regenerating.",
+      "Connect only the tools the task needs, and start read-only.",
+      "And if an answer could have changed this year, ask for sources and check them. Next video: from chat to system, with skills and Claude Code."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "You re-explain your role and standards in every chat. Best fix?",
+    "options": [
+     "Longer prompts",
+     "A project with custom instructions and knowledge files",
+     "A different model",
+     "Higher temperature"
+    ],
+    "answer": 1,
+    "why": "Projects carry standing context into every chat inside them."
+   },
+   {
+    "q": "What is the main advantage of iterating on an artifact?",
+    "options": [
+     "It is free",
+     "Targeted edits keep what was already right",
+     "It uses no tokens",
+     "It cannot contain errors"
+    ],
+    "answer": 1,
+    "why": "Pointing at the part to change avoids regenerating everything and breaking good parts."
+   },
+   {
+    "q": "When should you start a connector read-only?",
+    "options": [
+     "Never, it limits usefulness",
+     "When you first set up a workflow and don't yet trust it",
+     "Only for email",
+     "Only on mobile"
+    ],
+    "answer": 1,
+    "why": "A connector acts with your access. Widen permissions only once the workflow has earned trust."
+   },
+   {
+    "q": "Which question most needs research mode with citations?",
+    "options": [
+     "Explain what a DFE does",
+     "Rewrite this paragraph more clearly",
+     "What changed in a provider's pricing this month?",
+     "Summarise this attached PDF"
+    ],
+    "answer": 2,
+    "why": "Anything that changes over time needs current, cited sources."
+   },
+   {
+    "q": "A report cites sources for your key claim. What should you do?",
+    "options": [
+     "Trust it, it has citations",
+     "Open the cited source and check it says what's claimed",
+     "Ask the model to double-check itself",
+     "Delete the citations"
+    ],
+    "answer": 1,
+    "why": "Citations make checking possible, not unnecessary."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Project (Claude)",
+    "def": "A workspace with custom instructions and knowledge files shared by every chat inside it."
+   },
+   {
+    "term": "Artifact",
+    "def": "A standalone output beside the chat (document, code, diagram, small app) that you iterate on and share."
+   },
+   {
+    "term": "Connector",
+    "def": "An integration that lets the assistant search and act in another tool with your permission. Many use MCP."
+   },
+   {
+    "term": "Research mode",
+    "def": "Multi-step web searching that returns a cited report, for questions that need current sources."
+   },
+   {
+    "term": "Critique prompt",
+    "def": "Asking for the weakest points and the evidence that would fix them, instead of general feedback."
+   }
+  ],
+  "tryIt": {
+   "title": "Set up one project for a role you play",
+   "deliverable": "Project instructions under 300 words, a list of 1–3 knowledge files, and three starter prompts.",
+   "prompt": "Help me design an AI project workspace for this role and recurring work:\n<role>\n\n</role>\n\nWrite (1) project instructions under 300 words covering who I am, my audience, what good output looks like, our key terms, and hard rules (including 'say not stated if the files don't say'), (2) a list of up to 3 reference files I should upload and why, and (3) three starter prompts I will reuse weekly. Ask me questions rather than inventing details."
+  },
+  "interactive": "prompt-sandbox"
+ }
+}

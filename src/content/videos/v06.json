@@ -1,0 +1,647 @@
+{
+ "id": "v06",
+ "module": "b1",
+ "n": 6,
+ "title": "From chat to system: skills and Claude Code",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 6 · Module 3 · Foundations",
+     "title": "From chat to system",
+     "sub": "Skills and Claude Code",
+     "say": [
+      "A chat is a conversation. A system is something that does the same job well, every time, without you steering every step.",
+      "This video is about crossing that line.",
+      "First with skills, which package a procedure you repeat. Then with Claude Code, an agent that works directly in your files and repositories."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "loop",
+       "text": "Spot the repeat",
+       "sub": "When a chat should become a system"
+      },
+      {
+       "icon": "layers",
+       "text": "Skills",
+       "sub": "Procedures that load when needed"
+      },
+      {
+       "icon": "terminal",
+       "text": "Claude Code",
+       "sub": "An agent in your repository"
+      },
+      {
+       "icon": "shield",
+       "text": "Permissions",
+       "sub": "What it may read, run and change"
+      },
+      {
+       "icon": "check",
+       "text": "A first workflow",
+       "sub": "Plan, change, verify"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, how to spot work that should stop being a chat.",
+      "Then skills: what they are, and how they load only when needed.",
+      "Then Claude Code, and when to move from chat to an agent in your files.",
+      "Then permissions, the settings that keep that agent safe.",
+      "And finally, a first workflow you can copy: plan, change, verify."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Spot the repeat",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Spot the repeat",
+     "sub": "When a chat should become a system",
+     "say": [
+      "Chapter one. Spot the repeat."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs a chat wants to be a system",
+     "lead": 1,
+     "art": "gears",
+     "items": [
+      {
+       "icon": "loop",
+       "text": "You paste the same steps weekly",
+       "sub": "Same order, same checks"
+      },
+      {
+       "icon": "doc",
+       "text": "You fix the same mistakes",
+       "sub": "Again and again"
+      },
+      {
+       "icon": "user",
+       "text": "Others need the same result",
+       "sub": "And ask you how"
+      },
+      {
+       "icon": "tool",
+       "text": "It touches files or code",
+       "sub": "Copy-paste is the bottleneck"
+      }
+     ],
+     "say": [
+      "How do you know a chat should become a system? Watch for four signs.",
+      "You paste the same steps every week, in the same order, with the same checks.",
+      "You correct the same mistakes in the output, again and again.",
+      "Colleagues need the same result, and keep asking you how you did it.",
+      "Or the work touches files and code, and copying things in and out of a chat window has become the slowest part."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "The ladder from chat to system",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "chat",
+       "text": "Chat",
+       "sub": "One-off questions"
+      },
+      {
+       "icon": "layers",
+       "text": "Project",
+       "sub": "Standing context"
+      },
+      {
+       "icon": "doc",
+       "text": "Skill",
+       "sub": "A repeatable procedure"
+      },
+      {
+       "icon": "terminal",
+       "text": "Agent",
+       "sub": "Works in your files"
+      }
+     ],
+     "say": [
+      "Think of it as a ladder.",
+      "A chat, for one-off questions.",
+      "A project, when the context repeats. We covered that in video five.",
+      "A skill, when the procedure repeats.",
+      "And an agent like Claude Code, when the work lives in files and has to be run and checked. Climb only as high as the job needs."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skills",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Skills",
+     "sub": "Procedures that load only when needed",
+     "say": [
+      "Chapter two. Skills."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "docs",
+     "title": "A skill is a folder with a recipe",
+     "caption": "Instructions, and optional scripts or templates.",
+     "lead": 1,
+     "labels": [
+      "A name and a one-line description",
+      "Step-by-step instructions",
+      "Optional scripts, templates, examples"
+     ],
+     "say": [
+      "A skill is a small package for a procedure you repeat.",
+      "It has a name, and a one-line description of when to use it.",
+      "It has the instructions themselves, written step by step, like a checklist for a careful colleague.",
+      "And it can include scripts, templates, or examples that the procedure needs."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Loaded in layers",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "flag",
+       "text": "Name and description",
+       "sub": "Always visible, a few dozen tokens"
+      },
+      {
+       "icon": "doc",
+       "text": "Full instructions",
+       "sub": "Loaded when the task matches"
+      },
+      {
+       "icon": "tool",
+       "text": "Scripts and files",
+       "sub": "Opened or run only if needed"
+      }
+     ],
+     "say": [
+      "The clever part is how skills load.",
+      "Only the name and description sit in the context all the time. That costs a few dozen tokens per skill.",
+      "When your request matches the description, the full instructions are loaded.",
+      "And scripts or files are opened only if the procedure actually needs them. So you can have many skills installed without filling the context window."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Your skill never triggers, even for the right tasks. What is the most likely cause?",
+     "options": [
+      "The instructions are too long",
+      "The description doesn't say when to use it",
+      "The model is too small",
+      "Skills only work on weekends"
+     ],
+     "answer": 1,
+     "why": "The description is what the model sees before deciding to load the skill. Say plainly what it does and when to use it.",
+     "say": [
+      "Predict. Your skill never triggers, even when you ask for exactly that task. What is the most likely cause?",
+      "The description. It is the only part the model sees before deciding to load the skill. Write it like a trigger: what it does, and when to use it, in the words you actually say."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Project instructions or a skill?",
+     "left": {
+      "h": "Project instructions",
+      "icon": "layers",
+      "items": [
+       "Who you are and your standards",
+       "Applies to every chat in the project",
+       "Always loaded"
+      ]
+     },
+     "right": {
+      "h": "Skill",
+      "icon": "doc",
+      "items": [
+       "How to do one specific job",
+       "Steps, checks, scripts",
+       "Loaded only when the job comes up"
+      ]
+     },
+     "verdict": "Instructions describe you. Skills describe a procedure.",
+     "say": [
+      "People often ask: should this go in project instructions or in a skill?",
+      "Project instructions describe you: your role, your audience, your standards. They apply to every chat, and they are always loaded.",
+      "A skill describes how to do one specific job: the steps, the checks, the scripts. It loads only when that job comes up.",
+      "So a simple test: if it is true for every request, it is an instruction. If it is a recipe for one task, it is a skill."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A weekly digest skill",
+     "lang": "md",
+     "file": "team-digest/SKILL.md",
+     "highlight": [
+      1
+     ],
+     "lines": [
+      "name: team-digest",
+      "description: Use for the weekly team status digest.",
+      "1. Read this week's notes in /status.",
+      "2. Group by project; risks first.",
+      "3. Pull every number from tracker.csv.",
+      "4. Max one page. Flag missing updates."
+     ],
+     "say": [
+      "Here is a simple example: a weekly team digest.",
+      "The description says exactly when to use it.",
+      "The steps say where to read, how to group, and where every number must come from.",
+      "And the last step sets the length and asks it to flag anyone who did not report. Ten minutes to write, and it saves time every week."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Claude Code",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Claude Code",
+     "sub": "An agent in your repository",
+     "say": [
+      "Chapter three. Claude Code."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Chat or Claude Code?",
+     "left": {
+      "h": "Chat",
+      "icon": "chat",
+      "items": [
+       "Explain, draft, review",
+       "You copy results by hand",
+       "No access to your machine"
+      ]
+     },
+     "right": {
+      "h": "Claude Code",
+      "icon": "terminal",
+      "items": [
+       "Reads and edits files directly",
+       "Runs commands and tests",
+       "Works in the terminal, IDE, desktop or web"
+      ]
+     },
+     "verdict": "Move when the work is editing and running things, not just talking about them.",
+     "say": [
+      "When should you move from chat to Claude Code?",
+      "Chat is great for explaining, drafting, and reviewing. But you copy every result by hand, and it cannot touch your machine.",
+      "Claude Code is an agentic tool that reads and edits files directly, runs commands and tests, and works in a terminal, an editor, the desktop app, or the web.",
+      "So move when the work is editing and running things, not just talking about them. It is not only for software. Scripts, data cleanup, and document batches count too."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "What happens when you ask",
+     "lead": 1,
+     "loop": true,
+     "steps": [
+      {
+       "icon": "search",
+       "text": "Explore",
+       "sub": "Reads the relevant files"
+      },
+      {
+       "icon": "doc",
+       "text": "Plan",
+       "sub": "Proposes the change"
+      },
+      {
+       "icon": "tool",
+       "text": "Act",
+       "sub": "Edits and runs commands"
+      },
+      {
+       "icon": "check",
+       "text": "Verify",
+       "sub": "Runs tests, reads errors"
+      }
+     ],
+     "say": [
+      "Here is the loop it runs when you ask for something.",
+      "It explores first, reading the files that look relevant.",
+      "It plans the change, and you can ask to see the plan before anything is touched.",
+      "It acts, editing files and running commands.",
+      "Then it verifies, by running tests and reading the errors, and loops again until the job is done or it needs you."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Good first tasks for an agent",
+     "lead": 1,
+     "art": "terminal",
+     "items": [
+      {
+       "icon": "search",
+       "text": "Explain this codebase",
+       "sub": "Read-only, zero risk"
+      },
+      {
+       "icon": "check",
+       "text": "Add tests for one function",
+       "sub": "Easy to verify"
+      },
+      {
+       "icon": "tool",
+       "text": "Fix one failing script",
+       "sub": "Clear finish line"
+      },
+      {
+       "icon": "doc",
+       "text": "Batch-rename or reformat files",
+       "sub": "Boring for you, quick for it"
+      }
+     ],
+     "say": [
+      "What should your first tasks be? Start where mistakes are cheap and success is obvious.",
+      "Ask it to explain an unfamiliar codebase or script folder. It only reads, so there is no risk.",
+      "Ask it to add tests for one function. Passing tests are easy to check.",
+      "Ask it to fix one failing script, which has a clear finish line.",
+      "Or give it a boring batch job, like renaming or reformatting a hundred files. Tedious for you, quick for it."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A project memory file",
+     "lang": "md",
+     "file": "CLAUDE.md",
+     "lines": [
+      "# Notes for coding agents",
+      "- Run: npm test, npm run build",
+      "- Style: small functions, typed",
+      "- Never edit generated files in /out",
+      "- Ask before deleting anything"
+     ],
+     "say": [
+      "Claude Code reads a project memory file called CLAUDE dot md at the start of each session.",
+      "Put in it what a new colleague would need: how to run the tests, the code style, the folders to leave alone, and when to ask first.",
+      "It is the same idea as project instructions in chat, but it lives with the code, so the whole team shares it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Permissions",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Permissions",
+     "sub": "The most important setting you control",
+     "say": [
+      "Chapter four. Permissions."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "shield",
+     "title": "Decide what needs your approval",
+     "caption": "Reading is low risk. Deleting and pushing are not.",
+     "lead": 1,
+     "labels": [
+      "Allow: reading, searching, running tests",
+      "Ask: editing, installing, network",
+      "Deny: secrets, production, force-push"
+     ],
+     "say": [
+      "An agent that can run commands needs clear limits. That is what permissions are for.",
+      "Allow the low-risk actions freely: reading files, searching, running the tests.",
+      "Ask before editing files, installing packages, or reaching the network, at least until you trust the workflow.",
+      "And deny outright what should never happen: reading secrets, touching production, or force-pushing over shared history."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Keys live in the *environment*.",
+      "Never in prompts, files or chats."
+     ],
+     "say": [
+      "One rule about secrets deserves its own slide.",
+      "API keys and passwords live in environment variables or a secrets manager. Never in a prompt, never in a file the agent might commit, and never pasted into a chat.",
+      "If a key ever lands in a chat or a commit, treat it as leaked, and rotate it."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "The agent asks to run a command you don't recognise. What do you do?",
+     "options": [
+      "Approve, it knows best",
+      "Ask it to explain the command and its effect first",
+      "Approve all future commands too",
+      "Close the terminal"
+     ],
+     "answer": 1,
+     "why": "Approval prompts only protect you if you read them. Ask what it does, and why it is needed.",
+     "say": [
+      "Checkpoint. The agent asks to run a command you do not recognise. What do you do?",
+      "Ask it to explain the command and what it will change, before you approve. Approval prompts only protect you if you read them. Approving everything forever turns a safety net into decoration."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A first workflow",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "A first workflow",
+     "sub": "Plan, change, verify",
+     "say": [
+      "Chapter five. A first workflow."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Plan first, then change",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Read the report script. Plan how to add a CSV export. Don't edit yet."
+      },
+      {
+       "role": "ai",
+       "text": "Plan: 1. add export_csv() in report.py 2. add a --csv flag 3. add a test with a 3-row sample."
+      },
+      {
+       "role": "user",
+       "text": "Good. Do it, then run the tests."
+      },
+      {
+       "role": "tool",
+       "text": "tests: 14 passed"
+      }
+     ],
+     "say": [
+      "Here is a first workflow you can copy.",
+      "Ask it to read the code and plan the change, and say clearly: do not edit yet.",
+      "Read the plan. It is much easier to fix a plan than a pile of edits.",
+      "Then let it make the change, and run the tests.",
+      "And review the difference before you commit. You stay the engineer. The agent does the typing."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Small, checkable steps beat one giant request.",
+     "say": [
+      "The habit that matters most: small, checkable steps beat one giant request.",
+      "Each step should end with something you can verify, like a passing test or a diff you can read in a minute."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Start with one skill for a task you repeat weekly; grow the library from real use.",
+     "source": "A skill nobody triggers is just documentation",
+     "say": [
+      "A practical way to start: write one skill for a task you repeat every week, test it on three real examples, and only then write the next.",
+      "Grow the library from real use. A skill nobody triggers is just documentation."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Climb the ladder only as high as the job needs",
+      "A skill packages a repeatable procedure",
+      "The description decides when a skill loads",
+      "Move to Claude Code when work means editing and running",
+      "Allow reading, ask for changes, deny the dangerous",
+      "Plan first, then change, then verify"
+     ],
+     "say": [
+      "Let us recap.",
+      "Climb from chat to project to skill to agent, only as high as the job needs.",
+      "A skill packages a procedure you repeat.",
+      "Its description decides when it loads, so write it like a trigger.",
+      "Move to Claude Code when the work means editing and running things.",
+      "Allow reading, ask before changes, and deny the dangerous.",
+      "And work in small steps: plan, change, verify. Next video: the ChatGPT building blocks."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "A procedure you repeat weekly with the same steps and checks fits best as…",
+    "options": [
+     "A long chat",
+     "A skill",
+     "An artifact",
+     "A connector"
+    ],
+    "answer": 1,
+    "why": "Skills package repeatable procedures so they load when relevant."
+   },
+   {
+    "q": "Which part of a skill is always in the context?",
+    "options": [
+     "The full instructions",
+     "Only the name and description",
+     "All scripts",
+     "Nothing until you type its name"
+    ],
+    "answer": 1,
+    "why": "Progressive loading: the description is always visible; instructions and files load when needed."
+   },
+   {
+    "q": "When should you move from chat to Claude Code?",
+    "options": [
+     "For any question",
+     "When the work involves editing and running files or code",
+     "Only for Python",
+     "Never for non-programmers"
+    ],
+    "answer": 1,
+    "why": "Claude Code reads, edits and runs things in your files directly."
+   },
+   {
+    "q": "What is CLAUDE.md for?",
+    "options": [
+     "Billing settings",
+     "Project notes the agent reads every session: commands, style, rules",
+     "A list of past chats",
+     "Model weights"
+    ],
+    "answer": 1,
+    "why": "It is the project memory file, shared with the team through the repository."
+   },
+   {
+    "q": "Which action should usually be denied outright for a coding agent?",
+    "options": [
+     "Running tests",
+     "Reading files",
+     "Force-pushing over shared history",
+     "Searching the codebase"
+    ],
+    "answer": 2,
+    "why": "Irreversible, shared-impact actions belong on the deny list."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Skill",
+    "def": "A packaged procedure: a name and description, step-by-step instructions, and optional scripts or templates."
+   },
+   {
+    "term": "Progressive loading (skills)",
+    "def": "Only a skill's description stays in context; full instructions and files load when the task matches."
+   },
+   {
+    "term": "Claude Code",
+    "def": "An agentic tool that reads, edits and runs code and files from the terminal, IDE, desktop app or web."
+   },
+   {
+    "term": "CLAUDE.md",
+    "def": "A project memory file Claude Code reads at the start of each session: how to run, style, rules."
+   },
+   {
+    "term": "Permission modes",
+    "def": "Rules for what an agent may do freely, must ask for, or may never do."
+   },
+   {
+    "term": "Plan first",
+    "def": "Asking the agent to propose a change before editing, so you fix the plan instead of the edits."
+   }
+  ],
+  "tryIt": {
+   "title": "Draft a skill for one weekly procedure",
+   "deliverable": "A SKILL.md draft with a trigger-style description and 5–8 numbered steps.",
+   "prompt": "I repeat this procedure every week:\n<procedure>\n\n</procedure>\n\nDraft a SKILL.md for it: a short name, a one-line description written as a trigger (what it does and when to use it, in the words I would actually say), and 5–8 numbered steps a careful colleague could follow. Say where every number or fact must come from, add a final quality check, and list any script or template the skill would need. Ask me questions instead of guessing about my tools."
+  },
+  "interactive": "skill-disclosure"
+ }
+}

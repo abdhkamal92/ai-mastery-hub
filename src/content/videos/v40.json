@@ -1,0 +1,606 @@
+{
+ "id": "v40",
+ "module": "c4",
+ "n": 40,
+ "title": "Your AI operating system",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 40 · Module 22 · Architecture & Leadership",
+     "title": "Your AI operating system",
+     "sub": "A small system that keeps you expert",
+     "say": [
+      "This is the last video in the course. If you have followed along and done the labs, you now know more about designing and using AI systems than most people who use these tools every day.",
+      "But the field moves every month. New models, new features, and new patterns arrive constantly, and what is best practice today will be dated in a year. Mastery is a practice, not a finish line.",
+      "So this video is about building your own AI operating system: a small set of assets and habits that keeps you current and keeps improving your results, with very little effort each week."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chart",
+       "text": "Look back honestly",
+       "sub": "What actually changed"
+      },
+      {
+       "icon": "layers",
+       "text": "Your personal toolkit",
+       "sub": "Assets that compound"
+      },
+      {
+       "icon": "clock",
+       "text": "The cadence",
+       "sub": "Weekly, monthly, quarterly"
+      },
+      {
+       "icon": "search",
+       "text": "Staying current",
+       "sub": "Signal, not noise"
+      },
+      {
+       "icon": "rocket",
+       "text": "The next 90 days",
+       "sub": "Deliberate practice"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, an honest look back at what has changed in your work.",
+      "Then your personal toolkit: the assets that compound over time.",
+      "Then a simple weekly, monthly, and quarterly cadence.",
+      "Then how to stay current without drowning in noise.",
+      "And finally, a plan for the next ninety days."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Look back honestly",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Look back honestly",
+     "sub": "What actually changed?",
+     "say": [
+      "Chapter one. Look back honestly."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Questions for your review",
+     "lead": 1,
+     "art": "chart",
+     "items": [
+      {
+       "icon": "clock",
+       "text": "Which tasks are faster?",
+       "sub": "Net of review, by how much"
+      },
+      {
+       "icon": "check",
+       "text": "Which got better?",
+       "sub": "Evidence, not feeling"
+      },
+      {
+       "icon": "tool",
+       "text": "What did you build?",
+       "sub": "Tools, skills, automations in use"
+      },
+      {
+       "icon": "warn",
+       "text": "Where did AI let you down?",
+       "sub": "Patterns in the failures"
+      }
+     ],
+     "say": [
+      "Start with an honest review of the course, using your progress data and lab outputs.",
+      "Which tasks are now faster, net of review, and by roughly how much?",
+      "Which outputs got better, and what is your evidence?",
+      "What did you build that is still in use: tools, skills, automations?",
+      "And where did AI let you down? Patterns in the failures are as valuable as the wins, because they tell you where to stay careful."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Before and after (example)",
+     "left": {
+      "h": "Week 1",
+      "icon": "chat",
+      "items": [
+       "Chat for ad-hoc questions",
+       "No eval, no routing card",
+       "Prompts retyped each time"
+      ]
+     },
+     "right": {
+      "h": "Week 12",
+      "icon": "rocket",
+      "items": [
+       "Workflows with one agent step",
+       "Evals for important prompts",
+       "Skills, rules files, a routing card"
+      ]
+     },
+     "verdict": "The gain is the system you built, not any single answer.",
+     "say": [
+      "Here is what the change often looks like.",
+      "In week one: chat for ad-hoc questions, no evals, no routing card, and prompts retyped from memory each time.",
+      "By week twelve: workflows with a single agent step, evals for the prompts that matter, and a set of skills, rules files, and a routing card.",
+      "The real gain is the system you built, not any single clever answer."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Your personal toolkit",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Your personal toolkit",
+     "sub": "Assets that compound",
+     "say": [
+      "Chapter two. Your personal toolkit."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Five assets worth maintaining",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "doc",
+       "text": "Routing card",
+       "sub": "Job → default, backup, data rule"
+      },
+      {
+       "icon": "check",
+       "text": "Eval sets",
+       "sub": "One per important prompt or system"
+      },
+      {
+       "icon": "layers",
+       "text": "Prompt and skill library",
+       "sub": "Tested, versioned, reusable"
+      },
+      {
+       "icon": "gear",
+       "text": "Rules files and hooks",
+       "sub": "For every repo you work in"
+      },
+      {
+       "icon": "flag",
+       "text": "A failure log",
+       "sub": "What went wrong, and the fix"
+      }
+     ],
+     "say": [
+      "Five assets are worth maintaining, because they compound.",
+      "Your routing card, from video thirty-one.",
+      "Eval sets, one for each important prompt or system. These are what let you adopt a new model in an afternoon instead of guessing.",
+      "A library of tested prompts and skills, versioned like code.",
+      "Rules files and hooks for every repository you work in.",
+      "And a failure log: what went wrong, and what fixed it. Over a year, this log becomes your personal best-practice guide."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "An agent deleted test data last month. What should your system capture?",
+     "options": [
+      "Nothing, it was fixed",
+      "A failure-log entry plus the guard you added (hook, permission, eval case)",
+      "A complaint to the vendor",
+      "Stop using agents"
+     ],
+     "answer": 1,
+     "why": "Each failure should leave behind a written lesson and a permanent guard.",
+     "say": [
+      "Quick check. Last month an agent deleted some test data. What should your system capture?",
+      "A failure-log entry, plus the guard you added because of it: a hook, a narrower permission, or a new eval case. Each failure should leave behind a written lesson and a permanent guard, so it cannot happen the same way twice."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A simple folder for it all",
+     "lang": "bash",
+     "file": "ai-os/",
+     "lines": [
+      "ai-os/",
+      "├── routing-card.md",
+      "├── evals/        # spec_qa.jsonl, digest.jsonl, ...",
+      "├── prompts/      # tested prompts with notes and dates",
+      "├── skills/       # SKILL.md folders you reuse",
+      "└── failures.md   # date · task · what went wrong · fix"
+     ],
+     "say": [
+      "It can all live in one simple folder, ideally under version control.",
+      "The routing card at the top.",
+      "An evals folder, with one file of cases per system.",
+      "A prompts folder, each prompt with notes on when it works and when it was last tested.",
+      "A skills folder you can copy into any project.",
+      "And a failures file, with a date, the task, what went wrong, and the fix. Nothing fancy. What matters is that it exists and grows."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The cadence",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "The cadence",
+     "sub": "Weekly, monthly, quarterly",
+     "say": [
+      "Chapter three. The cadence."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "A light, sustainable rhythm",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "clock",
+       "text": "Weekly (≈ 30 min)",
+       "sub": "Skim News, one card session, log one real task"
+      },
+      {
+       "icon": "tool",
+       "text": "Monthly (≈ 2 h)",
+       "sub": "One small build; re-run one eval on a new model"
+      },
+      {
+       "icon": "loop",
+       "text": "Quarterly (≈ 2 h)",
+       "sub": "Refresh routing card; check subscriptions; prune"
+      }
+     ],
+     "say": [
+      "Keep the rhythm light, so it survives busy months.",
+      "Weekly, about thirty minutes: skim the News tab for ten minutes, do one flashcard session, and complete one real task with AI and log what happened.",
+      "Monthly, about two hours: one small build or automation, and re-run one eval on a newly released model.",
+      "Quarterly, about two hours: refresh your routing card, check whether each subscription still earns its price, and prune whatever you no longer use."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Time budget per quarter (approx.)",
+     "unit": " h",
+     "bars": [
+      {
+       "label": "Weekly × 13",
+       "value": 6.5
+      },
+      {
+       "label": "Monthly × 3",
+       "value": 6
+      },
+      {
+       "label": "Quarterly × 1",
+       "value": 2
+      },
+      {
+       "label": "Total",
+       "value": 14.5
+      }
+     ],
+     "note": "About 1 hour a week on average, a small share of 4–6 hours of study time",
+     "say": [
+      "Add it up over a quarter.",
+      "Thirteen weekly sessions of thirty minutes is six and a half hours.",
+      "Three monthly sessions of two hours is six hours, plus two hours for the quarterly review.",
+      "That is about fourteen and a half hours a quarter, roughly one hour a week. Small enough to survive busy months, and enough to stay genuinely current."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A new model is announced with impressive benchmarks. What's the expert move?",
+     "options": [
+      "Switch everything today",
+      "Re-run your own evals on it at the monthly slot, then decide",
+      "Ignore all new models",
+      "Ask on social media"
+     ],
+     "answer": 1,
+     "why": "Your eval sets turn hype into a quick, evidence-based decision.",
+     "say": [
+      "Predict. A new model is announced with impressive benchmark results. What is the expert move?",
+      "Re-run your own evals on it at your next monthly slot, then decide. Your eval sets turn every announcement into a quick, evidence-based decision instead of a debate."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Staying current",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Staying current",
+     "sub": "Signal, not noise",
+     "say": [
+      "Chapter four. Staying current."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Filter news through your work",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "search",
+       "text": "See a release",
+       "sub": "News tab, official blogs"
+      },
+      {
+       "icon": "target",
+       "text": "Does it touch a job?",
+       "sub": "On your routing card"
+      },
+      {
+       "icon": "check",
+       "text": "Test it",
+       "sub": "On your real cases"
+      },
+      {
+       "icon": "doc",
+       "text": "Update or ignore",
+       "sub": "Card, prompts, skills"
+      }
+     ],
+     "say": [
+      "Most AI news will never matter to your work. Filter it.",
+      "When you see a release, in the News tab or a vendor's official blog,",
+      "ask one question: does it touch a job on my routing card?",
+      "If yes, test it on your real cases.",
+      "Then update your card, prompts, or skills, or simply ignore it. Most weeks, the right answer is to ignore it, and that is a sign your system is working."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Chase or skip?",
+     "left": {
+      "h": "Usually skip",
+      "icon": "stop",
+      "items": [
+       "Leaderboard jumps of a point or two",
+       "Demos with no docs or access",
+       "\"X is dead\" headlines"
+      ]
+     },
+     "right": {
+      "h": "Worth testing",
+      "icon": "target",
+      "items": [
+       "A feature for a job on your card",
+       "Big price or limit changes",
+       "A new interface your tools support"
+      ]
+     },
+     "verdict": "Relevance to your work beats novelty.",
+     "say": [
+      "A rough guide to what deserves your time.",
+      "Usually skip: leaderboard jumps of a point or two, impressive demos with no documentation or access, and headlines announcing that some technique is dead.",
+      "Worth testing: a feature that touches a job on your routing card, a large change in price or limits, and a new interface or protocol that your own tools support.",
+      "Relevance to your work beats novelty, every time."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Prefer primary sources: official release notes, documentation and engineering blogs.",
+     "source": "Summaries and social posts often exaggerate or get details wrong",
+     "say": [
+      "One habit protects you from a lot of noise. Prefer primary sources: official release notes, documentation, and engineering blogs from the people who built the thing.",
+      "Summaries and social media posts often exaggerate, or get the details wrong, which is ironic given how much of this course was about verifying claims."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The next 90 days",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "The next 90 days",
+     "sub": "Deliberate practice",
+     "say": [
+      "Chapter five. The next ninety days."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A 90-day plan",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "target",
+       "text": "Days 1–30",
+       "sub": "One system into daily use, with an eval"
+      },
+      {
+       "icon": "team",
+       "text": "Days 31–60",
+       "sub": "Share it: playbook entry or a talk"
+      },
+      {
+       "icon": "rocket",
+       "text": "Days 61–90",
+       "sub": "One stretch build: an agent or MCP server"
+      }
+     ],
+     "say": [
+      "Here is a simple ninety-day plan.",
+      "Days one to thirty: take one system you designed in the labs and put it into daily use, with an eval behind it.",
+      "Days thirty-one to sixty: share it. Write a playbook entry for your team, or give a short talk or lecture on what you learned.",
+      "Days sixty-one to ninety: one stretch build slightly beyond your comfort zone, such as an MCP server for a system you use, or a small agent with a proper harness. Teaching and building are where knowledge turns into mastery."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "rocket",
+     "side": "right",
+     "title": "Three habits to keep",
+     "caption": "If you keep only three, keep these.",
+     "lead": 1,
+     "labels": [
+      "Verify what matters",
+      "Measure before you change",
+      "Design before you prompt"
+     ],
+     "say": [
+      "If you keep only three habits from this whole course, keep these.",
+      "Verify what matters, in proportion to the stakes.",
+      "Measure before you change anything, with a small eval.",
+      "And design before you prompt: workflow or agent, which tools, which permissions, and where people decide. Those three habits will stay true whatever the models look like next year."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "The models will keep changing.",
+      "Your *judgement* is the part that compounds."
+     ],
+     "say": [
+      "The models will keep changing. Prices will fall, capabilities will grow, and today's tools will be replaced.",
+      "Your judgement is the part that compounds: knowing what to build, what to check, and what to trust. Thank you for working through this course. Now go build something real."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Put your weekly AI slot in your calendar, like any other meeting.",
+     "source": "Habits that aren't scheduled get skipped in busy weeks",
+     "say": [
+      "One practical step before you finish. Put your weekly thirty-minute AI slot in your calendar now, like any other meeting.",
+      "Habits that are not scheduled get skipped in busy weeks, and busy weeks are most weeks."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Review honestly: net gains, evidence, failures",
+      "Maintain five assets: routing card, evals, prompts and skills, rules, failure log",
+      "Weekly 30 min, monthly 2 h, quarterly 2 h",
+      "Filter news through your routing card; prefer primary sources",
+      "90 days: daily use, share it, one stretch build",
+      "Verify, measure, design: the habits that last"
+     ],
+     "say": [
+      "Let us recap, one last time.",
+      "Review your progress honestly: net gains, evidence, and failures.",
+      "Maintain five assets: a routing card, eval sets, a prompt and skill library, rules files, and a failure log.",
+      "Keep a light cadence: thirty minutes a week, two hours a month, two hours a quarter.",
+      "Filter news through your routing card, and prefer primary sources.",
+      "Spend the next ninety days on daily use, sharing, and one stretch build.",
+      "And keep the three habits that last: verify, measure, and design."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What is the most valuable outcome of the course?",
+    "options": [
+     "One clever prompt",
+     "A personal system of assets and habits",
+     "A certificate only",
+     "Knowing every model name"
+    ],
+    "answer": 1,
+    "why": "The system compounds; single answers don't."
+   },
+   {
+    "q": "A new model is announced. Expert response?",
+    "options": [
+     "Switch immediately",
+     "Re-run your evals on it, then decide",
+     "Ignore forever",
+     "Follow social media"
+    ],
+    "answer": 1,
+    "why": "Evidence over hype."
+   },
+   {
+    "q": "Which asset lets you adopt a new model in an afternoon?",
+    "options": [
+     "A logo",
+     "Eval sets for your important prompts and systems",
+     "More subscriptions",
+     "A bigger monitor"
+    ],
+    "answer": 1,
+    "why": "Evals make switching a measured decision."
+   },
+   {
+    "q": "How should you filter AI news?",
+    "options": [
+     "Read everything",
+     "Ask whether it touches a job on your routing card, then test",
+     "Only headlines",
+     "Never read news"
+    ],
+    "answer": 1,
+    "why": "Most news won't matter to your work."
+   },
+   {
+    "q": "Which three habits last regardless of new models?",
+    "options": [
+     "Speed, volume, novelty",
+     "Verify, measure, design",
+     "Prompt, paste, publish",
+     "Buy, try, forget"
+    ],
+    "answer": 1,
+    "why": "They're independent of any tool."
+   }
+  ],
+  "cards": [
+   {
+    "term": "AI operating system",
+    "def": "Your personal set of AI assets and habits that keeps you current and improving."
+   },
+   {
+    "term": "Failure log",
+    "def": "A dated record of AI failures and their fixes; becomes a personal best-practice guide."
+   },
+   {
+    "term": "Cadence",
+    "def": "Weekly, monthly and quarterly routines for staying current with little effort."
+   },
+   {
+    "term": "Primary source",
+    "def": "Official release notes, documentation or engineering posts from the builders."
+   },
+   {
+    "term": "Stretch build",
+    "def": "A project just beyond your comfort zone, used for deliberate practice."
+   }
+  ],
+  "tryIt": {
+   "title": "Write your 90-day AI plan",
+   "deliverable": "A one-page plan: review findings, toolkit gaps, cadence, and three 30-day goals.",
+   "prompt": "Help me write my 90-day AI practice plan.\n<review>\n(what got faster or better, what I built, where AI let me down, tools I use, time I have per week)\n</review>\n\n1) Summarise my honest progress and the biggest gaps. 2) List which of the five assets I'm missing (routing card, evals, prompt/skill library, rules files, failure log) and the smallest first version of each. 3) Propose a weekly/monthly/quarterly cadence that fits my time. 4) Set three 30-day goals: daily use with an eval, share it, one stretch build. Keep it realistic."
+  },
+  "interactive": "subscription-value"
+ }
+}

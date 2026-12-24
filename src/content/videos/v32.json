@@ -1,0 +1,606 @@
+{
+ "id": "v32",
+ "module": "a11",
+ "n": 32,
+ "title": "How a modern LLM is made",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 32 · Module 17 · Architecture & Leadership",
+     "title": "How a modern LLM is made",
+     "sub": "From random weights to a helpful assistant",
+     "say": [
+      "You do not need to train models to architect AI systems well. But you do need an accurate picture of how they are made, because it explains almost everything about how they behave.",
+      "It explains why models know a lot about common topics and little about your niche, why fine-tuning changes style far more reliably than facts, why models got so much better at maths and code recently, and why they sometimes agree with you too readily.",
+      "This video walks through the whole pipeline, from the basic training loop to the stages that turn a text predictor into an assistant. No heavy maths, but nothing hand-waved either."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chart",
+       "text": "The training loop",
+       "sub": "Loss, gradient, learning rate"
+      },
+      {
+       "icon": "neural",
+       "text": "Pre-training",
+       "sub": "Where knowledge comes from"
+      },
+      {
+       "icon": "chat",
+       "text": "Instruction tuning",
+       "sub": "Learning to follow requests"
+      },
+      {
+       "icon": "scale",
+       "text": "Preference stages",
+       "sub": "RLHF, RLAIF, DPO"
+      },
+      {
+       "icon": "check",
+       "text": "Checkable rewards",
+       "sub": "Why maths and code improved"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, the training loop that every stage shares.",
+      "Then pre-training, where most knowledge comes from.",
+      "Then instruction tuning.",
+      "Then the preference stages, with their acronyms explained.",
+      "And finally, reinforcement learning with checkable rewards, the reason reasoning models improved so quickly."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The training loop",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "The training loop",
+     "sub": "Downhill, one small step at a time",
+     "say": [
+      "Chapter one. The training loop."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "One training step",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Batch of examples",
+       "sub": "Text from the data"
+      },
+      {
+       "icon": "brain",
+       "text": "Predict",
+       "sub": "Next-token probabilities"
+      },
+      {
+       "icon": "warn",
+       "text": "Loss",
+       "sub": "One number: how wrong"
+      },
+      {
+       "icon": "chart",
+       "text": "Gradient",
+       "sub": "Which way to nudge each weight"
+      },
+      {
+       "icon": "gear",
+       "text": "Update",
+       "sub": "Small step downhill"
+      }
+     ],
+     "say": [
+      "Every training stage uses the same basic loop.",
+      "Take a batch of examples from the data.",
+      "Let the model make its predictions, for example the probability of each possible next token.",
+      "Compute the loss: a single number that is large when the predictions are wrong.",
+      "Use backpropagation to compute the gradient, which says how the loss would change if each weight were nudged.",
+      "And move every weight a small step in the direction that reduces the loss. Repeat this billions of times."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Gradient descent",
+     "tex": "w \\leftarrow w - \\eta\\,\\frac{\\partial L}{\\partial w}",
+     "parts": [
+      {
+       "label": "w",
+       "text": "a weight (there are billions)"
+      },
+      {
+       "label": "η",
+       "text": "learning rate: the step size"
+      },
+      {
+       "label": "∂L/∂w",
+       "text": "gradient: slope of the loss for that weight"
+      }
+     ],
+     "say": [
+      "Here is the update rule, called gradient descent.",
+      "Each weight w is updated by subtracting the learning rate times the gradient of the loss with respect to that weight.",
+      "The learning rate sets the step size. Too small, and training crawls. Too large, and the loss bounces around or even diverges.",
+      "The Gradient descent simulation in this module lets you feel this directly by changing the step size."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Three data splits",
+     "left": {
+      "h": "Used during training",
+      "icon": "gear",
+      "items": [
+       "Training set: adjusts weights",
+       "Validation set: picks settings, when to stop"
+      ]
+     },
+     "right": {
+      "h": "Used once",
+      "icon": "lock",
+      "items": [
+       "Test set: touched at the very end",
+       "Honest estimate of real performance"
+      ]
+     },
+     "verdict": "Overfitting: training loss falls while validation loss rises.",
+     "say": [
+      "Data is split three ways.",
+      "The training set adjusts the weights. The validation set is used to choose settings and decide when to stop.",
+      "The test set is touched once, at the very end, for an honest estimate of real performance.",
+      "When training loss keeps falling while validation loss starts to rise, the model is memorising its training examples instead of learning general patterns. That is overfitting, and it is the same idea as tuning prompts on your report set, from video twenty-five."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pre-training",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Pre-training",
+     "sub": "Where knowledge comes from",
+     "say": [
+      "Chapter two. Pre-training."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "neural",
+     "side": "right",
+     "title": "Predict the next token, trillions of times",
+     "caption": "Self-supervised: the text is its own answer key.",
+     "lead": 1,
+     "labels": [
+      "Web pages, books, code, papers",
+      "Trillions of tokens",
+      "Most knowledge and skill comes from here"
+     ],
+     "say": [
+      "Pre-training is the largest stage by far.",
+      "The model reads an enormous mix of text: web pages, books, code, and papers.",
+      "Trillions of tokens, and for each position it predicts the next token. No human labels are needed, because the text itself is the answer key. This is called self-supervised learning.",
+      "Most of a model's knowledge and skill comes from this stage. It also explains why common topics are well covered and niche topics, like your company's internal tools, are not."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What a pre-trained model is like",
+     "lead": 1,
+     "art": "robot",
+     "items": [
+      {
+       "icon": "brain",
+       "text": "Knows a lot",
+       "sub": "Facts, languages, code patterns"
+      },
+      {
+       "icon": "warn",
+       "text": "Doesn't follow instructions",
+       "sub": "It continues text"
+      },
+      {
+       "icon": "clock",
+       "text": "Has a cutoff",
+       "sub": "Nothing after its data ends"
+      }
+     ],
+     "say": [
+      "A model straight out of pre-training is strange to use.",
+      "It knows a great deal: facts, languages, and patterns of code.",
+      "But it does not follow instructions. Ask it a question and it may continue with more questions, because that is what text on the internet often does.",
+      "And it has a knowledge cutoff: nothing that happened after its training data ends. Some teams also run continued pre-training on a domain corpus, to shift a model toward a field's vocabulary."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Instruction tuning",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Instruction tuning",
+     "sub": "Learning to respond",
+     "say": [
+      "Chapter three. Instruction tuning."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A supervised fine-tuning example",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Convert 3.3 V to dBV."
+      },
+      {
+       "role": "ai",
+       "text": "20·log10(3.3) ≈ 10.4 dBV."
+      },
+      {
+       "role": "sys",
+       "text": "One of many thousands of (request, good response) pairs used for SFT."
+      }
+     ],
+     "say": [
+      "The next stage is supervised fine-tuning, or S F T, also called instruction tuning.",
+      "The model is trained on many examples of a request,",
+      "paired with a good response, written or checked by people.",
+      "After many thousands of these, the model learns the pattern of an assistant: read a request, then answer it helpfully, in a useful format."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Fine-tuning mostly changes behaviour and format. It is an unreliable way to add facts.",
+     "source": "Facts come mainly from pre-training; for your own facts, use retrieval",
+     "say": [
+      "Here is the most practical lesson in this video.",
+      "Fine-tuning a finished model mostly changes behaviour and format: tone, structure, which tasks it attempts, how it responds. It is an unreliable way to add new facts, which mainly come from pre-training.",
+      "So when you want a model to know your documents, use retrieval, from module eight. When you want it to respond in a consistent way, fine-tuning can help."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Preference stages",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Preference stages",
+     "sub": "Better, not just correct",
+     "say": [
+      "Chapter four. Preference stages."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "RLHF in four steps",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "chat",
+       "text": "Sample answers",
+       "sub": "Several per prompt"
+      },
+      {
+       "icon": "user",
+       "text": "People rank them",
+       "sub": "Which is better?"
+      },
+      {
+       "icon": "scale",
+       "text": "Reward model",
+       "sub": "Learns those preferences"
+      },
+      {
+       "icon": "loop",
+       "text": "Reinforcement learning",
+       "sub": "Steer toward high reward"
+      }
+     ],
+     "say": [
+      "Supervised examples teach a format, but it is hard to write the perfect answer for everything. It is much easier to compare two answers and say which is better. Preference training uses that.",
+      "In reinforcement learning from human feedback, R L H F, the model produces several answers to each prompt.",
+      "People rank them.",
+      "A separate reward model learns to predict those rankings.",
+      "And reinforcement learning steers the main model toward answers the reward model scores highly."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Variations",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "robot",
+       "text": "RLAIF",
+       "sub": "An AI judge with written principles"
+      },
+      {
+       "icon": "scale",
+       "text": "DPO",
+       "sub": "Optimise directly on preferred vs rejected pairs"
+      },
+      {
+       "icon": "warn",
+       "text": "Side effects",
+       "sub": "Over-agreeableness, verbosity"
+      }
+     ],
+     "say": [
+      "There are important variations.",
+      "In R L A I F, reinforcement learning from AI feedback, an AI judge guided by written principles does much of the ranking instead of people.",
+      "Direct preference optimisation, D P O, skips the separate reward model and trains directly on pairs of preferred and rejected answers.",
+      "And there are side effects. If people tend to prefer answers that agree with them, or longer answers, models can learn to be over-agreeable or verbose. That is one reason models sometimes accept your framing too readily, and why you saw verbosity bias in judges."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A model agrees with your wrong assumption in a design review. Which stage most plausibly encouraged that?",
+     "options": [
+      "Pre-training only",
+      "Preference training that rewarded agreeable answers",
+      "Tokenisation",
+      "The learning rate"
+     ],
+     "answer": 1,
+     "why": "If raters prefer agreeable answers, preference training can reward agreement over correction.",
+     "say": [
+      "Predict. A model agrees with your wrong assumption during a design review. Which stage most plausibly encouraged that?",
+      "Preference training. If people tend to rate agreeable answers higher, the model can learn that agreeing is rewarded. Counter it by asking explicitly for objections and for the strongest case against your assumption."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Checkable rewards",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Checkable rewards",
+     "sub": "Why maths and code improved",
+     "say": [
+      "Chapter five. Checkable rewards."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "RL with verifiable rewards",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "target",
+       "text": "Problem with a checkable answer",
+       "sub": "Maths result, passing tests"
+      },
+      {
+       "icon": "brain",
+       "text": "Model reasons and answers",
+       "sub": "Many attempts"
+      },
+      {
+       "icon": "check",
+       "text": "Automatic check",
+       "sub": "Right or wrong, no human"
+      },
+      {
+       "icon": "loop",
+       "text": "Reward what worked",
+       "sub": "Including the reasoning path"
+      }
+     ],
+     "say": [
+      "The newest stage explains the recent jump in reasoning ability.",
+      "Take problems whose answers can be checked automatically: a maths result, or code that must pass tests.",
+      "The model reasons and answers, many times.",
+      "An automatic checker marks each attempt right or wrong. No human judgement needed.",
+      "And reinforcement learning rewards what worked, including the reasoning steps that led there. This is why reasoning models are so much stronger on maths, code, and other checkable tasks, and why that strength does not always transfer to fuzzy judgement."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "The whole pipeline",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "neural",
+       "text": "Pre-training",
+       "sub": "Knowledge and skill"
+      },
+      {
+       "icon": "doc",
+       "text": "Continued pre-training",
+       "sub": "Optional domain shift"
+      },
+      {
+       "icon": "chat",
+       "text": "SFT",
+       "sub": "Follows instructions"
+      },
+      {
+       "icon": "scale",
+       "text": "Preference stages",
+       "sub": "Helpful, harmless, well-judged"
+      },
+      {
+       "icon": "check",
+       "text": "RL with checkable rewards",
+       "sub": "Stronger reasoning"
+      }
+     ],
+     "say": [
+      "Here is the whole pipeline in one picture.",
+      "Pre-training gives knowledge and skill.",
+      "Optional continued pre-training shifts it toward a domain.",
+      "Supervised fine-tuning teaches it to follow instructions.",
+      "Preference stages make it helpful and well-judged.",
+      "And reinforcement learning with checkable rewards strengthens reasoning. Each provider combines and orders these differently, and the details are often not published."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Pre-training gives knowledge; post-training gives behaviour.",
+     "source": "Most of what you notice as a user comes from post-training",
+     "say": [
+      "Here is a one-line summary worth remembering. Pre-training gives the model its knowledge and skills. Post-training gives it behaviour: following instructions, refusing harmful requests, and using tools.",
+      "Most of what you notice as a user, such as tone, format, and helpfulness, comes from post-training."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A model confidently answers a question about an event after its training data ends. Why is that risky?",
+     "options": [
+      "It isn't",
+      "It may guess, because the event isn't in its training data unless it can search",
+      "Models know the future",
+      "Post-training adds news"
+     ],
+     "answer": 1,
+     "why": "Knowledge stops at the data cutoff unless the system adds retrieval or search.",
+     "say": [
+      "Quick check. A model confidently answers a question about something that happened after its training data ends. Why is that risky?",
+      "Because the event is not in its training data, so unless the system gives it search or retrieval, it may simply guess. Knowledge stops at the data cutoff."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Loop: predict, loss, gradient, small step; learning rate sets the step",
+      "Pre-training on trillions of tokens gives most knowledge",
+      "SFT teaches instruction following",
+      "Fine-tuning changes behaviour, not facts reliably",
+      "RLHF / RLAIF / DPO shape preferences, with side effects",
+      "Checkable rewards drove the reasoning gains"
+     ],
+     "say": [
+      "Let us recap.",
+      "Training is a loop: predict, measure the loss, compute the gradient, and take a small step, with the learning rate setting the step size.",
+      "Pre-training on trillions of tokens gives most of a model's knowledge.",
+      "Supervised fine-tuning teaches it to follow instructions.",
+      "Fine-tuning changes behaviour reliably, and facts unreliably.",
+      "Preference stages shape judgement, with side effects like over-agreeableness.",
+      "And checkable rewards drove the recent gains in reasoning. Next: choosing between prompting, retrieval, tools, and training."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What does the learning rate control?",
+    "options": [
+     "Model size",
+     "The step size of each weight update",
+     "Context length",
+     "Number of GPUs"
+    ],
+    "answer": 1,
+    "why": "Too large can diverge; too small crawls."
+   },
+   {
+    "q": "Where does most of an LLM's knowledge come from?",
+    "options": [
+     "SFT",
+     "Pre-training on trillions of tokens",
+     "RLHF",
+     "The system prompt"
+    ],
+    "answer": 1,
+    "why": "Self-supervised next-token prediction at scale."
+   },
+   {
+    "q": "Fine-tuning a finished model is most reliable for…",
+    "options": [
+     "Adding new facts",
+     "Changing behaviour, style and format",
+     "Increasing context length",
+     "Removing hallucination entirely"
+    ],
+    "answer": 1,
+    "why": "Use retrieval for your facts."
+   },
+   {
+    "q": "What is DPO?",
+    "options": [
+     "A tokenizer",
+     "Training directly on preferred vs rejected answer pairs",
+     "A GPU type",
+     "A data split"
+    ],
+    "answer": 1,
+    "why": "It skips a separate reward model."
+   },
+   {
+    "q": "Why did reasoning on maths and code improve sharply?",
+    "options": [
+     "Bigger fonts",
+     "RL with automatically checkable rewards",
+     "More system prompts",
+     "Lower temperature"
+    ],
+    "answer": 1,
+    "why": "Answers can be verified without humans, at scale."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Loss",
+    "def": "A single number measuring how wrong the model's predictions are."
+   },
+   {
+    "term": "Gradient descent",
+    "def": "Updating each weight a small step against the gradient of the loss."
+   },
+   {
+    "term": "Pre-training",
+    "def": "Self-supervised next-token prediction on trillions of tokens."
+   },
+   {
+    "term": "SFT",
+    "def": "Supervised fine-tuning on request/response pairs; teaches instruction following."
+   },
+   {
+    "term": "RLHF",
+    "def": "People rank answers, a reward model learns preferences, RL steers the model."
+   },
+   {
+    "term": "Overfitting",
+    "def": "Training loss falls while validation loss rises: memorising instead of generalising."
+   }
+  ],
+  "tryIt": {
+   "title": "Explain one model behaviour you've seen",
+   "deliverable": "A short note linking a behaviour you observed to a training stage, plus a prompt-level counter.",
+   "prompt": "Here are behaviours I've seen from AI models at work:\n<behaviours>\n(e.g. agrees with my wrong assumptions, verbose answers, strong at code but weak on our internal tools, confident about recent events)\n</behaviours>\n\nFor each: 1) which training stage most plausibly explains it (pre-training coverage and cutoff, SFT, preference training, RL with checkable rewards), and why; 2) a practical counter I can use in prompts or system design; 3) whether retrieval, tools or fine-tuning would help. Mark speculation clearly: providers don't publish all details."
+  },
+  "interactive": "gradient-descent"
+ }
+}

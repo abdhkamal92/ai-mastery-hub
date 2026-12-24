@@ -1,0 +1,591 @@
+{
+ "id": "v29",
+ "module": "a10",
+ "n": 29,
+ "title": "Caching and batching",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 29 · Module 15 · Applied Systems",
+     "title": "Caching and batching",
+     "sub": "Pay once for work you repeat",
+     "say": [
+      "A prototype costs a few cents a day, so nobody looks at the bill. Then it goes to the whole team, runs on a schedule, and gets bigger documents, and suddenly the monthly cost is a real line item.",
+      "Most AI cost and latency problems respond to the same four levers: send fewer tokens, generate fewer tokens, use a cheaper model where it is good enough, and reuse work you have already paid for.",
+      "This video covers the two most powerful forms of reuse, prompt caching and batching. The next video covers routing and latency. All prices shown are illustrative, because real prices change often."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chart",
+       "text": "Measure first",
+       "sub": "Where does the money go?"
+      },
+      {
+       "icon": "layers",
+       "text": "Prompt caching",
+       "sub": "Reuse a shared prefix"
+      },
+      {
+       "icon": "doc",
+       "text": "Ordering for cache hits",
+       "sub": "Stable first, variable last"
+      },
+      {
+       "icon": "clock",
+       "text": "Batching",
+       "sub": "Wait hours, pay less"
+      },
+      {
+       "icon": "coin",
+       "text": "Worked examples",
+       "sub": "The arithmetic"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, measuring where the money actually goes.",
+      "Then prompt caching, and how to order a prompt so the cache actually works.",
+      "Then batching, for work that does not need an instant answer.",
+      "With worked arithmetic for each, so you can estimate savings before you change anything."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Measure first",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Measure first",
+     "sub": "Usage fields tell the story",
+     "say": [
+      "Chapter one. Measure first."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Every response reports its usage",
+     "lang": "json",
+     "file": "response.usage",
+     "lines": [
+      "{ \"input_tokens\": 512,",
+      "  \"cache_read_input_tokens\": 20000,",
+      "  \"cache_creation_input_tokens\": 0,",
+      "  \"output_tokens\": 310 }"
+     ],
+     "say": [
+      "Every API response tells you what it consumed. Field names vary by provider. These follow Anthropic's style.",
+      "Five hundred and twelve ordinary input tokens.",
+      "Twenty thousand input tokens read from the cache, billed at a discount.",
+      "None written to the cache this time.",
+      "And three hundred and ten output tokens. Log these fields for every call, per feature, and you will know exactly where the money goes. Guessing is how teams optimise the wrong thing."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Where one assistant's tokens went (example)",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "System prompt + tools",
+       "value": 45
+      },
+      {
+       "label": "Retrieved docs",
+       "value": 35
+      },
+      {
+       "label": "User messages",
+       "value": 5
+      },
+      {
+       "label": "Output",
+       "value": 15
+      }
+     ],
+     "note": "Illustrative: most tokens are repeated context, not the user's question",
+     "say": [
+      "Here is a typical breakdown for an internal assistant, as an example.",
+      "Forty-five percent of tokens are the system prompt and tool definitions, identical on every call.",
+      "Thirty-five percent are retrieved documents.",
+      "Only five percent are the user's actual messages.",
+      "And fifteen percent is output. The repeated context dominates. That is exactly what caching targets.",
+      "Your own breakdown will differ, which is the point of measuring. An agent that reads large files may be dominated by tool results instead, and then trimming those results matters more than caching."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prompt caching",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Prompt caching",
+     "sub": "Reuse a shared prefix",
+     "say": [
+      "Chapter two. Prompt caching."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "How a prefix cache works",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Request 1",
+       "sub": "Long prefix processed and stored"
+      },
+      {
+       "icon": "layers",
+       "text": "Request 2",
+       "sub": "Same prefix? Reuse it"
+      },
+      {
+       "icon": "coin",
+       "text": "Cheaper input",
+       "sub": "Cached reads at a discount"
+      },
+      {
+       "icon": "clock",
+       "text": "Faster start",
+       "sub": "Less prefill work"
+      }
+     ],
+     "say": [
+      "When many requests share a long, identical beginning, called a prefix, providers can store the processed prefix and reuse it.",
+      "The first request processes the long prefix, such as the system prompt, tool definitions, and a reference document, and stores it.",
+      "The next request with exactly the same prefix reuses that work.",
+      "Cached reads are billed at a steep discount. At the time of writing, some providers charge around a tenth of the normal input price.",
+      "And the response starts sooner, because less work happens before the first token. Discounts, minimum lengths, and how long the cache lives all differ by provider, so check the current documentation."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Order decides cache hits",
+     "left": {
+      "h": "Cache-hostile",
+      "icon": "warn",
+      "items": [
+       "Timestamp at the top",
+       "User question, then the manual",
+       "Tools listed in random order"
+      ]
+     },
+     "right": {
+      "h": "Cache-friendly",
+      "icon": "check",
+      "items": [
+       "System prompt and tools first",
+       "Reference documents next",
+       "User question and date last"
+      ]
+     },
+     "verdict": "Stable content first, variable content last.",
+     "say": [
+      "A cache only helps if the prefix is exactly identical, token for token. So order matters enormously.",
+      "Cache-hostile: a timestamp at the very top, the user's question before the manual, or tool definitions in a random order. One changed token near the start, and nothing after it can be reused.",
+      "Cache-friendly: system prompt and tools first, then stable reference documents, then the user's question and anything that changes, like today's date, at the end.",
+      "The rule is simple: stable content first, variable content last."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Your system prompt starts with 'Current time: 14:03:27'. What happens to caching?",
+     "options": [
+      "Nothing",
+      "The prefix changes every request, so almost nothing is cached",
+      "It caches better",
+      "Only output is affected"
+     ],
+     "answer": 1,
+     "why": "Anything that changes near the start breaks the identical prefix the cache needs.",
+     "say": [
+      "Predict. Your system prompt starts with the current time, down to the second. What happens to caching?",
+      "The prefix changes on every request, so almost nothing can be reused. Move the time to the end, or round it to the day if that is enough."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Daily input cost with caching (illustrative)",
+     "tex": "C \\approx N\\,(P\\,p_{cache} + V\\,p_{in})",
+     "parts": [
+      {
+       "label": "N",
+       "text": "requests per day"
+      },
+      {
+       "label": "P",
+       "text": "cached prefix tokens"
+      },
+      {
+       "label": "V",
+       "text": "variable tokens per request"
+      },
+      {
+       "label": "p",
+       "text": "price per token (cached vs normal)"
+      }
+     ],
+     "say": [
+      "Here is the arithmetic, ignoring the small cost of writing the cache.",
+      "Daily input cost is the number of requests times two parts:",
+      "the prefix tokens at the cached price,",
+      "plus the variable tokens at the normal price.",
+      "Let us put numbers in it."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "1,000 requests/day, 20k prefix + 500 variable (illustrative $3/M input, cached at 10%)",
+     "unit": " $/day",
+     "bars": [
+      {
+       "label": "No cache",
+       "value": 61.5
+      },
+      {
+       "label": "With cache",
+       "value": 7.5
+      }
+     ],
+     "note": "20.5M tokens × $3/M = $61.50 · 20M × $0.30/M + 0.5M × $3/M = $7.50",
+     "say": [
+      "Take a thousand requests a day, each with a twenty thousand token prefix and five hundred variable tokens, at an illustrative three dollars per million input tokens.",
+      "Without caching: twenty point five million tokens a day, about sixty-one dollars fifty.",
+      "With cached reads at a tenth of the price: about six dollars for the prefix, plus a dollar fifty for the variable part. Roughly seven fifty a day, an eighty-eight percent cut on input, from reordering a prompt."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Batching",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Batching",
+     "sub": "Wait hours, pay less",
+     "say": [
+      "Chapter three. Batching."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Interactive vs batch",
+     "left": {
+      "h": "Interactive API",
+      "icon": "bolt",
+      "items": [
+       "Answer in seconds",
+       "Full price",
+       "For people waiting"
+      ]
+     },
+     "right": {
+      "h": "Batch API",
+      "icon": "clock",
+      "items": [
+       "Results within hours",
+       "Large discount, often about half",
+       "For work nobody waits on"
+      ]
+     },
+     "verdict": "If nobody is waiting, batch it.",
+     "say": [
+      "Much AI work does not need an answer in seconds.",
+      "The interactive API answers in seconds, at full price, for people who are waiting.",
+      "Batch APIs, which major providers offer, accept a file of many requests and return results within hours, at a large discount, often around half price at the time of writing.",
+      "The rule: if nobody is waiting for the answer, batch it.",
+      "Design for it from the start: write jobs so they can be submitted as a batch, collected later, and retried individually if a few items fail."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Good batch candidates",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "clock",
+       "text": "Nightly reports",
+       "sub": "Ready by morning"
+      },
+      {
+       "icon": "layers",
+       "text": "Bulk classification",
+       "sub": "Thousands of tickets or logs"
+      },
+      {
+       "icon": "check",
+       "text": "Eval runs",
+       "sub": "Hundreds of cases per change"
+      },
+      {
+       "icon": "doc",
+       "text": "Back-filling",
+       "sub": "Summaries for an archive"
+      }
+     ],
+     "say": [
+      "Good candidates are easy to spot.",
+      "Nightly reports that only need to be ready by morning.",
+      "Bulk classification of thousands of tickets, log lines, or documents.",
+      "Eval runs with hundreds of cases after each change.",
+      "And back-filling, such as summarising an archive of old reports once."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Nightly: 5,000 items × (1,000 in + 50 out) (illustrative $3/M in, $15/M out)",
+     "unit": " $/night",
+     "bars": [
+      {
+       "label": "Interactive",
+       "value": 18.75
+      },
+      {
+       "label": "Batch at 50%",
+       "value": 9.38
+      }
+     ],
+     "note": "5M × $3/M + 0.25M × $15/M = $18.75 · halved ≈ $9.38",
+     "say": [
+      "Here is a nightly classification job: five thousand items, each with a thousand input tokens and fifty output tokens, at illustrative prices.",
+      "Interactively, that is fifteen dollars of input plus three seventy-five of output, about eighteen seventy-five a night.",
+      "Through a batch API at half price, about nine forty. Over a year, that is several thousand dollars, for changing one API call. And caching can stack on top where the prefix repeats."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Trim and reuse",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Trim and reuse",
+     "sub": "The other two levers",
+     "say": [
+      "Chapter four. Trim and reuse."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Send fewer tokens",
+     "lead": 1,
+     "art": "funnel",
+     "items": [
+      {
+       "icon": "search",
+       "text": "Retrieve fewer, better chunks",
+       "sub": "Top 5 reranked, not top 30"
+      },
+      {
+       "icon": "tool",
+       "text": "Trim tool results",
+       "sub": "Return fields, not whole records"
+      },
+      {
+       "icon": "layers",
+       "text": "Compact long conversations",
+       "sub": "Summarise old turns"
+      }
+     ],
+     "say": [
+      "Caching makes repeated tokens cheaper. Sending fewer tokens makes them free.",
+      "Retrieve fewer, better chunks. Five reranked passages often answer as well as thirty raw ones, at a fraction of the cost.",
+      "Trim tool results. A tool that returns the three fields the model needs, instead of the whole record, can cut an agent's cost dramatically, because every result stays in the context for later steps.",
+      "And compact long conversations, summarising old turns instead of re-sending them all, as you saw in video four."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Generate fewer tokens",
+     "left": {
+      "h": "Wasteful",
+      "icon": "warn",
+      "items": [
+       "'Explain your answer in detail'",
+       "Full rewritten document",
+       "Prose when you need a table"
+      ]
+     },
+     "right": {
+      "h": "Lean",
+      "icon": "check",
+      "items": [
+       "'Answer in one line, then the evidence'",
+       "Only the changed lines",
+       "JSON with the fields you use"
+      ]
+     },
+     "verdict": "Output tokens usually cost several times more than input tokens.",
+     "say": [
+      "Output tokens usually cost several times more than input tokens, and they are generated one at a time, so they also drive latency.",
+      "Wasteful outputs: detailed explanations nobody reads, a whole rewritten document when three lines changed, or prose when you needed a table.",
+      "Lean outputs: one line of answer followed by evidence, only the changed lines, or JSON containing just the fields your code uses.",
+      "Asking for the format you actually need is the cheapest optimisation there is."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Reuse whole answers too",
+     "lang": "python",
+     "file": "answer_cache.py",
+     "highlight": [
+      2
+     ],
+     "lines": [
+      "key = hash(normalise(question) + docs_version)",
+      "if key in cache and cache[key].age_days < 7:",
+      "    return cache[key].answer",
+      "answer = ask_model(question)",
+      "cache[key] = answer"
+     ],
+     "say": [
+      "At the application level, you can reuse whole answers.",
+      "Build a key from the normalised question and the version of the documents it depends on.",
+      "If the same question was answered recently against the same documents, return the stored answer.",
+      "Otherwise ask the model and store the result.",
+      "Including the document version in the key matters: when the documents change, old answers are automatically ignored."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Put stable content first and changing content last, so caches can reuse the prefix.",
+     "source": "Prompt caches match from the beginning of the prompt",
+     "say": [
+      "A simple layout rule makes caching work. Put stable content first, such as instructions, tools, and reference documents, and put the changing content last.",
+      "Prompt caches match from the beginning of the prompt, so one changed word early on can break the reuse."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Four levers: fewer in, fewer out, cheaper model, reuse",
+      "Log usage fields per call and per feature",
+      "Cache long identical prefixes; cached reads are deeply discounted",
+      "Stable content first, variable content last",
+      "If nobody is waiting, use a batch API",
+      "Prices and terms change: check current docs"
+     ],
+     "say": [
+      "Let us recap.",
+      "There are four levers: fewer input tokens, fewer output tokens, a cheaper model, and reuse.",
+      "Log usage fields for every call and every feature.",
+      "Cache long identical prefixes, because cached reads are deeply discounted.",
+      "Put stable content first and variable content last.",
+      "If nobody is waiting, use a batch API.",
+      "And always check current prices and terms. Next: routing requests between models, and cutting latency."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What makes prompt caching work?",
+    "options": [
+     "Random prompt order",
+     "Many requests sharing a long identical prefix",
+     "Short prompts",
+     "High temperature"
+    ],
+    "answer": 1,
+    "why": "The cache reuses processed prefixes that match exactly."
+   },
+   {
+    "q": "Where should a timestamp go in a cached prompt?",
+    "options": [
+     "At the very start",
+     "At the end, with other variable content",
+     "In every tool description",
+     "Nowhere ever"
+    ],
+    "answer": 1,
+    "why": "Changes near the start break the identical prefix."
+   },
+   {
+    "q": "When is a batch API the right choice?",
+    "options": [
+     "Live chat",
+     "When nobody is waiting for the result",
+     "Voice assistants",
+     "Never"
+    ],
+    "answer": 1,
+    "why": "Results within hours in exchange for a large discount."
+   },
+   {
+    "q": "1,000 req/day, 20k cached prefix + 500 variable, illustrative $3/M input, cached at 10%. Approx daily input cost?",
+    "options": [
+     "$61.50",
+     "$7.50",
+     "$30",
+     "$0.75"
+    ],
+    "answer": 1,
+    "why": "20M × $0.30/M + 0.5M × $3/M ≈ $7.50."
+   },
+   {
+    "q": "What should you do before optimising cost?",
+    "options": [
+     "Switch models immediately",
+     "Log usage fields per call and feature",
+     "Delete the system prompt",
+     "Buy credits"
+    ],
+    "answer": 1,
+    "why": "Measure where tokens actually go."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Prompt caching",
+    "def": "Reusing the processed form of a long identical prompt prefix across requests, at a discount."
+   },
+   {
+    "term": "Prefix",
+    "def": "The beginning of a prompt; must match exactly for a cache hit."
+   },
+   {
+    "term": "Batch API",
+    "def": "Submitting many requests for results within hours at a large discount."
+   },
+   {
+    "term": "Usage fields",
+    "def": "Per-response counts of input, cached and output tokens."
+   },
+   {
+    "term": "Time to first token",
+    "def": "Delay before the first output token; caching reduces it."
+   }
+  ],
+  "tryIt": {
+   "title": "Estimate caching and batching savings for one workload",
+   "deliverable": "A before/after cost table with your own token counts and current list prices.",
+   "prompt": "Help me estimate savings for this AI workload:\n<workload>\n(requests per day, typical prompt structure and sizes, output size, whether anyone waits for results)\n</workload>\n\n1) Reorder my prompt for caching: stable first, variable last; list what's stable. 2) Compute daily input cost with and without caching, showing the arithmetic, using prices I'll paste from my provider's current pricing page: <prices>. 3) Which parts could go through a batch API, and the saving. 4) Anything that would break caching (timestamps, random ordering). Don't invent prices: ask me for them."
+  },
+  "interactive": "cost-latency"
+ }
+}

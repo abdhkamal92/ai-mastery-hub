@@ -1,0 +1,595 @@
+{
+ "id": "v18",
+ "module": "a6",
+ "n": 18,
+ "title": "MCP: roles and transports",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 18 · Module 10 · Applied Systems",
+     "title": "MCP: roles and transports",
+     "sub": "One protocol between AI apps and everything else",
+     "say": [
+      "Every useful AI system eventually needs to reach something outside the model: a calendar, a repository, a database, a design tool.",
+      "For a long time, every AI app built its own custom connector for every system. That does not scale.",
+      "The Model Context Protocol, M C P, was introduced by Anthropic in November twenty twenty-four as an open standard for exactly this connection. This video explains how it works, message by message, so you can choose, build, and debug MCP servers with confidence."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "layers",
+       "text": "The N × M problem",
+       "sub": "Why a protocol"
+      },
+      {
+       "icon": "user",
+       "text": "Host, client, server",
+       "sub": "Who is who"
+      },
+      {
+       "icon": "tool",
+       "text": "Three primitives",
+       "sub": "Tools, resources, prompts"
+      },
+      {
+       "icon": "loop",
+       "text": "A session, step by step",
+       "sub": "JSON-RPC messages"
+      },
+      {
+       "icon": "cloud",
+       "text": "Two transports",
+       "sub": "Local stdio, remote HTTP"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, the problem MCP solves.",
+      "Then the three roles: host, client, and server.",
+      "Then the three things a server can offer: tools, resources, and prompts.",
+      "Then a full session, message by message.",
+      "And finally the two transports, local and remote, and how to choose between them."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The N × M problem",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "The N × M problem",
+     "sub": "Why a protocol at all",
+     "say": [
+      "Chapter one. The N times M problem."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Before and after a shared protocol",
+     "left": {
+      "h": "Custom connectors",
+      "icon": "warn",
+      "items": [
+       "Every app × every system",
+       "5 apps × 20 systems = 100 integrations",
+       "Each breaks on its own schedule"
+      ]
+     },
+     "right": {
+      "h": "One protocol",
+      "icon": "check",
+      "items": [
+       "Each app speaks MCP once",
+       "Each system gets one server",
+       "5 + 20 = 25 pieces to maintain"
+      ]
+     },
+     "verdict": "A protocol turns multiplication into addition.",
+     "say": [
+      "Imagine five AI applications and twenty business systems.",
+      "With custom connectors, every application needs its own integration with every system. That is five times twenty, a hundred integrations, and each one breaks on its own schedule.",
+      "With a shared protocol, each application learns MCP once, and each system gets one MCP server. Five plus twenty, twenty-five pieces.",
+      "That is the whole point. A protocol turns multiplication into addition. People often compare it to USB-C: one plug shape, many devices."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "pipeline",
+     "side": "right",
+     "title": "Same server, many hosts",
+     "caption": "Build a server once; every MCP host can use it.",
+     "lead": 1,
+     "labels": [
+      "Claude apps and Claude Code",
+      "ChatGPT apps and IDE agents",
+      "Your own application"
+     ],
+     "say": [
+      "The practical consequence for you is reuse.",
+      "An MCP server you build for your team's issue tracker can be used from Claude's apps and Claude Code.",
+      "Many other hosts speak MCP too, including ChatGPT's apps and several IDE agents. Support details differ by product and change often, so check each one's documentation.",
+      "And your own application can use the same server. You write the integration once."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Roles and primitives",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Roles and primitives",
+     "sub": "Host, client, server",
+     "say": [
+      "Chapter two. Roles and primitives."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Three roles",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "laptop",
+       "text": "Host",
+       "sub": "The app the user runs"
+      },
+      {
+       "icon": "loop",
+       "text": "Client",
+       "sub": "One connection per server"
+      },
+      {
+       "icon": "db",
+       "text": "Server",
+       "sub": "Exposes one system"
+      }
+     ],
+     "say": [
+      "MCP has three roles.",
+      "The host is the application the user actually runs: Claude Desktop, an IDE, a chat product, or your own app. The host owns the model and the user interface.",
+      "Inside the host, there is one client per connected server. The client manages that single connection.",
+      "And the server is a program that exposes one system, such as GitHub, a file share, or a simulation farm. Keep these roles straight and most MCP documentation becomes easy to read."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "What a server can offer",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "tool",
+       "text": "Tools",
+       "sub": "Actions the model decides to call"
+      },
+      {
+       "icon": "doc",
+       "text": "Resources",
+       "sub": "Data the app attaches as context"
+      },
+      {
+       "icon": "chat",
+       "text": "Prompts",
+       "sub": "Templates the user picks"
+      }
+     ],
+     "say": [
+      "A server can offer three kinds of things, called primitives, and the difference is who is in control.",
+      "Tools are actions, like create issue or run query. The model decides when to call them.",
+      "Resources are data, like a file or a database row. The application decides when to attach them as context.",
+      "Prompts are reusable templates, like a review checklist. The user picks them, often from a menu or a slash command."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "And clients can offer things back",
+     "lead": 1,
+     "art": "chat",
+     "items": [
+      {
+       "icon": "brain",
+       "text": "Sampling",
+       "sub": "The server asks the host's model to generate"
+      },
+      {
+       "icon": "layers",
+       "text": "Roots",
+       "sub": "Which folders are in scope"
+      },
+      {
+       "icon": "user",
+       "text": "Elicitation",
+       "sub": "The server asks the user a question"
+      }
+     ],
+     "say": [
+      "The connection works in both directions.",
+      "With sampling, a server can ask the host's model to generate text, so the server needs no model or key of its own.",
+      "With roots, the client tells the server which folders or locations are in scope.",
+      "And newer versions of the specification let a server ask the user a structured question, called elicitation. Hosts support these optional features unevenly, so check before you depend on one."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A server offers a 'release checklist' template the user selects from a menu. Which primitive is it?",
+     "options": [
+      "Tool",
+      "Resource",
+      "Prompt",
+      "Root"
+     ],
+     "answer": 2,
+     "why": "Prompts are user-selected templates; tools are model-called actions; resources are attached data.",
+     "say": [
+      "Checkpoint. A server offers a release checklist template that the user selects from a menu. Which primitive is that?",
+      "A prompt. The user picks it. If the model chose to call it, it would be a tool, and if the application attached it as data, it would be a resource."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A session, step by step",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "A session, step by step",
+     "sub": "JSON-RPC under the hood",
+     "say": [
+      "Chapter three. A session, step by step."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "The handshake and a tool call",
+     "messages": [
+      {
+       "role": "user",
+       "text": "client → initialize {protocolVersion, capabilities}"
+      },
+      {
+       "role": "tool",
+       "text": "server → result {serverInfo, capabilities: {tools, resources}}"
+      },
+      {
+       "role": "user",
+       "text": "client → tools/list"
+      },
+      {
+       "role": "tool",
+       "text": "server → [search_issues, create_issue]"
+      },
+      {
+       "role": "user",
+       "text": "client → tools/call search_issues {query: \"flaky test\"}"
+      },
+      {
+       "role": "tool",
+       "text": "server → result {content: [...3 issues]}"
+      }
+     ],
+     "say": [
+      "Under the hood, every MCP message is JSON-RPC two point oh: small JSON requests, responses, and notifications.",
+      "A session starts with initialize. The client says which protocol version it speaks and what it supports.",
+      "The server answers with its own name, version, and capabilities, for example tools and resources.",
+      "The client then asks for the list of tools.",
+      "The server returns each tool's name, description, and input schema. These descriptions go into the model's context.",
+      "When the model decides to use a tool, the client sends tools call with the arguments, and the server returns the result, which goes back to the model."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "What a tool definition looks like",
+     "lang": "json",
+     "file": "tools/list result",
+     "highlight": [
+      2,
+      3
+     ],
+     "lines": [
+      "{ \"name\": \"search_issues\",",
+      "  \"description\": \"Search open issues by text. Returns id, title, status.\",",
+      "  \"inputSchema\": { \"type\": \"object\",",
+      "    \"properties\": { \"query\": {\"type\": \"string\"} },",
+      "    \"required\": [\"query\"] } }"
+     ],
+     "say": [
+      "Here is a tool definition, as the server sends it.",
+      "The description is written for the model. It is effectively part of your prompt, so write it as carefully as one: what the tool does and what it returns.",
+      "The input schema is JSON Schema, the same structured format you met in module seven.",
+      "Good names, clear descriptions, and tight schemas are most of what makes an MCP server pleasant for a model to use."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "The description is a *prompt*.",
+      "The schema is a *contract*."
+     ],
+     "say": [
+      "So remember: the description is a prompt, and the schema is a contract.",
+      "A vague description makes the model guess when to call the tool. A loose schema lets it send arguments your server cannot handle."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A minimal server",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "A minimal server",
+     "sub": "Smaller than you think",
+     "say": [
+      "Chapter four. A minimal server."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A read-only server in Python",
+     "lang": "python",
+     "file": "issues_server.py",
+     "highlight": [
+      4,
+      5
+     ],
+     "lines": [
+      "from mcp.server.fastmcp import FastMCP",
+      "mcp = FastMCP(\"issues\")",
+      "",
+      "@mcp.tool()",
+      "def search_issues(query: str) -> list[dict]:",
+      "    \"\"\"Search open issues by text. Returns id, title, status.\"\"\"",
+      "    return tracker.search(query, limit=10)",
+      "",
+      "mcp.run()   # stdio by default"
+     ],
+     "say": [
+      "Building a server is smaller than most people expect. This is the shape of one using the official Python S D K.",
+      "You create a server object with a name.",
+      "You mark a normal function as a tool. The function's type hints become the input schema, and its docstring becomes the description the model reads.",
+      "The body calls your real system, here with a limit of ten results, so the tool can never flood the context.",
+      "And run starts it, over stdio by default. A first useful server is often under fifty lines."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "From idea to trusted server",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "search",
+       "text": "Read-only first",
+       "sub": "Search and get"
+      },
+      {
+       "icon": "eye",
+       "text": "Test in an inspector",
+       "sub": "See every message"
+      },
+      {
+       "icon": "user",
+       "text": "Use it yourself",
+       "sub": "A week of real tasks"
+      },
+      {
+       "icon": "lock",
+       "text": "Add writes carefully",
+       "sub": "With approval"
+      }
+     ],
+     "say": [
+      "A safe path from idea to trusted server has four steps.",
+      "Start read-only: search and get, nothing that changes data.",
+      "Test it in an inspector tool, such as the official MCP Inspector, which shows every message so you can see exactly what the model will see.",
+      "Use it yourself for a week of real tasks, and fix the descriptions the model misreads.",
+      "Only then add write tools, and put them behind human approval at first."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two transports",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Two transports",
+     "sub": "Local or remote",
+     "say": [
+      "Chapter five. Two transports."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "stdio vs Streamable HTTP",
+     "left": {
+      "h": "Local: stdio",
+      "icon": "laptop",
+      "items": [
+       "Host launches the server as a process",
+       "Talks over standard input/output",
+       "Runs with YOUR user's permissions"
+      ]
+     },
+     "right": {
+      "h": "Remote: Streamable HTTP",
+      "icon": "cloud",
+      "items": [
+       "Server runs elsewhere, as a service",
+       "Protected servers use OAuth",
+       "How SaaS connectors work"
+      ]
+     },
+     "verdict": "Local is simple and private; remote is shareable and centrally managed.",
+     "say": [
+      "MCP messages can travel over two standard transports.",
+      "With stdio, the host launches the server as a local process and talks to it over standard input and output. It is simple and private, and nothing leaves your machine except what the server itself sends. But it runs with your user's permissions.",
+      "With Streamable HTTP, the server runs remotely as a web service. Protected servers use O Auth based authorisation, so users sign in rather than pasting keys. This is how the connectors you add in chat products work.",
+      "Local is simple and private. Remote is shareable and can be managed centrally by a team."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Your team wants one shared server for the bug tracker, with per-user sign-in. Which transport?",
+     "options": [
+      "stdio on each laptop",
+      "Streamable HTTP with OAuth",
+      "Email",
+      "No server; paste issues into chat"
+     ],
+     "answer": 1,
+     "why": "A remote server with OAuth gives one deployment, central updates, and each user's own permissions.",
+     "say": [
+      "Predict. Your team wants one shared server for the bug tracker, where each person signs in as themselves. Which transport?",
+      "Streamable HTTP with O Auth. One deployment, updated centrally, and each user acts with their own permissions instead of a shared key on every laptop."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "A local server can do anything you can do on that machine.",
+     "source": "Install servers only from sources you trust; module 10 video 19 covers MCP security",
+     "say": [
+      "One warning before the recap. A local server is a program running as you. It can read whatever you can read and run whatever you can run.",
+      "So install servers only from sources you trust, and read the next video, which is all about MCP security."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "MCP turns N × M integrations into N + M",
+      "Host runs the app; one client per server; a server exposes one system",
+      "Tools: model calls. Resources: app attaches. Prompts: user picks",
+      "Every message is JSON-RPC 2.0; it starts with initialize",
+      "Tool descriptions are prompts; schemas are contracts",
+      "stdio = local and private; Streamable HTTP + OAuth = shared"
+     ],
+     "say": [
+      "Let us recap.",
+      "MCP turns N times M custom integrations into N plus M.",
+      "The host is the app. It has one client per server, and each server exposes one system.",
+      "Tools are called by the model, resources are attached by the app, and prompts are picked by the user.",
+      "Every message is JSON-RPC, starting with initialize.",
+      "Tool descriptions are prompts, and schemas are contracts.",
+      "And stdio is local and private, while Streamable HTTP with O Auth is for shared servers. Next: how MCP goes wrong, and how to keep it safe."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which MCP primitive does the model decide to invoke?",
+    "options": [
+     "Resources",
+     "Prompts",
+     "Tools",
+     "Roots"
+    ],
+    "answer": 2,
+    "why": "Tools are model-controlled; resources are app-attached; prompts are user-picked."
+   },
+   {
+    "q": "What message format does MCP use?",
+    "options": [
+     "GraphQL",
+     "JSON-RPC 2.0",
+     "SOAP",
+     "Protobuf only"
+    ],
+    "answer": 1,
+    "why": "All MCP messages are JSON-RPC 2.0 requests, responses and notifications."
+   },
+   {
+    "q": "How many clients does a host create?",
+    "options": [
+     "One for all servers",
+     "One per connected server",
+     "None",
+     "One per tool"
+    ],
+    "answer": 1,
+    "why": "Each client manages exactly one server connection."
+   },
+   {
+    "q": "A local stdio server runs with…",
+    "options": [
+     "No permissions",
+     "The permissions of the user who launched it",
+     "The provider's cloud permissions",
+     "Read-only access always"
+    ],
+    "answer": 1,
+    "why": "It is a local process running as you."
+   },
+   {
+    "q": "Why does a tool's description matter so much?",
+    "options": [
+     "It sets the price",
+     "It goes into the model's context and guides when to call the tool",
+     "It encrypts the call",
+     "It is ignored"
+    ],
+    "answer": 1,
+    "why": "The description is effectively part of the prompt."
+   }
+  ],
+  "cards": [
+   {
+    "term": "MCP",
+    "def": "Model Context Protocol: an open standard connecting AI hosts to servers that expose tools, resources and prompts."
+   },
+   {
+    "term": "MCP host",
+    "def": "The application the user runs; it owns the model and UI and creates one client per server."
+   },
+   {
+    "term": "MCP server",
+    "def": "A program exposing one system through tools, resources and prompts."
+   },
+   {
+    "term": "Tool (MCP)",
+    "def": "A model-controlled action with a name, description and JSON Schema input."
+   },
+   {
+    "term": "Resource (MCP)",
+    "def": "Data the application attaches as context, such as a file or record."
+   },
+   {
+    "term": "stdio transport",
+    "def": "Local transport: the host launches the server and talks over standard input/output."
+   },
+   {
+    "term": "Streamable HTTP",
+    "def": "Remote MCP transport; protected servers use OAuth-based authorisation."
+   }
+  ],
+  "tryIt": {
+   "title": "Design an MCP server for one of your systems",
+   "deliverable": "Three tool definitions (name, description, schema), one resource, one prompt, and a transport choice with reasons.",
+   "prompt": "Help me design an MCP server for this system I use at work:\n<system>\n(e.g. our bug tracker / simulation queue / document share)\n</system>\n\nPropose: 1) three narrow tools with names, model-facing descriptions and JSON Schema inputs, read-only first; 2) one resource and one prompt template; 3) stdio vs Streamable HTTP for my situation, with reasons; 4) what credentials it would hold and the worst thing it could do. Ask me about anything you would otherwise have to assume."
+  },
+  "interactive": "mcp-handshake"
+ }
+}

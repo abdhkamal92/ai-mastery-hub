@@ -1,0 +1,618 @@
+{
+ "id": "v14",
+ "module": "a4",
+ "n": 14,
+ "title": "Hybrid search, reranking and sizing",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 14 · Module 8 · Applied Systems",
+     "title": "Hybrid search, reranking and sizing",
+     "sub": "From a demo to a system you can trust",
+     "say": [
+      "A basic RAG demo takes an afternoon. A RAG system people trust takes a few more ideas.",
+      "In video thirteen you learned embeddings and chunking. Now we add the two upgrades that, in many systems, improve quality more than any prompt change: hybrid search and reranking.",
+      "Then we size the system, so you know what it costs before you build it, and we finish with the answer prompt that ties it all together."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "search",
+       "text": "Hybrid search",
+       "sub": "Meaning plus exact words"
+      },
+      {
+       "icon": "chart",
+       "text": "Reranking",
+       "sub": "Re-score the shortlist"
+      },
+      {
+       "icon": "doc",
+       "text": "The answer prompt",
+       "sub": "Only from sources, cite"
+      },
+      {
+       "icon": "coin",
+       "text": "Sizing",
+       "sub": "Cost per question"
+      },
+      {
+       "icon": "warn",
+       "text": "Failure modes",
+       "sub": "And their fixes"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "Hybrid search, which combines meaning with exact words.",
+      "Reranking, which re-scores a shortlist carefully.",
+      "The answer prompt, which keeps the model inside the sources.",
+      "Sizing, so you can predict the cost per question.",
+      "And a map of failure modes, with the fix for each."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hybrid search",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Hybrid search",
+     "sub": "Meaning plus exact words",
+     "say": [
+      "Chapter one. Hybrid search."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two retrievers, two strengths",
+     "left": {
+      "h": "Vector search",
+      "icon": "brain",
+      "items": [
+       "Finds paraphrases",
+       "“supply too low” ≈ “brownout”",
+       "Blurs codes and part numbers"
+      ]
+     },
+     "right": {
+      "h": "Keyword search (BM25)",
+      "icon": "search",
+      "items": [
+       "Finds exact strings",
+       "“E-4471”, “PHY-X”, “LVDS”",
+       "Misses different wording"
+      ]
+     },
+     "verdict": "Run both, merge the rankings.",
+     "say": [
+      "There are two kinds of retriever, with opposite strengths.",
+      "Vector search finds passages with similar meaning, even in different words. But it blurs exact strings.",
+      "Keyword search, usually an algorithm called BM25, finds exact strings: error codes, part numbers, acronyms. But it misses a passage that uses different wording.",
+      "So run both, and merge the rankings. That is hybrid search."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Merging two ranked lists",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "brain",
+       "text": "Vector top 30"
+      },
+      {
+       "icon": "search",
+       "text": "Keyword top 30"
+      },
+      {
+       "icon": "layers",
+       "text": "Merge by rank",
+       "sub": "e.g. reciprocal rank fusion"
+      },
+      {
+       "icon": "check",
+       "text": "One list of candidates"
+      }
+     ],
+     "say": [
+      "Merging is simpler than it sounds.",
+      "Take the top thirty from vector search.",
+      "And the top thirty from keyword search.",
+      "Combine them by rank rather than raw score, because the two scores are on different scales. A common method is reciprocal rank fusion: a chunk near the top of either list rises.",
+      "The result is one list of strong candidates, ready for the next step."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Where hybrid search helps most",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "chip",
+       "text": "Engineering docs",
+       "sub": "Part numbers, pins, registers"
+      },
+      {
+       "icon": "warn",
+       "text": "Support logs",
+       "sub": "Error codes and versions"
+      },
+      {
+       "icon": "brain",
+       "text": "Research papers",
+       "sub": "Acronyms and named methods"
+      }
+     ],
+     "say": [
+      "Hybrid search helps most where documents are full of exact identifiers.",
+      "Engineering documents, with part numbers, pin names, and register addresses.",
+      "Support logs and tickets, with error codes and software versions.",
+      "And research papers, full of acronyms and named methods. If your users type identifiers, you need keyword search in the mix."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A user asks “What does error E-4471 mean?”. Which retriever finds the right page?",
+     "options": [
+      "Vector search alone",
+      "Keyword search, which hybrid includes",
+      "Neither",
+      "Only a bigger model"
+     ],
+     "answer": 1,
+     "why": "Exact codes are keyword territory. Hybrid search keeps that strength while adding semantic matching.",
+     "say": [
+      "Predict. A user asks what error E forty four seventy one means. Which retriever finds the right page?",
+      "Keyword search, which hybrid search includes. To an embedding model, that code looks like noise. To a keyword index, it is a perfect match. That is why hybrid search matters so much for engineering documents."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reranking",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Reranking",
+     "sub": "Re-score the shortlist carefully",
+     "say": [
+      "Chapter two. Reranking."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "funnel",
+     "title": "Fast first, careful second",
+     "caption": "Retrieve broadly, then rerank a short list.",
+     "lead": 1,
+     "labels": [
+      "Retrieve 30–50 candidates fast",
+      "A reranker reads each with the question",
+      "Keep the best 5–8"
+     ],
+     "say": [
+      "Retrieval is built for speed across millions of chunks, so it is a little rough. Reranking adds care where it counts.",
+      "First, retrieve thirty to fifty candidates quickly.",
+      "Then a reranker, a model that reads the question and each candidate together, scores how well each one actually answers the question.",
+      "And you keep only the best five to eight for the prompt. Fewer, better passages: cheaper, and less lost in the middle."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Why not just retrieve more?",
+     "left": {
+      "h": "Bigger k, no reranker",
+      "icon": "layers",
+      "items": [
+       "More chances to include the answer",
+       "More noise and cost per question",
+       "Answer can get lost in the middle"
+      ]
+     },
+     "right": {
+      "h": "Retrieve 40, rerank to 5",
+      "icon": "target",
+      "items": [
+       "Same chance to find it",
+       "Small, clean context",
+       "Lower cost per question"
+      ]
+     },
+     "verdict": "Recall comes from the wide net; precision from the reranker.",
+     "say": [
+      "Why not simply retrieve more chunks and skip the reranker?",
+      "A bigger k does give more chances to include the answer. But it adds noise and cost to every question, and the key passage can get lost in the middle.",
+      "Retrieving forty and reranking to five keeps the same chance of finding the answer, with a small, clean context and a lower cost.",
+      "Recall comes from the wide net. Precision comes from the reranker."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Where the quality comes from",
+     "unit": "",
+     "note": "Illustrative pattern; measure on your own test set",
+     "bars": [
+      {
+       "label": "Vector search only",
+       "value": 5
+      },
+      {
+       "label": "+ hybrid",
+       "value": 7
+      },
+      {
+       "label": "+ reranker",
+       "value": 8.5
+      }
+     ],
+     "say": [
+      "The improvement pattern often looks like this.",
+      "Vector search alone gives a baseline.",
+      "Adding keyword search catches the exact strings it was missing.",
+      "And a reranker pushes the best passages to the top. These bars are illustrative. Measure your own system with recall at k and answer accuracy, before and after each change."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The answer prompt",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "The answer prompt",
+     "sub": "Keep the model inside the sources",
+     "say": [
+      "Chapter three. The answer prompt."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A grounded answer prompt",
+     "lang": "txt",
+     "file": "answer prompt",
+     "lines": [
+      "Answer ONLY from the sources below.",
+      "Cite each claim as [S1], [S2]…",
+      "If the sources don't answer it, say so.",
+      "If sources disagree, show both.",
+      "<sources> S1: … S2: … </sources>",
+      "Question: …"
+     ],
+     "say": [
+      "Retrieval is only half the system. The answer prompt keeps the model inside the sources.",
+      "Tell it to answer only from the sources provided.",
+      "Ask it to cite each claim with a source label.",
+      "Give it explicit permission to say the sources do not answer the question.",
+      "Ask it to show both sides when sources disagree, instead of silently picking one.",
+      "And put the sources first and the question last, as you learned in module two."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "No citation, *no claim*."
+     ],
+     "say": [
+      "A simple rule makes RAG answers auditable.",
+      "No citation, no claim. If a sentence cannot point to a source, it should not be in the answer. Your validator can even check that every paragraph contains at least one source label."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A good “I don't know”",
+     "messages": [
+      {
+       "role": "user",
+       "text": "What is the PHY's maximum lane count?"
+      },
+      {
+       "role": "ai",
+       "text": "The retrieved sources don't state a maximum lane count. S2 describes a 4-lane configuration as an example only."
+      },
+      {
+       "role": "user",
+       "text": "Search the integration guide too."
+      }
+     ],
+     "say": [
+      "Here is what success can look like.",
+      "A user asks for a specification the retrieved passages do not contain.",
+      "Instead of inventing a number, the answer says the sources do not state it, and notes the closest thing they do say.",
+      "That honest answer tells the user exactly where to look next. In RAG, a good I don't know is a feature, not a failure."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sizing and cost",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Sizing and cost",
+     "sub": "Know the cost before you build",
+     "say": [
+      "Chapter four. Sizing and cost."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Cost per question",
+     "tex": "C_{q} \\approx \\frac{(N_{sys} + k\\,s_{chunk} + N_{q})\\,p_{in} + N_{out}\\,p_{out}}{10^6}",
+     "parts": [
+      {
+       "label": "k",
+       "text": "chunks retrieved"
+      },
+      {
+       "label": "s",
+       "text": "tokens per chunk"
+      }
+     ],
+     "say": [
+      "Here is the cost per question.",
+      "The input is the system prompt, plus k chunks of s tokens each, plus the question, times the input price. Then add the output tokens times the output price, all per million.",
+      "In most RAG systems, the retrieved chunks dominate the input."
+     ]
+    },
+    {
+     "kind": "stat",
+     "title": "Retrieved context adds up",
+     "value": 8000,
+     "suffix": " tokens",
+     "caption": "added to every question by ten 800-token chunks",
+     "say": [
+      "Ten chunks of eight hundred tokens add eight thousand input tokens to every single question.",
+      "And because the retrieved chunks change with each question, prompt caching helps much less here than with a fixed prefix. Reranking down to five good chunks halves that cost and often improves quality at the same time."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Worked example: a team assistant",
+     "unit": "$",
+     "note": "Illustrative: 200 questions/day, $3 in / $15 out per million tokens, 300-token answers",
+     "bars": [
+      {
+       "label": "k = 10 chunks, per month",
+       "value": 171
+      },
+      {
+       "label": "Rerank to 5, per month",
+       "value": 99
+      }
+     ],
+     "say": [
+      "Let us put numbers on it, with illustrative prices.",
+      "A team asks two hundred questions a day. With ten chunks of eight hundred tokens and a short answer, each question costs almost three cents, so roughly one hundred and seventy dollars a month.",
+      "Rerank down to five chunks, and it drops to around one hundred dollars, usually with better answers. Check current prices before you budget, and remember the reranker has a small cost of its own."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "One-off cost versus per-question cost",
+     "left": {
+      "h": "Embedding (indexing)",
+      "icon": "db",
+      "items": [
+       "Paid once per document",
+       "Plus re-embedding on change",
+       "Usually small"
+      ]
+     },
+     "right": {
+      "h": "Generation (answering)",
+      "icon": "chat",
+      "items": [
+       "Paid on every question",
+       "Dominated by retrieved context",
+       "Grows with users"
+      ]
+     },
+     "verdict": "Optimise the per-question side first.",
+     "say": [
+      "There are two kinds of cost.",
+      "Embedding is paid once per document, plus again when a document changes. It is usually small.",
+      "Generation is paid on every question, it is dominated by retrieved context, and it grows with every user.",
+      "So when you optimise, start with the per-question side: fewer, better chunks."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Failure modes",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Failure modes",
+     "sub": "Symptom, cause, fix",
+     "say": [
+      "Chapter five. Failure modes."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Symptom → likely fix",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "search",
+       "text": "Right page never found",
+       "sub": "Hybrid search, chunking, bigger k"
+      },
+      {
+       "icon": "layers",
+       "text": "Found, but answer wrong",
+       "sub": "Fewer chunks, stricter prompt"
+      },
+      {
+       "icon": "warn",
+       "text": "Confident invention",
+       "sub": "Allow “not stated”, require citations"
+      },
+      {
+       "icon": "clock",
+       "text": "Outdated answer",
+       "sub": "Re-index; remove old versions"
+      }
+     ],
+     "say": [
+      "Here is a quick map from symptom to fix.",
+      "The right page is never found: add hybrid search, revisit chunking, or retrieve more candidates and rerank.",
+      "The right page is found, but the answer is wrong: pass fewer, better chunks, and tighten the answer prompt.",
+      "A confident invention: allow not stated, and require a citation for every claim.",
+      "An outdated answer: re-index changed documents, and remove old versions from the index entirely."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Answers quote last year's spec revision. What is the real fix?",
+     "options": [
+      "A better prompt",
+      "Remove superseded versions from the index and re-index changes",
+      "A larger model",
+      "More chunks per question"
+     ],
+     "answer": 1,
+     "why": "If old versions are retrievable, they will be retrieved. Index hygiene beats prompt tricks.",
+     "say": [
+      "Checkpoint. Answers keep quoting last year's specification revision. What is the real fix?",
+      "Remove superseded versions from the index, and re-index documents when they change. If an old version can be retrieved, sooner or later it will be. Index hygiene beats any prompt trick."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Hybrid search: meaning plus exact strings",
+      "Merge rankings by rank, not raw score",
+      "Retrieve broadly, rerank to a few",
+      "Answer only from sources; cite; allow “not stated”",
+      "Retrieved chunks dominate the per-question cost",
+      "Keep old versions out of the index"
+     ],
+     "say": [
+      "Let us recap.",
+      "Hybrid search combines meaning with exact strings.",
+      "Merge the two rankings by rank, not by raw score.",
+      "Retrieve broadly, then rerank down to a few strong passages.",
+      "Answer only from sources, cite every claim, and allow not stated.",
+      "Retrieved chunks dominate the cost per question.",
+      "And keep superseded versions out of the index. Next module: agents, starting with the workflow patterns you should try first."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Why combine keyword search with vector search?",
+    "options": [
+     "It's cheaper",
+     "Embeddings blur exact strings like part numbers and codes",
+     "Vector search is obsolete",
+     "Keyword search understands paraphrases"
+    ],
+    "answer": 1,
+    "why": "Hybrid search keeps exact-match strength while adding semantic matching."
+   },
+   {
+    "q": "What does a reranker do?",
+    "options": [
+     "Embeds documents",
+     "Re-scores a shortlist by reading each candidate with the question",
+     "Writes the answer",
+     "Splits PDFs"
+    ],
+    "answer": 1,
+    "why": "It adds careful relevance scoring to the top candidates."
+   },
+   {
+    "q": "Ten 800-token chunks per question add how many input tokens?",
+    "options": [
+     "800",
+     "8,000",
+     "80,000",
+     "1,600"
+    ],
+    "answer": 1,
+    "why": "10 × 800 = 8,000 tokens on every question."
+   },
+   {
+    "q": "Why does prompt caching help less in RAG?",
+    "options": [
+     "RAG can't be cached by law",
+     "Retrieved chunks change with each question",
+     "Embeddings disable caching",
+     "Caching only works on images"
+    ],
+    "answer": 1,
+    "why": "Caching rewards identical prefixes; retrieved context varies."
+   },
+   {
+    "q": "Answers quote an outdated revision. Best fix?",
+    "options": [
+     "Raise temperature",
+     "Remove old versions from the index and re-index",
+     "Add more chunks",
+     "Ask users to double-check"
+    ],
+    "answer": 1,
+    "why": "If it's retrievable, it will be retrieved."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Hybrid search",
+    "def": "Combining vector (semantic) search with keyword search such as BM25, then merging rankings."
+   },
+   {
+    "term": "BM25",
+    "def": "A classic keyword ranking algorithm; strong on exact strings like codes and acronyms."
+   },
+   {
+    "term": "Reciprocal rank fusion",
+    "def": "Merging ranked lists by position so items high in either list rise."
+   },
+   {
+    "term": "Reranker",
+    "def": "A model that re-scores retrieved candidates against the question to keep the best few."
+   },
+   {
+    "term": "Grounded answer prompt",
+    "def": "Instructions to answer only from provided sources, cite each claim, and say when sources don't answer."
+   },
+   {
+    "term": "Index hygiene",
+    "def": "Keeping the index current: re-index changes, remove superseded documents."
+   }
+  ],
+  "tryIt": {
+   "title": "Size a RAG system for your library",
+   "deliverable": "Cost per question and per month, with and without reranking, plus your answer prompt.",
+   "prompt": "Help me size a document Q&A system. My numbers: [number] documents averaging [pages] pages; about [questions] questions per day; I plan to retrieve k = 10 chunks of about 800 tokens; answers around 300 tokens.\n\nUsing placeholder prices of $3 per million input and $15 per million output tokens, compute the cost per question and per month, then recompute with a reranker keeping only 5 chunks. Show the arithmetic. Then write a grounded answer prompt (only from sources, cite [S1].., allow 'not stated', show disagreements). I'll check current prices myself."
+  },
+  "interactive": "rag-pipeline"
+ }
+}

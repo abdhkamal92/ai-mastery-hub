@@ -1,0 +1,617 @@
+{
+ "id": "v24",
+ "module": "a7",
+ "n": 24,
+ "title": "Multi-agent patterns and failures",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 24 · Module 12 · Applied Systems",
+     "title": "Multi-agent patterns and failures",
+     "sub": "When splitting work pays, and when it multiplies problems",
+     "say": [
+      "Multi-agent systems sound like the obvious next step. If one agent is good, a team of agents must be better.",
+      "Sometimes it is. Splitting work across several agents can explore many directions in parallel and keep each context clean. But it also multiplies the token bill, adds coordination problems, and makes failures much harder to debug.",
+      "In this video you will learn the main patterns, their real costs, the failures specific to multi-agent designs, and a briefing template that prevents most of them."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "layers",
+       "text": "The real benefit",
+       "sub": "Context isolation and parallelism"
+      },
+      {
+       "icon": "robot",
+       "text": "Four patterns",
+       "sub": "Orchestrator, pipeline, debate, handoff"
+      },
+      {
+       "icon": "coin",
+       "text": "The cost multiplier",
+       "sub": "Tokens and coordination"
+      },
+      {
+       "icon": "warn",
+       "text": "Failure modes",
+       "sub": "Duplication, lost detail, no tie-break"
+      },
+      {
+       "icon": "doc",
+       "text": "The briefing template",
+       "sub": "Brief agents like contractors"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, what multi-agent designs genuinely buy you.",
+      "Then four common patterns.",
+      "Then the cost multiplier, with real numbers.",
+      "Then the failure modes that only appear when agents work together.",
+      "And finally, a briefing template for subagents that prevents most of those failures."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The real benefit",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "The real benefit",
+     "sub": "Context isolation and parallelism",
+     "say": [
+      "Chapter one. The real benefit."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "One agent vs orchestrator + subagents",
+     "left": {
+      "h": "Single agent",
+      "icon": "robot",
+      "items": [
+       "Every search result piles into one context",
+       "Explores one branch at a time",
+       "Context fills, quality drops"
+      ]
+     },
+     "right": {
+      "h": "Orchestrator + subagents",
+      "icon": "layers",
+      "items": [
+       "Each branch in a fresh context",
+       "Branches run in parallel",
+       "Lead sees condensed results only"
+      ]
+     },
+     "verdict": "The benefit is clean contexts and parallel work, not 'more intelligence'.",
+     "say": [
+      "Picture a broad research question that needs twenty searches across different areas.",
+      "A single agent piles every search result into one context. It explores one branch at a time, and as the context fills, quality drops.",
+      "With an orchestrator and subagents, each branch is explored in its own fresh context, several at once, and each returns a condensed result. The lead agent sees only those summaries.",
+      "So the real benefit is clean contexts and parallel work. It is not that several copies of the same model are somehow smarter together."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "team",
+     "side": "right",
+     "title": "When it pays",
+     "caption": "Broad, parallel, high-value tasks.",
+     "lead": 1,
+     "labels": [
+      "Many independent branches",
+      "Each branch needs lots of reading",
+      "The answer is worth the tokens"
+     ],
+     "say": [
+      "Multi-agent designs pay when three things are true.",
+      "The task splits into many independent branches.",
+      "Each branch needs a lot of reading that would otherwise flood a single context.",
+      "And the answer is valuable enough to justify the extra tokens. Broad literature reviews and wide codebase investigations are good examples. Writing a single function is not.",
+      "A quick test: if you would hand this task to one capable colleague, use one agent. If you would split it across a small team working in parallel and then meet to combine results, a multi-agent design might fit."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Four patterns",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Four patterns",
+     "sub": "Know them by shape",
+     "say": [
+      "Chapter two. Four patterns."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Orchestrator + subagents",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "brain",
+       "text": "Lead plans",
+       "sub": "Splits the question"
+      },
+      {
+       "icon": "robot",
+       "text": "Workers explore",
+       "sub": "In parallel, own contexts"
+      },
+      {
+       "icon": "doc",
+       "text": "Condensed results",
+       "sub": "Fixed format"
+      },
+      {
+       "icon": "check",
+       "text": "Lead synthesises",
+       "sub": "Resolves conflicts"
+      }
+     ],
+     "say": [
+      "Pattern one: orchestrator and subagents.",
+      "A lead agent plans and splits the question into independent parts.",
+      "Worker agents explore those parts in parallel, each in its own context.",
+      "Each returns a condensed result in a fixed format.",
+      "And the lead synthesises, resolving conflicts between them. This is the pattern behind most deep research features."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Three more patterns",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "pipeline",
+       "text": "Pipeline",
+       "sub": "Drafter → reviewer → formatter"
+      },
+      {
+       "icon": "scale",
+       "text": "Debate / critique",
+       "sub": "One argues, one checks"
+      },
+      {
+       "icon": "user",
+       "text": "Handoff",
+       "sub": "Triage passes to a specialist"
+      }
+     ],
+     "say": [
+      "Three more patterns.",
+      "A pipeline of specialists: a drafter, then a reviewer, then a formatter. Notice that this is really a workflow with agent steps, so treat it like one.",
+      "Debate or critique: two agents argue, or one critiques the other's work. It catches errors, and it roughly doubles the cost.",
+      "And handoffs: a triage agent decides who should handle a conversation and passes it to a specialist, which is common in support desks."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A handoff",
+     "messages": [
+      {
+       "role": "user",
+       "text": "My license server keeps dropping the simulator mid-run."
+      },
+      {
+       "role": "ai",
+       "text": "Triage: infrastructure issue, not a design question. Handing off to the IT-tools agent with a summary."
+      },
+      {
+       "role": "sys",
+       "text": "Handoff: {issue: license drops, tool: simulator, since: Monday, user tried: restart}"
+      },
+      {
+       "role": "ai",
+       "text": "IT-tools agent: Checking the license server logs for Monday onward."
+      }
+     ],
+     "say": [
+      "Here is a handoff.",
+      "A user reports that the license server keeps dropping their simulator.",
+      "The triage agent recognises an infrastructure problem, not a design question.",
+      "It passes the conversation on with a structured summary, so the user does not have to repeat themselves.",
+      "And the specialist agent continues with its own tools and permissions. The summary format is the part most teams get wrong. Make it explicit."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Draft a spec, review it against a checklist, format it. Which pattern is this really?",
+     "options": [
+      "Orchestrator + subagents",
+      "A workflow with agent steps (pipeline)",
+      "Debate",
+      "Handoff"
+     ],
+     "answer": 1,
+     "why": "The order is fixed, so it's a workflow; each step may use a model or agent.",
+     "say": [
+      "Predict. Draft a specification, review it against a checklist, then format it. Which pattern is this, really?",
+      "A workflow with agent steps. The order is fixed, so an orchestrator in plain code should run it. Calling it a multi-agent system does not change what it is, and treating it as a workflow makes it cheaper and easier to test."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The cost multiplier",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "The cost multiplier",
+     "sub": "Tokens and coordination",
+     "say": [
+      "Chapter three. The cost multiplier."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Relative token use (reported by Anthropic, 2025)",
+     "unit": "×",
+     "bars": [
+      {
+       "label": "Chat",
+       "value": 1
+      },
+      {
+       "label": "Single agent",
+       "value": 4
+      },
+      {
+       "label": "Multi-agent",
+       "value": 15
+      }
+     ],
+     "note": "Anthropic engineering blog, June 2025: multi-agent research ≈ 15× chat tokens",
+     "say": [
+      "Here are real numbers. In June twenty twenty-five, Anthropic described its multi-agent research system on its engineering blog.",
+      "Taking an ordinary chat as one unit of tokens,",
+      "a single agent used roughly four times as many.",
+      "And the multi-agent system used roughly fifteen times as many.",
+      "Anthropic's conclusion was that this was worth it only for high-value tasks that parallelise well. That is the right conclusion for your designs too."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "A rough cost model",
+     "tex": "C \\approx C_{lead} + \\sum_{i=1}^{N} C_{worker,i} + C_{synthesis}",
+     "parts": [
+      {
+       "label": "N",
+       "text": "number of subagents"
+      },
+      {
+       "label": "C_worker",
+       "text": "each re-reads its brief + sources"
+      },
+      {
+       "label": "C_synthesis",
+       "text": "lead reads all results"
+      }
+     ],
+     "say": [
+      "A rough cost model helps you reason before building.",
+      "Total cost is the lead agent's planning, plus the sum of every worker's cost, plus the synthesis.",
+      "Each worker pays for its own brief and its own sources, so adding workers adds cost almost linearly.",
+      "And the lead pays again to read all the results. Estimate this before you build, using the calculators in module fifteen."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Failure modes",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Failure modes",
+     "sub": "Problems that only teams of agents have",
+     "say": [
+      "Chapter four. Failure modes."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What goes wrong",
+     "lead": 1,
+     "art": "robot",
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Duplicated work",
+       "sub": "The split was vague"
+      },
+      {
+       "icon": "doc",
+       "text": "Lost detail",
+       "sub": "Summaries drop what mattered"
+      },
+      {
+       "icon": "scale",
+       "text": "No tie-break",
+       "sub": "Agents disagree; nobody decides"
+      },
+      {
+       "icon": "search",
+       "text": "Hard debugging",
+       "sub": "The fault hides across transcripts"
+      }
+     ],
+     "say": [
+      "These failures appear only when agents work together.",
+      "Duplicated work: two subagents research the same thing because the split was vague.",
+      "Lost detail: a subagent's summary drops the one caveat that mattered, and the lead never sees it.",
+      "No tie-break: two agents disagree, and the orchestrator has no rule for deciding.",
+      "And hard debugging: the fault may be in any of several transcripts, so finding it takes far longer than with one agent."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Make multi-agent runs debuggable",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "flag",
+       "text": "One run ID",
+       "sub": "Shared by every agent"
+      },
+      {
+       "icon": "doc",
+       "text": "Log every brief",
+       "sub": "And every result"
+      },
+      {
+       "icon": "eye",
+       "text": "Replay one branch",
+       "sub": "Without rerunning all"
+      },
+      {
+       "icon": "chart",
+       "text": "Cost per agent",
+       "sub": "Find the expensive branch"
+      }
+     ],
+     "say": [
+      "You can make multi-agent runs much easier to debug.",
+      "Give every run one identifier that all agents share.",
+      "Log every brief that was sent, and every result that came back.",
+      "Make it possible to replay one branch without rerunning everything.",
+      "And record the cost per agent, so you can see which branch is expensive. With these four habits, a fault that took an afternoon to find takes minutes."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A lost caveat",
+     "messages": [
+      {
+       "role": "tool",
+       "text": "Subagent B read: \"Gain is 42 dB, measured at 25 °C only; not characterised over temperature.\""
+      },
+      {
+       "role": "tool",
+       "text": "Subagent B summary: \"Gain: 42 dB.\""
+      },
+      {
+       "role": "ai",
+       "text": "Lead: The amplifier meets the 40 dB gain spec across conditions."
+      },
+      {
+       "role": "sys",
+       "text": "Fix: require 'conditions and caveats' as a field in every subagent result."
+      }
+     ],
+     "say": [
+      "Here is lost detail in action.",
+      "A subagent reads that the gain is forty-two decibels, measured at room temperature only.",
+      "Its summary says just: gain, forty-two decibels.",
+      "The lead agent then concludes the amplifier meets its gain specification across all conditions, which nobody actually showed.",
+      "The fix is structural: make conditions and caveats a required field in every subagent's result format."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Two subagents return conflicting numbers for the same spec. What should the orchestrator have?",
+     "options": [
+      "A bigger context",
+      "A tie-break rule: prefer primary sources, else flag for a human",
+      "Random choice",
+      "A third agent with no rules"
+     ],
+     "answer": 1,
+     "why": "Without a written rule, the lead picks arbitrarily; a rule makes the choice explicit and auditable.",
+     "say": [
+      "Checkpoint. Two subagents return conflicting numbers for the same specification. What should the orchestrator have had?",
+      "A tie-break rule, written in advance. For example: prefer primary sources such as datasheets and measurements, and if they still conflict, flag it for a human instead of choosing."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The briefing template",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "The briefing template",
+     "sub": "Brief agents like contractors",
+     "say": [
+      "Chapter five. The briefing template."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A subagent brief",
+     "lang": "markdown",
+     "file": "brief.md",
+     "lines": [
+      "OBJECTIVE: Find measured PSRR data for LDOs in 28 nm, 2022 onward.",
+      "NOT YOURS: other nodes; simulation-only results (another agent).",
+      "OUTPUT: table: source | PSRR @1MHz | load | conditions & caveats",
+      "TOOLS: web search, PDF reader. No email, no file writes.",
+      "BUDGET: max 15 searches, 40k tokens; stop and report if exceeded."
+     ],
+     "say": [
+      "Brief every subagent as if it were a contractor who cannot ask you questions.",
+      "A crisp objective.",
+      "What is not its job, so work does not overlap with other agents.",
+      "An exact output format, including a field for conditions and caveats.",
+      "Its tools, and what it may not use.",
+      "And a budget, with an instruction to stop and report when the budget runs out. These five lines prevent most multi-agent failures."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Start with *one* agent.",
+      "Split only where contexts *overflow*",
+      "and branches are *independent*."
+     ],
+     "say": [
+      "So here is the design rule.",
+      "Start with one agent, or better, a workflow.",
+      "Split into several agents only where a single context clearly overflows, and where the branches are genuinely independent.",
+      "Multi-agent is a scaling technique, not a starting point.",
+      "And when you do split, keep the number of agents small. Three focused workers with clear briefs beat ten vague ones every time."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Before adding a second agent, measure whether one agent with better tools would do.",
+     "source": "Every extra agent multiplies tokens, latency and failure points",
+     "say": [
+      "A last word of caution. Before adding a second agent, measure whether one agent with better tools, or a clearer prompt, would do the job.",
+      "Every extra agent multiplies tokens, latency, and points of failure. Use multiple agents when the work truly splits, not because the diagram looks impressive."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Benefit: clean contexts and parallel branches",
+      "Patterns: orchestrator, pipeline, debate, handoff",
+      "Cost: ~15× chat tokens reported for multi-agent research",
+      "Failures: duplication, lost caveats, no tie-break, hard debugging",
+      "Brief like a contractor: objective, scope, format, tools, budget",
+      "Start single; split only when contexts overflow"
+     ],
+     "say": [
+      "Let us recap.",
+      "The benefit of multiple agents is clean contexts and parallel branches.",
+      "The main patterns are orchestrator with subagents, pipeline, debate, and handoff.",
+      "The cost is large: around fifteen times the tokens of a chat, in Anthropic's reported research system.",
+      "The failures are duplicated work, lost caveats, missing tie-breaks, and hard debugging.",
+      "Brief each subagent like a contractor: objective, scope, format, tools, and budget.",
+      "And start with a single agent, splitting only when contexts overflow. Next module: evaluation, how to know any of this works."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What is the main real benefit of multi-agent designs?",
+    "options": [
+     "Smarter models",
+     "Context isolation and parallel exploration",
+     "Lower cost",
+     "No need for evals"
+    ],
+    "answer": 1,
+    "why": "Each branch gets a clean context and runs in parallel."
+   },
+   {
+    "q": "Roughly how many times more tokens did Anthropic report for its multi-agent research system vs chat?",
+    "options": [
+     "2×",
+     "5×",
+     "15×",
+     "100×"
+    ],
+    "answer": 2,
+    "why": "Anthropic engineering blog, June 2025."
+   },
+   {
+    "q": "A drafter → reviewer → formatter chain is really…",
+    "options": [
+     "Debate",
+     "A workflow with agent steps",
+     "A handoff",
+     "Not AI"
+    ],
+    "answer": 1,
+    "why": "The order is fixed."
+   },
+   {
+    "q": "How do you prevent caveats being lost in summaries?",
+    "options": [
+     "Longer prompts",
+     "A required 'conditions & caveats' field in each result",
+     "More agents",
+     "Higher temperature"
+    ],
+    "answer": 1,
+    "why": "Make it structural in the output format."
+   },
+   {
+    "q": "Which belongs in a subagent brief?",
+    "options": [
+     "Only the topic",
+     "Objective, scope exclusions, output format, tools, budget",
+     "The whole chat history",
+     "Nothing; let it decide"
+    ],
+    "answer": 1,
+    "why": "Brief like a contractor who can't ask questions."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Orchestrator–subagent pattern",
+    "def": "A lead agent splits work, workers explore in parallel contexts, the lead synthesises."
+   },
+   {
+    "term": "Context isolation",
+    "def": "Each subagent works in its own context window and returns condensed results."
+   },
+   {
+    "term": "Handoff",
+    "def": "A triage agent passes the conversation to a specialist agent."
+   },
+   {
+    "term": "Tie-break rule",
+    "def": "A written rule for resolving conflicting subagent results, e.g. prefer primary sources, else flag a human."
+   },
+   {
+    "term": "Subagent brief",
+    "def": "Objective, what's out of scope, output format, allowed tools, budget."
+   }
+  ],
+  "tryIt": {
+   "title": "Decide: one agent or several?",
+   "deliverable": "A decision with a cost estimate, and a five-line brief for each subagent if you split.",
+   "prompt": "I am considering a multi-agent design for this task:\n<task>\n(the goal, sources involved, how valuable a good answer is)\n</task>\n\n1) Does it split into genuinely independent branches? Would a single context overflow? 2) Estimate relative token cost for workflow vs single agent vs orchestrator + N subagents. 3) Recommend one, with reasons. 4) If multi-agent, write a five-line brief per subagent (objective, not yours, output format incl. caveats, tools, budget) and a tie-break rule. Ask me about anything you would otherwise have to assume."
+  },
+  "interactive": "pattern-matrix"
+ }
+}

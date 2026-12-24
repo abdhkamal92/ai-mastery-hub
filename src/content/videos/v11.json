@@ -1,0 +1,640 @@
+{
+ "id": "v11",
+ "module": "a3",
+ "n": 11,
+ "title": "Structured outputs",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 11 · Module 7 · Foundations",
+     "title": "Structured outputs",
+     "sub": "When a program reads the answer",
+     "say": [
+      "Everything so far assumed a person reads the answer. A person can skim past a stray sentence, or fix a messy table.",
+      "A program cannot. The moment a model's output feeds another piece of software, free text becomes a liability.",
+      "This video shows how to get output that always parses, and why parsing is only half of the job."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "warn",
+       "text": "Why free text breaks",
+       "sub": "Parsers hate prose"
+      },
+      {
+       "icon": "api",
+       "text": "JSON Schema",
+       "sub": "A contract for the output"
+      },
+      {
+       "icon": "layers",
+       "text": "Schema design",
+       "sub": "Flat, small, described"
+      },
+      {
+       "icon": "check",
+       "text": "Shape vs truth",
+       "sub": "Validation is still yours"
+      },
+      {
+       "icon": "chart",
+       "text": "Measure accuracy",
+       "sub": "Field by field"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, why free text breaks software.",
+      "Then JSON Schema, the contract that fixes the shape.",
+      "Then how to design schemas a model fills reliably.",
+      "Then the crucial difference between shape and truth.",
+      "And finally, how to measure extraction accuracy, field by field."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why free text breaks",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Why free text breaks",
+     "sub": "Parsers hate prose",
+     "say": [
+      "Chapter one. Why free text breaks."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "The friendly answer that breaks your script",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Extract the supply voltage and max data rate. Return JSON."
+      },
+      {
+       "role": "ai",
+       "text": "Sure! Here's the JSON you asked for: {\"vdd\": \"0.9V (typ)\", \"rate\": \"up to 32 Gb/s\"} Let me know if you need more!"
+      },
+      {
+       "role": "tool",
+       "text": "json.loads → JSONDecodeError: Expecting value, line 1"
+      }
+     ],
+     "say": [
+      "Here is the classic failure.",
+      "You ask for two values, and you ask for JSON.",
+      "The model is helpful. It adds a friendly sentence before and after, and it writes the values as text with units and words mixed in.",
+      "Your parser fails on the very first character. And even if you strip the chatter, zero point nine volts typical is not a number your code can compare."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Three ways free text fails software",
+     "lead": 1,
+     "art": "terminal",
+     "items": [
+      {
+       "icon": "chat",
+       "text": "Chatter",
+       "sub": "Text around the data"
+      },
+      {
+       "icon": "warn",
+       "text": "Wrong types",
+       "sub": "“32 Gb/s” instead of 32"
+      },
+      {
+       "icon": "layers",
+       "text": "Missing or extra fields",
+       "sub": "Different every run"
+      }
+     ],
+     "say": [
+      "Free text fails software in three ways.",
+      "Chatter: polite text around the data that no parser expects.",
+      "Wrong types: strings with units where your code wants a number, or a sentence where it wants yes or no.",
+      "And missing or extra fields, which change from run to run, so the code that worked yesterday breaks today."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "JSON Schema",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "JSON Schema",
+     "sub": "A contract for the output",
+     "say": [
+      "Chapter two. JSON Schema."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A schema is the contract",
+     "lang": "json",
+     "file": "phy_spec.schema.json",
+     "highlight": [
+      2
+     ],
+     "lines": [
+      "{ \"type\": \"object\",",
+      "  \"required\": [\"vdd_v\", \"max_rate_gbps\", \"package\"],",
+      "  \"properties\": {",
+      "    \"vdd_v\": {\"type\": [\"number\",\"null\"], \"description\": \"Typical core supply in volts\"},",
+      "    \"max_rate_gbps\": {\"type\": [\"number\",\"null\"]},",
+      "    \"package\": {\"enum\": [\"BGA\",\"QFN\",\"other\"]} } }"
+     ],
+     "say": [
+      "A JSON Schema is a contract for the output. It says which fields exist, their types, and which ones are required.",
+      "Here, three fields are required: the supply voltage, the maximum data rate, and the package.",
+      "Each has a type. Voltage and rate are numbers, or null when the datasheet does not say.",
+      "And the package must be one value from a closed list. An enum like this removes a whole class of spelling and formatting surprises."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Enforced during generation",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "api",
+       "text": "Send the schema",
+       "sub": "With the request"
+      },
+      {
+       "icon": "brain",
+       "text": "Constrained decoding",
+       "sub": "Only valid tokens allowed"
+      },
+      {
+       "icon": "check",
+       "text": "Always parses",
+       "sub": "Required fields present"
+      },
+      {
+       "icon": "warn",
+       "text": "Values still unchecked",
+       "sub": "Shape, not truth"
+      }
+     ],
+     "say": [
+      "Major APIs can now enforce a schema while the model generates.",
+      "You send the schema with the request.",
+      "During generation, the provider only allows tokens that keep the output valid against the schema.",
+      "So the result always parses, and the required fields are always present.",
+      "But notice the last step. The values themselves are still unchecked. A schema guarantees the shape, not the truth."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Asking for JSON or enforcing it?",
+     "left": {
+      "h": "Asked in the prompt",
+      "icon": "chat",
+      "items": [
+       "Usually works",
+       "Occasionally adds chatter or drops a field",
+       "You need retry logic"
+      ]
+     },
+     "right": {
+      "h": "Enforced by the API",
+      "icon": "lock",
+      "items": [
+       "Always valid against the schema",
+       "Fewer retries, simpler code",
+       "Check which models support it"
+      ]
+     },
+     "verdict": "Use enforcement when available; keep validation either way.",
+     "say": [
+      "There are two ways to get JSON.",
+      "You can ask for it in the prompt. That usually works, but now and then the model adds chatter, or drops a field, so your code needs retry logic.",
+      "Or you can have the API enforce the schema. Then every response is valid, and your code gets simpler. Check which models and endpoints support it.",
+      "Use enforcement when it is available. And keep validating values either way."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "With schema enforcement on, the datasheet doesn't state the package. What comes back if your enum has no null?",
+     "options": [
+      "An error",
+      "A guess: one of BGA, QFN or other",
+      "An empty file",
+      "A question to the user"
+     ],
+     "answer": 1,
+     "why": "If every allowed value is a real option, the model must pick one. Always allow null or 'not stated' for facts that may be missing.",
+     "say": [
+      "Predict. Schema enforcement is on, and the datasheet does not state the package. What comes back, if your enum has no null option?",
+      "A guess. The model must choose one of the allowed values, so it picks the most likely one. Always allow null, or not stated, for any fact that might be missing. Otherwise the schema forces an invention."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Designing schemas",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Designing schemas",
+     "sub": "Flat, small, described",
+     "say": [
+      "Chapter three. Designing schemas the model fills well."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Five design rules",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "layers",
+       "text": "Keep it flat",
+       "sub": "Avoid deep nesting"
+      },
+      {
+       "icon": "target",
+       "text": "Keep it small",
+       "sub": "6–10 fields per call"
+      },
+      {
+       "icon": "flag",
+       "text": "Enums for closed sets",
+       "sub": "No free spelling"
+      },
+      {
+       "icon": "doc",
+       "text": "Describe every field",
+       "sub": "Descriptions are instructions"
+      },
+      {
+       "icon": "check",
+       "text": "Allow null",
+       "sub": "For anything that may be missing"
+      }
+     ],
+     "say": [
+      "Five rules make schemas reliable.",
+      "Keep it flat. Deeply nested objects are harder for the model and harder for you to check.",
+      "Keep it small. Six to ten fields per call is a good range. Split big extractions into several calls.",
+      "Use enums for closed sets, so there is no free spelling of units or categories.",
+      "Describe every field. The description is an instruction: typical value, in volts, from the electrical characteristics table.",
+      "And allow null for anything that might be missing."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Units belong in the field name",
+     "left": {
+      "h": "Ambiguous",
+      "icon": "warn",
+      "items": [
+       "\"rate\": \"32 Gb/s\"",
+       "\"power\": \"120 mW per lane\""
+      ]
+     },
+     "right": {
+      "h": "Unambiguous",
+      "icon": "check",
+      "items": [
+       "\"max_rate_gbps\": 32",
+       "\"power_mw_per_lane\": 120"
+      ]
+     },
+     "verdict": "Put the unit in the name; keep the value a plain number.",
+     "say": [
+      "One small trick saves hours.",
+      "Do not let units hide inside the value. A string like thirty two gigabits per second cannot be sorted or compared.",
+      "Put the unit in the field name instead: max rate in gigabits per second, power in milliwatts per lane. The value stays a plain number.",
+      "Now your code can sort, filter, and plot the results without a single regular expression."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "pipeline",
+     "side": "right",
+     "title": "Split big jobs",
+     "caption": "Several small schemas beat one giant one.",
+     "lead": 1,
+     "labels": [
+      "Call 1: identity and package",
+      "Call 2: electrical limits",
+      "Call 3: timing and jitter",
+      "Merge in code"
+     ],
+     "say": [
+      "What if you need forty fields? Split the job.",
+      "One call for identity and package.",
+      "One for electrical limits.",
+      "One for timing and jitter.",
+      "Then merge the results in code. Each call is easier, cheaper to retry, and easier to check than one giant schema."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shape versus truth",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Shape versus truth",
+     "sub": "Validation is still your job",
+     "say": [
+      "Chapter four. Shape versus truth."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Validate after you parse",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "check",
+       "text": "Parse",
+       "sub": "Guaranteed by the schema"
+      },
+      {
+       "icon": "scale",
+       "text": "Range checks",
+       "sub": "0.5 V < vdd < 3.6 V"
+      },
+      {
+       "icon": "search",
+       "text": "Cross-checks",
+       "sub": "Power ≈ V × I?"
+      },
+      {
+       "icon": "user",
+       "text": "Flag for review",
+       "sub": "Anything odd goes to a person"
+      }
+     ],
+     "say": [
+      "So after parsing comes validation, in ordinary code.",
+      "Parsing is guaranteed by the schema.",
+      "Then range checks: a core supply should be between, say, half a volt and three point six. Anything outside is suspicious.",
+      "Then cross-checks between fields: does the stated power roughly match voltage times current?",
+      "And anything odd is flagged for a person to review, instead of flowing silently into your database."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Validation is a few lines of code",
+     "lang": "python",
+     "file": "validate.py",
+     "highlight": [
+      3
+     ],
+     "lines": [
+      "def check(spec):",
+      "    issues = []",
+      "    if spec['vdd_v'] is not None and not 0.5 < spec['vdd_v'] < 3.6:",
+      "        issues.append('vdd out of range')",
+      "    if spec['max_rate_gbps'] and spec['max_rate_gbps'] > 224:",
+      "        issues.append('rate implausible')",
+      "    return issues  # non-empty → human review"
+     ],
+     "say": [
+      "Validation does not need a framework. It is a few lines of ordinary code.",
+      "Collect issues in a list.",
+      "If the supply voltage is present and outside a plausible range, flag it.",
+      "If the data rate is implausibly high for this kind of part, flag that too.",
+      "Any record with issues goes to a person. Everything else flows through. Simple, fast, and completely deterministic."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "A schema guarantees shape, not truth.",
+     "say": [
+      "Say it once more, because it is the most common misunderstanding in this whole area.",
+      "A schema guarantees shape, not truth. A perfectly valid JSON object can still hold a wrong number, taken from the wrong table, for the wrong condition."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Measure accuracy",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Measure accuracy",
+     "sub": "Field by field",
+     "say": [
+      "Chapter five. Measure accuracy."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Build a small gold set",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Pick 3–10 real documents",
+       "sub": "Including one messy scan"
+      },
+      {
+       "icon": "check",
+       "text": "Fill the answers by hand",
+       "sub": "Once, carefully"
+      },
+      {
+       "icon": "chart",
+       "text": "Compare every field",
+       "sub": "Count right, wrong, null"
+      }
+     ],
+     "say": [
+      "To measure accuracy you need a gold set: answers you trust.",
+      "Pick three to ten real documents, and include at least one messy scan, because real inputs are messy.",
+      "Fill in the correct answers by hand, once, carefully. This is the slow part, and it is worth it.",
+      "Then run the extraction and compare every field: right, wrong, or correctly left empty. Re-run the comparison whenever you change the prompt, the schema, or the model."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Accuracy differs by field",
+     "unit": "%",
+     "note": "Example from a small hand-checked test; your numbers will differ",
+     "bars": [
+      {
+       "label": "Package",
+       "value": 100
+      },
+      {
+       "label": "Supply voltage",
+       "value": 92
+      },
+      {
+       "label": "Max data rate",
+       "value": 83
+      },
+      {
+       "label": "Jitter spec",
+       "value": 58
+      }
+     ],
+     "say": [
+      "Do not measure one overall accuracy. Measure it per field.",
+      "Simple, clearly labelled fields like the package are usually near perfect.",
+      "Supply voltage and data rate are high, but not perfect.",
+      "And fields buried in footnotes or conditions, like jitter, can be much worse. These numbers are an example. Yours will differ.",
+      "Now you know exactly which fields can flow straight through, and which always need a human check."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Jitter is right only 58% of the time. What is the best next step?",
+     "options": [
+      "Give up on extraction",
+      "Improve that field's description and route it to human review until it improves",
+      "Remove validation",
+      "Raise the temperature"
+     ],
+     "answer": 1,
+     "why": "Fix the weakest field's instructions, and keep a human on it until the measured accuracy is good enough.",
+     "say": [
+      "Checkpoint. The jitter field is right only fifty eight percent of the time. What is the best next step?",
+      "Improve that field's description, perhaps naming the table and condition to use, and route it to human review until the measured accuracy is good enough. The other fields can already save you time."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "When software reads it, free text is a liability",
+      "A schema is a contract for shape",
+      "Flat, small, enums, descriptions, null allowed",
+      "Units in the name, plain numbers in the value",
+      "Validate values in code after parsing",
+      "Measure accuracy per field"
+     ],
+     "say": [
+      "Let us recap.",
+      "When software reads the answer, free text is a liability.",
+      "A JSON Schema is a contract that fixes the shape.",
+      "Keep schemas flat and small, use enums, describe every field, and allow null.",
+      "Put units in field names and keep values as plain numbers.",
+      "Validate the values in code after parsing.",
+      "And measure accuracy per field. Next video: the tool-use loop, where the model asks your code to act."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What does schema enforcement guarantee?",
+    "options": [
+     "Correct values",
+     "Output that parses with the required fields",
+     "No hallucinations",
+     "Faster responses"
+    ],
+    "answer": 1,
+    "why": "It guarantees shape, not truth."
+   },
+   {
+    "q": "A fact may be missing from the source. How should the schema handle it?",
+    "options": [
+     "Make the field required with no null",
+     "Allow null (or 'not stated')",
+     "Remove the field",
+     "Use a free-text field"
+    ],
+    "answer": 1,
+    "why": "Without a null option, the model is forced to guess."
+   },
+   {
+    "q": "Best field design for a data rate?",
+    "options": [
+     "\"rate\": \"32 Gb/s\"",
+     "\"max_rate_gbps\": 32",
+     "\"rate\": \"thirty-two\"",
+     "\"info\": \"rate is 32\""
+    ],
+    "answer": 1,
+    "why": "Unit in the name, plain number in the value."
+   },
+   {
+    "q": "You need 40 fields from a datasheet. Best approach?",
+    "options": [
+     "One giant schema",
+     "Several small schemas, merged in code",
+     "Free text",
+     "Ask for a summary"
+    ],
+    "answer": 1,
+    "why": "Small calls are more reliable, cheaper to retry, and easier to check."
+   },
+   {
+    "q": "Why measure accuracy per field?",
+    "options": [
+     "It looks better",
+     "Fields differ a lot; it shows which need human review",
+     "It's required by JSON",
+     "It's faster"
+    ],
+    "answer": 1,
+    "why": "Per-field numbers tell you what can flow through and what needs checking."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Structured output",
+    "def": "Model output constrained to a JSON Schema so it always parses with the required fields."
+   },
+   {
+    "term": "JSON Schema",
+    "def": "A contract describing fields, types, required keys and allowed values for JSON."
+   },
+   {
+    "term": "Enum",
+    "def": "A field limited to a closed list of allowed values."
+   },
+   {
+    "term": "Constrained decoding",
+    "def": "Generation that only allows tokens keeping output valid against a schema."
+   },
+   {
+    "term": "Shape vs truth",
+    "def": "A schema fixes format, not correctness; values still need validation."
+   },
+   {
+    "term": "Per-field accuracy",
+    "def": "Extraction accuracy measured separately for each field, to decide where review is needed."
+   }
+  ],
+  "tryIt": {
+   "title": "Extract specs from a datasheet into JSON",
+   "deliverable": "A schema of 6–10 fields and a per-field accuracy table across three datasheets.",
+   "prompt": "Extract the following fields from the datasheet text I paste. Return ONLY JSON matching this schema. Use null when a value is not stated; never guess. Put units only in field names.\n\nSchema:\n[paste JSON Schema]\n\n<datasheet>\n[paste text from a public datasheet]\n</datasheet>"
+  },
+  "interactive": "schema-builder"
+ }
+}

@@ -1,0 +1,595 @@
+{
+ "id": "v37",
+ "module": "c1",
+ "n": 37,
+ "title": "KPIs that measure value",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 37 · Module 19 · Architecture & Leadership",
+     "title": "KPIs that measure value",
+     "sub": "Measure outcomes, not activity",
+     "say": [
+      "Sooner or later, someone above you will ask: is all this AI actually helping? If your answer is the number of licences activated or prompts sent per week, you have already lost the argument, because those numbers say nothing about value.",
+      "Worse, once people know activity is being counted, they produce activity. That is Goodhart's law: when a measure becomes a target, it stops being a good measure.",
+      "This video shows how to choose AI metrics that measure real outcomes, how to measure time saved honestly, how to protect against gaming with counter-metrics, and how to report results that leadership will trust."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "warn",
+       "text": "Vanity vs value",
+       "sub": "What not to count"
+      },
+      {
+       "icon": "layers",
+       "text": "A metric tree",
+       "sub": "From outcome to daily signals"
+      },
+      {
+       "icon": "clock",
+       "text": "Time saved, honestly",
+       "sub": "Including review and rework"
+      },
+      {
+       "icon": "scale",
+       "text": "Counter-metrics",
+       "sub": "Guard against gaming"
+      },
+      {
+       "icon": "chart",
+       "text": "Reporting",
+       "sub": "Results leadership trusts"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, vanity metrics versus value metrics.",
+      "Then a metric tree that links a business outcome to signals you can see every week.",
+      "Then measuring time saved honestly.",
+      "Then counter-metrics that stop gaming.",
+      "And finally, how to report the results."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vanity vs value",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Vanity vs value",
+     "sub": "What not to count",
+     "say": [
+      "Chapter one. Vanity versus value."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two kinds of metric",
+     "left": {
+      "h": "Vanity (activity)",
+      "icon": "warn",
+      "items": [
+       "Licences activated",
+       "Prompts per week",
+       "Hours spent in AI tools"
+      ]
+     },
+     "right": {
+      "h": "Value (outcomes)",
+      "icon": "check",
+      "items": [
+       "Time to first useful contribution",
+       "Review cycle time",
+       "Defects caught before sign-off"
+      ]
+     },
+     "verdict": "Count what changed in the work, not how much the tool was touched.",
+     "say": [
+      "Vanity metrics count activity: licences activated, prompts per week, hours spent in AI tools. They are easy to collect and easy to inflate, and they say nothing about whether work got better.",
+      "Value metrics count outcomes in the work itself. For an engineering team: how long a new hire takes to make a first useful contribution, how long documents and specifications take to get through review, and how many defects are caught before sign-off.",
+      "The rule: count what changed in the work, not how much the tool was touched.",
+      "Activity numbers are still useful for one thing: spotting where nobody is using the approved tools at all, which usually means a data rule or a training gap. Use them to find problems, never to prove value."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Prompts per engineer doubled this quarter. What does that tell you?",
+     "options": [
+      "Productivity doubled",
+      "Very little: activity rose; value is unknown",
+      "Quality improved",
+      "AI should be banned"
+     ],
+     "answer": 1,
+     "why": "Activity can rise from curiosity, struggle or gaming; it says nothing about outcomes.",
+     "say": [
+      "Predict. The number of prompts per engineer doubled this quarter. What does that tell you?",
+      "Very little. Activity rose, but it could be curiosity, people struggling with bad results, or people performing for a metric. Value is still unknown until you look at outcomes."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A metric tree",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "A metric tree",
+     "sub": "From outcome to weekly signals",
+     "say": [
+      "Chapter two. A metric tree."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Outcome → drivers → signals",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "target",
+       "text": "Outcome",
+       "sub": "Ship blocks with fewer late surprises"
+      },
+      {
+       "icon": "layers",
+       "text": "Driver",
+       "sub": "Spec and design reviews catch issues earlier"
+      },
+      {
+       "icon": "chart",
+       "text": "Lagging metric",
+       "sub": "Defects found after sign-off, per block"
+      },
+      {
+       "icon": "clock",
+       "text": "Leading signal",
+       "sub": "Review prep done with the AI checklist, per week"
+      }
+     ],
+     "say": [
+      "Link metrics to an outcome with a simple tree.",
+      "At the top, the outcome the business cares about, for example shipping blocks with fewer late surprises.",
+      "Below it, the driver you believe AI can improve: reviews that catch issues earlier.",
+      "Then a lagging metric that proves it, slowly: defects found after sign-off, per block.",
+      "And a leading signal you can watch every week: how many reviews were prepared with the AI-assisted checklist. The leading signal tells you if the change is happening. The lagging metric tells you if it mattered."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "chart",
+     "side": "right",
+     "title": "Pick three, not thirty",
+     "caption": "A short list people remember beats a dashboard nobody reads.",
+     "lead": 1,
+     "labels": [
+      "One outcome per use case",
+      "One leading signal each",
+      "Reviewed monthly"
+     ],
+     "say": [
+      "Keep it small.",
+      "One outcome per use case.",
+      "One leading signal for each.",
+      "And review them monthly. Three metrics that people remember and discuss beat a dashboard of thirty that nobody reads.",
+      "Agree the tree with your team before the pilot starts. Metrics chosen after the results are in always look suspicious, even when they are honest."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Time saved, honestly",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Time saved, honestly",
+     "sub": "Count the whole loop",
+     "say": [
+      "Chapter three. Time saved, honestly."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Net time saved per task",
+     "tex": "S = T_{before} - (T_{prompt} + T_{review} + T_{fix} + T_{rework})",
+     "parts": [
+      {
+       "label": "T_before",
+       "text": "time without AI (baseline)"
+      },
+      {
+       "label": "T_review, T_fix",
+       "text": "checking and correcting output"
+      },
+      {
+       "label": "T_rework",
+       "text": "problems found later"
+      }
+     ],
+     "say": [
+      "Time saved is the most quoted AI metric, and the most often exaggerated.",
+      "Measure it as the time the task took before, minus everything it takes now: prompting, reviewing, fixing, and rework when problems surface later.",
+      "The first three are easy to log. Rework is the one people forget, and it can wipe out the gain if AI output is accepted too quickly.",
+      "Self-reported estimates also tend to be optimistic. Where you can, time real tasks for a sample of people, before and after."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Test plan drafting, per plan (example)",
+     "unit": " min",
+     "bars": [
+      {
+       "label": "Before AI",
+       "value": 180
+      },
+      {
+       "label": "Prompt + generate",
+       "value": 20
+      },
+      {
+       "label": "Review + fix",
+       "value": 55
+      },
+      {
+       "label": "Rework later",
+       "value": 15
+      },
+      {
+       "label": "Total with AI",
+       "value": 90
+      }
+     ],
+     "note": "Illustrative: net saving 90 min (50%), not the 160 min the first draft suggested",
+     "say": [
+      "Here is an illustrative example: drafting a test plan.",
+      "Before AI, three hours.",
+      "With AI, twenty minutes to prompt and generate a first draft.",
+      "Fifty-five minutes to review and fix it.",
+      "Fifteen minutes of rework later, when a missing corner case surfaced.",
+      "Ninety minutes in total. A real fifty percent saving, but not the hundred and sixty minutes everyone felt when the first draft appeared in seconds."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Counter-metrics",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Counter-metrics",
+     "sub": "Guard against gaming",
+     "say": [
+      "Chapter four. Counter-metrics."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Pair every speed metric with a quality metric",
+     "left": {
+      "h": "Speed metric",
+      "icon": "clock",
+      "items": [
+       "Review cycle time",
+       "Docs written per week",
+       "Tickets closed"
+      ]
+     },
+     "right": {
+      "h": "Counter-metric",
+      "icon": "shield",
+      "items": [
+       "Issues found after sign-off",
+       "Corrections requested by readers",
+       "Tickets reopened"
+      ]
+     },
+     "verdict": "If speed rises while quality falls, nothing was gained.",
+     "say": [
+      "Every speed metric can be gamed by cutting quality, so pair each one with a counter-metric.",
+      "Review cycle time, paired with issues found after sign-off.",
+      "Documents written per week, paired with corrections requested by readers.",
+      "Tickets closed, paired with tickets reopened.",
+      "If speed rises while quality falls, nothing was gained. You simply moved the cost somewhere less visible."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Review cycle time fell 30%, but post-sign-off issues doubled. What happened?",
+     "options": [
+      "A clear win",
+      "Speed came from weaker reviews; the gain is not real",
+      "Random noise only",
+      "Nothing to see"
+     ],
+     "answer": 1,
+     "why": "The counter-metric shows quality was traded for speed.",
+     "say": [
+      "Checkpoint. Review cycle time fell thirty percent, but issues found after sign-off doubled. What happened?",
+      "The speed came from weaker reviews. Perhaps AI summaries replaced careful reading. The gain is not real, and the counter-metric is exactly what revealed it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Measuring fairly",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Measuring fairly",
+     "sub": "Avoid fooling yourself",
+     "say": [
+      "Chapter five. Measuring fairly."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Common measurement traps",
+     "lead": 1,
+     "art": "scale",
+     "items": [
+      {
+       "icon": "user",
+       "text": "Volunteers only",
+       "sub": "Enthusiasts are not typical"
+      },
+      {
+       "icon": "clock",
+       "text": "Novelty effect",
+       "sub": "Early excitement fades"
+      },
+      {
+       "icon": "layers",
+       "text": "Easy tasks first",
+       "sub": "Pilots pick the best cases"
+      },
+      {
+       "icon": "loop",
+       "text": "Moving baseline",
+       "sub": "Other changes happened too"
+      }
+     ],
+     "say": [
+      "Four traps make AI results look better than they are.",
+      "Volunteers only. The people who sign up for a pilot are the enthusiasts, and their results are rarely typical of the whole team.",
+      "The novelty effect. Early excitement produces effort that fades after a few months.",
+      "Easy tasks first. Pilots naturally pick the tasks where AI shines, and the gains shrink on harder work.",
+      "And a moving baseline. A new tool, a new process, or a quiet quarter can change the metric at the same time. Note these openly, and keep measuring after the pilot ends, so you see the steady state, not the honeymoon."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A fairer comparison",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "chart",
+       "text": "Same task type",
+       "sub": "Matched difficulty"
+      },
+      {
+       "icon": "team",
+       "text": "Mixed group",
+       "sub": "Not only enthusiasts"
+      },
+      {
+       "icon": "clock",
+       "text": "Long enough",
+       "sub": "8–12 weeks"
+      },
+      {
+       "icon": "doc",
+       "text": "Log other changes",
+       "sub": "Tools, staffing, deadlines"
+      }
+     ],
+     "say": [
+      "A fairer comparison has four ingredients.",
+      "Compare the same type of task, with similar difficulty, before and after.",
+      "Include a mixed group, not only the enthusiasts.",
+      "Run long enough, eight to twelve weeks, for novelty to wear off.",
+      "And log other changes that happened at the same time, such as new tools, staffing changes, or deadline crunches. You will never get a perfect experiment in a real team. You can get an honest one."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reporting",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 6,
+     "title": "Reporting",
+     "sub": "Results leadership trusts",
+     "say": [
+      "Chapter six. Reporting."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A one-paragraph quarterly AI report",
+     "lang": "markdown",
+     "file": "q-report.md",
+     "lines": [
+      "Use case: test plan drafting (6 engineers, 34 plans, Q3).",
+      "Net time: 180 → 90 min per plan (timed sample of 10), ≈ 51 h saved.",
+      "Quality: reviewer corrections per plan 4.1 → 3.8 (no decline).",
+      "Cost: tools ≈ $X/month; value of time ≈ $Y. Next: extend to 2 more teams.",
+      "Limits: small sample; self-selected volunteers."
+     ],
+     "say": [
+      "Report results in a short, honest paragraph.",
+      "Say what the use case was, who used it, and how much.",
+      "Give the net time saved, and how it was measured. Thirty-four plans at ninety minutes saved each is about fifty-one hours.",
+      "Give the quality counter-metric, to show the saving did not come from cutting corners.",
+      "Give cost against value, and the next step.",
+      "And state the limits openly: a small sample and self-selected volunteers. Naming the limits yourself is what makes leadership trust the rest."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Outcomes, not activity.",
+      "Net time, not first-draft time.",
+      "Every speed metric gets a *guard*."
+     ],
+     "say": [
+      "Three lines to remember.",
+      "Measure outcomes, not activity.",
+      "Measure net time, including review and rework, not first-draft time.",
+      "And give every speed metric a quality guard.",
+      "Do this, and your answer to 'is AI helping?' becomes a short paragraph of evidence instead of an opinion."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "When a metric becomes a target, people optimise the metric.",
+     "source": "Pair every speed metric with a quality metric",
+     "say": [
+      "A classic warning applies to AI metrics. When a metric becomes a target, people start optimising the metric instead of the work.",
+      "If you reward the number of AI-assisted tasks, you will get more tasks labelled AI-assisted. Pair every speed or volume metric with a quality metric, so that gaming one shows up in the other."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Measure *outcomes*,",
+      "not activity."
+     ],
+     "say": [
+      "If you remember one thing from this video, make it this. Measure outcomes: time saved after review, defects avoided, decisions made faster.",
+      "Not activity: logins, prompts sent, or licences assigned. Activity is easy to count, and it tells you very little about value."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Activity metrics invite gaming (Goodhart's law)",
+      "Value metrics: onboarding time, review cycle, defects caught",
+      "Metric tree: outcome → driver → lagging metric → leading signal",
+      "Net time = before − (prompt + review + fix + rework)",
+      "Pair each speed metric with a quality counter-metric",
+      "Report briefly, with method and limits"
+     ],
+     "say": [
+      "Let us recap.",
+      "Activity metrics invite gaming. That is Goodhart's law.",
+      "Value metrics include onboarding time, review cycle time, and defects caught before sign-off.",
+      "Build a metric tree from outcome to driver, to a lagging metric, to a leading signal.",
+      "Net time saved is the time before, minus prompting, reviewing, fixing, and rework.",
+      "Pair each speed metric with a quality counter-metric.",
+      "And report briefly, with your method and its limits. Next: teaching AI, and teaching with AI."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which is a value metric rather than a vanity metric?",
+    "options": [
+     "Licences activated",
+     "Prompts per week",
+     "Review cycle time",
+     "Hours in the AI app"
+    ],
+    "answer": 2,
+    "why": "It measures an outcome in the work."
+   },
+   {
+    "q": "What is Goodhart's law?",
+    "options": [
+     "Models double yearly",
+     "When a measure becomes a target, it stops being a good measure",
+     "More data is always better",
+     "Latency equals cost"
+    ],
+    "answer": 1,
+    "why": "People optimise what's counted."
+   },
+   {
+    "q": "Net time saved must subtract…",
+    "options": [
+     "Nothing",
+     "Prompting, review, fixes and later rework",
+     "Only generation time",
+     "Lunch breaks"
+    ],
+    "answer": 1,
+    "why": "Count the whole loop."
+   },
+   {
+    "q": "Cycle time fell 30% but post-sign-off issues doubled. Conclusion?",
+    "options": [
+     "Great success",
+     "Quality was traded for speed; not a real gain",
+     "Noise",
+     "Ignore quality"
+    ],
+    "answer": 1,
+    "why": "The counter-metric reveals the trade."
+   },
+   {
+    "q": "What makes an AI results report trustworthy?",
+    "options": [
+     "Big numbers only",
+     "Method, counter-metrics and stated limits",
+     "Many charts",
+     "No caveats"
+    ],
+    "answer": 1,
+    "why": "Naming limits builds trust."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Vanity metric",
+    "def": "An activity count (prompts, licences) that says nothing about value."
+   },
+   {
+    "term": "Goodhart's law",
+    "def": "When a measure becomes a target, it ceases to be a good measure."
+   },
+   {
+    "term": "Metric tree",
+    "def": "Outcome → driver → lagging metric → leading signal."
+   },
+   {
+    "term": "Net time saved",
+    "def": "Baseline time minus prompting, review, fixes and rework."
+   },
+   {
+    "term": "Counter-metric",
+    "def": "A quality metric paired with a speed metric to detect gaming or trade-offs."
+   }
+  ],
+  "tryIt": {
+   "title": "Design KPIs for one AI use case",
+   "deliverable": "A metric tree, a net-time measurement plan, counter-metrics, and a report template.",
+   "prompt": "Help me design KPIs for this AI use case in my team:\n<use case>\n(what the task is, who does it, how often, current pain)\n</use case>\n\n1) Build a metric tree: business outcome → driver → lagging metric → leading signal. 2) Design a fair way to measure net time saved (baseline, sample, including review, fixes and rework). 3) Pair each speed metric with a quality counter-metric. 4) Draft a one-paragraph quarterly report template with method and limits. Avoid vanity metrics."
+  },
+  "interactive": "unit-economics"
+ }
+}

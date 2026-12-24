@@ -1,0 +1,663 @@
+{
+ "id": "v02",
+ "module": "a1",
+ "n": 2,
+ "title": "Tokens, sampling and stop reasons",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 2 · Module 1 · Foundations",
+     "title": "Tokens, sampling and stop reasons",
+     "sub": "What really happens inside one call",
+     "say": [
+      "In video one, you saw that a model builds every answer one token at a time.",
+      "Now we open up that loop. Three small ideas explain almost every surprise you will meet in production.",
+      "What a token is and what it costs. How the next token gets picked. And why an answer stops where it does."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Tokens",
+       "sub": "The unit of everything"
+      },
+      {
+       "icon": "layers",
+       "text": "The context window",
+       "sub": "One shared budget"
+      },
+      {
+       "icon": "coin",
+       "text": "Cost and latency",
+       "sub": "Two equations"
+      },
+      {
+       "icon": "chart",
+       "text": "Sampling",
+       "sub": "Temperature and top-p"
+      },
+      {
+       "icon": "stop",
+       "text": "Stop reasons",
+       "sub": "And three kinds of right"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, tokens, the unit in which models read, write, and bill.",
+      "Then the context window, one budget that everything shares.",
+      "Then two short equations that predict your cost and your waiting time.",
+      "Then sampling, and the settings that make output creative or repeatable.",
+      "And finally, the reasons an answer stops, and the three kinds of right."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tokens",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Tokens",
+     "sub": "The unit models read, write and bill",
+     "say": [
+      "Chapter one. Tokens."
+     ]
+    },
+    {
+     "kind": "tokens",
+     "title": "Text becomes tokens",
+     "text": "Summarise this design review for the team lead.",
+     "note": "English prose: roughly 4 characters, or 0.75 words, per token",
+     "say": [
+      "Models do not read words or letters. They read tokens, which are frequent pieces of words.",
+      "A common word is often one token. A rare word, a long number, or a file path breaks into several.",
+      "In English prose, a token is roughly four characters, or about three quarters of a word. Treat that as a rule of thumb, because every model family splits text a little differently."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Same meaning, three versions: English prose, Python code, Arabic prose. Which usually costs the most tokens?",
+     "options": [
+      "English prose",
+      "They all cost the same",
+      "Code or Arabic",
+      "Whichever is shortest on screen"
+     ],
+     "answer": 2,
+     "why": "Tokenizers are tuned mostly on English text. Code symbols and many non-English scripts split into more pieces per word.",
+     "say": [
+      "Predict before we move on. The same meaning, written as English prose, as Python code, and in Arabic. Which usually costs the most tokens?",
+      "Usually the code or the Arabic. Tokenizers are tuned mostly on English text, so symbols, indentation and many non-English scripts split into more pieces per word. Measure your own content instead of guessing."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Why tokens matter to you",
+     "lead": 1,
+     "art": "chart",
+     "items": [
+      {
+       "icon": "coin",
+       "text": "Price",
+       "sub": "Billed per million tokens in and out"
+      },
+      {
+       "icon": "clock",
+       "text": "Speed",
+       "sub": "Output is generated one token at a time"
+      },
+      {
+       "icon": "layers",
+       "text": "Limits",
+       "sub": "Every window is measured in tokens"
+      }
+     ],
+     "say": [
+      "Tokens matter because three things are measured in them.",
+      "Price. Providers bill per million tokens, with separate prices for input and output.",
+      "Speed. The reply is produced one token after another, so a longer reply takes longer.",
+      "And limits. Every context window and every output cap is counted in tokens, not pages."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The context window",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "The context window",
+     "sub": "One budget that everything shares",
+     "say": [
+      "Chapter two. The context window."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "The context window is one shared budget",
+     "lead": 1,
+     "meter": true,
+     "layers": [
+      {
+       "icon": "shield",
+       "text": "System prompt and rules"
+      },
+      {
+       "icon": "tool",
+       "text": "Tool definitions"
+      },
+      {
+       "icon": "doc",
+       "text": "Files and retrieved documents"
+      },
+      {
+       "icon": "chat",
+       "text": "Conversation history"
+      },
+      {
+       "icon": "spark",
+       "text": "The reply itself"
+      }
+     ],
+     "say": [
+      "The context window is the maximum number of tokens one call can hold, and it counts the input and the output together.",
+      "The system prompt and its rules spend from it.",
+      "So do the definitions of every tool the model may call. Connect twenty tools and you pay for twenty descriptions on every call.",
+      "Your files and retrieved documents spend from it.",
+      "So does the whole conversation so far, because a chat app re-sends the history on every single turn.",
+      "And whatever is left is the room the reply has to fit in. That is why long chats get slower, pricier, and eventually forgetful."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "A chat re-sends everything",
+     "unit": "",
+     "note": "Illustrative: 400 tokens per exchange, plus a 1,500-token system prompt",
+     "bars": [
+      {
+       "label": "Turn 1",
+       "value": 1900
+      },
+      {
+       "label": "Turn 5",
+       "value": 3500
+      },
+      {
+       "label": "Turn 10",
+       "value": 5500
+      },
+      {
+       "label": "Turn 30",
+       "value": 13500
+      }
+     ],
+     "say": [
+      "Here is what that means in practice. On turn one, you send the system prompt plus your first message.",
+      "By turn five, every earlier question and answer rides along again.",
+      "By turn ten, the input has roughly tripled, even though your new message is just as short.",
+      "And by turn thirty, you are paying for the whole history on every call. When a long chat drifts, start a fresh one with a short summary. It is faster, cheaper, and often smarter."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "window",
+     "title": "Full is not the same as fine",
+     "caption": "Models use the start and end of a long context better than the middle.",
+     "lead": 1,
+     "labels": [
+      "Put the task and rules first",
+      "Put the key question last",
+      "Cut what the task does not need"
+     ],
+     "say": [
+      "Fitting in the window is not enough. Many models attend best to the beginning and the end of a long context, and worse to the middle.",
+      "So put the task and the rules first.",
+      "Restate the key question at the end, right before the model answers.",
+      "And cut anything the task does not need. Less, well chosen context usually beats more."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cost and latency",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Cost and latency",
+     "sub": "Two equations worth memorising",
+     "say": [
+      "Chapter three. Cost and latency."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Cost of one call",
+     "tex": "\\text{cost} = \\frac{N_{in}\\,p_{in} + N_{out}\\,p_{out}}{10^6}",
+     "parts": [
+      {
+       "label": "N",
+       "text": "tokens in and out"
+      },
+      {
+       "label": "p",
+       "text": "price per million tokens"
+      }
+     ],
+     "say": [
+      "Cost follows directly from tokens. Input tokens times the input price, plus output tokens times the output price, divided by one million.",
+      "Output tokens usually cost several times more than input tokens, so a chatty model is an expensive model."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Where the time goes",
+     "tex": "t \\approx t_{\\text{TTFT}}(N_{in}) + \\frac{N_{out}}{r_{\\text{tok/s}}}",
+     "parts": [
+      {
+       "label": "TTFT",
+       "text": "time to first token, grows with input"
+      },
+      {
+       "label": "r",
+       "text": "generation speed"
+      }
+     ],
+     "say": [
+      "Latency has two parts. First the time to the first token, which grows with the size of your input.",
+      "Then the reply, generated at some number of tokens per second. So for most calls, output length drives the waiting time. Ask for shorter answers and they arrive sooner."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Worked example: one design review",
+     "unit": "$",
+     "at": [
+      0,
+      1,
+      2
+     ],
+     "note": "Illustrative prices: $3 per million input, $15 per million output tokens",
+     "bars": [
+      {
+       "label": "Input: 20,000 tokens",
+       "value": 0.06
+      },
+      {
+       "label": "Output: 530 tokens",
+       "value": 0.008
+      },
+      {
+       "label": "Total per run",
+       "value": 0.068
+      }
+     ],
+     "say": [
+      "Let us make it concrete. A thirty page design review is about fifteen thousand words, or roughly twenty thousand input tokens.",
+      "You ask for a four hundred word summary, which is about five hundred and thirty output tokens.",
+      "At illustrative prices of three dollars per million input tokens and fifteen per million output, that comes to about seven cents per run.",
+      "Twenty engineers running it four times a week spend around six dollars a week. Cost is not the constraint here. Quality is.",
+      "Those prices are placeholders. Always take current prices from the provider's page, and write down the date."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sampling",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Sampling",
+     "sub": "How the next token gets picked",
+     "say": [
+      "Chapter four. Sampling."
+     ]
+    },
+    {
+     "kind": "dist",
+     "title": "Temperature reshapes the odds",
+     "prompt": "The minimum metal spacing is …",
+     "tokens": [
+      {
+       "label": "defined",
+       "logit": 3.2
+      },
+      {
+       "label": "0.05",
+       "logit": 2.6
+      },
+      {
+       "label": "set",
+       "logit": 2.1
+      },
+      {
+       "label": "about",
+       "logit": 1.4
+      },
+      {
+       "label": "purple",
+       "logit": -0.5
+      }
+     ],
+     "temps": [
+      1.0,
+      0.3,
+      1.6,
+      1.0
+     ],
+     "say": [
+      "At every step, the model gives each possible next token a score. A function called softmax turns those scores into probabilities.",
+      "Temperature rescales the scores first. A low temperature sharpens the odds, so the favourite almost always wins. Output becomes repeatable.",
+      "A high temperature flattens them. You get more variety, and more mistakes. Even a nonsense word gets a real chance.",
+      "Two more knobs trim the list. Top-p keeps the smallest set of tokens whose probabilities add up to p. Top-k keeps the k most likely."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Match the setting to the job",
+     "left": {
+      "h": "Low temperature",
+      "icon": "target",
+      "items": [
+       "Extraction",
+       "Classification",
+       "Code fixes"
+      ]
+     },
+     "right": {
+      "h": "Higher temperature",
+      "icon": "spark",
+      "items": [
+       "Brainstorming",
+       "Naming",
+       "Alternative drafts"
+      ]
+     },
+     "verdict": "For variety, ask for several options in one call instead of re-rolling.",
+     "say": [
+      "Extraction, classification, and code fixes want a low temperature, because there is one right answer.",
+      "Brainstorming, naming, and alternative drafts benefit from a higher one.",
+      "When you want options, ask for five in one call instead of re-rolling five times. It is cheaper, and the model avoids repeating itself.",
+      "Many newer reasoning models fix some of these settings for you, so check the documentation before you tune."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Low temperature: *repeatable*.",
+      "High temperature: *varied*.",
+      "Neither one: *verified*."
+     ],
+     "say": [
+      "So here is the short version.",
+      "A low temperature gives you repeatable output. A high temperature gives you varied output.",
+      "And neither one, on its own, gives you verified output. That comes from sources and checks, never from a dial."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "You set temperature to zero for a spec lookup. What do you get?",
+     "options": [
+      "The correct value, guaranteed",
+      "The same answer each time, right or wrong",
+      "A refusal",
+      "A shorter answer"
+     ],
+     "answer": 1,
+     "why": "Temperature zero makes output repeatable, not correct. For facts, retrieve from the controlled source and cite it.",
+     "say": [
+      "Checkpoint. You set temperature to zero for a specification lookup. What do you get?",
+      "The same answer every time, right or wrong. Temperature zero makes output repeatable, not correct. A repeatable wrong number is worse, because nobody questions it. For facts, retrieve from the controlled source, and cite it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stop reasons and three kinds of right",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Stop reasons",
+     "sub": "And three kinds of right",
+     "say": [
+      "Chapter five. Stop reasons, and three kinds of right."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Why did it stop?",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "check",
+       "text": "End of turn",
+       "sub": "A natural finish"
+      },
+      {
+       "icon": "warn",
+       "text": "max_tokens",
+       "sub": "Cut off: the answer is truncated"
+      },
+      {
+       "icon": "flag",
+       "text": "Stop sequence",
+       "sub": "A marker you chose"
+      },
+      {
+       "icon": "tool",
+       "text": "Tool use",
+       "sub": "The model wants to call a tool"
+      }
+     ],
+     "say": [
+      "Every API response tells you why it stopped, and production code must check it.",
+      "It may be a natural end of turn. The model finished.",
+      "It may have hit the max tokens limit, which means the answer was cut off mid-sentence.",
+      "It may have hit a stop sequence, a marker that you defined.",
+      "Or the model may be asking to call a tool. That is how every agent loop works, and we build one in module seven."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "The classic bug",
+     "lang": "json",
+     "highlight": [
+      3
+     ],
+     "error": "SyntaxError: Unexpected end of JSON input",
+     "fix": "Check stop_reason · log usage on every call",
+     "file": "review_summary.json",
+     "lines": [
+      "{",
+      "  \"summary\": \"Spacing violations cluster in M3\",",
+      "  \"actions\": [\"Review the via rules\",",
+      "               \"Check the fill densi"
+     ],
+     "say": [
+      "Here is the classic bug. Your parser fails with unexpected end of JSON input.",
+      "The cause is usually a max tokens stop. The answer was simply truncated in the middle of an object.",
+      "So always read the stop reason, and log the usage block on every call. That gives you cost and length telemetry from day one."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Three kinds of “right”",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "spark",
+       "text": "Generated",
+       "sub": "The model said it. Fluency is not evidence."
+      },
+      {
+       "icon": "search",
+       "text": "Externally verified",
+       "sub": "Matches the source it was checked against"
+      },
+      {
+       "icon": "check",
+       "text": "Correct",
+       "sub": "And that source applies to this exact case"
+      }
+     ],
+     "say": [
+      "Now a subtle but vital idea. There are three kinds of right.",
+      "Generated means the model said it, like a confident spacing value. Fluency is not evidence.",
+      "Externally verified means the value matches the document it was checked against, by a person or a deterministic tool.",
+      "Correct means the verified value also applies here: the right process, the right revision, the right layer and condition."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "shield",
+     "side": "right",
+     "title": "Climb the ladder on purpose",
+     "caption": "Decide which rung each output needs before you ship it.",
+     "lead": 1,
+     "labels": [
+      "Ideas and drafts: generated is fine",
+      "Numbers and facts: verify",
+      "Sign-off decisions: correct, with a citation"
+     ],
+     "say": [
+      "You do not need the top rung for everything. Decide which rung each output needs.",
+      "For ideas and first drafts, generated is fine. You will rewrite them anyway.",
+      "For numbers and facts, require verification against a source.",
+      "And for anything that is signed off, require correct, with a citation a reviewer can follow."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Tokens are the unit of price, speed and limits",
+      "Everything shares one context window",
+      "Output length drives cost and waiting time",
+      "Low temperature for one right answer",
+      "Repeatable is not the same as correct",
+      "Always read the stop reason and log usage"
+     ],
+     "say": [
+      "Let us recap.",
+      "Tokens are the unit of price, speed, and limits. Measure your own content.",
+      "Instructions, tools, files, history, and the reply all share one context window.",
+      "Output length drives both cost and waiting time.",
+      "Use a low temperature when there is one right answer, and ask for several options in one call when you want variety.",
+      "Repeatable is not the same as correct.",
+      "And always read the stop reason, and log usage from day one. Now try the practice below, with a real document of your own."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Roughly how many tokens is 1,500 words of English prose?",
+    "options": [
+     "About 500",
+     "About 1,100",
+     "About 2,000",
+     "About 6,000"
+    ],
+    "answer": 2,
+    "why": "About 0.75 words per token, so 1,500 ÷ 0.75 ≈ 2,000 tokens. A rule of thumb; measure your own content."
+   },
+   {
+    "q": "Which part of a call usually drives the waiting time most?",
+    "options": [
+     "The system prompt",
+     "The length of the reply",
+     "The temperature",
+     "The number of stop sequences"
+    ],
+    "answer": 1,
+    "why": "The reply is generated one token at a time, so output length dominates latency for most calls."
+   },
+   {
+    "q": "Your JSON parser fails with 'Unexpected end of input'. What do you check first?",
+    "options": [
+     "The temperature",
+     "The stop reason, for a max_tokens cut-off",
+     "The model's training date",
+     "The tool definitions"
+    ],
+    "answer": 1,
+    "why": "A max_tokens stop truncates the answer mid-object. Check the stop reason and raise the limit or shorten the output."
+   },
+   {
+    "q": "You need ten name ideas for a tool. What is the best approach?",
+    "options": [
+     "Temperature 0, ask ten times",
+     "A higher temperature, ask for ten in one call",
+     "Temperature 0, ask once",
+     "Top-k = 1"
+    ],
+    "answer": 1,
+    "why": "Variety benefits from a higher temperature, and asking for several in one call is cheaper and avoids repeats."
+   },
+   {
+    "q": "A value matches the rule deck it was checked against, but it was the old revision. Which kind of right is it?",
+    "options": [
+     "Correct",
+     "Externally verified, but not correct",
+     "Only generated",
+     "None of these"
+    ],
+    "answer": 1,
+    "why": "It was verified against a source, but that source does not apply to this case, so it is not correct."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Token",
+    "def": "A frequent piece of text that models read and write. Roughly 4 characters of English prose; code and many scripts use more."
+   },
+   {
+    "term": "Context window",
+    "def": "The maximum tokens one call can hold, input and output together. Instructions, tools, files, history and the reply all share it."
+   },
+   {
+    "term": "Time to first token (TTFT)",
+    "def": "The delay before the first output token appears. Grows with input size."
+   },
+   {
+    "term": "Temperature",
+    "def": "Rescales next-token scores. Low = sharper, repeatable output; high = more variety and more mistakes."
+   },
+   {
+    "term": "Top-p",
+    "def": "Keeps only the smallest set of next tokens whose probabilities add up to p, then samples from those."
+   },
+   {
+    "term": "Stop reason",
+    "def": "Why a response ended: end of turn, max_tokens, stop sequence or tool use. Production code must check it."
+   }
+  ],
+  "tryIt": {
+   "title": "Measure a real document",
+   "deliverable": "Token estimate, cost per run, a token-saving rewrite of your prompt, and the right temperature for the job.",
+   "prompt": "I will paste a document I use at work (remove anything confidential first). Please:\n1. Estimate its length in tokens and explain the estimate.\n2. Using placeholder prices of $3 per million input tokens and $15 per million output tokens, estimate the cost of one run that returns a 400-word summary. Show the arithmetic.\n3. Suggest how to cut the input tokens by at least 30% without losing what the summary needs.\n4. Say whether this job wants a low or higher temperature, and why.\nI will check current prices on the provider's page myself.\n\nDocument:\n"
+  },
+  "interactive": "token-cost"
+ }
+}

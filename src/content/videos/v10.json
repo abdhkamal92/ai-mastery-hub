@@ -1,0 +1,603 @@
+{
+ "id": "v10",
+ "module": "b4",
+ "n": 10,
+ "title": "Microsoft 365 Copilot",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 10 · Module 6 · Foundations",
+     "title": "Microsoft 365 Copilot",
+     "sub": "AI where your work data already lives",
+     "say": [
+      "Most AI assistants know a lot about the world and nothing about your week.",
+      "Microsoft 365 Copilot is different in one important way. With the right licence, it can work over your mail, calendar, chats, meetings and files, inside your organisation's permissions.",
+      "For a team lead, that makes it the natural tool for meeting follow-ups, status summaries, and finding the document someone mentioned three weeks ago."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Copilot features depend heavily on your licence and your admin's settings.",
+     "source": "Check Microsoft 365 Copilot documentation and your IT team",
+     "say": [
+      "Before we start: what you see in Copilot depends heavily on your organisation's licence and your administrator's settings.",
+      "So if a feature in this video is missing for you, it may simply be switched off. Ask your IT team before you assume it does not exist."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "db",
+       "text": "Grounding",
+       "sub": "Why your data is the edge"
+      },
+      {
+       "icon": "chat",
+       "text": "Teams and Outlook",
+       "sub": "Meetings and mail"
+      },
+      {
+       "icon": "doc",
+       "text": "Word, Excel, PowerPoint",
+       "sub": "Drafting and analysis"
+      },
+      {
+       "icon": "robot",
+       "text": "Agents",
+       "sub": "For repeated tasks"
+      },
+      {
+       "icon": "shield",
+       "text": "Data boundaries",
+       "sub": "Why the tenant matters"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, grounding, and why your own data is Copilot's real advantage.",
+      "Then Teams and Outlook, where it saves a team lead the most time.",
+      "Then Word, Excel, and PowerPoint.",
+      "Then agents, for jobs you repeat.",
+      "And finally, data boundaries: why an approved enterprise tool matters for confidential work."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Grounding is the edge",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Grounding is the edge",
+     "sub": "The model matters less than the data",
+     "say": [
+      "Chapter one. Grounding is the edge."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "How a grounded answer is built",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "user",
+       "text": "Your question",
+       "sub": "“What did I miss this week?”"
+      },
+      {
+       "icon": "search",
+       "text": "Search your data",
+       "sub": "Mail, chats, meetings, files"
+      },
+      {
+       "icon": "lock",
+       "text": "Permission check",
+       "sub": "Only what you can already open"
+      },
+      {
+       "icon": "spark",
+       "text": "Answer with references"
+      }
+     ],
+     "say": [
+      "Here is how a grounded answer is built.",
+      "You ask a question, like what did I miss this week.",
+      "Copilot searches your work data: mail, chats, meeting transcripts, and files.",
+      "It only uses what you already have permission to open. It does not see your colleague's private mailbox.",
+      "Then the model writes the answer from what it found, with references back to the items. The value is not a smarter model. It is that the right context is gathered for you."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "funnel",
+     "side": "right",
+     "title": "Messy permissions, messy answers",
+     "caption": "Copilot respects access rights. It does not fix them.",
+     "lead": 1,
+     "labels": [
+      "Overshared folders surface in answers",
+      "Old drafts compete with final versions",
+      "Clean up sharing before you rely on it"
+     ],
+     "say": [
+      "That permission model has a side effect worth knowing.",
+      "If a sensitive folder was shared with everyone years ago, Copilot can surface it in someone's answer. It respects access rights. It does not fix them.",
+      "And old drafts compete with final versions, just like stale files in a project.",
+      "So before you rely on it across a team, tidy up sharing and archive what is obsolete."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teams and Outlook",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Teams and Outlook",
+     "sub": "Where a team lead saves the most time",
+     "say": [
+      "Chapter two. Teams and Outlook."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Four everyday wins",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chat",
+       "text": "Meeting recap",
+       "sub": "Decisions, actions, owners"
+      },
+      {
+       "icon": "clock",
+       "text": "What did I miss",
+       "sub": "Catch up on a long thread"
+      },
+      {
+       "icon": "doc",
+       "text": "Thread summary",
+       "sub": "A 40-email chain in 5 lines"
+      },
+      {
+       "icon": "spark",
+       "text": "Reply drafts",
+       "sub": "Edit, never send blind"
+      }
+     ],
+     "say": [
+      "Four everyday wins come from Teams and Outlook.",
+      "Meeting recaps: decisions, action items, and owners, from the transcript.",
+      "What did I miss: a catch-up on a busy chat or a meeting you joined late.",
+      "Thread summaries: a forty email chain reduced to five lines.",
+      "And reply drafts, which you always edit before sending. Your name is on them, not Copilot's."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A meeting-to-actions prompt",
+     "messages": [
+      {
+       "role": "user",
+       "text": "From this meeting: decisions, action items (owner, task, due date), open risks, and unanswered questions. Mark anything uncertain with [?]."
+      },
+      {
+       "role": "ai",
+       "text": "Decisions: freeze CTLE settings. Actions: Sara, rerun corners, Fri. Risks: test board late [?]."
+      },
+      {
+       "role": "user",
+       "text": "Draft the follow-up email from this, under 150 words."
+      }
+     ],
+     "say": [
+      "Here is a prompt worth saving.",
+      "Ask for four things: decisions, action items with owner and due date, open risks, and questions nobody answered. And ask it to mark anything uncertain with a question mark in brackets.",
+      "The uncertain markers tell you exactly where to look.",
+      "Then turn it straight into a short follow-up email. Edit it, and send it while the meeting is still fresh."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Point it at the right source",
+     "lead": 1,
+     "art": "pipeline",
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Name the file or thread",
+       "sub": "“From the Q3 test plan…”"
+      },
+      {
+       "icon": "clock",
+       "text": "Give a time window",
+       "sub": "“Since Monday…”"
+      },
+      {
+       "icon": "user",
+       "text": "Name the people",
+       "sub": "“Messages from the PLL team…”"
+      }
+     ],
+     "say": [
+      "The biggest quality jump in Copilot comes from pointing it at the right source.",
+      "Name the file or the thread. From the Q3 test plan works far better than from my files.",
+      "Give a time window, like since Monday, so last year's discussion does not leak in.",
+      "And name the people or the team. A narrow search gives a sharper answer, and fewer stale surprises."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "The recap lists an action item nobody remembers agreeing to. Most likely cause?",
+     "options": [
+      "Copilot is always right",
+      "A suggestion in the discussion was turned into a commitment",
+      "Someone edited the transcript",
+      "Teams invented a person"
+     ],
+     "answer": 1,
+     "why": "Summaries can harden “maybe we should” into “Sara will”. Compare with your notes and fix before sending.",
+     "say": [
+      "Predict. The recap lists an action item that nobody remembers agreeing to. What is the most likely cause?",
+      "A passing suggestion was turned into a commitment. Summaries can harden maybe we should into Sara will. Compare the recap with your own notes before you send it, especially owners and dates."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Word, Excel and PowerPoint",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Word, Excel, PowerPoint",
+     "sub": "Drafting and analysis inside the apps",
+     "say": [
+      "Chapter three. Word, Excel, and PowerPoint."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Use it inside the document",
+     "lead": 1,
+     "art": "docs",
+     "items": [
+      {
+       "icon": "doc",
+       "text": "Word",
+       "sub": "Draft from referenced files, then tighten"
+      },
+      {
+       "icon": "chart",
+       "text": "Excel",
+       "sub": "Formulas, explanations, quick analysis"
+      },
+      {
+       "icon": "layers",
+       "text": "PowerPoint",
+       "sub": "A first deck from a document"
+      }
+     ],
+     "say": [
+      "Inside the apps, Copilot works on the document in front of you.",
+      "In Word, it can draft from files you point it to, like a report built from last month's notes. Then ask it to tighten, restructure, or change the tone.",
+      "In Excel, it helps write formulas, explains what an existing formula does, and runs quick analysis. Check any number that matters with a formula you understand.",
+      "In PowerPoint, it can build a first deck from a document. Expect to rework the story and the visuals. It gives you a start, not a finished talk."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Ask it to explain before you trust",
+     "lang": "txt",
+     "file": "Excel",
+     "lines": [
+      "=SUMIFS(Hours, Team, \"PHY\", Week, \">=\"&Start)",
+      "",
+      "Copilot: Adds Hours where Team is PHY",
+      "and Week is on or after the Start date.",
+      "You: Test it on 3 rows you can add by hand."
+     ],
+     "say": [
+      "Here is a good Excel habit.",
+      "When you inherit a spreadsheet with a formula like this, ask Copilot to explain it in plain words.",
+      "It tells you what the formula adds up, and under which conditions.",
+      "Then test it on three rows you can add up by hand. If the hand result matches, you understand the sheet, and you can trust the rest."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Where it helps, where to be careful",
+     "left": {
+      "h": "Great at",
+      "icon": "check",
+      "items": [
+       "First drafts from your files",
+       "Explaining formulas and docs",
+       "Restructuring and rewording"
+      ]
+     },
+     "right": {
+      "h": "Check carefully",
+      "icon": "warn",
+      "items": [
+       "Numbers it summarises",
+       "Owners and dates",
+       "Anything sent outside the company"
+      ]
+     },
+     "verdict": "Draft fast, verify the facts, own the send.",
+     "say": [
+      "So where does it help, and where should you be careful?",
+      "It is great at first drafts from your own files, at explaining formulas and long documents, and at restructuring and rewording.",
+      "Check carefully any number it summarises, every owner and date, and anything that leaves the company.",
+      "The habit is simple: draft fast, verify the facts, and own the send."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Agents",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Agents",
+     "sub": "For jobs you repeat",
+     "say": [
+      "Chapter four. Agents."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "robot",
+     "title": "Agents package a repeated job",
+     "caption": "Prebuilt or custom, built with Microsoft's agent tools.",
+     "lead": 1,
+     "labels": [
+      "Instructions and knowledge sources",
+      "Can be shared with your team",
+      "Built in Copilot Studio or agent builders"
+     ],
+     "say": [
+      "Copilot also offers agents: configured assistants for jobs you repeat. Some are prebuilt, and you can build custom ones.",
+      "An agent has instructions, and knowledge sources such as a SharePoint site or a set of documents.",
+      "It can be shared with your team, so everyone gets the same behaviour.",
+      "Custom agents are built in Copilot Studio or the simpler agent builders, depending on what your organisation allows."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A team onboarding agent",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Knowledge",
+       "sub": "Design guides, checklists"
+      },
+      {
+       "icon": "shield",
+       "text": "Rules",
+       "sub": "Cite the guide; say if unsure"
+      },
+      {
+       "icon": "user",
+       "text": "New hire asks"
+      },
+      {
+       "icon": "check",
+       "text": "Answer with source",
+       "sub": "Escalate gaps to a mentor"
+      }
+     ],
+     "say": [
+      "Here is a useful first agent: an onboarding helper.",
+      "Its knowledge is your team's design guides and checklists.",
+      "Its rules: cite the guide for every answer, and say so when it is not sure.",
+      "A new engineer asks a question at ten at night.",
+      "And gets an answer with a source, or a clear signal to ask a mentor tomorrow. The questions it cannot answer show you which guide is missing."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Your onboarding agent answers a question its guides don't cover. What should it do?",
+     "options": [
+      "Make a best guess",
+      "Say it isn't covered and point to a mentor",
+      "Search the public web silently",
+      "Refuse all questions"
+     ],
+     "answer": 1,
+     "why": "A clear “not covered” keeps trust and shows you which guide is missing.",
+     "say": [
+      "Checkpoint. Your onboarding agent gets a question its guides do not cover. What should it do?",
+      "Say it is not covered, and point to a mentor. A confident guess teaches a new engineer something wrong on day one. A clear gap teaches you which guide to write next."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Data boundaries",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "Data boundaries",
+     "sub": "Why the tenant matters",
+     "say": [
+      "Chapter five. Data boundaries."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Enterprise or personal?",
+     "left": {
+      "h": "Approved enterprise Copilot",
+      "icon": "shield",
+      "items": [
+       "Runs inside your organisation's tenant",
+       "Governed by company agreements",
+       "Usually the compliant choice for work data"
+      ]
+     },
+     "right": {
+      "h": "Personal consumer subscription",
+      "icon": "user",
+      "items": [
+       "Your own account and terms",
+       "Not covered by company agreements",
+       "Keep confidential work out"
+      ]
+     },
+     "verdict": "For confidential employer work, use the approved enterprise tool.",
+     "say": [
+      "This chapter may matter more than all the others.",
+      "An approved enterprise Copilot runs inside your organisation's tenant, under company agreements. For confidential work data, it is usually the compliant choice.",
+      "A personal consumer subscription runs under your own account and terms, not the company's agreements.",
+      "So for confidential employer work, use the approved enterprise tool, even if a personal tool feels faster. And if you are unsure, ask before you paste."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "You have a personal AI subscription and a company Copilot licence. Where do you summarise a confidential design review?",
+     "options": [
+      "The personal tool, it's faster",
+      "The approved company Copilot, inside the tenant",
+      "Either, they're the same",
+      "Paste half in each"
+     ],
+     "answer": 1,
+     "why": "Confidential employer data belongs in the approved enterprise tool, under company agreements.",
+     "say": [
+      "Checkpoint. You have a personal AI subscription and a company Copilot licence. Where do you summarise a confidential design review?",
+      "In the approved company Copilot, inside the tenant. Speed or preference does not change who is allowed to see the data."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Copilot's edge is grounding in your work data",
+      "It respects permissions; it does not fix them",
+      "Recaps: decisions, owners, dates, uncertainties",
+      "Draft fast, verify facts, own the send",
+      "Agents package jobs you repeat",
+      "Confidential work stays in the approved tenant"
+     ],
+     "say": [
+      "Let us recap.",
+      "Copilot's edge is grounding: it gathers the right context from your work data.",
+      "It respects permissions, but it does not fix overshared folders.",
+      "Ask meeting recaps for decisions, owners, dates, and uncertainties, and check them against your notes.",
+      "Draft fast, verify the facts, and own the send.",
+      "Use agents for jobs you repeat.",
+      "And keep confidential work inside the approved tenant. Next, module seven: structured outputs and the tool-use loop."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What is Microsoft 365 Copilot's main advantage for a team lead?",
+    "options": [
+     "A secret model",
+     "Grounding in your mail, meetings, chats and files within your permissions",
+     "Unlimited free use",
+     "It never needs checking"
+    ],
+    "answer": 1,
+    "why": "The value comes from gathering the right work context for you."
+   },
+   {
+    "q": "Copilot surfaces a sensitive file in a colleague's answer. Why?",
+    "options": [
+     "Copilot ignores permissions",
+     "The file was overshared, and Copilot respects existing access",
+     "It's a bug in Teams",
+     "The model memorised it"
+    ],
+    "answer": 1,
+    "why": "It uses what each user can already open. Fix the sharing, not the AI."
+   },
+   {
+    "q": "Which items in a meeting recap need checking most?",
+    "options": [
+     "Formatting",
+     "Owners, dates and commitments",
+     "The meeting title",
+     "The number of bullet points"
+    ],
+    "answer": 1,
+    "why": "Summaries can turn suggestions into commitments."
+   },
+   {
+    "q": "A feature from this video doesn't appear for you. First step?",
+    "options": [
+     "Assume it doesn't exist",
+     "Check with IT: it may depend on licence or admin settings",
+     "Switch to a personal tool",
+     "Reinstall Office"
+    ],
+    "answer": 1,
+    "why": "Copilot features depend on licence and admin configuration."
+   },
+   {
+    "q": "Where should a confidential employer document be summarised?",
+    "options": [
+     "A personal subscription",
+     "The approved enterprise Copilot inside the tenant",
+     "Any free chatbot",
+     "A public forum"
+    ],
+    "answer": 1,
+    "why": "Company agreements cover the enterprise tool, not personal accounts."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Grounding (Copilot)",
+    "def": "Answering from your work data (mail, chats, meetings, files) within your existing permissions."
+   },
+   {
+    "term": "Tenant",
+    "def": "Your organisation's Microsoft 365 environment, governed by its agreements and admin settings."
+   },
+   {
+    "term": "Oversharing",
+    "def": "Files shared more widely than intended. Copilot can surface them because it respects existing access."
+   },
+   {
+    "term": "Copilot agent",
+    "def": "A configured assistant with instructions and knowledge sources for a repeated job, shareable with a team."
+   },
+   {
+    "term": "Meeting-to-actions",
+    "def": "Turning a transcript into decisions, owners, dates, risks and open questions, then a checked follow-up."
+   }
+  ],
+  "tryIt": {
+   "title": "Run a meeting-to-actions flow",
+   "deliverable": "A checked recap, a follow-up email, and your before/after time.",
+   "prompt": "From this meeting, list: (1) decisions made, (2) action items as a table with owner, task and due date, (3) open risks or blockers, (4) questions nobody answered. Mark anything you are unsure about with [?]. Then draft a follow-up email under 150 words. Do not add commitments that were only suggested."
+  },
+  "interactive": "platform-matrix"
+ }
+}

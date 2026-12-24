@@ -1,0 +1,622 @@
+{
+ "id": "v15",
+ "module": "a5",
+ "n": 15,
+ "title": "Workflow patterns before agents",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 15 · Module 9 · Applied Systems",
+     "title": "Workflow patterns before agents",
+     "sub": "The simplest thing that works",
+     "say": [
+      "Agents are the most exciting idea in AI right now. They are also the most over-used.",
+      "Many problems that people solve with a free-roaming agent are better solved with a fixed sequence of model calls and ordinary code: cheaper, faster, and far easier to debug.",
+      "This video gives you the five workflow patterns to try first, and a clear test for when you genuinely need an agent."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "robot",
+       "text": "Agent or workflow?",
+       "sub": "A precise definition"
+      },
+      {
+       "icon": "loop",
+       "text": "Chaining and routing",
+       "sub": "The two workhorses"
+      },
+      {
+       "icon": "layers",
+       "text": "Parallel and orchestrator",
+       "sub": "Split the work"
+      },
+      {
+       "icon": "check",
+       "text": "Evaluator-optimiser",
+       "sub": "Draft, critique, improve"
+      },
+      {
+       "icon": "scale",
+       "text": "The decision",
+       "sub": "When to choose an agent"
+      }
+     ],
+     "say": [
+      "Here is the plan.",
+      "First, precise definitions of a workflow and an agent.",
+      "Then the two workhorse patterns: chaining and routing.",
+      "Then two ways to split work: parallelisation and orchestrator workers.",
+      "Then evaluator optimiser, a loop that improves a draft.",
+      "And finally, the decision: when is an agent actually worth it?"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Agent or workflow?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Agent or workflow?",
+     "sub": "Who decides the path",
+     "say": [
+      "Chapter one. Agent or workflow?"
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Who decides the next step?",
+     "left": {
+      "h": "Workflow",
+      "icon": "gear",
+      "items": [
+       "You wrote the path in advance",
+       "Model calls + code, fixed order",
+       "Predictable cost and time"
+      ]
+     },
+     "right": {
+      "h": "Agent",
+      "icon": "robot",
+      "items": [
+       "The model chooses each next step",
+       "Tools in a loop until a stop condition",
+       "Flexible, harder to predict"
+      ]
+     },
+     "verdict": "Start with the simplest thing; use agents only when the path can't be written down.",
+     "say": [
+      "The difference comes down to one question: who decides the next step?",
+      "In a workflow, you wrote the path in advance. It is a sequence of model calls and code, in a fixed order, with predictable cost and time.",
+      "In an agent, the model chooses each next step from what it observes, calling tools in a loop until a stop condition.",
+      "Anthropic's widely cited guidance is blunt: start with the simplest thing that works, and use agents only when the path genuinely cannot be written down in advance."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Model, assistant, agent, application",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "brain",
+       "text": "Model",
+       "sub": "Tokens in, tokens out; no goals"
+      },
+      {
+       "icon": "chat",
+       "text": "Assistant",
+       "sub": "Converses; the user drives each step"
+      },
+      {
+       "icon": "robot",
+       "text": "Agent",
+       "sub": "Pursues a goal in a loop"
+      },
+      {
+       "icon": "laptop",
+       "text": "Agentic application",
+       "sub": "Product around agents: UI, permissions, monitoring"
+      }
+     ],
+     "say": [
+      "Four words get mixed up, so let us pin them down.",
+      "A model produces tokens from a context. No goals, no actions, no memory between calls.",
+      "An assistant converses with a person. It may use tools, but the user drives each step.",
+      "An agent pursues a goal in a loop: decide, act through a tool, observe, decide again, until it stops.",
+      "And an agentic application is a whole product built around agents, with an interface, permissions, state, and monitoring."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "scale",
+     "side": "right",
+     "title": "Autonomy is a dial",
+     "caption": "Not a switch between chatbot and robot.",
+     "lead": 1,
+     "labels": [
+      "Propose only",
+      "Act within an allow-list",
+      "Act freely, with approvals at chosen points"
+     ],
+     "say": [
+      "Autonomy is a dial, not a switch.",
+      "At the low end, the system only proposes, and a person does everything.",
+      "In the middle, it acts on its own, but only within an allow-list of safe actions.",
+      "At the high end, it acts freely, with human approval at chosen points. Most good systems sit in the middle, and move up only as they earn trust."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chaining and routing",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Chaining and routing",
+     "sub": "The two workhorses",
+     "say": [
+      "Chapter two. Chaining and routing."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Prompt chaining",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Step 1: extract",
+       "sub": "Facts from the report"
+      },
+      {
+       "icon": "check",
+       "text": "Gate",
+       "sub": "Code checks the output"
+      },
+      {
+       "icon": "spark",
+       "text": "Step 2: draft",
+       "sub": "From the checked facts"
+      },
+      {
+       "icon": "user",
+       "text": "Step 3: review",
+       "sub": "Tone and audience"
+      }
+     ],
+     "say": [
+      "Prompt chaining is the simplest pattern. The output of one step feeds the next.",
+      "Step one extracts the facts from a test report.",
+      "Between steps, a gate: ordinary code checks the output. Are all required fields present? Are the numbers in range?",
+      "Step two drafts a summary, using only the checked facts.",
+      "Step three adjusts tone for the audience. Each step is small and easy to test, and the gates stop errors from flowing downstream."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A gate between two steps",
+     "lang": "python",
+     "file": "chain.py",
+     "highlight": [
+      2
+     ],
+     "lines": [
+      "facts = extract(report)            # LLM step 1",
+      "if missing(facts, ['lot', 'yield', 'top_fail']):",
+      "    return ask_human(report, facts)  # stop early",
+      "summary = draft(facts)             # LLM step 2",
+      "assert all(n in report for n in numbers(summary))"
+     ],
+     "say": [
+      "Here is what a gate looks like in code.",
+      "Step one extracts the facts.",
+      "The gate checks that the required fields are present. If not, it stops and asks a person, instead of letting step two write a confident summary from half the facts.",
+      "Step two drafts from the checked facts.",
+      "And a final check confirms that every number in the summary actually appears in the report. Two lines of code, a whole class of errors gone."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Routing",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "chat",
+       "text": "Incoming request"
+      },
+      {
+       "icon": "target",
+       "text": "Cheap classifier",
+       "sub": "What kind is it?"
+      },
+      {
+       "icon": "layers",
+       "text": "Specialised path",
+       "sub": "Own prompt, tools, model"
+      },
+      {
+       "icon": "check",
+       "text": "Answer"
+      }
+     ],
+     "say": [
+      "Routing sends each input down the right path.",
+      "A request comes in.",
+      "A cheap, fast classifier decides what kind it is: a billing question, a technical bug, a feature request.",
+      "Each kind goes to a specialised path with its own prompt, its own tools, and possibly a different model, small for easy cases and large for hard ones.",
+      "Routing improves quality, because each path is tuned for one job, and it cuts cost, because easy requests never reach the expensive model."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "70% of your support questions are simple lookups. What does routing buy you?",
+     "options": [
+      "Nothing",
+      "A small, cheap model handles the easy 70%; the big one only the hard 30%",
+      "Slower answers for everyone",
+      "It removes the need for testing"
+     ],
+     "answer": 1,
+     "why": "Routing matches cost to difficulty. Check the router's accuracy, because misroutes are the new failure mode.",
+     "say": [
+      "Predict. Seventy percent of your support questions are simple lookups. What does routing buy you?",
+      "A small, cheap model can handle the easy seventy percent, and the large model only sees the hard thirty. Just remember to measure the router itself, because a misrouted question is the new failure mode."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Splitting the work",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Splitting the work",
+     "sub": "Parallel and orchestrator-workers",
+     "say": [
+      "Chapter three. Splitting the work."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two kinds of parallelisation",
+     "left": {
+      "h": "Sectioning",
+      "icon": "layers",
+      "items": [
+       "Independent parts at once",
+       "Review 12 sections in parallel",
+       "Merge in code"
+      ]
+     },
+     "right": {
+      "h": "Voting",
+      "icon": "check",
+      "items": [
+       "Same task, several attempts",
+       "Majority or best-of-n",
+       "Higher confidence on hard calls"
+      ]
+     },
+     "verdict": "Parallel calls trade cost for speed or confidence.",
+     "say": [
+      "Parallelisation comes in two flavours.",
+      "Sectioning splits a job into independent parts and runs them at the same time. Twelve sections of a design review, checked in parallel, then merged in code.",
+      "Voting runs the same task several times, and takes the majority or the best answer. Useful when a single judgement is shaky, like flagging a risky change.",
+      "Either way, you trade more calls for more speed, or more confidence."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Orchestrator-workers",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "brain",
+       "text": "Orchestrator plans",
+       "sub": "Breaks the task down"
+      },
+      {
+       "icon": "robot",
+       "text": "Workers execute",
+       "sub": "One subtask each"
+      },
+      {
+       "icon": "layers",
+       "text": "Results return"
+      },
+      {
+       "icon": "check",
+       "text": "Orchestrator combines",
+       "sub": "And checks"
+      }
+     ],
+     "say": [
+      "Orchestrator workers is the pattern closest to an agent.",
+      "An orchestrator model looks at the task and breaks it into subtasks. Unlike sectioning, the split is decided at run time, because it depends on the input.",
+      "Workers execute one subtask each, often in parallel.",
+      "Their results come back.",
+      "And the orchestrator combines and checks them. Use it when you cannot know the subtasks in advance, like which files a change will touch."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Evaluator-optimiser",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Evaluator-optimiser",
+     "sub": "Draft, critique, improve",
+     "say": [
+      "Chapter four. Evaluator optimiser."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A bounded improvement loop",
+     "lead": 1,
+     "loop": true,
+     "steps": [
+      {
+       "icon": "spark",
+       "text": "Draft"
+      },
+      {
+       "icon": "target",
+       "text": "Critique against criteria"
+      },
+      {
+       "icon": "doc",
+       "text": "Revise"
+      },
+      {
+       "icon": "stop",
+       "text": "Stop",
+       "sub": "Criteria met, or 3 rounds"
+      }
+     ],
+     "say": [
+      "The evaluator optimiser pattern improves a draft in a loop.",
+      "One call writes a draft.",
+      "A second call critiques it against explicit criteria: is every claim cited, is it under one page, are the risks first?",
+      "The first call revises, using the critique.",
+      "And the loop stops when the criteria are met, or after a fixed number of rounds, say three. Without that bound, two models can polish forever and charge you for every round."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Where you can, let code be the evaluator.",
+     "say": [
+      "A tip that makes this pattern much stronger. Where you can, let code be the evaluator.",
+      "Tests that pass or fail, a schema validator, a word counter, a linter. A deterministic check is cheaper, faster, and never flatters the draft."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The decision",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "The decision",
+     "sub": "When an agent is worth it",
+     "say": [
+      "Chapter five. The decision."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Errors compound",
+     "tex": "P(\\text{success}) \\approx \\prod_{i=1}^{n} p_i",
+     "parts": [
+      {
+       "label": "p",
+       "text": "per-step reliability"
+      },
+      {
+       "label": "n",
+       "text": "number of steps"
+      }
+     ],
+     "say": [
+      "Before choosing an agent, remember that errors compound. The chance that every step succeeds is the product of the per-step reliabilities.",
+      "Ten steps at ninety five percent each succeed only about sixty percent of the time. Raise each step to ninety nine percent, and ten-step success rises to about ninety. That is why checks between steps matter so much."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Choose an agent when…",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "search",
+       "text": "The path depends on findings",
+       "sub": "You can't list the steps up front"
+      },
+      {
+       "icon": "check",
+       "text": "Success is checkable",
+       "sub": "Tests, validators, a clear goal"
+      },
+      {
+       "icon": "shield",
+       "text": "Mistakes are recoverable",
+       "sub": "Sandbox, undo, approvals"
+      },
+      {
+       "icon": "coin",
+       "text": "The value covers the cost",
+       "sub": "Many calls per task"
+      }
+     ],
+     "say": [
+      "So choose an agent when four things are true.",
+      "The path depends on what is found along the way, so you cannot list the steps in advance. Debugging is the classic example.",
+      "Success is checkable, by tests, validators, or a clear goal.",
+      "Mistakes are recoverable, thanks to a sandbox, an undo, or approvals before risky steps.",
+      "And the value covers the cost, because an agent may make dozens of calls for one task. If any of the four is missing, start with a workflow."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Weekly status report: same sources, same sections, every week. Agent or workflow?",
+     "options": [
+      "Agent, it's more advanced",
+      "Workflow: the path is known, so chain the steps with checks",
+      "Neither, do it by hand",
+      "Two agents debating"
+     ],
+     "answer": 1,
+     "why": "The steps never change. A chained workflow is cheaper, faster and easier to debug.",
+     "say": [
+      "Checkpoint. A weekly status report uses the same sources and the same sections every week. Agent or workflow?",
+      "A workflow. The path is known, so chain the steps, with checks between them. It will be cheaper, faster, and much easier to debug when something goes wrong."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "If you can draw the steps on a whiteboard before running, it's a workflow.",
+     "source": "Agents earn their cost only when the path depends on what is discovered",
+     "say": [
+      "Here is a simple test to remember. If you can draw the steps on a whiteboard before the task runs, build a workflow.",
+      "Agents earn their extra cost, latency, and risk only when the path genuinely depends on what is discovered along the way. Start with the workflow, and add autonomy one step at a time where the evidence says it helps."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Workflow: you decide the path. Agent: the model does",
+      "Chaining with gates; routing by difficulty",
+      "Parallelise for speed or confidence",
+      "Bound every improvement loop",
+      "Errors compound across steps",
+      "Agents only when the path can't be written down"
+     ],
+     "say": [
+      "Let us recap.",
+      "In a workflow you decide the path. In an agent, the model does.",
+      "Chain steps with gates between them, and route requests by difficulty.",
+      "Parallelise for speed, or vote for confidence.",
+      "Bound every improvement loop, and let code evaluate where it can.",
+      "Remember that errors compound across steps.",
+      "And use agents only when the path cannot be written down in advance. Next video: how to control an agent when you do need one."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What distinguishes an agent from a workflow?",
+    "options": [
+     "Agents use bigger models",
+     "In an agent, the model chooses each next step in a loop",
+     "Workflows can't use tools",
+     "Agents are always cheaper"
+    ],
+    "answer": 1,
+    "why": "Workflows follow a path you wrote; agents decide their path from observations."
+   },
+   {
+    "q": "Ten steps at 95% reliability each succeed about…",
+    "options": [
+     "95% of the time",
+     "60% of the time",
+     "10% of the time",
+     "99% of the time"
+    ],
+    "answer": 1,
+    "why": "0.95¹⁰ ≈ 0.60. Errors compound."
+   },
+   {
+    "q": "Which pattern sends easy requests to a cheap model?",
+    "options": [
+     "Chaining",
+     "Routing",
+     "Voting",
+     "Evaluator-optimiser"
+    ],
+    "answer": 1,
+    "why": "A classifier routes each input to a path suited to it."
+   },
+   {
+    "q": "Why bound an evaluator-optimiser loop?",
+    "options": [
+     "Models get tired",
+     "Otherwise it can loop and cost money indefinitely",
+     "Bounds improve creativity",
+     "It's required by APIs"
+    ],
+    "answer": 1,
+    "why": "Stop on criteria met or after a fixed number of rounds."
+   },
+   {
+    "q": "When is orchestrator-workers a good fit?",
+    "options": [
+     "When subtasks are known in advance",
+     "When the subtasks depend on the input and are decided at run time",
+     "For a single lookup",
+     "Never"
+    ],
+    "answer": 1,
+    "why": "The orchestrator plans the split dynamically."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Workflow (LLM)",
+    "def": "A sequence of model calls and code whose path you defined in advance."
+   },
+   {
+    "term": "Agent",
+    "def": "A model using tools in a loop, choosing its own next step until a stop condition."
+   },
+   {
+    "term": "Prompt chaining",
+    "def": "Feeding one step's output into the next, with code checks (gates) between steps."
+   },
+   {
+    "term": "Routing",
+    "def": "A classifier sends each input to a specialised prompt, toolset or model."
+   },
+   {
+    "term": "Orchestrator-workers",
+    "def": "A model splits a task into subtasks at run time and combines workers' results."
+   },
+   {
+    "term": "Evaluator-optimiser",
+    "def": "Draft, critique against criteria, revise; repeat for a bounded number of rounds."
+   }
+  ],
+  "tryIt": {
+   "title": "Workflow or agent? Map one team process",
+   "deliverable": "Each step classified (code / LLM judgement / irreversible), the simplest architecture, and where a human approves.",
+   "prompt": "Here is a recurring process from my team:\n<process>\n\n</process>\n\nClassify each step as deterministic code, LLM judgement, or irreversible action. Propose the simplest architecture that works (single call, prompt chain, routing, parallel, orchestrator-workers, evaluator-optimiser, or agent) and justify it in five sentences, including where checks sit between steps and where a human approves. Estimate the number of model calls per run."
+  },
+  "interactive": "workflow-builder"
+ }
+}
