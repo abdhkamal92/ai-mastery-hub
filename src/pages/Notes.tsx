@@ -3,15 +3,8 @@ import { moduleNo } from '../content/academy';
 import { chapterById } from '../content';
 import { useHighlights, useLabs } from '../lib/progress';
 import DebouncedTextarea from '../components/DebouncedTextarea';
+import { saveTextFile } from '../lib/saveFile';
 import { UndoToast, useUndo } from '../components/Undo';
-
-function download(name: string, text: string) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
 
 export default function Notes() {
   const [hls, setHls] = useHighlights();
@@ -42,7 +35,7 @@ export default function Notes() {
           <h1 className="text-2xl font-bold">Notes and highlights</h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Select text in any module to highlight it. Lab notes collect here too.</p>
         </div>
-        <button className="btn-ghost" disabled={!chapters.length} onClick={() => download('ai-mastery-notes.md', `# AI Mastery Hub notes\n\n${toMd()}\n`)}>Export Markdown</button>
+        <button className="btn-ghost" disabled={!chapters.length} onClick={() => { void saveTextFile('ai-mastery-notes.md', `# AI Mastery Hub notes\n\n${toMd()}\n`, 'text/markdown').catch((e: Error) => window.alert(`Could not save the notes: ${e.message}`)); }}>Export Markdown</button>
       </div>
       {!chapters.length && <div className="card mt-6 text-sm text-slate-500">No notes yet. Open a module and select a sentence.</div>}
       <div className="mt-6 space-y-6">

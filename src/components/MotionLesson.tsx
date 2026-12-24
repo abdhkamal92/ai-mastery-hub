@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useBackClose } from '../lib/useBackClose';
 import { chapterStarts, flatten, fmtClock, locateAt, scriptHash, type MgVideo, type VideoTiming } from '../lib/mg';
 import { useStored } from '../lib/store';
 import { audioUrl, loadVideo } from '../lib/videos';
@@ -38,6 +39,7 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
   const [rate, setRate] = useState(1);
   const [cc, setCc] = useState(true);
   const [full, setFull] = useState(false);
+  useBackClose(full, () => setFull(false));
   const [menu, setMenu] = useState(false);
   const [watched, setWatched] = useWatched();
   const doneRef = useRef(false);

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSettings } from '../lib/settings';
 import { eraseAll, exportAll, importAll } from '../lib/store';
 import LearningModeSwitch from '../components/LearningMode';
+import { saveTextFile } from '../lib/saveFile';
 import { speechAvailable } from '../lib/speech';
 import { NEWS_SOURCES } from '../content/newsSources';
 import { Link } from 'react-router-dom';
@@ -82,7 +83,7 @@ export default function SettingsPage() {
         <h2 className="font-semibold">Your data</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">Progress, notes, exam results, certificates and flashcards live only on this device. Export a backup to move them between web and phone. The API key is never exported. Library files are not included.</p>
         <div className="flex flex-wrap gap-2">
-          <button className="btn-ghost" onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportAll()], { type: 'application/json' })); a.download = `ai-mastery-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }}>Export backup</button>
+          <button className="btn-ghost" onClick={() => { void saveTextFile(`ai-mastery-backup-${new Date().toISOString().slice(0, 10)}.json`, exportAll(), 'application/json').catch((e: Error) => setMsg(`Could not save the backup: ${e.message}`)); }}>Export backup</button>
           <label className="btn-ghost cursor-pointer">Import backup<input type="file" accept="application/json" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setMsg(`Imported ${importAll(await f.text())} items. Reloading…`); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
           <button className="btn-ghost !text-rose-600" onClick={async () => { if (!window.confirm('Erase all progress, notes, exam results, certificates, flashcards, library files and settings on this device? This cannot be undone. Export a backup first if you may want it back.')) return; await eraseAll(); setMsg('Everything was erased. Reloading…'); setTimeout(() => location.reload(), 600); }}>Erase all data on this device</button>
         </div>

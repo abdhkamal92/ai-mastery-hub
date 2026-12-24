@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
+import { useBackClose } from '../lib/useBackClose';
 import { useWidgetState } from './widgetState';
 import { useEffect, useId, useState, type ReactNode } from 'react';
 
 export function Frame({ title, kind, children, note }: { title: string; kind: string; children: ReactNode; note?: string }) {
   const [full, setFull] = useState(false);
+  useBackClose(full, () => setFull(false));
   useEffect(() => {
     if (!full) return;
     const prev = document.body.style.overflow;

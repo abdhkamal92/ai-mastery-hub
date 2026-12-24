@@ -18,7 +18,7 @@
   --color-brand-900: #1e3a8a;
   --color-ink: #040b1f;
   --animate-drift: drift 22s ease-in-out infinite alternate;
-  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-shimmer: shimmer 6s linear 3;
   --animate-float: float 6s ease-in-out infinite;
   --animate-glow: glow 3s ease-in-out infinite;
 }
@@ -66,6 +66,8 @@ input[type="range"] { accent-color: var(--color-brand-600); }
 .aurora span:nth-child(1) { width: 46vmax; height: 46vmax; left: -12vmax; top: -16vmax; --c: #60a5fa; }
 .aurora span:nth-child(2) { width: 38vmax; height: 38vmax; right: -10vmax; top: 10vh; --c: #22d3ee; opacity: .5; animation-duration: 28s; animation-delay: -8s; }
 .aurora span:nth-child(3) { width: 34vmax; height: 34vmax; left: 30vw; bottom: -18vmax; --c: #a78bfa; opacity: .45; animation-duration: 32s; animation-delay: -14s; }
+/* On phones the page-wide glow repaints every frame for a drift nobody notices, so it holds still. */
+@media (pointer: coarse) { .aurora span { animation: none; will-change: auto; } }
 .dark .aurora span { opacity: .4; }
 .dark .aurora span:nth-child(1) { --c: #1d4ed8; }
 .dark .aurora::after { background-image: linear-gradient(rgba(147,197,253,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(147,197,253,.05) 1px, transparent 1px); }
