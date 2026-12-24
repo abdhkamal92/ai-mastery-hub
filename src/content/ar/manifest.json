@@ -7,8 +7,194 @@
  },
  "v02": {
   "title": "الـ Tokens والـ sampling والـ stop reasons",
-  "duration": 495.8,
+  "duration": 495.9,
   "hash": "dc7b189a",
   "bytes": 1946665
+ },
+ "v03": {
+  "title": "Prompts بتشتغل بجد",
+  "duration": 441.5,
+  "hash": "6971c5ed",
+  "bytes": 1711471
+ },
+ "v04": {
+  "title": "ميزانية الـ context والـ memory والـ compaction",
+  "duration": 451.7,
+  "hash": "e37bbdd1",
+  "bytes": 1763441
+ },
+ "v05": {
+  "title": "الـ Claude workspace",
+  "duration": 450.8,
+  "hash": "adb99e0b",
+  "bytes": 1754824
+ },
+ "v06": {
+  "title": "من chat لـ system: الـ skills و Claude Code",
+  "duration": 429.9,
+  "hash": "cb34a3dc",
+  "bytes": 1664783
+ },
+ "v07": {
+  "title": "الأجزاء اللي بيتبني منها ChatGPT",
+  "duration": 435.2,
+  "hash": "e36822f6",
+  "bytes": 1698371
+ },
+ "v08": {
+  "title": "إزاي تقارن أدوات الـ AI بعدل",
+  "duration": 441.8,
+  "hash": "dd313795",
+  "bytes": 1714437
+ },
+ "v09": {
+  "title": "الـ Gemini و Notebook",
+  "duration": 422.4,
+  "hash": "3689e2b3",
+  "bytes": 1647220
+ },
+ "v10": {
+  "title": "⁦Microsoft 365 Copilot⁩",
+  "duration": 423.5,
+  "hash": "64d0e4ea",
+  "bytes": 1653038
+ },
+ "v11": {
+  "title": "الـ Structured outputs",
+  "duration": 417.2,
+  "hash": "c44f2776",
+  "bytes": 1616129
+ },
+ "v12": {
+  "title": "الـ tool-use loop",
+  "duration": 421.7,
+  "hash": "89c1e7e4",
+  "bytes": 1644286
+ },
+ "v13": {
+  "title": "الـ Embeddings والـ chunking",
+  "duration": 444.6,
+  "hash": "857c1ce4",
+  "bytes": 1739886
+ },
+ "v14": {
+  "title": "الـ Hybrid search والـ reranking وحساب الحجم",
+  "duration": 445.6,
+  "hash": "5ac53cad",
+  "bytes": 1740272
+ },
+ "v15": {
+  "title": "أنماط الـ workflow قبل الـ agents",
+  "duration": 443.5,
+  "hash": "5b0f626e",
+  "bytes": 1739744
+ },
+ "v16": {
+  "title": "إزاي تتحكم في agent",
+  "duration": 435.7,
+  "hash": "1e1e8214",
+  "bytes": 1697589
+ },
+ "v19": {
+  "title": "الـ MCP security",
+  "duration": 445.4,
+  "hash": "49433bd9",
+  "bytes": 1741858
+ },
+ "v20": {
+  "title": "الـ Skills والـ plugins والـ rules files",
+  "duration": 435.9,
+  "hash": "ba59cdb2",
+  "bytes": 1711263
+ },
+ "v21": {
+  "title": "الـ coding-agent loop",
+  "duration": 435.8,
+  "hash": "4b2096f4",
+  "bytes": 1704665
+ },
+ "v22": {
+  "title": "الـ Coding agents على repo حقيقية",
+  "duration": 456.9,
+  "hash": "259f626e",
+  "bytes": 1808068
+ },
+ "v25": {
+  "title": "الـ Test sets والـ graders",
+  "duration": 456.2,
+  "hash": "85c1e511",
+  "bytes": 1789296
+ },
+ "v27": {
+  "title": "الـ Hallucination",
+  "duration": 462.9,
+  "hash": "8015305f",
+  "bytes": 1809056
+ },
+ "v30": {
+  "title": "الـ Routing والـ latency",
+  "duration": 477.8,
+  "hash": "6a3b1629",
+  "bytes": 1876798
+ },
+ "v31": {
+  "title": "الـ platform router بتاعك",
+  "duration": 465.6,
+  "hash": "71d6dfea",
+  "bytes": 1824247
+ },
+ "v35": {
+  "title": "مراجعة كاملة، خطوة بخطوة",
+  "duration": 464.1,
+  "hash": "2567622c",
+  "bytes": 1821083
+ },
+ "v36": {
+  "title": "إزاي تدخّل الـ AI لـ team",
+  "duration": 470.1,
+  "hash": "2f8b322c",
+  "bytes": 1847231
+ },
+ "v39": {
+  "title": "الـ AI في startup",
+  "duration": 492.4,
+  "hash": "ecebdec5",
+  "bytes": 1937023
+ },
+ "v41": {
+  "title": "جوه الـ LLM",
+  "duration": 438.7,
+  "hash": "4128adbb",
+  "bytes": 1712871
+ },
+ "v42": {
+  "title": "الـ Reasoning models",
+  "duration": 408.9,
+  "hash": "a844adf3",
+  "bytes": 1595683
+ },
+ "v43": {
+  "title": "الصور والفيديو والصوت",
+  "duration": 401.3,
+  "hash": "6a3489e4",
+  "bytes": 1558793
+ },
+ "v44": {
+  "title": "تشغيل الـ models على جهازك",
+  "duration": 370.7,
+  "hash": "f5f207f3",
+  "bytes": 1448336
+ },
+ "v45": {
+  "title": "الـ Advanced RAG",
+  "duration": 408.7,
+  "hash": "94e03df7",
+  "bytes": 1590688
+ },
+ "v48": {
+  "title": "الـ Responsible AI على أرض الواقع",
+  "duration": 429.5,
+  "hash": "90f3b09c",
+  "bytes": 1677336
  }
 }
