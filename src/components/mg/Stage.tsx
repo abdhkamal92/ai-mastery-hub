@@ -3,7 +3,7 @@ import { chapterStarts, clamp01, easeInOut, locateAt, type FlatScene, type MgVid
 import { SceneArt } from './Scenes';
 
 /** The 16:9 motion-graphics stage: backdrop, current scene with transitions, and chapter chrome. */
-export default function Stage({ video, flat, timing, t, chosen, onChoose }: { video: MgVideo; flat: FlatScene[]; timing: VideoTiming; t: number; chosen?: Record<number, number>; onChoose?: (scene: number, option: number) => void }) {
+export default function Stage({ rtl = false, video, flat, timing, t, chosen, onChoose }: { rtl?: boolean; video: MgVideo; flat: FlatScene[]; timing: VideoTiming; t: number; chosen?: Record<number, number>; onChoose?: (scene: number, option: number) => void }) {
   const loc = locateAt(flat, timing, t);
   const f = flat[loc.index];
   const starts = useMemo(() => chapterStarts(flat, timing), [flat, timing]);
@@ -13,7 +13,7 @@ export default function Stage({ video, flat, timing, t, chosen, onChoose }: { vi
   const isChapter = f.scene.kind === 'chapter' || f.scene.kind === 'opener';
   const chTitle = video.chapters[loc.chapter]?.title ?? '';
   return (
-    <div className="absolute inset-0 overflow-hidden text-white @container">
+    <div className="absolute inset-0 overflow-hidden text-white @container" dir={rtl ? 'rtl' : undefined} lang={rtl ? 'ar' : undefined}>
       <Backdrop clock={t} />
       <div
         key={loc.index}
@@ -21,16 +21,16 @@ export default function Stage({ video, flat, timing, t, chosen, onChoose }: { vi
         style={{ opacity: Math.min(inn, 1 - out), transform: `scale(${1 + clamp01(loc.t / Math.max(1, loc.dur)) * 0.025 + out * 0.04}) translateY(${out * -1.5}cqw)` }}
       >
         <FitBox>
-          <SceneArt scene={f.scene} t={loc.t} dur={loc.dur} beat={loc.beat} beatStarts={loc.beatStarts} clock={t} chosen={chosen?.[loc.index] ?? null} onChoose={onChoose ? (o) => onChoose(loc.index, o) : undefined} />
+          <SceneArt scene={f.scene} t={loc.t} dur={loc.dur} beat={loc.beat} beatStarts={loc.beatStarts} rtl={rtl} clock={t} chosen={chosen?.[loc.index] ?? null} onChoose={onChoose ? (o) => onChoose(loc.index, o) : undefined} />
         </FitBox>
       </div>
       {!isChapter && (
-        <div className="absolute left-[3cqw] top-[2.4cqw] flex items-center gap-[1cqw] text-[1.6cqw] font-semibold" style={{ opacity: easeInOut(clamp01(loc.t / 0.6)) }}>
+        <div className="absolute start-[3cqw] top-[2.4cqw] flex items-center gap-[1cqw] text-[1.6cqw] font-semibold" style={{ opacity: easeInOut(clamp01(loc.t / 0.6)) }}>
           <span className="rounded-full bg-gradient-to-r from-cyan-300 to-sky-500 px-[1.2cqw] py-[0.3cqw] font-black text-[#03102e]">{String(loc.chapter).padStart(2, '0')}</span>
           <span className="text-blue-100/90">{chTitle}</span>
         </div>
       )}
-      <div className="absolute right-[3cqw] top-[2.4cqw] text-[1.5cqw] font-bold uppercase tracking-[0.2em] text-white/50">AI Mastery</div>
+      <div className="absolute end-[3cqw] top-[2.4cqw] text-[1.5cqw] font-bold uppercase tracking-[0.2em] text-white/50">AI Mastery</div>
       {/* chapter progress segments */}
       <div className="absolute inset-x-[3cqw] bottom-[2.2cqw] flex gap-[0.6cqw]">
         {starts.map((st, i) => {
@@ -38,7 +38,7 @@ export default function Stage({ video, flat, timing, t, chosen, onChoose }: { vi
           const p = clamp01((t - st) / (end - st));
           return (
             <div key={i} className="h-[0.45cqw] overflow-hidden rounded-full bg-white/15" style={{ flex: end - st }}>
-              <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-sky-400" style={{ width: `${p * 100}%` }} />
+              <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 rtl:bg-gradient-to-l" style={{ width: `${p * 100}%` }} />
             </div>
           );
         })}

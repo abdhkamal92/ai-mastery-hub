@@ -8,3 +8,4 @@ ios
 coverage
 .DS_Store
 .tts-cache/
+__pycache__/

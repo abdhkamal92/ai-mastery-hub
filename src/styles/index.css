@@ -1,10 +1,17 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
+/* Arabic letters only (OFL). Latin words inside Arabic text keep the app's own font. */
+@font-face {
+  font-family: "Cairo Arabic"; font-style: normal; font-display: swap; font-weight: 200 1000;
+  src: url("@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Cairo Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-brand-50: #eff6ff;
   --color-brand-100: #dbeafe;
@@ -49,7 +56,7 @@ body { @apply bg-[#f3f7ff] text-slate-900 antialiased dark:bg-ink dark:text-slat
 .prose-hub p { @apply my-3 text-slate-700 dark:text-slate-300; line-height: var(--read-lh, 1.75); }
 .prose-hub li { line-height: var(--read-lh, 1.75); }
 .prose-hub h2 { @apply mt-8 mb-2 text-xl font-semibold text-slate-900 dark:text-white; }
-.prose-hub ul { @apply my-3 list-disc space-y-1 pl-6 text-slate-700 dark:text-slate-300; }
+.prose-hub ul { @apply my-3 list-disc space-y-1 ps-6 text-slate-700 dark:text-slate-300; }
 .prose-hub code { @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-slate-800; }
 .prose-hub a { @apply text-brand-600 underline underline-offset-2 dark:text-brand-100; }
 mark.hl { @apply rounded bg-amber-200 px-0.5 dark:bg-amber-500/40 dark:text-white; }
@@ -116,3 +123,12 @@ input[type="range"].video-seek::-moz-range-thumb { width: 14px; height: 14px; bo
   .cert-print, .cert-print * { visibility: visible !important; }
   .cert-print { position: fixed; inset: 0; border-radius: 0; box-shadow: none; }
 }
+
+/* Arabic: letter-spacing breaks joined letters, and the taller script needs more line height. */
+[lang="ar"], [lang="ar"] * { letter-spacing: 0 !important; }
+[lang="ar"] :is(h2, h3, .leading-tight, .leading-\[1\.05\]) { line-height: 1.4; }
+[lang="ar"] .leading-snug { line-height: 1.55; }
+[lang="ar"] .overflow-hidden > .inline-block { padding-block: 0.08em; }
+.prose-hub[lang="ar"] { font-size: calc(1.06rem * var(--read-scale, 1)); }
+.prose-hub[lang="ar"] :is(p, li) { line-height: calc(var(--read-lh, 1.75) + 0.2); }
+.prose-hub[lang="ar"] code { unicode-bidi: isolate; direction: ltr; }

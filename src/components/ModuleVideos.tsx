@@ -2,9 +2,10 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { InteractiveId } from '../content/types';
 import { Interactive, INTERACTIVES } from '../interactives/registry';
 import type { VideoActivities } from '../lib/mg';
+import { useSettings } from '../lib/settings';
 import { useStored } from '../lib/store';
 import { fmtClock } from '../lib/mg';
-import { loadScript, videosForModule } from '../lib/videos';
+import { loadScript, videoLang, videosForModule } from '../lib/videos';
 import OpenIn from './OpenIn';
 import Quiz from './Quiz';
 import { useWatched } from './VideoLesson';
@@ -13,7 +14,8 @@ const MotionLesson = lazy(() => import('./MotionLesson'));
 
 /** A module's video playlist: 1–3 motion-graphics videos, each with its own practice pack. */
 export default function ModuleVideos({ moduleId, onAllWatched }: { moduleId: string; onAllWatched?: () => void }) {
-  const list = videosForModule(moduleId);
+  const [{ lessonLang: lang }] = useSettings();
+  const list = videosForModule(moduleId, lang);
   const [watched, setWatched] = useWatched();
   const [sel, setSel] = useStored<Record<string, string>>('video-sel', {});
   const firstOpen = list.find((v) => !watched[v.id]) ?? list[0];
@@ -55,7 +57,7 @@ export default function ModuleVideos({ moduleId, onAllWatched }: { moduleId: str
               >
                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold ${on ? 'bg-white/20' : 'bg-brand-50 text-brand-700 dark:bg-slate-800 dark:text-sky-300'}`}>{watched[v.id] ? '✓' : i + 1}</span>
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold">{v.title}</span>
+                  <span dir={videoLang(v.id, lang) === 'ar' ? 'rtl' : undefined} className="block truncate text-sm font-semibold">{v.title}</span>
                   <span className={`block text-xs ${on ? 'text-blue-100' : 'text-slate-500'}`}>Video {v.n} of 40 · {fmtClock(v.duration)}</span>
                 </span>
               </button>
@@ -64,7 +66,7 @@ export default function ModuleVideos({ moduleId, onAllWatched }: { moduleId: str
         </div>
       )}
       <Suspense fallback={<div className="aspect-video w-full animate-pulse rounded-2xl bg-[#030a1f]" />}>
-        <MotionLesson key={cur.id} id={cur.id} title={cur.title} onWatched={onWatched} />
+        <MotionLesson key={`${cur.id}-${videoLang(cur.id, lang)}`} id={cur.id} lang={videoLang(cur.id, lang)} title={cur.title} onWatched={onWatched} />
       </Suspense>
       {acts && <Practice key={cur.id} id={cur.id} title={cur.title} acts={acts} />}
     </section>

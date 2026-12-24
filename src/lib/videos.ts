@@ -1,6 +1,8 @@
 import manifest from '../content/videos/manifest.json';
 import practice from '../content/videos/practice.json';
 import type { QuizQuestion } from '../content/types';
+import arManifest from '../content/ar/manifest.json';
+import type { LessonLang } from './settings';
 import type { MgVideo, VideoTiming } from './mg';
 
 export interface VideoMeta { module: string; n: number; title: string; chapters: number; duration: number; hash: string; bytes: number }
@@ -16,24 +18,31 @@ export function videoCards(): { term: string; def: string; chapter: string }[] {
   return Object.entries(VIDEO_PRACTICE).flatMap(([id, p]) => p.cards.map((c) => ({ ...c, chapter: VIDEO_MANIFEST[id]?.module ?? 'a1' })));
 }
 
+/** Videos recorded in Arabic (written by scripts/tts/build-voice-ar.py). */
+export const AR_MANIFEST = arManifest as Record<string, { title: string; duration: number; hash: string; bytes: number }>;
+const arScripts = import.meta.glob<MgVideo>('../content/ar/videos/*.json', { import: 'default' });
+/** The language a video can really be shown in: Arabic only once its voice is recorded. */
+export const videoLang = (id: string, lang: LessonLang): LessonLang => (lang === 'ar' && AR_MANIFEST[id] && arScripts[`../content/ar/videos/${id}.json`] ? 'ar' : 'en');
+
 const scripts = import.meta.glob<MgVideo>(['../content/videos/*.json', '!../content/videos/manifest.json', '!../content/videos/practice.json'], { import: 'default' });
 
 /** The recorded videos of a module, in course order. */
-export function videosForModule(moduleId: string): (VideoMeta & { id: string })[] {
+export function videosForModule(moduleId: string, lang: LessonLang = 'en'): (VideoMeta & { id: string })[] {
   return Object.entries(VIDEO_MANIFEST)
     .filter(([id, m]) => m.module === moduleId && !!scripts[`../content/videos/${id}.json`])
-    .map(([id, m]) => ({ id, ...m }))
+    .map(([id, m]) => ({ id, ...m, ...(videoLang(id, lang) === 'ar' ? { title: AR_MANIFEST[id].title, duration: AR_MANIFEST[id].duration } : {}) }))
     .sort((a, b) => a.n - b.n);
 }
 
 export const hasMotionVideo = (moduleId: string) => videosForModule(moduleId).length > 0;
 
-export async function loadVideo(id: string): Promise<{ video: MgVideo; timing: VideoTiming }> {
-  const load = scripts[`../content/videos/${id}.json`];
+export async function loadVideo(id: string, lang: LessonLang = 'en'): Promise<{ video: MgVideo; timing: VideoTiming }> {
+  const ar = videoLang(id, lang) === 'ar';
+  const load = ar ? arScripts[`../content/ar/videos/${id}.json`] : scripts[`../content/videos/${id}.json`];
   if (!load) throw new Error(`No video script for ${id}`);
   const [video, timing] = await Promise.all([
     load(),
-    fetch(`./lessons/${id}.timing.json`).then((r) => {
+    fetch(`./lessons/${ar ? 'ar/' : ''}${id}.timing.json`).then((r) => {
       if (!r.ok) throw new Error(`Timing missing for ${id}`);
       return r.json() as Promise<VideoTiming>;
     }),
@@ -46,7 +55,7 @@ export async function loadScript(id: string): Promise<MgVideo | null> {
   return load ? load() : null;
 }
 
-export const audioUrl = (id: string) => `./lessons/${id}.ogg`;
+export const audioUrl = (id: string, lang: LessonLang = 'en') => `./lessons/${videoLang(id, lang) === 'ar' ? 'ar/' : ''}${id}.ogg`;
 
 /** Total recorded minutes for a module (0 when it has none yet). */
 export const videoMinutes = (moduleId: string) => Math.round(videosForModule(moduleId).reduce((a, v) => a + v.duration, 0) / 60);

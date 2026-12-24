@@ -12,6 +12,9 @@ import type { ItemStatus } from '../lib/plan';
 import { useLogActivity } from '../lib/useLogActivity';
 import { askTutor } from '../lib/tutorBus';
 import { useSettings } from '../lib/settings';
+import { useArabicChapter } from '../lib/arabic';
+import LessonLanguageSwitch from '../components/LessonLanguage';
+import { slugify } from '../lib/search';
 import { hasMotionVideo } from '../lib/videos';
 
 const VideoLesson = lazy(() => import('../components/VideoLesson'));
@@ -48,6 +51,7 @@ export default function ChapterPage() {
   const [showResume, setShowResume] = useState(resumeAt > 600);
   const body = useRef<HTMLDivElement>(null);
   const [settings] = useSettings();
+  const arText = useArabicChapter(id, settings.lessonLang === 'ar');
   const [showText, setShowText] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
 
@@ -142,6 +146,9 @@ export default function ChapterPage() {
   };
   const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
   const lab = labs[ch.id] ?? { done: false, notes: '' };
+  const text = arText ?? ch;
+  const rtl = arText ? 'rtl' : undefined;
+  const sectionIds = ch.blocks.map((b) => (b.type === 'h' ? `s-${slugify(b.text)}` : ''));
   const marks = hls.filter((h) => h.chapter === ch.id);
   const addHighlight = (note: string) => {
     if (!sel) return;
@@ -161,26 +168,27 @@ export default function ChapterPage() {
           <span className="chip">~{ch.minutes} min</span>
           {ch.asOf && <span className="chip !bg-sky-100 !text-sky-800 dark:!bg-sky-500/20 dark:!text-sky-200">Snapshot {ch.asOf}</span>}
         </div>
-        <h1 className="relative text-2xl font-extrabold tracking-tight sm:text-3xl">{ch.title}</h1>
-        <p className="relative mt-2 text-blue-100">{ch.summary}</p>
-        <div className="relative mt-3 flex items-center gap-2">
+        <h1 className="relative text-2xl font-extrabold tracking-tight sm:text-3xl" dir={rtl}>{text.title}</h1>
+        <p className="relative mt-2 text-blue-100" dir={rtl}>{text.summary}</p>
+        <div className="relative mt-3 flex flex-wrap items-center gap-2">
           <label htmlFor="ch-status" className="text-xs font-medium">Status</label>
           <select id="ch-status" className="input !w-40 !border-white/30 !bg-white/15 !py-1 !text-white [&>option]:text-slate-900" value={status[ch.id] ?? 'not-started'} onChange={(e) => setStatus({ ...status, [ch.id]: e.target.value as ItemStatus })}>
             <option value="not-started">Not started</option>
             <option value="in-progress">In progress</option>
             <option value="done">Done</option>
           </select>
+          <LessonLanguageSwitch />
         </div>
       </header>
 
       <section className="card mb-6">
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">You will be able to</h2>
-        <ul className="list-disc space-y-1 pl-5 text-sm">{ch.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
+        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500" dir={rtl}>{arText ? 'بعد الـ module ده هتقدر' : 'You will be able to'}</h2>
+        <ul className="list-disc space-y-1 ps-5 text-sm" dir={rtl}>{text.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
         <p className="mt-3 text-xs text-slate-500">Tip: select any text to highlight it or attach a note. Highlights appear in Notes.</p>
       </section>
 
       <ReadingBar target={body} />
-      <ChapterToolbar ch={ch} />
+      <ChapterToolbar ch={ch} blocks={text.blocks} />
       {showResume && (
         <div className="fixed inset-x-3 bottom-[calc(var(--sab)+5.5rem)] z-30 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-[#071027] p-2 pl-4 text-sm text-white shadow-xl lg:bottom-6">
           <span className="flex-1">Continue where you stopped?</span>
@@ -204,7 +212,7 @@ export default function ChapterPage() {
           <button className="btn-primary mt-3" onClick={() => setShowText(true)}>Read the full lesson</button>
         </div>
       ) : (
-        <div ref={body}><ChapterBlocks blocks={ch.blocks} marks={marks} /></div>
+        <div ref={body}><ChapterBlocks key={arText ? 'ar' : 'en'} blocks={text.blocks} marks={marks} ar={!!arText} sectionIds={sectionIds} /></div>
       )}
 
       {sel && (

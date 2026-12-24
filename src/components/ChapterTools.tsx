@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Chapter } from '../content/types';
+import type { Block, Chapter } from '../content/types';
 import { slugify } from '../lib/search';
 import { useSettings } from '../lib/settings';
 import { useStored } from '../lib/store';
@@ -36,8 +36,8 @@ export function ReadingBar({ target }: { target: React.RefObject<HTMLElement | n
 }
 
 /** Sticky strip: jump to a section, reading settings, focus mode. */
-export function ChapterToolbar({ ch }: { ch: Chapter }) {
-  const sections = useMemo(() => ch.blocks.flatMap((b) => (b.type === 'h' ? [{ id: `s-${slugify(b.text)}`, text: b.text }] : [])), [ch]);
+export function ChapterToolbar({ ch, blocks = ch.blocks }: { ch: Chapter; /** the blocks on screen (Arabic or English); ids always come from the English headings */ blocks?: Block[] }) {
+  const sections = useMemo(() => ch.blocks.flatMap((b, i) => { const s = blocks[i]; return b.type === 'h' ? [{ id: `s-${slugify(b.text)}`, text: s?.type === 'h' ? s.text : b.text }] : []; }), [ch, blocks]);
   const [current, setCurrent] = useState('');
   const [aa, setAa] = useState(false);
   const [settings, setSettings] = useSettings();
