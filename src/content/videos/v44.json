@@ -1,0 +1,562 @@
+{
+ "id": "v44",
+ "module": "d4",
+ "n": 44,
+ "title": "Running models locally",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 44 · Module 26 · Specialist Topics",
+     "title": "Running models locally",
+     "sub": "Quantization, Ollama and vLLM",
+     "say": [
+      "Some models can run on your own machine. You download the weights, and the model answers from your own computer.",
+      "That gives you control and privacy. In exchange, you own the hardware, the updates, and the quality checks.",
+      "This video helps you decide whether to do it, calculate what fits in your memory, and start with the right tool."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "scale",
+       "text": "Why go local",
+       "sub": "Good and weak reasons"
+      },
+      {
+       "icon": "layers",
+       "text": "Quantization",
+       "sub": "Fewer bits, smaller file"
+      },
+      {
+       "icon": "chip",
+       "text": "Fit and speed",
+       "sub": "Two short calculations"
+      },
+      {
+       "icon": "terminal",
+       "text": "Ollama and vLLM",
+       "sub": "One person, or a whole team"
+      }
+     ],
+     "say": [
+      "Here is the plan for today.",
+      "First, good and weak reasons to run a model locally.",
+      "Then quantization, the trick that makes a big file smaller.",
+      "Then two short calculations: will it fit, and how fast will it be?",
+      "And finally Ollama, V L L M, and how to keep a local server safe."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why go local",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Why go local",
+     "sub": "Good and weak reasons",
+     "say": [
+      "Chapter one. Why go local."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Reasons to run it yourself",
+     "left": {
+      "h": "Weak reasons",
+      "icon": "warn",
+      "items": [
+       "“It is free”",
+       "Low or uneven volume",
+       "It must be as good as the best"
+      ]
+     },
+     "right": {
+      "h": "Good reasons",
+      "icon": "check",
+      "items": [
+       "Data may not leave the building",
+       "Work without a network",
+       "A version that never changes",
+       "Very high, steady volume"
+      ]
+     },
+     "verdict": "Or simply: you want to learn how it works.",
+     "say": [
+      "An open-weight model is one whose weights you can download and run yourself. So, when is that a good idea?",
+      "The weakest reason is that it is free. The electricity, the graphics card, and your time are not. For low or uneven volume, an API is usually cheaper.",
+      "Good reasons are data that may not leave the building, work without a network, a fixed version that never changes, or very high and steady volume.",
+      "Learning is a good reason too. But be honest about quality. A model that fits on a laptop is normally weaker than the best hosted ones, so test it on your own tasks."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Local does not automatically mean private.",
+     "source": "The app may send data out, and company rules still apply",
+     "say": [
+      "One warning before you download anything. Local does not automatically mean private, or allowed.",
+      "The app around the model may still send data out. And your employer's rules on software and data still apply."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A small shop sends 40 short questions a day. The data is public. Local or API?",
+     "options": [
+      "Local, because it is free",
+      "Two graphics cards, to be safe",
+      "Neither can do it",
+      "An API is usually the better choice"
+     ],
+     "answer": 3,
+     "why": "Low volume and no privacy need: the hardware and the time cost more than the calls.",
+     "say": [
+      "Predict. A small shop asks forty short questions a day, about public information. Should it run a model locally, or use an API?",
+      "An API is usually the better choice. The volume is low, and the data is not confidential. Hardware and maintenance would cost more than the calls."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Quantization",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Quantization",
+     "sub": "Fewer bits, smaller file",
+     "say": [
+      "Chapter two. Quantization."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "gears",
+     "title": "Store every number with fewer bits",
+     "caption": "A smaller file, often faster, a little less exact.",
+     "lead": 1,
+     "labels": [
+      "8 bits: the loss is small",
+      "4 to 5 bits: usually acceptable",
+      "Below that: it grows quickly"
+     ],
+     "say": [
+      "Weights are usually published with sixteen bits per number. Quantization stores them with fewer bits. The file gets smaller, it often runs faster, and a little accuracy is lost.",
+      "At eight bits, the loss is small.",
+      "Around four to five bits, it is usually acceptable.",
+      "And below that, the loss grows quickly."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Memory for the weights",
+     "tex": "M_{weights} \\approx \\frac{N_{params} \\times b_{weight}}{8}\\ \\text{bytes}",
+     "parts": [
+      {
+       "label": "N",
+       "text": "number of parameters"
+      },
+      {
+       "label": "b",
+       "text": "average bits per weight"
+      },
+      {
+       "label": "8",
+       "text": "bits in one byte"
+      }
+     ],
+     "say": [
+      "The size is easy to calculate.",
+      "Multiply the number of parameters by the bits per weight, and divide by eight. The result is in bytes.",
+      "So eight billion parameters, at about five bits each, need about five gigabytes."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Llama 3.1 8B at four levels",
+     "unit": " GiB",
+     "bars": [
+      {
+       "label": "F16, 16 bits",
+       "value": 15.0
+      },
+      {
+       "label": "Q8_0, 8.5 bits",
+       "value": 8.0
+      },
+      {
+       "label": "Q4_K_M, 4.9 bits",
+       "value": 4.6
+      },
+      {
+       "label": "Q2_K, 3.2 bits",
+       "value": 3.0
+      }
+     ],
+     "note": "Sizes from the llama.cpp documentation",
+     "say": [
+      "Here is a real model with eight billion parameters. At sixteen bits, it takes about fifteen gigabytes.",
+      "At the Q eight level, about eight.",
+      "Q four K M is a common default. It takes about four point six. It is not exactly four bits, because important tensors are kept at a higher precision.",
+      "And at Q two, about three. Here, expect a visible loss of quality."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "You are trying a new local model for the first time. Which level do you start with?",
+     "options": [
+      "Q2, always the smallest",
+      "Q4_K_M, the common default",
+      "F16, whatever your memory is",
+      "The one with the longest name"
+     ],
+     "answer": 1,
+     "why": "Around 4 to 5 bits the loss is usually acceptable, and the file is much smaller.",
+     "say": [
+      "Quick question. You are trying a new local model for the first time. Which level do you start with?",
+      "Q four K M, the common default. The loss is usually acceptable, and the file is about a third of the original. Then test it on your own tasks."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit and speed",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Fit and speed",
+     "sub": "Two short calculations",
+     "say": [
+      "Chapter three. Fit and speed."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Three things need memory",
+     "lead": 1,
+     "meter": true,
+     "layers": [
+      {
+       "icon": "db",
+       "text": "The weights",
+       "sub": "4.6 GiB at Q4_K_M"
+      },
+      {
+       "icon": "chat",
+       "text": "The KV cache",
+       "sub": "1 GiB at 8k tokens"
+      },
+      {
+       "icon": "gear",
+       "text": "Working space",
+       "sub": "About 1 GiB"
+      }
+     ],
+     "say": [
+      "Will it fit? Take the same model, and a graphics card with eight gigabytes. Three things need memory.",
+      "First, the weights. At Q four K M, about four point six gigabytes.",
+      "Second, the KV cache, from module twenty-three. At eight thousand tokens, one gigabyte.",
+      "And third, some working space. Allow about one more. If they do not all fit, part of the model runs on the CPU, and the speed drops sharply."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Same model, two context lengths",
+     "unit": " GiB",
+     "bars": [
+      {
+       "label": "8k tokens",
+       "value": 6.6
+      },
+      {
+       "label": "32k tokens",
+       "value": 9.6
+      }
+     ],
+     "note": "The card has 8 GB. Only the first one fits.",
+     "at": [
+      0,
+      1
+     ],
+     "say": [
+      "With eight thousand tokens, the total is about six point six gigabytes. It fits.",
+      "With thirty-two thousand tokens, the cache alone needs four. The total becomes nine point six, and it no longer fits.",
+      "So you can use a shorter context, a smaller model, or a quantized cache."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "An upper limit for speed",
+     "tex": "\\text{tokens/s} \\lesssim \\frac{\\text{memory bandwidth}}{\\text{size of the weights read per token}}",
+     "parts": [
+      {
+       "label": "top",
+       "text": "how fast memory can be read"
+      },
+      {
+       "label": "bottom",
+       "text": "what one token must read"
+      }
+     ],
+     "say": [
+      "And how fast will it be? To produce one token, a dense model reads nearly all of its weights from memory.",
+      "So take the memory bandwidth, and divide it by the size of the weights. That is a simple upper limit for one user."
+     ]
+    },
+    {
+     "kind": "stat",
+     "title": "100 GB/s and a 4.9 GB model",
+     "value": 20,
+     "prefix": "~",
+     "caption": "tokens per second, at most, for one user",
+     "say": [
+      "For example, a memory that reads one hundred gigabytes per second, and a model of four point nine gigabytes.",
+      "That gives at most about twenty tokens per second. The real speed will be lower, but now you know what is possible."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "The model runs, but suddenly much slower after you raised the context. Why?",
+     "options": [
+      "Part of it moved to the CPU",
+      "The licence expired",
+      "The questions got harder",
+      "The vocabulary grew"
+     ],
+     "answer": 0,
+     "why": "A longer context needs a bigger KV cache. What no longer fits runs on the CPU.",
+     "say": [
+      "Quick question. You raised the context length, and the model became much slower. What is the likely reason?",
+      "Part of it moved to the CPU. A longer context needs a bigger cache, so the model no longer fits on the graphics card."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ollama and vLLM",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Ollama and vLLM",
+     "sub": "One person, or a whole team",
+     "say": [
+      "Chapter four. Ollama and V L L M."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Three commands to start",
+     "lang": "bash",
+     "file": "terminal",
+     "lines": [
+      "# download and chat",
+      "ollama run <model>",
+      "",
+      "# what is loaded, and how much context?",
+      "ollama ps",
+      "",
+      "# start the server with a longer context",
+      "OLLAMA_CONTEXT_LENGTH=64000 ollama serve"
+     ],
+     "highlight": [
+      4,
+      7
+     ],
+     "say": [
+      "Ollama is the easy start. One command downloads a model and opens a chat.",
+      "The next command shows what is loaded, whether it is on the graphics card or the CPU, and how much context it has.",
+      "And the last one starts the server with a longer context."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Check the context length first.",
+     "source": "Under 24 GiB of GPU memory, the default is only 4k tokens",
+     "say": [
+      "If you remember one thing about Ollama, check the context length first.",
+      "With less than twenty-four gigabytes of graphics memory, the default is only four thousand tokens. A long document is cut silently, and the model seems to forget it. For agents and coding tools, Ollama recommends at least sixty-four thousand."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Ollama or vLLM?",
+     "left": {
+      "h": "Ollama",
+      "icon": "laptop",
+      "items": [
+       "One person or a small team",
+       "A laptop or a prototype",
+       "Trying several models"
+      ]
+     },
+     "right": {
+      "h": "vLLM",
+      "icon": "team",
+      "items": [
+       "Many users at the same time",
+       "One model, dedicated GPU",
+       "Large batch jobs"
+      ]
+     },
+     "verdict": "Both offer an OpenAI-style API, so moving is easy.",
+     "say": [
+      "There is a second tool to know, and the two have different jobs.",
+      "Ollama is for a laptop, a prototype, or trying several models.",
+      "V L L M serves many people at once. It adds new requests to a batch that is already running, and it stores the KV cache in small pages, so little memory is wasted.",
+      "Moving between them is mostly a change of address. After the move, check the model name, the context length, and the system prompt again."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Keep a local server safe",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "lock",
+       "text": "Localhost or a login",
+       "sub": "Never open to the network"
+      },
+      {
+       "icon": "shield",
+       "text": "Weights from the publisher",
+       "sub": "Prefer safetensors or GGUF"
+      },
+      {
+       "icon": "doc",
+       "text": "Read the licence",
+       "sub": "Before commercial use"
+      }
+     ],
+     "say": [
+      "Last, three safety rules for a local server.",
+      "Keep it on your own machine, or put authentication in front of it. Anyone who finds an open model server can use it.",
+      "Download weights from the publisher's own page, in a safe format such as safe tensors. Older pickle files can run code when they are loaded.",
+      "And read the licence before commercial use."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Go local for control, not for “free”",
+      "Q4_K_M is a common first choice",
+      "Weights + KV cache + working space",
+      "Bandwidth ÷ model size = top speed",
+      "Ollama for one, vLLM for many"
+     ],
+     "say": [
+      "Let us recap the main ideas.",
+      "Run a model locally for control over data and versions, not because it looks free.",
+      "Quantization makes it smaller, and Q four K M is a common first choice.",
+      "Add the weights, the cache, and the working space before you download.",
+      "Divide the memory bandwidth by the model size to get the top speed.",
+      "And use Ollama for one person, and V L L M for many. Next: advanced RAG."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What does running an open-weight model locally give you?",
+    "options": [
+     "Better answers than any hosted model",
+     "Control and privacy, with your own maintenance",
+     "Free electricity",
+     "Automatic updates"
+    ],
+    "answer": 1,
+    "why": "You own the hardware, the updates and the quality checks."
+   },
+   {
+    "q": "How much memory do the weights of an 8B model need at 8 bits per weight?",
+    "options": [
+     "About 1 GB",
+     "About 4 GB",
+     "About 64 GB",
+     "About 8 GB"
+    ],
+    "answer": 3,
+    "why": "8 billion × 8 / 8 = 8 billion bytes."
+   },
+   {
+    "q": "Why is a Q4_K_M file not exactly 4 bits per weight?",
+    "options": [
+     "Important tensors are kept at a higher precision",
+     "The file contains the licence",
+     "It stores the chat history",
+     "It is a rounding error"
+    ],
+    "answer": 0,
+    "why": "The average is about 4.9 bits."
+   },
+   {
+    "q": "Which command shows how much context Ollama has loaded?",
+    "options": [
+     "ollama run",
+     "ollama help",
+     "ollama ps",
+     "ollama serve"
+    ],
+    "answer": 2,
+    "why": "It also shows whether the model is on the GPU or the CPU."
+   },
+   {
+    "q": "Why prefer safetensors or GGUF over an old pickle file?",
+    "options": [
+     "They are always smaller",
+     "A pickle file can run code when it is loaded",
+     "They need no licence",
+     "They make the model smarter"
+    ],
+    "answer": 1,
+    "why": "Loading an untrusted pickle file is a security risk."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Open-weight model",
+    "def": "A model whose weights you can download and run yourself."
+   },
+   {
+    "term": "Quantization",
+    "def": "Storing weights with fewer bits: a smaller file, with some loss of accuracy."
+   },
+   {
+    "term": "Q4_K_M",
+    "def": "A common quantization level, about 4.9 bits per weight."
+   },
+   {
+    "term": "Continuous batching",
+    "def": "Adding new requests to a batch that is already running; used by vLLM."
+   },
+   {
+    "term": "Memory bandwidth",
+    "def": "How fast memory can be read; it limits tokens per second."
+   }
+  ],
+  "tryIt": {
+   "title": "Calculate before you download",
+   "prompt": "Help me decide whether to run a model locally.\n<setup>\nHardware: (GPU and memory, RAM, operating system)\nTasks: (three tasks), languages: Arabic and English\nVolume: (requests per day). Data: (public, internal or confidential)\n</setup>\n\n1) Say whether local or an API fits better, and name the deciding reason. 2) Calculate the largest model that fits at about 5 bits per weight with 8k context: weights, KV cache and 1 GiB of working space. Show the arithmetic. 3) Repeat for 32k context. 4) Estimate the top speed from my memory bandwidth. 5) List the facts I must check on the model card.",
+   "deliverable": "A one-page note with the memory calculation, the speed estimate, and a decision: local or API."
+  }
+ }
+}

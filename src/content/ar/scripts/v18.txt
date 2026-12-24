@@ -1,0 +1,192 @@
+MCP: الـ roles والـ transports
+مقدمة
+فيديو 18 · Module 10 · Applied Systems
+MCP: الـ roles والـ transports
+protocol واحد بين تطبيقات الـ AI وكل حاجة تانية
+أي نظام AI مفيد في الآخر بيحتاج يوصل لحاجة بره الـ model: calendar، أو repository، أو database، أو design tool.
+ولفترة طويلة، كل AI app كان بيبني connector مخصوص لكل نظام. وده مابيكبرش معاك.
+الـ Model Context Protocol، أو M C P، قدّمته Anthropic في نوفمبر ألفين أربعة وعشرين، كـ open standard للتوصيل ده بالظبط. الفيديو ده بيشرحه رسالة رسالة، عشان تقدر تختار MCP servers وتبنيها وتعمل لها debugging وإنت واثق.
+في الفيديو ده
+مشكلة الـ N × M
+ليه محتاجين protocol
+Host و client و server
+مين هو مين
+التلات primitives
+Tools و resources و prompts
+session خطوة بخطوة
+رسايل JSON-RPC
+نوعين transport
+stdio محلي، و HTTP عن بُعد
+تعالى نشوف الخطة.
+الأول، المشكلة اللي MCP بيحلها.
+بعدها التلات أدوار: host، و client، و server.
+وبعدين التلات حاجات اللي server يقدر يقدّمها: tools، و resources، و prompts.
+وبعدها session كاملة، رسالة رسالة.
+وفي الآخر نوعين الـ transport، المحلي واللي عن بُعد، وإزاي تختار بينهم.
+مشكلة الـ N × M
+مشكلة الـ N × M
+ليه محتاجين protocol أصلًا
+الجزء الأول. مشكلة الـ N في M.
+قبل وبعد protocol مشترك
+connectors مخصوصة
+كل تطبيق × كل نظام
+5 تطبيقات × 20 نظام = 100 integration
+كل واحد بيبوظ في وقت مختلف
+protocol واحد
+كل تطبيق بيتعلم MCP مرة واحدة
+كل نظام ليه server واحد
+5 + 20 = 25 حتة محتاجة صيانة
+الـ protocol بيحوّل الضرب لجمع.
+تخيّل خمس تطبيقات AI وعشرين نظام في الشغل.
+مع الـ connectors المخصوصة، كل تطبيق محتاج integration لوحده مع كل نظام. يعني خمسة في عشرين، مية integration، وكل واحد بيبوظ في وقت مختلف.
+مع protocol مشترك، كل تطبيق بيتعلم MCP مرة واحدة، وكل نظام بيبقى ليه MCP server واحد. خمسة زائد عشرين، خمسة وعشرين حتة.
+هي دي الفكرة كلها. الـ protocol بيحوّل الضرب لجمع. والناس كتير بتشبّهه بالـ USB-C: شكل فيشة واحد، وأجهزة كتير.
+نفس الـ server، و hosts كتير
+ابني الـ server مرة واحدة؛ وأي MCP host يقدر يستخدمه.
+تطبيقات Claude و Claude Code
+تطبيقات ChatGPT والـ IDE agents
+التطبيق بتاعك إنت
+الفايدة العملية ليك هي إنك تستخدم نفس الشغل تاني.
+MCP server بنيته للـ issue tracker بتاع فريقك، تقدر تستخدمه من تطبيقات Claude ومن Claude Code.
+وفيه hosts تانية كتير بتتكلم MCP، منها تطبيقات ChatGPT، وكذا IDE agent. تفاصيل الدعم بتختلف من product للتاني وبتتغيّر كتير، فراجع الـ documentation بتاعة كل واحد.
+والتطبيق بتاعك يقدر يستخدم نفس الـ server. بتكتب الـ integration مرة واحدة.
+الـ Roles والـ primitives
+الـ Roles والـ primitives
+Host و client و server
+الجزء التاني. الـ roles والـ primitives.
+تلات أدوار
+الـ Host
+التطبيق اللي المستخدم بيشغّله
+الـ Client
+connection واحد لكل server
+الـ Server
+بيوصّل لنظام واحد
+MCP فيه تلات أدوار.
+الـ host هو التطبيق اللي المستخدم بيشغّله فعلًا: Claude Desktop، أو IDE، أو chat product، أو التطبيق بتاعك. الـ host هو صاحب الـ model وواجهة المستخدم.
+وجوه الـ host، فيه client واحد لكل server متوصّل. الـ client بيدير الـ connection الواحد ده.
+والـ server هو برنامج بيوصّل لنظام واحد، زي GitHub، أو file share، أو simulation farm. افتكر الأدوار دي كويس، ومعظم الـ documentation بتاعة MCP هتبقى سهلة القراية.
+الـ server يقدر يقدّم إيه
+الـ Tools
+actions الـ model بيقرر يناديها
+الـ Resources
+data التطبيق بيرفقها كـ context
+الـ Prompts
+templates المستخدم بيختارها
+الـ server يقدر يقدّم تلات أنواع حاجات، اسمهم primitives، والفرق هو مين اللي بيتحكم.
+الـ tools هي actions، زي create issue أو run query. الـ model بيقرر يناديها إمتى.
+الـ resources هي data، زي ملف أو صف في database. التطبيق بيقرر يرفقها كـ context إمتى.
+الـ prompts هي templates بتستخدمها كذا مرة، زي review checklist. المستخدم بيختارها، غالبًا من menu أو slash command.
+والـ clients كمان بتقدّم حاجات
+الـ Sampling
+الـ server بيطلب من model الـ host يكتب
+الـ Roots
+أنهي folders جوه النطاق
+الـ Elicitation
+الـ server بيسأل المستخدم سؤال
+التوصيل شغال في الاتجاهين.
+بالـ sampling، الـ server يقدر يطلب من الـ model بتاع الـ host يكتب نص، فالـ server مش محتاج model ولا key خاص بيه.
+وبالـ roots، الـ client بيقول للـ server أنهي folders أو أماكن جوه النطاق.
+والنسخ الأحدث من الـ specification بتخلّي الـ server يسأل المستخدم سؤال منظم، وده اسمه elicitation. الـ hosts مش كلها بتدعم الـ features الاختيارية دي بنفس الشكل، فاتأكد قبل ما تعتمد على واحدة.
+server بيقدّم template اسمه 'release checklist' والمستخدم بيختاره من menu. ده أنهي primitive؟
+Tool
+Resource
+Prompt
+Root
+الـ prompts هي templates المستخدم بيختارها؛ والـ tools هي actions الـ model بيناديها؛ والـ resources هي data مرفقة.
+سؤال سريع. server بيقدّم template لـ release checklist، والمستخدم بيختاره من menu. ده أنهي primitive؟
+prompt. المستخدم هو اللي بيختاره. لو الـ model هو اللي قرر يناديه، كان هيبقى tool، ولو التطبيق رفقه كـ data، كان هيبقى resource.
+session خطوة بخطوة
+session خطوة بخطوة
+JSON-RPC تحت الغطا
+الجزء التالت. session خطوة بخطوة.
+الـ handshake و tool call
+client → initialize {protocolVersion, capabilities}
+server → result {serverInfo, capabilities: {tools, resources}}
+client → tools/list
+server → [search_issues, create_issue]
+client → tools/call search_issues {query: "flaky test"}
+server → result {content: [...3 issues]}
+تحت الغطا، كل رسالة MCP هي JSON-RPC اتنين بوينت زيرو: طلبات وردود و notifications صغيرة بالـ JSON.
+الـ session بتبدأ بـ initialize. الـ client بيقول بيتكلم أنهي نسخة من الـ protocol، وبيدعم إيه.
+والـ server بيرد باسمه، والـ version بتاعته، والـ capabilities، مثلًا tools و resources.
+وبعدها الـ client بيطلب قايمة الـ tools.
+والـ server بيرجّع لكل tool الاسم، والـ description، والـ input schema. والـ descriptions دي بتدخل في الـ context بتاع الـ model.
+ولما الـ model يقرر يستخدم tool، الـ client بيبعت tools call ومعاها الـ arguments، والـ server بيرجّع النتيجة، والنتيجة بترجع للـ model.
+شكل الـ tool definition
+دي tool definition، زي ما الـ server بيبعتها.
+الـ description مكتوبة للـ model. هي فعليًا جزء من الـ prompt بتاعك، فاكتبها بنفس العناية: الـ tool بتعمل إيه، وبترجّع إيه.
+والـ input schema هي JSON Schema، نفس الـ structured format اللي قابلته في module سبعة.
+أسامي كويسة، و descriptions واضحة، و schemas محكمة: دول معظم اللي بيخلّي MCP server مريح للـ model.
+الـ description هي *prompt*.
+والـ schema هي *contract*.
+فافتكر: الـ description هي prompt، والـ schema هي contract.
+الـ description الغامضة بتخلّي الـ model يخمّن ينادي الـ tool إمتى. والـ schema المفتوحة بتسيبه يبعت arguments الـ server بتاعك مايعرفش يتعامل معاها.
+أصغر server ممكن
+أصغر server ممكن
+أصغر مما تتخيل
+الجزء الرابع. أصغر server ممكن.
+server للقراية بس بـ Python
+إنك تبني server أصغر مما معظم الناس متوقعة. ده شكل واحد معمول بالـ Python S D K الرسمي.
+بتعمل server object وتدّيله اسم.
+وبتعلّم على function عادية إنها tool. الـ type hints بتاعتها بتبقى الـ input schema، والـ docstring بتبقى الـ description اللي الـ model بيقراها.
+وجوه الـ function بتنادي النظام الحقيقي بتاعك، وهنا فيه limit عشر نتايج، عشان الـ tool عمرها ما تغرّق الـ context.
+و run بتشغّله، على stdio في الـ default. وأول server مفيد غالبًا بيبقى أقل من خمسين سطر.
+من فكرة لـ server موثوق فيه
+قراية بس في الأول
+Search و get
+اختبره في inspector
+شوف كل رسالة
+استخدمه بنفسك
+أسبوع مهام حقيقية
+زوّد الكتابة بحذر
+بموافقة
+الطريق الآمن من فكرة لـ server موثوق فيه أربع خطوات.
+ابدأ بالقراية بس: search و get، ومفيش حاجة بتغيّر data.
+اختبره في inspector tool، زي الـ MCP Inspector الرسمي، اللي بيوريك كل رسالة، فتشوف بالظبط اللي الـ model هيشوفه.
+استخدمه بنفسك أسبوع في مهام حقيقية، وصلّح الـ descriptions اللي الـ model بيفهمها غلط.
+وبعدها بس زوّد write tools، وفي الأول خلّيها ورا موافقة إنسان.
+نوعين transport
+نوعين transport
+محلي ولا عن بُعد
+الجزء الخامس. نوعين الـ transport.
+stdio ولا Streamable HTTP
+محلي: stdio
+الـ host بيشغّل الـ server كـ process
+بيتكلموا على standard input/output
+بيشتغل بصلاحيات الـ user بتاعك إنت
+عن بُعد: Streamable HTTP
+الـ server شغال في مكان تاني كـ service
+الـ servers المحمية بتستخدم OAuth
+الـ SaaS connectors بتشتغل كده
+المحلي بسيط وخاص؛ واللي عن بُعد بيتشارك ويتدار من مكان واحد.
+رسايل MCP ممكن تتنقل على نوعين transport رسميين.
+مع stdio، الـ host بيشغّل الـ server كـ process محلية، وبيكلمه على standard input و output. بسيط وخاص، ومفيش حاجة بتطلع من جهازك غير اللي الـ server نفسه بيبعته. بس بيشتغل بصلاحيات الـ user بتاعك.
+ومع Streamable HTTP، الـ server بيشتغل عن بُعد كـ web service. والـ servers المحمية بتستخدم authorisation مبني على O Auth، فالمستخدمين بيعملوا sign in بدل ما يلزقوا keys. والـ connectors اللي بتضيفها في الـ chat products بتشتغل كده.
+المحلي بسيط وخاص. واللي عن بُعد بيتشارك، والفريق يقدر يديره من مكان واحد.
+فريقك عايز server واحد مشترك للـ bug tracker، وكل مستخدم ليه sign-in خاص بيه. أنهي transport؟
+stdio على كل laptop
+Streamable HTTP مع OAuth
+Email
+من غير server؛ الزق الـ issues في الـ chat
+الـ remote server مع OAuth بيدّيك deployment واحد، وتحديثات من مكان واحد، وكل مستخدم بصلاحياته.
+توقّع معايا. فريقك عايز server واحد مشترك للـ bug tracker، وكل واحد يعمل sign in بحسابه هو. أنهي transport؟
+Streamable HTTP مع O Auth. deployment واحد، بيتحدّث من مكان واحد، وكل مستخدم بيتصرف بصلاحياته هو، بدل key مشترك على كل laptop.
+الـ local server يقدر يعمل أي حاجة إنت تقدر تعملها على الجهاز ده.
+نزّل servers من مصادر بتثق فيها بس؛ وفيديو 19 في module 10 بيغطي الـ MCP security
+تحذير واحد قبل الخلاصة. الـ local server برنامج شغال باسمك. يقدر يقرا أي حاجة إنت تقدر تقراها، ويشغّل أي حاجة إنت تقدر تشغّلها.
+فنزّل servers من مصادر بتثق فيها بس، واتفرج على الفيديو الجاي، اللي كله عن الـ MCP security.
+الخلاصة
+افتكر
+MCP بيحوّل N × M integrations لـ N + M
+الـ host هو التطبيق؛ client لكل server؛ والـ server لنظام واحد
+الـ Tools: الـ model بينادي. الـ Resources: التطبيق بيرفق. الـ Prompts: المستخدم بيختار
+كل رسالة JSON-RPC 2.0؛ والبداية initialize
+الـ tool descriptions هي prompts؛ والـ schemas هي contracts
+stdio يعني محلي وخاص؛ و Streamable HTTP + OAuth يعني مشترك
+تعالى نلخّص.
+MCP بيحوّل N في M من الـ integrations المخصوصة لـ N زائد M.
+الـ host هو التطبيق. عنده client واحد لكل server، وكل server بيوصّل لنظام واحد.
+الـ tools الـ model بيناديها، والـ resources التطبيق بيرفقها، والـ prompts المستخدم بيختارها.
+كل رسالة هي JSON-RPC، والبداية بـ initialize.
+الـ tool descriptions هي prompts، والـ schemas هي contracts.
+و stdio محلي وخاص، و Streamable HTTP مع O Auth للـ servers المشتركة. الجاي: إزاي MCP ممكن يبوظ، وإزاي تحافظ على أمانه.

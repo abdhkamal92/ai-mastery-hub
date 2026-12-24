@@ -1,0 +1,635 @@
+{
+ "id": "v47",
+ "module": "d7",
+ "n": 47,
+ "title": "LLMOps: healthy after launch",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 47 · Module 29 · Specialist Topics",
+     "title": "LLMOps: healthy after launch",
+     "sub": "Tracing, monitoring and safe releases",
+     "say": [
+      "Ordinary software fails loudly. You see an error, a crash, or a red dashboard. An AI system can fail quietly. Every request returns OK, and the answers are wrong.",
+      "LLMOps is the set of habits that makes these silent failures visible, and makes changes safe."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "search",
+       "text": "Tracing",
+       "sub": "The story of one request"
+      },
+      {
+       "icon": "chart",
+       "text": "Monitoring",
+       "sub": "A few signals that matter"
+      },
+      {
+       "icon": "rocket",
+       "text": "Releasing a change",
+       "sub": "Four steps and a way back"
+      },
+      {
+       "icon": "shield",
+       "text": "When things fail",
+       "sub": "Backups, limits, a weekly habit"
+      }
+     ],
+     "say": [
+      "Here is what we will cover.",
+      "First tracing, which tells the story of one request.",
+      "Then monitoring, and why an average can hide a problem.",
+      "Then how to release a change without surprising your users.",
+      "And last, what to do when the provider is down, and one weekly habit that improves everything."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tracing",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Tracing",
+     "sub": "The story of one request",
+     "say": [
+      "Chapter one. Tracing."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "A strange answer",
+     "at": [
+      1,
+      2,
+      3
+     ],
+     "messages": [
+      {
+       "role": "user",
+       "text": "Where is my order?"
+      },
+      {
+       "role": "ai",
+       "text": "Your order will arrive soon."
+      },
+      {
+       "role": "sys",
+       "text": "Hidden from the user: get_order ended with a timeout."
+      }
+     ],
+     "say": [
+      "Imagine a support bot, and one conversation from yesterday.",
+      "A customer asks where the order is.",
+      "The bot says it will arrive soon. The customer waits, and nothing comes.",
+      "The bot never had the order data. The tool that fetches it had failed. But nobody can see that from the answer."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "The trace of that request",
+     "lang": "text",
+     "file": "trace.txt",
+     "highlight": [
+      4
+     ],
+     "lines": [
+      "invoke_agent \"support-bot\"               4.8 s",
+      "  chat          1,900 in /  60 out       0.9 s",
+      "  retrieval     \"refund policy\", 5 chunks  0.2 s",
+      "  chat          5,200 in /  45 out       1.0 s",
+      "  execute_tool  get_order  ERROR timeout 2.0 s",
+      "  chat          5,300 in / 180 out       0.7 s"
+     ],
+     "say": [
+      "This is a trace. It records everything that happened for one request. Each line is a span, one step of the work, with its own time.",
+      "Now the cause is easy to see. The order tool timed out after two seconds.",
+      "And the last line shows that the model answered anyway, without the data. Without the trace, you only know that the bot gave a strange answer."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "What to record",
+     "left": {
+      "h": "Each model call",
+      "icon": "brain",
+      "items": [
+       "Model and prompt version",
+       "Tokens, cached tokens, cost",
+       "Time and stop reason"
+      ]
+     },
+     "right": {
+      "h": "Each tool call",
+      "icon": "tool",
+      "items": [
+       "Name and arguments",
+       "Size of the result",
+       "Error and time"
+      ]
+     },
+     "verdict": "One request id connects all the pieces.",
+     "say": [
+      "So what should each step record?",
+      "For a model call: the versions of the model and the prompt, the tokens, the cost, the time, and the reason it stopped.",
+      "For a tool call: its name, its arguments, the size of the result, any error, and the time.",
+      "Then connect the pieces with a request id, a conversation id, and the version of your application."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "key",
+     "text": "Use common names: OpenTelemetry defines them.",
+     "source": "Still marked as in development at the end of 2026",
+     "say": [
+      "You do not have to invent names for these fields. OpenTelemetry defines common names for them, so that the same thing always has the same name.",
+      "At the end of twenty twenty-six, these names are still in development, so expect changes. By default, they do not include the text of prompts and answers."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "If you store the text of prompts",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "eye",
+       "text": "Remove personal data first"
+      },
+      {
+       "icon": "lock",
+       "text": "Limit who can read it"
+      },
+      {
+       "icon": "clock",
+       "text": "Delete it after a fixed time"
+      }
+     ],
+     "say": [
+      "Be careful here. Prompts contain what users typed: names, contracts, health details. Decide on purpose whether to store that text. If you do, follow three rules.",
+      "First, remove the personal data.",
+      "Limit who can read it.",
+      "And delete it after a fixed time. A log that nobody planned is a data leak waiting to happen."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "One customer got a wrong answer. The error rate looks normal. Where do you look?",
+     "options": [
+      "The provider's status page",
+      "The average response time",
+      "The list of new models",
+      "The trace of that request"
+     ],
+     "answer": 3,
+     "why": "Only the trace shows the steps of that one request, and which step went wrong.",
+     "say": [
+      "Predict. One customer got a wrong answer yesterday. Your error rate looks normal. Where do you look?",
+      "At the trace of that request. General numbers describe everybody. The trace shows each step for this one customer, and the step that went wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Monitoring",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Monitoring",
+     "sub": "A few signals that matter",
+     "say": [
+      "Chapter two. Monitoring."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Five groups of signals",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "gear",
+       "text": "Service",
+       "sub": "Errors, first token, total time"
+      },
+      {
+       "icon": "coin",
+       "text": "Cost",
+       "sub": "Per successful task, heaviest users"
+      },
+      {
+       "icon": "check",
+       "text": "Quality",
+       "sub": "A small random sample every day"
+      },
+      {
+       "icon": "robot",
+       "text": "Behaviour",
+       "sub": "Steps, tool errors, refusals"
+      },
+      {
+       "icon": "user",
+       "text": "Users",
+       "sub": "Thumbs down, repeated questions"
+      }
+     ],
+     "say": [
+      "You do not need a hundred charts. Five groups of signals are enough.",
+      "Service: the error rate, the time to the first token, and the total time.",
+      "Cost: what you pay for each successful task, and who uses the most.",
+      "Quality: a small random sample, scored every day by rules or a model judge, and checked regularly by a person.",
+      "Behaviour: steps per task, tool errors, refusals, empty searches, and answers that were cut off.",
+      "And users: a thumbs down, a repeated question, or a request for a human."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "100 requests: what users really wait",
+     "unit": "s",
+     "at": [
+      1,
+      2,
+      3
+     ],
+     "bars": [
+      {
+       "label": "90 fast requests",
+       "value": 1
+      },
+      {
+       "label": "Average",
+       "value": 2.9
+      },
+      {
+       "label": "95th percentile",
+       "value": 20
+      }
+     ],
+     "note": "(90 × 1 + 10 × 20) / 100 = 2.9 s",
+     "say": [
+      "Here is why averages are dangerous. Take one hundred requests.",
+      "Ninety of them take one second. The other ten take twenty seconds.",
+      "The average is two point nine seconds, which looks acceptable.",
+      "But the ninety-fifth percentile is twenty seconds. One user in ten waits that long, and the average hid it.",
+      "Now open the trace of one slow request. You may find the cause at once, for example an agent that searches nine times."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "gears",
+     "title": "Quality moves by itself",
+     "caption": "Nothing was released, and still it changed.",
+     "lead": 1,
+     "labels": [
+      "The model changes",
+      "The users change",
+      "The data changes"
+     ],
+     "say": [
+      "Quality can also fall when you change nothing. There are three usual causes.",
+      "The model changes. A name such as latest may point to a new version. So pin an exact version when you can, and write down its retirement date.",
+      "The users change. They bring new topics, new languages, and longer files.",
+      "And the data changes. Documents are updated, and your index becomes old."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Users now send much longer files, and quality fell. Nothing was released. What changed?",
+     "options": [
+      "The prompt version",
+      "The users",
+      "The test set",
+      "The dashboard"
+     ],
+     "answer": 1,
+     "why": "Real input moved away from what you tested, although the system stayed the same.",
+     "say": [
+      "Checkpoint. Users now send much longer files, and the quality fell. Nobody released anything. What changed?",
+      "The users. The system is the same, but the real input is no longer what you tested. Add some of these long files to your test set."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Releasing a change",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Releasing a change",
+     "sub": "Small steps, and a way back",
+     "say": [
+      "Chapter three. Releasing a change."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "All of this is code",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "chat",
+       "text": "The prompt"
+      },
+      {
+       "icon": "brain",
+       "text": "The model name"
+      },
+      {
+       "icon": "tool",
+       "text": "The tool descriptions"
+      },
+      {
+       "icon": "search",
+       "text": "The retrieval settings"
+      }
+     ],
+     "say": [
+      "A prompt is code. A small edit can change every answer. Keep four things under version control.",
+      "The text of the prompt itself.",
+      "The name of the model.",
+      "The descriptions of the tools.",
+      "And the settings of the search. Then you can always see what changed, and when."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Four steps to a safe release",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "check",
+       "text": "1. Offline eval",
+       "sub": "Your test set"
+      },
+      {
+       "icon": "eye",
+       "text": "2. Shadow",
+       "sub": "Real traffic, hidden answers"
+      },
+      {
+       "icon": "user",
+       "text": "3. Canary",
+       "sub": "5% of users"
+      },
+      {
+       "icon": "rocket",
+       "text": "4. Full release",
+       "sub": "With a way back"
+      }
+     ],
+     "say": [
+      "Then release the change in four steps.",
+      "One, the offline eval. Run your test set, and block the release if a critical case fails.",
+      "Two, shadow. Send a copy of real traffic to the new version, but do not show its answers to anyone.",
+      "Three, canary. Give the new version to five percent of users, and compare the signals.",
+      "Four, the full release, with a way back in minutes. Practise going back before you need it."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Change one thing at a time.",
+     "source": "Two changes together hide the cause",
+     "say": [
+      "One rule makes all four steps easier. Change only one thing at a time.",
+      "Suppose you change the model and the prompt together, and the results get worse. You do not know which one to undo, so you have to start again."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "The new version passed the offline eval. You want to see it on real questions with no risk to users. What next?",
+     "options": [
+      "Shadow",
+      "Full release",
+      "A longer prompt",
+      "A new test set"
+     ],
+     "answer": 0,
+     "why": "Shadow gives it real input, while users still see only the answers of the old version.",
+     "say": [
+      "Predict. The new version passed your offline eval. Now you want to see it on real questions, with no risk to users. What is the next step?",
+      "Shadow. The new version receives real questions, and users still see only the old answers. After that comes the canary, with a small group."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "When things fail",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "When things fail",
+     "sub": "Be ready, then learn from it",
+     "say": [
+      "Chapter four. When things fail."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "When the provider is down",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "clock",
+       "text": "Timeouts and retries",
+       "sub": "Growing waits, a maximum"
+      },
+      {
+       "icon": "brain",
+       "text": "A backup model",
+       "sub": "Already tested with your evals"
+      },
+      {
+       "icon": "search",
+       "text": "A reduced mode",
+       "sub": "Search results, or a person"
+      },
+      {
+       "icon": "coin",
+       "text": "Spending limits",
+       "sub": "For each user and each day"
+      }
+     ],
+     "say": [
+      "One day your provider will be down. Prepare four things before that day.",
+      "Timeouts and retries, with waits that grow, and a maximum number of tries.",
+      "A backup model that you already tested with your evals. An untested backup is a second incident.",
+      "A reduced mode. Show the search results without a written answer, or pass the case to a person.",
+      "And spending limits, for each user and each day, so that a loop cannot empty the budget."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "The weekly habit",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "eye",
+       "text": "Read 20 to 50 traces"
+      },
+      {
+       "icon": "flag",
+       "text": "Name each failure"
+      },
+      {
+       "icon": "layers",
+       "text": "Group them"
+      },
+      {
+       "icon": "tool",
+       "text": "Fix the largest group"
+      },
+      {
+       "icon": "check",
+       "text": "Add them to the test set"
+      }
+     ],
+     "say": [
+      "This is the loop that improves the system.",
+      "Every week, read twenty to fifty real traces, including some that nobody complained about.",
+      "Give each failure a name.",
+      "Put similar failures into groups.",
+      "Fix the largest group first.",
+      "And add its examples to your test set, so that it cannot come back unseen. This habit improves a system more than any tool you can buy."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "A trace explains one answer, step by step",
+      "Store prompt text only on purpose",
+      "Look at the 95th percentile, not only the average",
+      "Eval, shadow, canary, full release",
+      "Change one thing at a time",
+      "Read real traces every week"
+     ],
+     "say": [
+      "Let us recap the main points.",
+      "A trace explains one answer, step by step.",
+      "Store the text of prompts only on purpose, and with clear limits.",
+      "Look at the ninety-fifth percentile, not only at the average.",
+      "Release in four steps: offline eval, shadow, canary, and full release.",
+      "Change one thing at a time.",
+      "And read real traces every week."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "AI systems fail *quietly*.",
+      "Make the failures *visible*."
+     ],
+     "say": [
+      "AI systems fail quietly. Your job is to make the failures visible.",
+      "Next video: responsible AI, and how to use these systems in a way that you can defend."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What is a span in a trace?",
+    "options": [
+     "The price of one request",
+     "One step of the work, such as a model call or a tool call",
+     "A group of users",
+     "A backup model"
+    ],
+    "answer": 1,
+    "why": "A trace is made of spans, one for each step, nested like the work itself."
+   },
+   {
+    "q": "Which backup model is safe to use when the provider is down?",
+    "options": [
+     "The newest one on the market",
+     "The cheapest one",
+     "Any model with a large context",
+     "One you already tested with your evals"
+    ],
+    "answer": 3,
+    "why": "An untested backup is a second incident."
+   },
+   {
+    "q": "What happens in the canary step?",
+    "options": [
+     "A small share of users gets the new version, and you compare the signals",
+     "Nobody sees the new version",
+     "All users get it at once",
+     "The logs are deleted"
+    ],
+    "answer": 0,
+    "why": "For example 5% of users. If the signals get worse, you go back."
+   },
+   {
+    "q": "Why pin an exact model version when the provider allows it?",
+    "options": [
+     "It makes answers longer",
+     "It removes the need for evals",
+     "An alias such as \"latest\" may point to a new version",
+     "It hides the model name"
+    ],
+    "answer": 2,
+    "why": "Then the model does not change without your decision. Note its retirement date too."
+   },
+   {
+    "q": "You read traces every week. What do you do after you fix the largest group of failures?",
+    "options": [
+     "Delete the traces",
+     "Add its examples to the test set",
+     "Change the model",
+     "Stop monitoring"
+    ],
+    "answer": 1,
+    "why": "Then every later release is tested against these failures."
+   }
+  ],
+  "cards": [
+   {
+    "term": "LLMOps",
+    "def": "The habits that make silent failures of an AI system visible, and make changes safe."
+   },
+   {
+    "term": "Trace",
+    "def": "A record of everything that happened for one request, made of spans."
+   },
+   {
+    "term": "95th percentile",
+    "def": "95% of requests are at or below this value. It shows what the slowest group experiences."
+   },
+   {
+    "term": "Shadow deployment",
+    "def": "The new version receives a copy of real traffic, but its answers are not shown."
+   },
+   {
+    "term": "Canary release",
+    "def": "A small share of users gets the new version first, while you compare the signals."
+   }
+  ],
+  "tryIt": {
+   "title": "Plan the monitoring of one AI system",
+   "prompt": "Help me keep this AI system healthy:\n<system>\n(what it does, its users, its model, its tools, and what would hurt if it failed)\n</system>\n\n1) List the fields to record for each model call and each tool call, without personal data. 2) Choose at most six signals from service, cost, quality, behaviour and users. For each one give a threshold, the action, and who acts. 3) Write a release checklist for a prompt change: offline eval, shadow, canary, full release, and how to go back. 4) Describe the reduced mode for a day when the provider is down. 5) Name two failures that this plan would still miss.",
+   "deliverable": "A one-page plan: fields to record, six signals with actions, and a release checklist."
+  }
+ }
+}

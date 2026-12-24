@@ -1,0 +1,195 @@
+الـ agent harness
+مقدمة
+فيديو 17 · Module 9 · Applied Systems
+الـ agent harness
+كل حاجة حوالين الـ loop
+لما agent يبهر الناس، غالبًا بينسبوا الفضل للـ model. ولما يفشل، غالبًا برضه بيلوموا الـ model.
+وفي أغلب الأحيان الاتنين غلط. الفرق بين agent تعتمد عليه و agent فوضوي هو في الغالب الـ harness: الـ software اللي بيشغّل الـ loop، ويدّيها الـ context، ويحفظ الـ state، ويحطها في sandbox، ويتحكم فيها، ويسجّل عملت إيه.
+Claude Code و Codex دول harnesses. وكمان أي حاجة إنت بتبنيها حوالين model API. الفيديو ده بيدّيك الـ checklist.
+في الفيديو ده
+ست وظايف
+الـ harness بيعمل إيه
+الكود بيقرر فين
+مسموح؟ نفع؟
+أربع مستويات
+استخدم، ظبّط، وسّع، ابني
+تلات طرق للتشغيل
+Interactive و headless و background
+صلّح الـ harness الأول
+قبل ما تغيّر الـ model
+تعالى نشوف الخطة.
+الأول، الست وظايف اللي أي harness بيعملهم.
+بعدها، فين الكود هو اللي لازم يقرر، مش الـ model.
+وبعدين أربع مستويات للشغل مع الـ harness، من إنك تستخدم واحد لحد ما تبني واحد.
+وبعدها تلات طرق تشغّل بيهم agent: interactive، و headless، و background.
+وفي الآخر، ليه تصلّح الـ harness قبل ما تغيّر الـ model.
+ست وظايف للـ harness
+ست وظايف للـ harness
+checklist، مش product
+الجزء الأول. الست وظايف بتاعة الـ harness.
+الـ harness بيعمل إيه
+الـ Execution
+بيشغّل الـ loop والـ tools والـ retries والحدود
+الـ Context
+Rules و skills واختيار و compaction
+الـ State
+Sessions و memory و progress و checkpoints
+الـ Environment
+ملفات في sandbox و terminal و keys محدودة
+الـ Control
+Permissions وموافقات و hooks وميزانيات
+الـ Observability
+Traces للـ debugging والـ evals
+كلمة harness جديدة، وكل شركة بترسم حدودها بشكل مختلف. فاعتبر دي checklist.
+الـ execution: بيشغّل الـ loop، وبيسجّل الـ tools ويناديها، وبيتعامل مع النتايج، والـ retries، وحدود الوقت، والـ stop conditions.
+الـ context: بيحمّل التعليمات والـ rules، وبيكتشف الـ skills، وبيختار اللي يدخل في كل call ويعمله compact.
+الـ state: الـ sessions، والـ memory، والـ progress files، والـ checkpoints، عشان الشغل يكمّل بعد أي مقاطعة.
+الـ environment: file system و terminal جوه sandbox، و credentials على قد المهمة.
+الـ control: الـ permissions، وموافقات الإنسان، والـ hooks والـ validators، والميزانيات.
+والـ observability: traces لكل model call وكل tool call، عشان الـ debugging والـ evaluations.
+لو هتفتكر slide واحدة من الفيديو ده، خليها دي. لما agent يتصرف غلط، امشي على الست طبقات دول، واسأل أنهي واحدة فيهم سابت ده يحصل.
+الـ harness وهو شغال، خطوة واحدة
+tool_use → edit_file("config/prod.yaml")
+الـ Control: ملفات الـ prod محتاجة موافقة. بسأل المستخدم.
+لأ. غيّر الـ staging config بس.
+الـ Observability: خطوة 14 اتسجلت، والطلب اترفض، والسبب اتكتب.
+دي كذا وظيفة من وظايف الـ harness في خطوة واحدة.
+الـ model بيقترح يعدّل configuration file بتاع الـ production.
+طبقة الـ control بتعرف إن ده path محمي، وبتسأل المستخدم بدل ما تنفّذ.
+المستخدم بيوجّه الـ agent لملف الـ staging.
+والـ observability بتسجّل الطلب اللي اترفض والسبب. الـ model قدّم اقتراح واحد. والـ harness عمل كل الباقي.
+agent نسي rule بعد 3 ساعات. أنهي وظيفة في الـ harness فشلت؟
+الـ Execution
+الـ Context: الـ rule ضاعت في الـ compaction وماتحمّلتش تاني
+الـ Environment
+الـ Observability
+الـ rules لازم تتحمّل من ملفات كل session، أو تتحمي من الـ compaction؛ ودي وظيفة الـ context.
+توقّع معايا. agent نسي rule بعد تلات ساعات شغل. أنهي وظيفة في الـ harness فشلت؟
+الـ context. الـ rule ضاعت لما الـ history اتعملها compaction، ومفيش حاجة حمّلتها تاني. الحل rules file الـ harness بيرجع يقراه، ومعاه hook لو الـ rule دي ممنوع تتكسر أبدًا.
+الكود بيقرر فين
+الكود بيقرر فين
+مسموح؟ نفع؟ خلص؟
+الجزء التاني. فين الكود لازم هو اللي يقرر.
+الـ model يقرر ولا الكود يقرر
+الـ model أحسن حاجة في
+اختيار الخطوة اللي يجرّبها بعد كده
+قراية الـ errors والتصرف على أساسها
+كتابة التغيير
+الكود لازم يقرر
+الخطوة دي مسموح بيها؟
+نفعت فعلًا؟
+المهمة اتقبلت إنها خلصت؟
+الـ model بيقترح؛ والـ harness بيسمح ويتأكد ويقبل.
+دي أوضح طريقة تقسم بيها الشغل.
+الـ model هو أحسن جزء يختار إيه اللي يتجرّب بعد كده، ويقرا الـ errors ويتصرف على أساسها، ويكتب التغيير نفسه.
+وهو الجزء الغلط لتلات قرارات: الخطوة دي مسموح بيها؟ نفعت فعلًا؟ والمهمة اتقبلت إنها خلصت؟
+دول مكانهم كود ثابت: الـ permissions، والميزانيات، ومراجعة النتايج، والـ acceptance tests، وأي حاجة بتمسح أو بتدمّر. الـ model بيقترح. والـ harness بيسمح، ويتأكد، ويقبل.
+loop متحكَّم فيها
+ده نفس التقسيم، بس في الكود.
+الـ state بترجع من الـ disk، فلو حصل crash الشغل مايضيعش.
+والـ loop بتفضل شغالة لحد ما ميزانية تتعدّى.
+الـ model بيقترح الخطوة الجاية، من context لسه مبني جديد.
+ولو قال إنه خلص، الـ acceptance tests هي اللي بتقرر. ولو اترفض، الرفض بيرجعله كملاحظة.
+وأي خطوة تانية بتعدّي على permission check، وتشتغل في sandbox بـ timeout، ونتيجتها بتتراجع وتتحفظ. الـ model موجود في سطر واحد بالظبط. وكل الباقي الكود بتاعك.
+أربع مستويات للشغل مع الـ harness
+أربع مستويات
+استخدم، ظبّط، وسّع، ابني
+الجزء التالت. أربع مستويات للشغل مع الـ harness.
+اطلع على قد ما محتاج بس
+استخدم
+شغّل harness زي ما هو
+ظبّط
+Rules و permissions و MCP و sandbox
+وسّع
+Tools و skills و hooks و subagents
+ابني
+runtime بتاعك على API
+فيه أربع مستويات للشغل مع الـ harness، ومعظم الناس المفروض تقف عند التاني أو التالت.
+استخدم: شغّل harness موجود، زي Claude Code أو Codex، زي ما هو.
+ظبّط: زوّد تعليمات الـ project، وحدد الـ permissions: allow أو ask أو deny، ووصّل MCP servers، واختار الـ sandbox.
+وسّع: زوّد الـ tools بتاعتك، والـ skills، والـ hooks، والـ validators، والـ subagents. وده هنغطيه في module عشرة.
+ابني: اكتب runtime بتاعك حوالين model API. اعمل كده بس لما الـ harnesses الموجودة ماتقدرش تحقق شروط الـ data أو الـ integration أو الـ compliance عندك.
+الـ permissions مجرد configuration
+ده شكل المستوى التاني في الـ permissions. ده configuration، مش كود.
+allow للحاجات الآمنة اللي بتتكرر: قراية الملفات، وتشغيل الـ tests، والفرجة على الـ diffs.
+و ask قبل تعديل الملفات، أو تنزيل packages، أو استخدام الـ network.
+و deny للي ممنوع يحصل أبدًا: قراية ملفات الـ secrets، أو force push، أو مسح folders بكل اللي جواها. الـ syntax بيختلف من harness للتاني. بس فكرة التلات درجات واحدة في كل حتة.
+الـ configuration أحسن من الكود
+معظم الفرق بتاخد 80% من الفايدة من المستوى التاني.
+rules file كويس
+permissions معقولة
+2 أو 3 tools مختارين صح
+في الواقع، معظم الفرق بتاخد أغلب الفايدة من الـ configuration لوحده.
+rules file كويس، بيقول للـ agent الـ project بتاعك ماشي إزاي.
+و permissions معقولة: allow للآمن، و ask للي فيه مخاطرة، و deny للخطير.
+واتنين أو تلاتة tools أو connectors مختارين صح. ماتبنيش غير لما الـ configuration يوصل لآخره بشكل واضح.
+تلات طرق للتشغيل
+تلات طرق للتشغيل
+Interactive و headless و background
+الجزء الرابع. تلات طرق تشغّل بيهم agent.
+مين اللي بيراقب؟
+الـ Interactive
+إنسان بيراقب ويوافق ويوجّه
+الـ Headless
+script أو CI job بيشغّله؛ وبيقفل
+الـ Background
+شغال لوحده؛ ويرجّع PR أو diff
+نفس الـ agent loop ممكن تشتغل بتلات طرق، والفرق هو مين اللي بيراقب.
+الـ interactive: إنسان بيراقب في terminal أو editor، وبيوافق على الخطوات اللي فيها مخاطرة، وبيوجّه. وده محتاج رسايل موافقة واضحة.
+الـ headless: script أو CI job بيشغّل الـ agent، فيرجّع structured output ويقفل. كل اللي مسموحله يعمله لازم يتحدد من الأول، عشان مفيش حد موجود يدوس yes.
+الـ background، في الـ cloud: شغال لوحده في environment خاصة بيه، وبيرجّع pull request أو diff للمراجعة. الـ permissions، والـ network، والميزانية، والـ acceptance tests، كلهم لازم يتقرروا من الأول.
+الـ background agent هو نفس الـ loop، بس في مكان محدش بيراقبه.
+الـ tools الـ on-premises والـ licence servers والـ data اللي عليها NDA لازم تفضل بعيدة عن الـ cloud sandboxes
+تحذير لفرق الهندسة. الـ background agent هو نفس الـ loop، بس اتنقلت لمكان محدش بيراقبه.
+الـ design tools، والـ licence servers، والـ data السرية، غالبًا موجودين on premises، والـ cloud sandboxes ماتقدرش توصلهم، وماينفعش توصلهم. استخدم الـ background agents للـ scripts والـ parsers اللي في repository، وشغّل الـ verification جوه الـ environment بتاعتك.
+job كل ليلة المفروض يراجع 200 log file ويسجّل ملخص. أنهي طريقة تناسبه؟
+Interactive
+Headless، بـ permissions ثابتة و structured output
+Background في public cloud والـ network مفتوحة كلها
+ولا واحدة، اعمله بإيدك
+محدش بيراقب بالليل، فالـ permissions وشكل الـ output لازم يبقوا ثابتين؛ وبيشتغل مكان ما الـ logs موجودة.
+سؤال سريع. job كل ليلة المفروض يراجع ميتين log file ويسجّل ملخص. أنهي طريقة تناسبه؟
+headless. محدش بيراقب بالليل، فالـ permissions وشكل الـ output متحددين من الأول، وبيشتغل جوه الـ environment بتاعتك، جنب الـ logs.
+صلّح الـ harness الأول
+صلّح الـ harness الأول
+قبل ما تغيّر الـ model
+الجزء الخامس. صلّح الـ harness الأول.
+مشاكل harness شكلها مشاكل model
+tool ناقصة
+بيخمّن بدل ما يتأكد
+tool بتخبّي الـ errors
+بيفتكر إنه نجح
+rules ضاعت في الـ compaction
+بينسى الشروط
+مفيش acceptance check
+مايفرّقش بين خلص وبيقول خلص
+فيه مشاكل كتير في الـ agents شكلها مشاكل model، وهي في الحقيقة مشاكل harness.
+tool ناقصة: الـ agent مش قادر يدوّر على المعلومة، فبيخمّن.
+tool بتخبّي الـ errors بتاعتها: الـ agent بيصدّق إن خطوة فشلت نجحت.
+rules ضاعت في الـ compaction: بينسى الشروط بعد ساعات من الشغل.
+مفيش acceptance check: مايقدرش يفرّق بين خلص، وبيقول إنه خلص.
+model أقوى ممكن يلف حوالين شوية من دول. لكن تصليح الـ harness بيشيل نوع الفشل كله، مع أي model.
+غيّر الـ model: *يمكن* يبقى أحسن.
+صلّح الـ harness: *أكيد* هيبقى أحسن.
+فلما agent يخيّب أملك، بص على الـ trace قبل ما تبص على قايمة الـ models.
+تغيير الـ model ممكن يفيد. تصليح الـ harness بيفيد بشكل ثابت، والتصليح بيفضل معاك لما الـ model الجديد ينزل.
+عادة عملية: خلّي معاك قايمة قصيرة بكل فشل تشوفه من agent، وجنبه طبقة الـ harness اللي سمحت بيه. بعد شهر، القايمة دي هتقولك بالظبط تستثمر فين.
+سجّل كل tool call: الـ inputs والـ outputs والسبب اللي الـ agent قاله.
+الـ traces بتحوّل الفشل الغامض لتصليح في 5 دقايق
+عادة عملية مع أي harness: سجّل كل tool call، بالـ inputs بتاعتها، والـ outputs، والسبب اللي الـ agent قاله عشان يعملها.
+لما حاجة تبوظ، الـ traces دي بتحوّل اللغز لتصليح في خمس دقايق، وكمان بتبقى test cases للـ evals بتاعتك.
+الخلاصة
+افتكر
+ست وظايف: execution و context و state و environment و control و observability
+الـ model بيقترح؛ والكود بيسمح ويتأكد ويقبل
+ظبّط قبل ما توسّع؛ ووسّع قبل ما تبني
+الـ headless والـ background محتاجين كل حاجة تتقرر من الأول
+خلّي الـ tools السرية بره الـ cloud sandboxes
+صلّح الـ harness قبل ما تغيّر الـ model
+تعالى نلخّص.
+الـ harness ليه ست وظايف: execution، و context، و state، و environment، و control، و observability.
+الـ model بيقترح. والكود بتاعك بيسمح، ويتأكد، ويقبل.
+ظبّط قبل ما توسّع، ووسّع قبل ما تبني.
+الـ headless والـ background محتاجين كل حاجة تتقرر من الأول.
+خلّي الـ tools والـ data السرية بره الـ cloud sandboxes.
+وصلّح الـ harness قبل ما تغيّر الـ model. الـ module الجاي: MCP، والـ skills، والـ plugins، وإزاي توسّع harness بأمان.

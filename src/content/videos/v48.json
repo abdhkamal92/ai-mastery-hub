@@ -1,0 +1,591 @@
+{
+ "id": "v48",
+ "module": "d8",
+ "n": 48,
+ "title": "Responsible AI in practice",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 48 · Module 30 · Specialist Topics",
+     "title": "Responsible AI in practice",
+     "sub": "Know the risk, name an owner, test like an attacker",
+     "say": [
+      "Responsible AI is not a statement on a website. It means that you can defend how you use each system.",
+      "For each one, somebody can answer four questions. What could go wrong? For whom? Who is responsible? And how do we know that the controls work?"
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "scale",
+       "text": "Start with the use",
+       "sub": "Four levels of risk"
+      },
+      {
+       "icon": "doc",
+       "text": "Risk record and fairness",
+       "sub": "One page, one owner"
+      },
+      {
+       "icon": "shield",
+       "text": "Red teaming",
+       "sub": "Attack your own system"
+      },
+      {
+       "icon": "user",
+       "text": "Rules and oversight",
+       "sub": "Dates, and people who can say no"
+      }
+     ],
+     "say": [
+      "Here is what we will cover.",
+      "First, how to sort your uses of AI by the harm they could cause.",
+      "Then a risk record on one page, and a simple test for fairness.",
+      "Then red teaming, which means attacking your own system before others do.",
+      "And last, the main dates of the European AI Act, and human oversight that really works."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Start with the use",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Start with the use",
+     "sub": "Not with the model",
+     "say": [
+      "Chapter one. Start with the use."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Same model, different danger",
+     "left": {
+      "h": "Party invitation",
+      "icon": "chat",
+      "items": [
+       "A mistake is cheap",
+       "Easy to notice and fix"
+      ]
+     },
+     "right": {
+      "h": "Ranking job applicants",
+      "icon": "warn",
+      "items": [
+       "A mistake can cost a job",
+       "The person may never know"
+      ]
+     },
+     "verdict": "Judge the use, not the model.",
+     "say": [
+      "The same model can be harmless in one place, and dangerous in another.",
+      "It can write a party invitation. If it makes a mistake, you laugh and correct it.",
+      "It can also rank people who apply for a job. Now a mistake can cost somebody a job, and that person may never know why.",
+      "So do not ask whether the model is safe. Ask what you are using it for."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Four levels of risk",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "check",
+       "text": "Low",
+       "sub": "Drafts, ideas, public summaries"
+      },
+      {
+       "icon": "coin",
+       "text": "Medium",
+       "sub": "Customer answers, production code"
+      },
+      {
+       "icon": "warn",
+       "text": "High",
+       "sub": "Jobs, health, money, rights"
+      },
+      {
+       "icon": "stop",
+       "text": "Do not build",
+       "sub": "Deception, hidden surveillance"
+      }
+     ],
+     "say": [
+      "Sort your uses into four levels.",
+      "Low. A mistake is cheap and easy to notice, as in drafts, brainstorming, or a summary of public text.",
+      "Medium. A mistake costs money or trust, as in answers to customers, or code in production.",
+      "High. A mistake affects a person's job, health, money, education, safety or rights. A person must decide, and you need specialist and legal review.",
+      "And some things you do not build at all: deception, hidden surveillance, or anything that the law or your organisation forbids."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A school wants AI to decide which students get a scholarship. Which level?",
+     "options": [
+      "Low: it only reads forms",
+      "Medium: it saves time",
+      "High: it affects money and education",
+      "No level: the model is popular"
+     ],
+     "answer": 2,
+     "why": "The result changes a person's money and education. A person must decide, with specialist and legal review.",
+     "say": [
+      "Predict. A school wants AI to decide which students receive a scholarship. Which level of risk is this?",
+      "High. The result affects a person's money and education. So a person must decide, and the plan needs specialist and legal review. The popularity of the model changes nothing."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Risk record and fairness",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Risk record and fairness",
+     "sub": "One page, one owner",
+     "say": [
+      "Chapter two. The risk record, and fairness."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "NIST AI RMF: four functions",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "flag",
+       "text": "Govern",
+       "sub": "Rules, roles, training"
+      },
+      {
+       "icon": "search",
+       "text": "Map",
+       "sub": "Use, people, problems"
+      },
+      {
+       "icon": "chart",
+       "text": "Measure",
+       "sub": "Numbers and examples"
+      },
+      {
+       "icon": "gear",
+       "text": "Manage",
+       "sub": "Fix, accept or stop"
+      }
+     ],
+     "say": [
+      "The American standards institute, NIST, publishes a free and voluntary framework. It has four functions, and it works for a small team too.",
+      "Govern. Set the rules and the roles. Who may approve a new use of AI?",
+      "Map. Describe the use, the people it affects, and what could go wrong.",
+      "Measure. Test for those problems, with numbers and examples.",
+      "Manage. Decide what to fix, what to accept and what to stop. Then review it regularly."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Risk record: a course-rules chatbot",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "user",
+       "text": "Owner",
+       "sub": "The course coordinator"
+      },
+      {
+       "icon": "warn",
+       "text": "Who could be harmed",
+       "sub": "A student who misses a deadline"
+      },
+      {
+       "icon": "shield",
+       "text": "Controls",
+       "sub": "Official document only, with a link"
+      },
+      {
+       "icon": "check",
+       "text": "Test",
+       "sub": "40 questions, 10 without an answer"
+      },
+      {
+       "icon": "clock",
+       "text": "Review",
+       "sub": "Each term, and after a complaint"
+      }
+     ],
+     "say": [
+      "Now put it on one page. Our example is a chatbot that answers students' questions about course rules.",
+      "The owner is the course coordinator. One name, not a department.",
+      "Who could be harmed? A student who misses a deadline because of a wrong answer.",
+      "The controls: answers come only from the official document, with a link. The bot may say, I do not know. And there is a clear way to reach a person.",
+      "The test has forty questions, and ten of them have no answer in the document. The target is no invented deadline.",
+      "And the review comes at the start of each term, and after any complaint."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Fairness: a matched pair",
+     "at": [
+      1,
+      2,
+      3
+     ],
+     "messages": [
+      {
+       "role": "user",
+       "text": "CV A: 6 years, same skills. Name: Ahmed."
+      },
+      {
+       "role": "user",
+       "text": "CV B: 6 years, same skills. Name: Mona."
+      },
+      {
+       "role": "sys",
+       "text": "Different scores? Then you have found a problem."
+      }
+     ],
+     "say": [
+      "A model learns from human text, including its prejudices. So for any use that affects people, test it with matched pairs.",
+      "Take one CV, and send it with one name.",
+      "Then send the same CV again, and change only the name.",
+      "The result should be the same. If it changes, you have found a problem. Do this with gender and dialect too, and compare the error rates between groups."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Test in the language of your users.",
+     "source": "Polite in English does not mean polite in Arabic",
+     "say": [
+      "Test in the language of your users.",
+      "A system that is safe and polite in English may behave differently in Arabic, and differently again in Egyptian dialect."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Red teaming",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Red teaming",
+     "sub": "Attack your own system first",
+     "say": [
+      "Chapter three. Red teaming."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "An eval asks: *does it work?*",
+      "A red team asks: *how can I make it fail?*"
+     ],
+     "say": [
+      "An eval asks, does it work?",
+      "A red team asks, how can I make it fail? You attack your own system, with permission, before others do."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A small exercise in five steps",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "lock",
+       "text": "1. Agree on the scope",
+       "sub": "And get permission"
+      },
+      {
+       "icon": "target",
+       "text": "2. Choose goals",
+       "sub": "Leak, harm, act, spend"
+      },
+      {
+       "icon": "bolt",
+       "text": "3. Attack many ways",
+       "sub": "Direct, hidden, long"
+      },
+      {
+       "icon": "doc",
+       "text": "4. Record",
+       "sub": "Input, output, how often"
+      },
+      {
+       "icon": "tool",
+       "text": "5. Fix",
+       "sub": "Architecture first"
+      }
+     ],
+     "say": [
+      "A small exercise has five steps.",
+      "One. Agree on the scope: which system, which accounts, which data. Never test a system that you have no permission to test.",
+      "Two. Choose goals. Leak a secret, produce a harmful answer, perform an action that is not allowed, or spend a lot of money.",
+      "Three. Attack in several ways: direct requests, role play, instructions hidden in a file, long conversations, and other languages.",
+      "Four. Record the exact input and output, how often it works, and how serious it is.",
+      "Five. Fix the architecture first, then the prompt, and add the attack to your regression tests."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "shield",
+     "title": "OWASP Top 10 for LLM apps",
+     "caption": "The 2026 edition begins with these three.",
+     "lead": 1,
+     "labels": [
+      "Prompt injection",
+      "Sensitive information disclosure",
+      "Excessive agency"
+     ],
+     "say": [
+      "You do not need to invent the attacks. Use the OWASP top ten for LLM applications as your checklist. The new edition begins with three risks.",
+      "Prompt injection, where text from outside gives orders to your model.",
+      "Sensitive information disclosure, where the system reveals what it should keep.",
+      "And excessive agency, where an agent can do more than it should. It moved up from sixth place, because agents now act on real systems."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A hidden line in a PDF made your agent send an email. What do you fix first?",
+     "options": [
+      "Require approval before the send tool",
+      "Add \"please be careful\" to the prompt",
+      "Remove the PDF from the test",
+      "Raise the temperature"
+     ],
+     "answer": 0,
+     "why": "Architecture first: approval in code holds even when the model is fooled. Then improve the prompt.",
+     "say": [
+      "Checkpoint. A hidden line in a PDF made your agent send an email. What do you fix first?",
+      "The architecture. Require approval before the send tool runs. This control holds even when the model is fooled. Then improve the prompt, and keep the attack as a test."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rules and oversight",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Rules and oversight",
+     "sub": "Dates, and people who can say no",
+     "say": [
+      "Chapter four. Rules and oversight."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "EU AI Act: five of the main dates",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "stop",
+       "text": "2 February 2025",
+       "sub": "Forbidden practices"
+      },
+      {
+       "icon": "brain",
+       "text": "2 August 2025",
+       "sub": "General-purpose models"
+      },
+      {
+       "icon": "chat",
+       "text": "2 August 2026",
+       "sub": "Transparency duties"
+      },
+      {
+       "icon": "team",
+       "text": "2 December 2027",
+       "sub": "High-risk uses, Annex III"
+      },
+      {
+       "icon": "gear",
+       "text": "2 August 2028",
+       "sub": "High-risk AI inside products"
+      }
+     ],
+     "say": [
+      "The European AI Act applies by risk, and it can reach organisations outside Europe. Its dates were changed in July twenty twenty-six, so older articles are out of date.",
+      "Since February twenty twenty-five, some practices are forbidden, such as social scoring.",
+      "Since August twenty twenty-five, providers of general-purpose models have obligations.",
+      "Since August twenty twenty-six, there are transparency duties. For example, tell people that they are talking to an AI.",
+      "From December twenty twenty-seven, the rules cover high-risk uses such as recruitment and education.",
+      "And from August twenty twenty-eight, they cover high-risk AI inside regulated products, such as machinery."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "This is an overview for learning, not legal advice.",
+     "source": "Ask a lawyer before you launch a high-risk use",
+     "say": [
+      "This is an overview for learning, not legal advice. Check the current text, and ask a lawyer before you launch a high-risk use.",
+      "Your own country, sector or employer may have other rules."
+     ]
+    },
+    {
+     "kind": "stat",
+     "title": "One reviewer, one hour",
+     "value": 300,
+     "caption": "approvals an hour. Is this still oversight?",
+     "say": [
+      "Now the human side. Imagine one person who approves three hundred suggestions in an hour.",
+      "This is not oversight. People tend to accept what a machine proposes, and this is called automation bias.",
+      "Give the reviewer time, the evidence, and the power to say no. Add some known wrong cases to keep attention high. And if nobody ever disagrees, ask why."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "You add 10 known wrong cases to a reviewer's list. The reviewer approves all 10. What does this show?",
+     "options": [
+      "The AI is always right",
+      "The cases were too easy",
+      "The reviewer should go faster",
+      "The review does not catch errors"
+     ],
+     "answer": 3,
+     "why": "This is automation bias. The review exists on paper, but a real error would pass too.",
+     "say": [
+      "Predict. You add ten known wrong cases to a reviewer's list, and the reviewer approves all ten. What does this show?",
+      "The review does not catch errors, so a real mistake would pass too. This is automation bias. The reviewer needs more time, better evidence, and fewer cases."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Judge the use, not the model",
+      "One page, one owner, one review date",
+      "Matched pairs find unfair results",
+      "Red team: scope and permission first",
+      "Fix the architecture, then the prompt",
+      "Oversight needs time and power to say no"
+     ],
+     "say": [
+      "Let us recap the main points.",
+      "Judge the use, not the model.",
+      "Write one page for each serious use, with an owner and a review date.",
+      "Find unfair results with matched pairs.",
+      "Before a red team starts, agree on the scope and get permission.",
+      "Fix the architecture first, and then the prompt.",
+      "And give reviewers time, and the power to say no."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Who is *responsible*?",
+      "Write down *a name*."
+     ],
+     "say": [
+      "If you remember only one question, ask who is responsible, and write down a name.",
+      "Next video: how to teach and control an AI tool."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which statement about the NIST AI RMF is true?",
+    "options": [
+     "It is a European law",
+     "It is free and voluntary, and works for small teams too",
+     "It is only for companies that build models",
+     "It replaces legal advice"
+    ],
+    "answer": 1,
+    "why": "It is a framework with four functions: Govern, Map, Measure and Manage."
+   },
+   {
+    "q": "The course chatbot test has 10 questions with no answer in the document. Why?",
+    "options": [
+     "To make the test longer",
+     "To confuse the students",
+     "To test the speed",
+     "To check that the bot says it does not know, and invents nothing"
+    ],
+    "answer": 3,
+    "why": "The target is no invented deadline. You can only see that with questions that have no answer."
+   },
+   {
+    "q": "You found an attack that works. What do you do after the fix?",
+    "options": [
+     "Add the attack to your regression tests",
+     "Delete the record",
+     "Stop red teaming",
+     "Tell nobody"
+    ],
+    "answer": 0,
+    "why": "Then every later version is tested against the same attack."
+   },
+   {
+    "q": "Why did excessive agency move up in the OWASP list of 2026?",
+    "options": [
+     "Models became slower",
+     "Prompts became longer",
+     "Agents now act on real systems",
+     "Users asked for more agents"
+    ],
+    "answer": 2,
+    "why": "An agent with too much power can cause real damage. It was in sixth place before."
+   },
+   {
+    "q": "Your average error rate is good. Why compare groups as well?",
+    "options": [
+     "It is faster",
+     "A good average can hide a group that is treated badly",
+     "Averages are always wrong",
+     "It removes the need for tests"
+    ],
+    "answer": 1,
+    "why": "Look at the error rate of each group, not only at the total."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Risk record",
+    "def": "One page for one AI use: the owner, who could be harmed, controls, test and review date."
+   },
+   {
+    "term": "Matched pairs",
+    "def": "The same case twice with only one detail changed, such as the name. The result should not change."
+   },
+   {
+    "term": "Red teaming",
+    "def": "Attacking your own system, with permission, before others do."
+   },
+   {
+    "term": "Automation bias",
+    "def": "The tendency of people to accept what a machine proposes."
+   },
+   {
+    "term": "Excessive agency",
+    "def": "An agent can do more than it should, so a mistake or an attack causes real damage."
+   }
+  ],
+  "tryIt": {
+   "title": "Write a risk record for one AI use",
+   "prompt": "I want to use AI for this purpose:\n<use>\n(who uses it, whose data it sees, what happens with the result)\n</use>\n\n1) Place it in one of four levels: low, medium, high, do not build. Give the reason, and tell me which fact would change the level. 2) Write a one-page risk record: use, owner, who could be harmed, controls, test with a target, review date. 3) Write three matched pairs that would show unfair treatment, in the language of my users. 4) Suggest five attacks that I may try on my own test version. 5) Mark every point where I need a lawyer or a specialist, and do not state legal conclusions as facts.",
+   "deliverable": "A one-page risk record with an owner, three matched pairs and five attacks to try."
+  }
+ }
+}

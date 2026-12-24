@@ -1,0 +1,668 @@
+{
+ "id": "v49",
+ "module": "d9",
+ "n": 49,
+ "title": "Teach and control an AI tool",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 49 · Module 31 · Specialist Topics",
+     "title": "Teach and control an AI tool",
+     "sub": "Three questions, with Claude as the example",
+     "say": [
+      "An AI tool arrives with general knowledge, and with no knowledge of you. To control it well, you answer three questions.",
+      "This video uses Claude, and Claude Code in particular. The same three questions work for ChatGPT, Codex, Gemini and Copilot."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "brain",
+       "text": "What should it know?",
+       "sub": "Put each text in the right place"
+      },
+      {
+       "icon": "shield",
+       "text": "What may it do?",
+       "sub": "Permissions, modes and hooks"
+      },
+      {
+       "icon": "cloud",
+       "text": "Where does it run?",
+       "sub": "Chat, computer, cloud, API"
+      },
+      {
+       "icon": "flag",
+       "text": "From zero to controlled",
+       "sub": "A safe order, and how to teach it"
+      }
+     ],
+     "say": [
+      "Here is what we will cover.",
+      "One. What should it know?",
+      "Two. What may it do?",
+      "Three. Where does it run?",
+      "Then a safe order for a new project, and five lessons for other people."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What should it know?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "What should it know?",
+     "sub": "The right text in the right place",
+     "say": [
+      "Chapter one. What should it know?"
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Where to put what it should know",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chat",
+       "text": "This conversation",
+       "sub": "The message"
+      },
+      {
+       "icon": "layers",
+       "text": "One topic",
+       "sub": "A Project with a few files"
+      },
+      {
+       "icon": "doc",
+       "text": "One code repository",
+       "sub": "CLAUDE.md, loaded every session"
+      },
+      {
+       "icon": "tool",
+       "text": "A procedure used sometimes",
+       "sub": "A skill, loaded when needed"
+      },
+      {
+       "icon": "db",
+       "text": "Live data",
+       "sub": "A connector or an MCP server"
+      }
+     ],
+     "say": [
+      "You do not train the model when you use it. You place the right text where it is loaded at the right time.",
+      "For this conversation only, write it in the message.",
+      "For everything in one topic, use a Project, with instructions and a few current files.",
+      "For one code repository, use a file called CLAUDE dot M D. It is loaded in every session, so keep it short, under about two hundred lines.",
+      "For a procedure that you use sometimes, write a skill. The full text is loaded only when it is needed.",
+      "And for live data, use a connector, or an MCP server."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "A short CLAUDE.md",
+     "lang": "markdown",
+     "file": "CLAUDE.md",
+     "highlight": [
+      7
+     ],
+     "lines": [
+      "## Commands",
+      "- Check types before you say you are done:",
+      "  `npm run typecheck`",
+      "## Conventions",
+      "- Dates are stored in UTC, shown in Cairo time.",
+      "- User text: Arabic. Code and comments: English.",
+      "## Careful",
+      "- `src/billing/` is in production. Plan first."
+     ],
+     "say": [
+      "Here is a small example, with commands, conventions, and warnings.",
+      "The last line is a warning about the billing folder. Write what a new colleague could not guess, and leave out what the code already shows.",
+      "If a rule has a reason, write the reason too. It helps the model in cases that you did not foresee."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Add things when you feel the need",
+     "left": {
+      "h": "You notice",
+      "icon": "eye",
+      "items": [
+       "Same mistake, twice",
+       "Same procedure, third time",
+       "You keep copying data",
+       "A step must never be missed"
+      ]
+     },
+     "right": {
+      "h": "You add",
+      "icon": "check",
+      "items": [
+       "A line in CLAUDE.md",
+       "A skill",
+       "A connector",
+       "A hook"
+      ]
+     },
+     "verdict": "Start small. Let real problems tell you what to add.",
+     "say": [
+      "Do not write everything on the first day. Add things when you feel the need.",
+      "Watch for four signs. The same mistake twice. The same procedure, pasted for the third time. Data that you keep copying. And a step that nobody may forget.",
+      "The answers, in the same order, are a line in CLAUDE dot M D, a skill, a connector, and a hook.",
+      "So start small, and let real problems guide you."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "You explain the same 10-step report procedure every month. Where does it belong?",
+     "options": [
+      "In a skill",
+      "In a new model",
+      "In CLAUDE.md, all ten steps",
+      "In a deny rule"
+     ],
+     "answer": 0,
+     "why": "It is a procedure used sometimes. A skill loads the full text only when it is needed.",
+     "say": [
+      "Predict. Every month, you explain the same ten-step procedure for a report. Where does it belong?",
+      "In a skill. You need it only sometimes, so the full text should load only then. In CLAUDE dot M D, it would fill every session."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What may it do?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "What may it do?",
+     "sub": "Permissions, modes and hooks",
+     "say": [
+      "Chapter two. What may it do?"
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Rules are checked in this order",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "stop",
+       "text": "Deny",
+       "sub": "Read(./.env)"
+      },
+      {
+       "icon": "user",
+       "text": "Ask",
+       "sub": "Bash(git push *)"
+      },
+      {
+       "icon": "check",
+       "text": "Allow",
+       "sub": "Bash(npm run lint)"
+      }
+     ],
+     "say": [
+      "An instruction is only a request. A permission is enforced by the program, whatever the model decides. In Claude Code, there are three kinds of rule.",
+      "Deny is checked first. Never read the file with the secrets.",
+      "Ask comes second. Check with me before you push code.",
+      "Allow comes last. Run the linter freely. The first match wins, so an allow rule can never open a hole in a deny rule."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Permission modes",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "user",
+       "text": "Manual",
+       "sub": "Asks before edits and commands"
+      },
+      {
+       "icon": "doc",
+       "text": "Accept edits",
+       "sub": "Edits files without asking"
+      },
+      {
+       "icon": "search",
+       "text": "Plan",
+       "sub": "Explores and proposes only"
+      },
+      {
+       "icon": "bolt",
+       "text": "Auto",
+       "sub": "A classifier checks actions"
+      },
+      {
+       "icon": "lock",
+       "text": "Don't ask",
+       "sub": "Refuses what is not approved"
+      },
+      {
+       "icon": "warn",
+       "text": "Bypass permissions",
+       "sub": "Only in an isolated machine"
+      }
+     ],
+     "say": [
+      "The mode decides what happens to everything that no rule covers.",
+      "Manual mode asks before edits, commands and network access. It is good for learning.",
+      "Accept edits mode changes files without asking, but still asks for most commands.",
+      "Plan mode explores and proposes, and leaves your files alone. Use it before a large change.",
+      "Auto mode works without routine questions, while a separate classifier checks its actions.",
+      "Don't ask mode refuses everything that was not approved in advance.",
+      "And bypass mode skips the questions. Use it only inside a container or a virtual machine that you can afford to lose."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "A deny rule matches the text of a command, not its effect.",
+     "source": "For a real barrier, use a container or virtual machine",
+     "say": [
+      "Know what a rule does not protect. It matches the text of a command. If you block one download command, a script can still download the same file.",
+      "For a real barrier, run the tool in a container or a virtual machine, with credentials that cannot do harm."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "A wish and a fact",
+     "left": {
+      "h": "In CLAUDE.md",
+      "icon": "doc",
+      "items": [
+       "\"Never edit this folder\"",
+       "The model reads it",
+       "It can be missed"
+      ]
+     },
+     "right": {
+      "h": "In a hook",
+      "icon": "lock",
+      "items": [
+       "Your script checks the folder",
+       "It runs every time",
+       "The edit is blocked"
+      ]
+     },
+     "verdict": "If it must always hold, do not leave it to the model.",
+     "say": [
+      "Some rules must never depend on the model. For these, use a hook. It is your own script, and it runs at a fixed moment, such as before a tool or after an edit.",
+      "In CLAUDE dot M D, a line that forbids edits to a folder is only a wish.",
+      "In a hook, the same rule is a fact. The script checks every edit, and it can block it."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Whose settings win?",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "user",
+       "text": "You, everywhere"
+      },
+      {
+       "icon": "team",
+       "text": "The team",
+       "sub": "Saved with the project"
+      },
+      {
+       "icon": "laptop",
+       "text": "You, in this project",
+       "sub": "Not shared"
+      },
+      {
+       "icon": "terminal",
+       "text": "Command line",
+       "sub": "One session"
+      },
+      {
+       "icon": "lock",
+       "text": "Organisation",
+       "sub": "Nobody can override it"
+      }
+     ],
+     "say": [
+      "Settings can come from five levels. For a single value, such as the model, the higher level wins.",
+      "At the bottom are your personal settings, for all your projects.",
+      "Then the settings of the team, saved with the project.",
+      "Then your own settings for this project, which are not shared.",
+      "Then the command line, for one session.",
+      "At the top is the organisation, and users cannot override it. Permission rules are different. They are combined, and a deny at any level wins."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "The team denies reading .env. You allow it in your own settings. What happens?",
+     "options": [
+      "It reads the file",
+      "It asks you",
+      "It depends on the model",
+      "It is blocked"
+     ],
+     "answer": 3,
+     "why": "Permission rules from all levels are combined, and a deny at any level wins.",
+     "say": [
+      "Checkpoint. Your team denies reading the file with the secrets. You allow it in your own settings. What happens?",
+      "It is blocked. Rules from all levels are combined, and a deny at any level wins."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Where does it run?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Where does it run?",
+     "sub": "The place decides what it can reach",
+     "say": [
+      "Chapter three. Where does it run?"
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Five environments",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chat",
+       "text": "Claude app",
+       "sub": "Chat, Project files, connectors"
+      },
+      {
+       "icon": "laptop",
+       "text": "Claude Desktop",
+       "sub": "Also folders and apps you allow"
+      },
+      {
+       "icon": "terminal",
+       "text": "Claude Code, your machine",
+       "sub": "Real files, signed-in accounts"
+      },
+      {
+       "icon": "cloud",
+       "text": "Claude Code in the cloud",
+       "sub": "A temporary virtual machine"
+      },
+      {
+       "icon": "api",
+       "text": "API and Agent SDK",
+       "sub": "You build all the controls"
+      }
+     ],
+     "say": [
+      "The environment decides what the tool can reach. The same request can be safe in one place, and risky in another.",
+      "The Claude app sees the conversation, your Project files, and the connectors that you turned on.",
+      "Claude Desktop can also work with folders and apps on your computer, after you allow it.",
+      "Claude Code on your machine uses your real files and your signed-in accounts. It is the most powerful, so permissions matter most here.",
+      "Claude Code in the cloud works on a fresh copy of your repository. It cannot touch your local files.",
+      "And with the API, you build the environment and all the controls yourself."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Setting up a cloud environment",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "cloud",
+       "text": "Network access",
+       "sub": "Start with Limited"
+      },
+      {
+       "icon": "gear",
+       "text": "Environment variables",
+       "sub": "Normal settings, not secrets"
+      },
+      {
+       "icon": "lock",
+       "text": "Network secrets",
+       "sub": "For API keys"
+      },
+      {
+       "icon": "terminal",
+       "text": "Setup script",
+       "sub": "Installs what is missing"
+      }
+     ],
+     "say": [
+      "A cloud environment has four things to set.",
+      "Network access. Start with Limited. An agent that reads untrusted pages and can reach any address can leak data.",
+      "Environment variables, for normal settings. Everyone who uses the environment can read them.",
+      "Network secrets, for API keys. The key is added outside the machine, so it does not appear in the session.",
+      "And a setup script, which installs what is missing before the session starts."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A colleague puts an API key in an environment variable of a shared cloud environment. What is the risk?",
+     "options": [
+      "The key becomes slower",
+      "Everyone who uses the environment can read it",
+      "The model stops working",
+      "There is no risk"
+     ],
+     "answer": 1,
+     "why": "Variables are for normal settings. A network secret keeps the key outside the machine.",
+     "say": [
+      "Predict. A colleague puts an API key in an environment variable, in a shared cloud environment. What is the risk?",
+      "Everyone who uses that environment can read the key. A network secret keeps it outside the machine."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "From zero to controlled",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "From zero to controlled",
+     "sub": "First control, then freedom",
+     "say": [
+      "Chapter four. From zero to controlled."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A safe order for a new project",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "db",
+       "text": "1. Version control"
+      },
+      {
+       "icon": "eye",
+       "text": "2. Watch",
+       "sub": "Manual or plan mode"
+      },
+      {
+       "icon": "doc",
+       "text": "3. Write CLAUDE.md"
+      },
+      {
+       "icon": "shield",
+       "text": "4. Set permissions"
+      },
+      {
+       "icon": "lock",
+       "text": "5. Add one or two hooks"
+      },
+      {
+       "icon": "rocket",
+       "text": "6. Give more freedom"
+      }
+     ],
+     "say": [
+      "For a new project, follow this order.",
+      "Put it under version control, so that every change can be seen and undone.",
+      "Work in manual or plan mode for the first days, and watch what it asks for.",
+      "Write a short CLAUDE dot M D from the mistakes that you saw.",
+      "Allow the harmless commands, deny the secrets, and ask before anything leaves the machine.",
+      "Take the one or two rules that must never fail, and make them hooks.",
+      "Only then give it more freedom, inside a container, a virtual machine, or the cloud."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "team",
+     "title": "Teaching other people",
+     "caption": "Five short lessons, with real tasks.",
+     "lead": 1,
+     "labels": [
+      "1. One good request",
+      "2. Find an error in an answer",
+      "3. Teach the tool",
+      "4. Permission or prompt?",
+      "5. Local or cloud?"
+     ],
+     "say": [
+      "You can teach this to a colleague or a class in five lessons.",
+      "One, a good request, on a real task.",
+      "Two, checking. Everyone finds an error in an AI answer. This lesson matters most.",
+      "Three, write a Project or a CLAUDE dot M D, and compare before and after.",
+      "Four, show one action refused by a permission, and one that a prompt only discourages.",
+      "Five, run the same task locally and in the cloud, and list what each one could reach."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Know: the right text in the right place",
+      "Do: deny, then ask, then allow",
+      "Must always hold? Use a hook",
+      "Real barrier: container or virtual machine",
+      "First control, then freedom"
+     ],
+     "say": [
+      "Let us recap the main points.",
+      "What it should know: put the right text in the right place.",
+      "What it may do: deny, then ask, then allow.",
+      "If a rule must always hold, use a hook.",
+      "Where it runs: for a real barrier, use a container or a virtual machine.",
+      "And give control first, then freedom."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "*Teach* it. *Limit* it.",
+      "Then let it *work*."
+     ],
+     "say": [
+      "Teach the tool, limit it, and then let it work.",
+      "This was the last video of the specialist topics. Now choose one small, real project, and try these controls on it."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "In which order does Claude Code check permission rules?",
+    "options": [
+     "Allow, ask, deny",
+     "Ask, allow, deny",
+     "Deny, ask, allow",
+     "The newest rule first"
+    ],
+    "answer": 2,
+    "why": "The first match wins, so an allow rule can never open a hole in a deny rule."
+   },
+   {
+    "q": "Why should CLAUDE.md stay short?",
+    "options": [
+     "It is loaded in every session",
+     "Long files are deleted",
+     "It is only for passwords",
+     "The model cannot read Markdown"
+    ],
+    "answer": 0,
+    "why": "Keep it under about 200 lines, and put long procedures in skills."
+   },
+   {
+    "q": "Where is \"bypass permissions\" acceptable?",
+    "options": [
+     "On your main computer",
+     "In production",
+     "In a shared class account",
+     "In a container or virtual machine that you can afford to lose"
+    ],
+    "answer": 3,
+    "why": "It skips the questions, so the environment itself must be the barrier."
+   },
+   {
+    "q": "What can Claude Code in the cloud NOT touch?",
+    "options": [
+     "The copy of your repository",
+     "Your local files",
+     "Its virtual machine",
+     "Files that it creates"
+    ],
+    "answer": 1,
+    "why": "It works in a temporary virtual machine with a fresh copy of the repository."
+   },
+   {
+    "q": "What is the first step in the safe order for a new project?",
+    "options": [
+     "Bypass permissions",
+     "Write ten hooks",
+     "Put the project under version control",
+     "Give it full network access"
+    ],
+    "answer": 2,
+    "why": "Then every change can be seen and undone."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Permission",
+    "def": "A rule enforced by the program, whatever the model decides: deny, ask or allow."
+   },
+   {
+    "term": "Permission mode",
+    "def": "It decides what happens to every action that no rule covers, for example manual, plan or auto."
+   },
+   {
+    "term": "Hook",
+    "def": "Your own script that runs at a fixed moment, such as before a tool or after an edit. It can block an action."
+   },
+   {
+    "term": "Skill",
+    "def": "A procedure whose full text is loaded only when it is needed."
+   },
+   {
+    "term": "Network secret",
+    "def": "An API key stored outside the cloud machine and added to the request after it leaves."
+   }
+  ],
+  "tryIt": {
+   "title": "Set up one AI tool for a real project",
+   "prompt": "Help me set up an AI tool for this project:\n<project>\n(what it is, the tool I use, the commands or steps, the mistakes it made, and what must never happen)\n</project>\n\n1) Sort my points into: instructions file, skill, permission, hook, connector. Explain each choice in one line. 2) Write the instructions file, at most 30 lines, with a reason for each rule that has one. 3) Write one deny, one ask and one allow rule, and tell me one way around the deny rule. 4) Recommend where the tool should run and which mode to start with. 5) Give me three small tests that show whether the setup works.",
+   "deliverable": "An instructions file, three tested rules, and a choice of environment and mode."
+  }
+ }
+}

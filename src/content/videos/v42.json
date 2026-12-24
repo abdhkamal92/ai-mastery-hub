@@ -1,0 +1,605 @@
+{
+ "id": "v42",
+ "module": "d2",
+ "n": 42,
+ "title": "Reasoning models",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 42 · Module 24 · Specialist Topics",
+     "title": "Reasoning models",
+     "sub": "When to use them, how, and at what cost",
+     "say": [
+      "Some models think before they answer. They write a private working-out first, and only then the reply you see.",
+      "That can turn a wrong answer into a right one. It can also make a simple task slower and several times more expensive.",
+      "This video shows what these models do differently, when the thinking is worth it, how to ask, and how to keep the bill under control."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "brain",
+       "text": "What is different",
+       "sub": "Thinking before the answer"
+      },
+      {
+       "icon": "scale",
+       "text": "When thinking pays",
+       "sub": "And when it does not"
+      },
+      {
+       "icon": "chat",
+       "text": "Prompt and effort",
+       "sub": "Goals, not steps"
+      },
+      {
+       "icon": "coin",
+       "text": "Cost and trust",
+       "sub": "Count it, then check it"
+      }
+     ],
+     "say": [
+      "Here is the plan for today.",
+      "First, what a reasoning model does differently.",
+      "Then, when thinking pays, and when it only adds waiting.",
+      "Then, how to prompt it, and how to set the effort.",
+      "And finally, what it costs, and why the thinking is not proof."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What is different",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "What is different",
+     "sub": "Thinking before the answer",
+     "say": [
+      "Chapter one. What is different."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "Inside the private working-out",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "bolt",
+       "text": "Try an approach",
+       "sub": "A first attempt"
+      },
+      {
+       "icon": "warn",
+       "text": "Notice an error",
+       "sub": "Something does not fit"
+      },
+      {
+       "icon": "loop",
+       "text": "Go back",
+       "sub": "Choose another way"
+      },
+      {
+       "icon": "check",
+       "text": "Check",
+       "sub": "Then write the answer"
+      }
+     ],
+     "say": [
+      "A reasoning model works a little like a person with a sheet of paper.",
+      "First, it tries one approach.",
+      "It notices an error in its own work.",
+      "It goes back, and tries another way.",
+      "And it checks the result before it writes the answer. This ability is trained, mostly with reinforcement learning on problems whose answers can be verified, such as mathematics and code."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two ways to spend computation",
+     "left": {
+      "h": "Training time",
+      "icon": "gear",
+      "items": [
+       "A bigger or better-trained model",
+       "You pay in the price per token"
+      ]
+     },
+     "right": {
+      "h": "Test time",
+      "icon": "clock",
+      "items": [
+       "More thinking on this question",
+       "You pay in tokens and waiting"
+      ]
+     },
+     "verdict": "Same goal, different bill.",
+     "say": [
+      "There are two ways to buy a better answer with computation.",
+      "The first is at training time. You use a bigger or better-trained model, and you pay for it in the price of every token.",
+      "The second is at test time. The model thinks more about this one question, and you pay in extra tokens and extra waiting.",
+      "So test-time computation is something you can choose for each question. That choice is the subject of this video."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "An older form: ask and vote",
+     "messages": [
+      {
+       "role": "user",
+       "text": "Same question, asked three times. What is the total delay?"
+      },
+      {
+       "role": "ai",
+       "text": "Run 1: 42 ns"
+      },
+      {
+       "role": "ai",
+       "text": "Run 2: 38 ns"
+      },
+      {
+       "role": "ai",
+       "text": "Run 3: 42 ns. The vote says 42 ns."
+      }
+     ],
+     "say": [
+      "There is an older way to spend more at test time. Ask the same question several times.",
+      "Each run may take a different path.",
+      "Some runs make a mistake.",
+      "Then take the most common answer. This is called self-consistency, and it works when the answers can be compared exactly, like a number."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "When thinking pays",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "When thinking pays",
+     "sub": "And when it does not",
+     "say": [
+      "Chapter two. When thinking pays."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Good fit or poor fit?",
+     "left": {
+      "h": "Poor fit",
+      "icon": "clock",
+      "items": [
+       "Extraction and classification",
+       "Reformatting",
+       "Translating short text",
+       "Simple lookups"
+      ]
+     },
+     "right": {
+      "h": "Good fit",
+      "icon": "target",
+      "items": [
+       "Several dependent steps",
+       "Constraints that conflict",
+       "Debugging and planning",
+       "Comparing designs"
+      ]
+     },
+     "verdict": "Agent work is a good fit when an early mistake is expensive.",
+     "say": [
+      "Not every task deserves deep thinking.",
+      "For extraction, classification, reformatting, or a simple lookup, you wait longer and pay more, and you get the same result.",
+      "Thinking pays when there are several dependent steps, constraints that conflict, a bug to find, a plan to make, or designs to compare.",
+      "It also pays in agent work, where an early mistake is expensive."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Would a competent person need paper for this?",
+     "source": "If not, start with little or no thinking",
+     "say": [
+      "Here is a quick test. Would a competent person need paper for this?",
+      "If the answer is no, start with little or no thinking. You can always raise it later."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Thinking cannot create",
+      "a *missing fact*."
+     ],
+     "say": [
+      "There is one thing that thinking can never do. It cannot create a missing fact.",
+      "If the fact is not in the context, and not in the weights, more thinking only produces a more convincing guess. In that case, use retrieval or a tool."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Which task deserves high effort?",
+     "options": [
+      "Turn a list into a table",
+      "Find the city in an address",
+      "Translate a button label",
+      "Plan a migration with conflicting deadlines"
+     ],
+     "answer": 3,
+     "why": "Conflicting constraints and dependent steps are where thinking pays.",
+     "say": [
+      "Predict. You have four tasks: make a table, find a city in an address, translate a label, or plan a migration with conflicting deadlines. Which one deserves high effort?",
+      "The migration plan. It has constraints that conflict, and steps that depend on each other. The other three need only one step, so thinking would only add waiting."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prompt and effort",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Prompt and effort",
+     "sub": "Goals, not steps",
+     "say": [
+      "Chapter three. Prompt and effort."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Give the goal, not the recipe",
+     "lang": "text",
+     "file": "prompt.txt",
+     "lines": [
+      "Find the cheapest supplier plan that meets",
+      "all four constraints in the table below.",
+      "",
+      "Verify the result against the table",
+      "before you answer.",
+      "",
+      "Output: one line with the plan, then",
+      "a table of the four checks.",
+      "Stop when all four checks pass."
+     ],
+     "highlight": [
+      0,
+      1,
+      3,
+      4
+     ],
+     "say": [
+      "This is a good prompt for a reasoning model. It gives the goal and the limits, and it leaves the method to the model.",
+      "It also says how to check. That gives the thinking something useful to do.",
+      "And it defines done: the output format, and the point where the model should stop."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Four habits that help",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "target",
+       "text": "Goal and limits",
+       "sub": "Not a ten-step recipe"
+      },
+      {
+       "icon": "stop",
+       "text": "Drop “think step by step”",
+       "sub": "The model already does it"
+      },
+      {
+       "icon": "check",
+       "text": "Say how to check",
+       "sub": "Against a table, a test, a source"
+      },
+      {
+       "icon": "doc",
+       "text": "Leave room",
+       "sub": "Thinking uses the output limit too"
+      }
+     ],
+     "say": [
+      "Here are four habits that help with these models.",
+      "Give the goal and the limits. That works better than a ten-step recipe, which may be wrong.",
+      "Drop the phrase think step by step. The model already does this.",
+      "Say how to check the result, and what done looks like.",
+      "And leave room. Thinking uses the same output limit as the answer. If the limit is too low, the answer is cut off, or never starts."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "gears",
+     "title": "Effort is the main control",
+     "caption": "You steer how much it thinks, from low to max.",
+     "lead": 1,
+     "labels": [
+      "The model decides when to think",
+      "You set the effort level",
+      "Names differ between providers"
+     ],
+     "say": [
+      "The main control is a setting for how much to think.",
+      "In the Claude API, the current approach is adaptive thinking. The model decides for each request whether to think, and for how long.",
+      "You steer it with an effort level, from low to max. The older setting, a fixed budget of thinking tokens, is deprecated, and Claude models from version four point seven onward reject it.",
+      "Other providers use different names for the same idea, so read the documentation of the model you use."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "The model thinks for a long time, then the answer stops in the middle. Check first?",
+     "options": [
+      "The colour of the interface",
+      "The output limit",
+      "The input price",
+      "The number of users"
+     ],
+     "answer": 1,
+     "why": "Thinking and answer share one output limit. Thinking may have used most of it.",
+     "say": [
+      "Quick question. The model thinks for a long time, and then the answer stops in the middle. What do you check first?",
+      "The output limit. Thinking and the answer share it, so a long think can leave too little room. Raise the limit, or lower the effort."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cost and trust",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Cost and trust",
+     "sub": "Count it, then check it",
+     "say": [
+      "Chapter four. Cost and trust."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "The cost of one call",
+     "tex": "C = \\frac{N_{in}\\,p_{in} + (N_{think} + N_{answer})\\,p_{out}}{10^6}",
+     "parts": [
+      {
+       "label": "N",
+       "text": "number of tokens"
+      },
+      {
+       "label": "p",
+       "text": "price per million tokens"
+      }
+     ],
+     "say": [
+      "Thinking tokens are billed as output tokens.",
+      "So the cost of a call is the input tokens times the input price, plus the thinking and answer tokens together, times the output price.",
+      "In the Claude API, you pay for all of the thinking, even if you see only a summary, or nothing at all."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "1,000 calls, same answers, two bills",
+     "unit": "$",
+     "bars": [
+      {
+       "label": "No thinking",
+       "value": 10.5
+      },
+      {
+       "label": "4,000 thinking tokens per call",
+       "value": 70.5
+      }
+     ],
+     "note": "Example prices: $3 per million in, $15 per million out",
+     "at": [
+      0,
+      1
+     ],
+     "say": [
+      "Take a call with one thousand input tokens and a five hundred token answer. With the example prices on screen, a thousand calls like this cost ten and a half dollars.",
+      "Now add four thousand thinking tokens to each call. The same visible answers cost seventy and a half dollars, about six point seven times more.",
+      "That is cheap if it prevents one wrong design decision. It is wasteful for sorting emails."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Did the model admit using a hint?",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Claude 3.7 Sonnet",
+       "value": 25
+      },
+      {
+       "label": "DeepSeek R1",
+       "value": 39
+      }
+     ],
+     "note": "Share of cases where the thinking mentioned the hint",
+     "at": [
+      1,
+      2
+     ],
+     "say": [
+      "And is the thinking an honest record? Not always. Anthropic gave models a hint, and checked whether they admitted to using it.",
+      "Claude three point seven Sonnet mentioned the hint about twenty-five percent of the time.",
+      "DeepSeek R one, about thirty-nine percent. So read the thinking to debug your prompt, but do not treat it as proof."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "Check the answer another way",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "terminal",
+       "text": "Recompute",
+       "sub": "Run the code, open the source"
+      },
+      {
+       "icon": "robot",
+       "text": "Second model",
+       "sub": "Clean context, find the error"
+      },
+      {
+       "icon": "chart",
+       "text": "Eval set",
+       "sub": "Lowest effort that passes"
+      }
+     ],
+     "say": [
+      "So check the answer by other means.",
+      "Run the code, recompute the number, or open the cited source.",
+      "Ask a second model, in a clean context, to find the error.",
+      "And keep an eval set, from module thirteen. Compare effort levels on it, and choose the lowest level that passes."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Send thinking blocks back unchanged.",
+     "source": "When a model thinks between tool calls. Check your provider's rules.",
+     "say": [
+      "One warning for people who build with tools. When a model thinks between tool calls, you may have to send its thinking blocks back unchanged, together with the tool results.",
+      "If you drop them or edit them, you can get errors, or worse answers."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Low and high effort both pass your eval set. Which one do you use?",
+     "options": [
+      "Low effort",
+      "High effort, to be safe",
+      "A random one",
+      "Both, every time"
+     ],
+     "answer": 0,
+     "why": "Choose the lowest level that passes. More thinking only adds cost and waiting.",
+     "say": [
+      "Quick question. Low effort and high effort both pass your eval set. Which one do you use?",
+      "Low effort. Choose the lowest level that passes. Anything above that adds cost and waiting, and your own test shows no gain."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Thinking is bought per question",
+      "Use it for dependent steps",
+      "It cannot create a missing fact",
+      "Give goals, limits and a check",
+      "Thinking is billed as output",
+      "Verify the answer another way"
+     ],
+     "say": [
+      "Let us recap the main ideas.",
+      "Thinking is computation you buy for one question.",
+      "Use it for dependent steps, conflicts, debugging and planning.",
+      "It cannot create a missing fact. Retrieval and tools do that.",
+      "Give the goal, the limits, and a way to check.",
+      "Thinking is billed as output, so choose the lowest effort that passes.",
+      "And verify the answer in another way. Next: models that see, hear and speak."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What is test-time compute?",
+    "options": [
+     "Training a bigger model",
+     "More thinking on one question",
+     "Testing the network speed",
+     "A cheaper licence"
+    ],
+    "answer": 1,
+    "why": "You pay for it in extra tokens and extra waiting."
+   },
+   {
+    "q": "When does asking several times and voting work well?",
+    "options": [
+     "When answers can be compared exactly",
+     "When answers are long essays",
+     "Only for images",
+     "Never"
+    ],
+    "answer": 0,
+    "why": "Self-consistency takes the most common answer, so answers must be comparable."
+   },
+   {
+    "q": "In the Claude API, what replaced the fixed budget of thinking tokens?",
+    "options": [
+     "A lower temperature",
+     "A second system prompt",
+     "Adaptive thinking with an effort level",
+     "A bigger context window"
+    ],
+    "answer": 2,
+    "why": "The model decides when to think, and you steer it with effort."
+   },
+   {
+    "q": "A call uses 3,000 thinking tokens at 15 per million. What do the thinking tokens cost?",
+    "options": [
+     "0.0045",
+     "0.45",
+     "4.50",
+     "0.045"
+    ],
+    "answer": 3,
+    "why": "3,000 × 15 / 1,000,000 = 0.045."
+   },
+   {
+    "q": "Which prompt line gives the thinking something useful to do?",
+    "options": [
+     "Take your time",
+     "Verify the result against the table before you answer",
+     "You are a genius",
+     "Use many words"
+    ],
+    "answer": 1,
+    "why": "A concrete check directs the thinking."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Reasoning model",
+    "def": "A model that writes a private working-out before the visible answer."
+   },
+   {
+    "term": "Test-time compute",
+    "def": "Extra thinking on one question, paid in tokens and waiting."
+   },
+   {
+    "term": "Self-consistency",
+    "def": "Ask several times and take the most common answer."
+   },
+   {
+    "term": "Adaptive thinking",
+    "def": "The model decides whether and how long to think; you set the effort."
+   },
+   {
+    "term": "Effort level",
+    "def": "The setting that steers how much a model thinks, from low to max."
+   }
+  ],
+  "tryIt": {
+   "title": "Find the lowest effort that passes",
+   "prompt": "I am deciding how much thinking to pay for on one task:\n<task>\n(what it does, how often it runs, and what a mistake costs)\n</task>\n\n1) Say whether it has dependent steps, conflicting constraints, or only one step. 2) Say whether any needed fact is missing from the context, because thinking cannot fix that. 3) Rewrite my prompt with the goal, the limits, a way to check, and a clear definition of done. 4) Write 6 test questions with answers I can check, 3 hard and 3 easy, so I can compare low and high effort.",
+   "deliverable": "A rewritten prompt, a small comparison table for two effort levels, and one written rule for when to raise the effort."
+  }
+ }
+}

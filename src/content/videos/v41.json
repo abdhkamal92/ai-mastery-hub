@@ -1,0 +1,657 @@
+{
+ "id": "v41",
+ "module": "d1",
+ "n": 41,
+ "title": "Inside an LLM",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 41 · Module 23 · Specialist Topics",
+     "title": "Inside an LLM",
+     "sub": "Transformers, attention and MoE",
+     "say": [
+      "In module one, a language model was a box. Tokens go in, and probabilities come out. Today we open that box.",
+      "You do not need this to write a good prompt. You do need it to understand why long context is expensive, and why output is slower than input.",
+      "We will follow one token through the model, work through a small attention example, and size the memory behind a long conversation."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "pipeline",
+       "text": "The path of a token",
+       "sub": "From token to next token"
+      },
+      {
+       "icon": "eye",
+       "text": "Attention",
+       "sub": "How tokens read each other"
+      },
+      {
+       "icon": "clock",
+       "text": "Speed and memory",
+       "sub": "Prefill, decode, KV cache"
+      },
+      {
+       "icon": "chip",
+       "text": "Mixture of experts",
+       "sub": "And how to read a model card"
+      }
+     ],
+     "say": [
+      "Here is the plan for today.",
+      "First, the path of a token through the model.",
+      "Then attention, the idea that lets tokens read each other.",
+      "Then speed and memory: where the time and the space go.",
+      "And finally, mixture of experts, and how to read a model card."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The path of a token",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "The path of a token",
+     "sub": "From token to next token",
+     "say": [
+      "Chapter one. The path of a token."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "One token, four stages",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "db",
+       "text": "Embedding",
+       "sub": "Token id becomes a vector"
+      },
+      {
+       "icon": "target",
+       "text": "Position",
+       "sub": "Where the token sits"
+      },
+      {
+       "icon": "layers",
+       "text": "Layers",
+       "sub": "Dozens of identical blocks"
+      },
+      {
+       "icon": "chart",
+       "text": "Output",
+       "sub": "A score for each next token"
+      }
+     ],
+     "say": [
+      "Let us follow one token through the model.",
+      "First, embedding. The token id is looked up in a table, and it becomes a vector, which is a list of a few thousand numbers.",
+      "Second, position. Attention alone does not know word order, so the position must be added. Many current models rotate the vector by an angle that depends on its position.",
+      "Third, the layers. The vector passes through dozens of identical blocks, one after another.",
+      "And last, the output. The final vector gives one score for every possible next token."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Inside one layer",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "chat",
+       "text": "Attention",
+       "sub": "Tokens exchange information"
+      },
+      {
+       "icon": "neural",
+       "text": "Feed-forward network",
+       "sub": "Each token is processed alone"
+      },
+      {
+       "icon": "loop",
+       "text": "Residual connections",
+       "sub": "Add the result, do not replace"
+      }
+     ],
+     "say": [
+      "Now look inside one of those blocks. It has two working parts.",
+      "The first is attention. This is where tokens exchange information.",
+      "The second is a feed-forward network. Here, each token is processed alone.",
+      "And both parts use residual connections. Each part adds its result to the vector instead of replacing it, so information from the early layers survives."
+     ]
+    },
+    {
+     "kind": "dist",
+     "title": "Scores become probabilities",
+     "prompt": "The amplifier oscillates because …",
+     "tokens": [
+      {
+       "label": "it",
+       "logit": 2.4
+      },
+      {
+       "label": "the",
+       "logit": 2.0
+      },
+      {
+       "label": "of",
+       "logit": 1.3
+      },
+      {
+       "label": "its",
+       "logit": 0.4
+      }
+     ],
+     "temps": [
+      1,
+      1,
+      1
+     ],
+     "say": [
+      "At the end, the model has one raw score, called a logit, for every token in its vocabulary. Here are four of them, as an illustration.",
+      "A function called softmax turns those scores into probabilities that add up to one.",
+      "One token is chosen, it joins the text, and the model runs again to produce the next one."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Take the position information out of a model. What does attention lose?",
+     "options": [
+      "The meaning of each word",
+      "The vocabulary",
+      "The order of the words",
+      "The user's question"
+     ],
+     "answer": 2,
+     "why": "Attention compares vectors. Without position, it does not know word order.",
+     "say": [
+      "Predict. You take the position information out of a model. What does attention lose?",
+      "It loses the order of the words. Attention only compares vectors with each other. Without position, dog bites man and man bites dog would look the same to it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Attention",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Attention",
+     "sub": "How tokens read each other",
+     "say": [
+      "Chapter two. Attention."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Every token makes three vectors",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "search",
+       "text": "Query",
+       "sub": "What am I looking for?"
+      },
+      {
+       "icon": "lock",
+       "text": "Key",
+       "sub": "What do I offer?"
+      },
+      {
+       "icon": "doc",
+       "text": "Value",
+       "sub": "The information I hand over"
+      }
+     ],
+     "say": [
+      "Attention sounds mysterious, but the idea is simple. Each token produces three vectors.",
+      "The query says what this token is looking for.",
+      "The key says what this token offers.",
+      "And the value is the information it hands over when another token is interested."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Compare, weigh, average",
+     "tex": "\\mathrm{Attention}(Q,K,V) = \\mathrm{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right)V",
+     "parts": [
+      {
+       "label": "QKᵀ",
+       "text": "compare queries with keys"
+      },
+      {
+       "label": "√dₖ",
+       "text": "keep the scores small"
+      },
+      {
+       "label": "V",
+       "text": "average the values"
+      }
+     ],
+     "say": [
+      "Here is the famous formula, and it has only three steps.",
+      "Compare the query with every key the token can see. Divide by the square root of the key size, so the scores do not grow with the dimension.",
+      "Then softmax turns the scores into weights that add up to one, and the token takes the weighted average of the values."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "What does “it” mean here?",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "amplifier (score 2)",
+       "value": 67
+      },
+      {
+       "label": "oscillates (score 1)",
+       "value": 24
+      },
+      {
+       "label": "because (score 0)",
+       "value": 9
+      }
+     ],
+     "note": "Exponentials: 7.39, 2.72 and 1.00. Their sum is 11.11.",
+     "at": [
+      1,
+      2,
+      3
+     ],
+     "say": [
+      "Take this sentence. The amplifier oscillates because it has too little phase margin. What does the pronoun mean? The model compares its query with the keys of the earlier words.",
+      "Suppose the scaled scores are two for amplifier, one for oscillates, and zero for because. After softmax, amplifier gets a weight of about sixty-seven percent.",
+      "Oscillates gets about twenty-four percent.",
+      "And because gets nine. So the new vector of the pronoun is about two thirds amplifier. That is how the model links it to the right noun."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "neural",
+     "side": "right",
+     "title": "Many heads, looking back only",
+     "caption": "Real models run many comparisons at the same time.",
+     "lead": 1,
+     "labels": [
+      "Many heads work in parallel",
+      "Each can follow another relation",
+      "Causal mask: earlier tokens only"
+     ],
+     "say": [
+      "One comparison is not enough for real language.",
+      "So a model runs many in parallel. Each one is called a head.",
+      "Different heads can follow different relations between the words.",
+      "And a text generator adds a causal mask. A token may look at earlier tokens only, never at later ones."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Attention weights are not an explanation of an answer.",
+     "source": "They show where information flowed in one head of one layer",
+     "say": [
+      "One warning. Attention weights are not an explanation of an answer.",
+      "They only show where information flowed, in one head of one layer. Do not present them as the reason for a decision."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Speed and memory",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Speed and memory",
+     "sub": "Prefill, decode and the KV cache",
+     "say": [
+      "Chapter three. Speed and memory."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Reading is fast, writing is slow",
+     "left": {
+      "h": "Prefill: reading",
+      "icon": "doc",
+      "items": [
+       "The prompt is known in advance",
+       "All tokens in parallel",
+       "Input tokens"
+      ]
+     },
+     "right": {
+      "h": "Decode: writing",
+      "icon": "clock",
+      "items": [
+       "The answer is not known yet",
+       "One token at a time",
+       "Usually limited by memory speed"
+      ]
+     },
+     "verdict": "A shorter answer is the easiest way to a faster one.",
+     "say": [
+      "Why does a model read a long prompt quickly, and then write slowly?",
+      "Reading is called prefill. The whole prompt is known in advance, so all of its tokens can be processed in parallel.",
+      "Writing is called decode. Each token depends on the one before it, so they come one at a time. The usual limit is how fast the weights can be read from memory.",
+      "This is why output tokens normally cost more, and why a shorter answer is the easiest way to get a faster one."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "The KV cache",
+     "tex": "M_{KV} = 2 \\cdot L \\cdot n_{kv} \\cdot d_{head} \\cdot T \\cdot b",
+     "parts": [
+      {
+       "label": "2",
+       "text": "keys and values"
+      },
+      {
+       "label": "L",
+       "text": "layers"
+      },
+      {
+       "label": "n·d",
+       "text": "heads × head size"
+      },
+      {
+       "label": "T",
+       "text": "tokens in context"
+      },
+      {
+       "label": "b",
+       "text": "bytes per number"
+      }
+     ],
+     "say": [
+      "While it writes, the model keeps the keys and values of every earlier token, so it does not compute them again. This store is the KV cache.",
+      "Its size is all of these multiplied together. More layers, more heads, or a longer context all make it bigger.",
+      "The important letter is T. The cache grows with every token of context, and each user needs a separate one."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "KV cache of one 8B model",
+     "unit": " GiB",
+     "bars": [
+      {
+       "label": "8,192 tokens",
+       "value": 1
+      },
+      {
+       "label": "131,072 tokens",
+       "value": 16
+      }
+     ],
+     "note": "32 layers, 8 key/value heads of size 128, 2 bytes per number",
+     "say": [
+      "Take a model with eight billion parameters. At about eight thousand tokens, the cache takes one gigabyte.",
+      "At about one hundred and thirty-one thousand tokens, it takes sixteen. That is more than the sixteen-bit weights of the model itself.",
+      "And with thirty-two key and value heads instead of eight, it would be four times larger. Sharing these heads is called grouped-query attention, and this is the reason for it."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A short question gets a very long, slow answer. What helps most?",
+     "options": [
+      "Ask for a shorter answer",
+      "Shorten the question",
+      "Upload fewer files",
+      "Turn off the causal mask"
+     ],
+     "answer": 0,
+     "why": "The time goes into decoding, one token at a time. Fewer output tokens, less waiting.",
+     "say": [
+      "Quick question. A short prompt gets a very long answer, and it feels slow. What helps most?",
+      "Ask for a shorter answer. The prompt is processed in parallel, so it is not the problem. The time goes into writing, one token after another."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mixture of experts",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Mixture of experts",
+     "sub": "Total and active parameters",
+     "say": [
+      "Chapter four. Mixture of experts."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Dense or mixture of experts?",
+     "left": {
+      "h": "Dense model",
+      "icon": "layers",
+      "items": [
+       "Every token uses every weight",
+       "One feed-forward network per layer"
+      ]
+     },
+     "right": {
+      "h": "Mixture of experts",
+      "icon": "funnel",
+      "items": [
+       "The feed-forward part is split",
+       "A small router picks a few experts",
+       "Less computation per token"
+      ]
+     },
+     "verdict": "It saves computation. It does not save memory.",
+     "say": [
+      "Some model cards give two sizes. Here is why.",
+      "In a dense model, every token uses every weight.",
+      "In a mixture of experts, the feed-forward part of each layer is split into several experts, and a small router sends each token to a few of them.",
+      "This saves computation, but not memory. Any expert may be needed for the next token, so all the weights must be available."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Mixtral 8x7B",
+     "unit": " B parameters",
+     "bars": [
+      {
+       "label": "Total: decides memory",
+       "value": 47
+      },
+      {
+       "label": "Active per token: decides speed",
+       "value": 13
+      }
+     ],
+     "note": "8 experts per layer, 2 used for each token",
+     "say": [
+      "Mixtral is a well-documented example. It has eight experts in each layer, and it holds about forty-seven billion parameters in total.",
+      "But each token uses only two experts per layer, so about thirteen billion parameters are active. It needs the memory of a big model, and runs at roughly the speed of a much smaller one."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "“This model has a coding expert and a medical expert inside.” Right?",
+     "options": [
+      "Yes, each expert is one subject",
+      "No, routing is learned per token",
+      "Yes, and you pick one in the prompt",
+      "No, there is only one expert"
+     ],
+     "answer": 1,
+     "why": "Routing is learned per token and rarely matches human topics.",
+     "say": [
+      "Predict. A colleague says: this model has a coding expert and a medical expert inside. Is that right?",
+      "No. Routing is learned for each token, and it rarely matches human topics. An expert is a part of the network, not a specialist in a subject."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Reading a model card",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "scale",
+       "text": "Total and active parameters",
+       "sub": "Memory and speed"
+      },
+      {
+       "icon": "doc",
+       "text": "Context length",
+       "sub": "A maximum, not a quality promise"
+      },
+      {
+       "icon": "chat",
+       "text": "Base or instruct",
+       "sub": "Continues text, or follows requests"
+      },
+      {
+       "icon": "lock",
+       "text": "Licence",
+       "sub": "Open weights is not always free use"
+      }
+     ],
+     "say": [
+      "Now you can read a model card. Check four things.",
+      "Total and active parameters. Total decides memory, and active decides speed.",
+      "Context length. This is the maximum the model accepts. Quality near the maximum is a separate question, so test it.",
+      "Base or instruct. A base model continues text. An instruct model has been trained to follow requests.",
+      "And the licence. Open weights does not always mean free for commercial use, so read the terms."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "A layer: attention, then feed-forward",
+      "Attention: compare, weigh, average",
+      "Prefill in parallel, decode one by one",
+      "The KV cache grows with every token",
+      "MoE saves computation, not memory"
+     ],
+     "say": [
+      "Let us recap the main ideas.",
+      "Each layer has attention, where tokens exchange information, and a feed-forward network, where they work alone.",
+      "Attention compares queries with keys, turns scores into weights, and averages the values.",
+      "The prompt is read in parallel, but the answer is written one token at a time.",
+      "The KV cache grows with every token of context.",
+      "And a mixture of experts saves computation, not memory."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "Now the box is *open*.",
+      "Next: models that *think* first."
+     ],
+     "say": [
+      "So now the box is open.",
+      "Next, we look at models that think before they answer."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What does the query vector of a token say?",
+    "options": [
+     "What the token is looking for",
+     "How long the answer will be",
+     "Which user sent it",
+     "Where the token is stored"
+    ],
+    "answer": 0,
+    "why": "The query is compared with the keys of the tokens it can see."
+   },
+   {
+    "q": "Why are attention scores divided by the square root of the key size?",
+    "options": [
+     "To save memory",
+     "To hide later tokens",
+     "To stop them growing with the dimension",
+     "To pick the next token"
+    ],
+    "answer": 2,
+    "why": "Without scaling, larger vectors give larger scores."
+   },
+   {
+    "q": "What does a residual connection do?",
+    "options": [
+     "Deletes old tokens",
+     "Adds a part's result to the vector instead of replacing it",
+     "Connects two users",
+     "Chooses an expert"
+    ],
+    "answer": 1,
+    "why": "This is how information from early layers survives."
+   },
+   {
+    "q": "What does grouped-query attention reduce?",
+    "options": [
+     "The vocabulary",
+     "The price of the licence",
+     "The number of layers",
+     "The size of the KV cache"
+    ],
+    "answer": 3,
+    "why": "Query heads share key/value heads, so fewer keys and values are stored."
+   },
+   {
+    "q": "Which number on a model card tells you how much memory the weights need?",
+    "options": [
+     "Active parameters",
+     "Total parameters",
+     "Context length",
+     "Release date"
+    ],
+    "answer": 1,
+    "why": "All the weights must be available, even if only some are used per token."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Embedding",
+    "def": "The vector that a token id is turned into at the start."
+   },
+   {
+    "term": "Attention",
+    "def": "The step where tokens compare queries with keys and average the values."
+   },
+   {
+    "term": "Prefill and decode",
+    "def": "Reading the prompt in parallel, then writing the answer one token at a time."
+   },
+   {
+    "term": "KV cache",
+    "def": "Stored keys and values of earlier tokens; grows with the context, one per user."
+   },
+   {
+    "term": "Mixture of experts",
+    "def": "A model whose router sends each token to a few experts in each layer."
+   }
+  ],
+  "tryIt": {
+   "title": "Read one model card like an engineer",
+   "prompt": "Here is a model card for an open-weight model:\n<card>\n(paste the model card or its configuration file)\n</card>\n\n1) List total parameters, active parameters, context length, base or instruct, and the licence. Write \"not stated\" when something is missing. 2) From the configuration, compute the KV cache per token with 2 × layers × key/value heads × head size × bytes per number, and show the arithmetic. 3) Give the cache size at 8,192 and 32,768 tokens. 4) Tell me which claims on the card I should test myself.",
+   "deliverable": "A short table for one real model: parameters, licence, and KV cache at two context lengths."
+  }
+ }
+}
