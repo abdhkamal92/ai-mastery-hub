@@ -4,5 +4,11 @@
   "duration": 516.0,
   "hash": "9442c8cd",
   "bytes": 2020039
+ },
+ "v02": {
+  "title": "الـ Tokens والـ sampling والـ stop reasons",
+  "duration": 495.8,
+  "hash": "dc7b189a",
+  "bytes": 1946665
  }
 }
