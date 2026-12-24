@@ -33,7 +33,7 @@ export default function Flashcards() {
       <h1 className="text-2xl font-bold">Flashcards</h1>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Spaced repetition (SM-2). {due.length} due today · {learned}/{deck.length} learned.</p>
       <div className="mt-3 flex gap-1.5">
-        {[['all', 'All'], ['a', 'Architect'], ['b', 'Operator'], ['c', 'Multiplier']].map(([k, l]) => (
+        {[['all', 'All'], ['a', 'Architect'], ['b', 'Operator'], ['c', 'Multiplier'], ['d', 'Specialist']].map(([k, l]) => (
           <button key={k} onClick={() => { setFilter(k); setFlipped(false); }} className={`chip ${filter === k ? '!bg-brand-600 !text-white' : ''}`}>{l}</button>
         ))}
       </div>

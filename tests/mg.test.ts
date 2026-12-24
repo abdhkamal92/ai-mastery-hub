@@ -27,15 +27,14 @@ function collect(node: unknown, key: string, out: unknown[] = []): unknown[] {
   return out;
 }
 
-describe('the 40-video course', () => {
-  it('has videos 1-40, each in a real module, and every module has one', () => {
-    expect(ids.length).toBe(40);
+describe('the 49-video course', () => {
+  it('has videos 1-49, each in a real module, and every module has one', () => {
+    expect(ids.length).toBe(49);
     const ns = ids.map((id) => load(id).n).sort((a, b) => a - b);
-    expect(ns).toEqual(Array.from({ length: 40 }, (_, i) => i + 1));
+    expect(ns).toEqual(Array.from({ length: 49 }, (_, i) => i + 1));
     const modules = new Set(ids.map((id) => load(id).module));
     for (const m of modules) expect(CHAPTERS.some((c) => c.id === m)).toBe(true);
-    // stage 4 (track D) plays the short lesson until its own videos are recorded
-    for (const c of CHAPTERS.filter((c) => c.track !== 'D')) expect(modules.has(c.id), c.id).toBe(true);
+    for (const c of CHAPTERS) expect(modules.has(c.id), c.id).toBe(true);
   });
 });
 

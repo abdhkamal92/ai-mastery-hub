@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { openFile } from '../lib/saveFile';
 import { lib, type LibDoc } from '../lib/idb';
 import { addPdf, addText, indexDoc, MIN_CHARS } from '../lib/library';
 import { useSettings } from '../lib/settings';
@@ -144,7 +145,7 @@ export default function Library() {
                   <select aria-label="Reading status" className="input !w-32 !py-1 text-xs" value={d.status} onChange={(e) => update({ ...d, status: e.target.value as LibDoc['status'] })}>
                     <option value="to-read">To read</option><option value="reading">Reading</option><option value="done">Done</option>
                   </select>
-                  {d.kind === 'pdf' && <button className="btn-ghost !py-1 text-xs" onClick={async () => { const b = await lib.getFile(d.id); if (b) window.open(URL.createObjectURL(b), '_blank'); }}>Open</button>}
+                  {d.kind === 'pdf' && <button className="btn-ghost !py-1 text-xs" onClick={async () => { const b = await lib.getFile(d.id); if (b) await openFile(d.title, b).catch((e: Error) => window.alert(`Could not open the file: ${e.message}`)); }}>Open</button>}
                   {!d.indexed && !empty && (
                     <button className="btn-ghost !py-1 text-xs" disabled={!s.geminiKey || !!job} title={s.geminiKey ? '' : 'Add a Gemini key in Settings'} onClick={() => void index(d)}>Index for chat</button>
                   )}
