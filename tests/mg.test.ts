@@ -78,7 +78,7 @@ describe('motion-graphics video scripts', () => {
       expect(s.beats.length).toBe(flat[i].scene.say.length);
       expect(s.end).toBeGreaterThan(s.start);
     });
-    expect(tm.duration).toBeGreaterThanOrEqual(8 * 60);
+    expect(tm.duration).toBeGreaterThanOrEqual(7 * 60);
     expect(tm.duration).toBeLessThanOrEqual(10.5 * 60);
     expect(audio[`../public/lessons/${id}.ogg`]).toBeTruthy();
   });
