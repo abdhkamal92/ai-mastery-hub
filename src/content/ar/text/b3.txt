@@ -1,0 +1,16 @@
+الـ Gemini و Gemini Notebook
+الـ long context و Google Workspace والـ Gems والـ Deep Research، و notebooks إجاباتها من مصادرك (كان اسمها NotebookLM).
+تستخدم Gemini في نقط قوته: long context و multimodal و Workspace
+تستخدم Gemini Notebook للمذاكرة ومواد التدريس المبنية على مصادر
+تعرف الحدود: مفيش public consumer API للـ notebooks
+الكلام ده عن حالة المنصات في ديسمبر 2026. أسماء الـ features وحدود الـ plans والإتاحة بتتغيّر كتير: اتأكد من الـ docs الرسمية اللي تحت وتابع صفحة الـ News. NotebookLM اتغيّر اسمه لـ Gemini Notebook في يوليو 2026، ولسه منتج مستقل، ودلوقتي ممكن توصله من تطبيق Gemini كمان.
+**تطبيق Gemini**: chat بـ long context، وقوي في الـ multimodal input (صور، صوت، فيديو، PDFs).
+**الـ Gems**: assistants متظبطة بتعليمات وتقدر تستخدمها كذا مرة.
+**الـ Deep Research**: تقارير بحث على الويب على كذا خطوة.
+**الربط مع Workspace**: الـ Gemini جوه Gmail و Docs و Sheets و Drive (حسب الـ plan).
+**Gemini Notebook**: ارفع مصادر (PDFs و Docs و slides و links و YouTube)، وخد إجابات مبنية عليها هي بس وبمصادرها، ومعاها أدوات مذاكرة زي audio overviews و mind maps و flashcards و quizzes.
+فين Gemini Notebook بيلمع معاك
+**التدريس**: حمّل ملاحظات محاضرات الـ analog layout وفصول الكتاب؛ واعمل quizzes و study guides للطلبة، وبعدها راجعها.
+**الـ PhD**: notebook لكل مجموعة أبحاث (PUF types، attacks، blockchain-IoT)؛ واسأل أسئلة بين الأبحاث وبمصادر.
+**الـ Onboarding**: notebook فيه الـ design guides بتاعة الفريق للمهندسين الجداد.
+كلمة grounded مش معناها صح: ممكن برضه يفهم المصدر غلط. افتح المصادر في أي حاجة هتنشرها أو تدرّسها أو تاخد عليها قرار.
