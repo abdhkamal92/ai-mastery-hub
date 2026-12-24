@@ -64,7 +64,7 @@ describe('motion-graphics video scripts', () => {
     }
   });
 
-  it.each(ids)('%s has a voice track that matches the script and runs 8-10 minutes', (id) => {
+  it.each(ids)('%s has a voice track that matches the script and runs 7 to 10.5 minutes', (id) => {
     const v = load(id);
     const tm = timing(id);
     const flat = flatten(v);

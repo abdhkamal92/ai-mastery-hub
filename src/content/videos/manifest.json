@@ -67,9 +67,9 @@
   "n": 8,
   "title": "Comparing AI tools fairly",
   "chapters": 8,
-  "duration": 494.3,
-  "hash": "d1a83472",
-  "bytes": 2005121
+  "duration": 494.2,
+  "hash": "ea04c088",
+  "bytes": 2004524
  },
  "v09": {
   "module": "b3",
@@ -265,9 +265,9 @@
   "n": 30,
   "title": "Routing and latency",
   "chapters": 6,
-  "duration": 530.3,
-  "hash": "6acfe33a",
-  "bytes": 2160887
+  "duration": 533.8,
+  "hash": "8efc747e",
+  "bytes": 2177902
  },
  "v31": {
   "module": "b6",
@@ -301,9 +301,9 @@
   "n": 34,
   "title": "The architecture review",
   "chapters": 7,
-  "duration": 511.4,
-  "hash": "e9af7759",
-  "bytes": 2083158
+  "duration": 511.3,
+  "hash": "eed4dd53",
+  "bytes": 2084688
  },
  "v35": {
   "module": "a12",
@@ -358,5 +358,86 @@
   "duration": 498.7,
   "hash": "22d28bca",
   "bytes": 2035607
+ },
+ "v41": {
+  "module": "d1",
+  "n": 41,
+  "title": "Inside an LLM",
+  "chapters": 6,
+  "duration": 512.3,
+  "hash": "2f944555",
+  "bytes": 2089297
+ },
+ "v42": {
+  "module": "d2",
+  "n": 42,
+  "title": "Reasoning models",
+  "chapters": 6,
+  "duration": 453.5,
+  "hash": "1a0c5505",
+  "bytes": 1843020
+ },
+ "v43": {
+  "module": "d3",
+  "n": 43,
+  "title": "Images, video and voice",
+  "chapters": 6,
+  "duration": 459.3,
+  "hash": "81b9d9e9",
+  "bytes": 1870347
+ },
+ "v44": {
+  "module": "d4",
+  "n": 44,
+  "title": "Running models locally",
+  "chapters": 6,
+  "duration": 439.3,
+  "hash": "63648310",
+  "bytes": 1799278
+ },
+ "v45": {
+  "module": "d5",
+  "n": 45,
+  "title": "Advanced RAG",
+  "chapters": 6,
+  "duration": 470.9,
+  "hash": "96cd21ca",
+  "bytes": 1921599
+ },
+ "v46": {
+  "module": "d6",
+  "n": 46,
+  "title": "Agent frameworks and A2A",
+  "chapters": 6,
+  "duration": 491.5,
+  "hash": "753f47db",
+  "bytes": 1995623
+ },
+ "v47": {
+  "module": "d7",
+  "n": 47,
+  "title": "LLMOps: healthy after launch",
+  "chapters": 6,
+  "duration": 468.5,
+  "hash": "22cec758",
+  "bytes": 1902485
+ },
+ "v48": {
+  "module": "d8",
+  "n": 48,
+  "title": "Responsible AI in practice",
+  "chapters": 6,
+  "duration": 487.3,
+  "hash": "af6d7dae",
+  "bytes": 1984775
+ },
+ "v49": {
+  "module": "d9",
+  "n": 49,
+  "title": "Teach and control an AI tool",
+  "chapters": 6,
+  "duration": 495.7,
+  "hash": "2b02a830",
+  "bytes": 2019595
  }
 }
