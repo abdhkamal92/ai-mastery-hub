@@ -95,6 +95,18 @@
   "hash": "1e1e8214",
   "bytes": 1697589
  },
+ "v17": {
+  "title": "الـ agent harness",
+  "duration": 472.9,
+  "hash": "055b81a7",
+  "bytes": 1866042
+ },
+ "v18": {
+  "title": "MCP: الـ roles والـ transports",
+  "duration": 445.0,
+  "hash": "acb2e802",
+  "bytes": 1757198
+ },
  "v19": {
   "title": "الـ MCP security",
   "duration": 445.4,
@@ -125,6 +137,12 @@
   "hash": "71ef5b1d",
   "bytes": 1779049
  },
+ "v24": {
+  "title": "أنماط الـ multi-agent ومشاكلها",
+  "duration": 472.9,
+  "hash": "7c16c756",
+  "bytes": 1848872
+ },
  "v25": {
   "title": "الـ Test sets والـ graders",
   "duration": 456.2,
@@ -149,6 +167,12 @@
   "hash": "0972f1f7",
   "bytes": 1814247
  },
+ "v29": {
+  "title": "الـ Caching والـ batching",
+  "duration": 478.9,
+  "hash": "c558bcb8",
+  "bytes": 1891992
+ },
  "v30": {
   "title": "الـ Routing والـ latency",
   "duration": 477.8,
@@ -160,6 +184,18 @@
   "duration": 465.6,
   "hash": "71d6dfea",
   "bytes": 1824247
+ },
+ "v32": {
+  "title": "الـ LLM الحديث بيتعمل إزاي",
+  "duration": 472.6,
+  "hash": "22ac242c",
+  "bytes": 1861952
+ },
+ "v33": {
+  "title": "Prompt ولا RAG ولا tools ولا training؟",
+  "duration": 464.3,
+  "hash": "0df9dc9e",
+  "bytes": 1838297
  },
  "v34": {
   "title": "الـ Architecture review",
@@ -178,6 +214,12 @@
   "duration": 470.1,
   "hash": "2f8b322c",
   "bytes": 1847231
+ },
+ "v37": {
+  "title": "KPIs بتقيس القيمة",
+  "duration": 477.7,
+  "hash": "cfcfd70c",
+  "bytes": 1870487
  },
  "v38": {
   "title": "تدريس الـ AI والتدريس بالـ AI",

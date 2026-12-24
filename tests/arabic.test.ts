@@ -25,6 +25,9 @@ describe('Arabic video lessons', () => {
       if (f.scene.kind === 'checkpoint' && e[i].scene.kind === 'checkpoint') expect(f.scene.answer).toBe(e[i].scene.answer);
     });
   });
+  it('every video is recorded in Arabic', () => {
+    expect(Object.keys(manifest).sort()).toEqual(Object.keys(ar).map(idOf).sort());
+  });
   it.each(Object.keys(manifest))('%s: the recorded voice matches the script', (id) => {
     const t = timings[`../public/lessons/ar/${id}.timing.json`];
     expect(audio[`../public/lessons/ar/${id}.ogg`]).toBeTruthy();
