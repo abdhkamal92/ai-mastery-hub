@@ -356,7 +356,7 @@ function Stat({ s, t, beatStarts }: K<'stat'>) {
           <circle cx={50} cy={50} r={44} fill="none" stroke="url(#mgStatG)" strokeWidth={5} strokeLinecap="round" strokeDasharray={276.5} strokeDashoffset={276.5 * (1 - v)} />
           <defs><linearGradient id="mgStatG"><stop offset="0" stopColor="#67e8f9" /><stop offset="1" stopColor="#3b82f6" /></linearGradient></defs>
         </svg>
-        <div className="text-[7cqw] font-black tabular-nums" style={{ textShadow: '0 0 3cqw rgba(56,189,248,.6)' }}>{s.prefix}{val}{s.suffix}</div>
+        <div dir="ltr" className="text-[7cqw] font-black tabular-nums" style={{ textShadow: '0 0 3cqw rgba(56,189,248,.6)' }}>{s.prefix}{val}{s.suffix}</div>
       </div>
       <div style={rise(enter(t, beatStarts[1] ?? 1.5, 0.6))} className="max-w-[70cqw] text-[2.4cqw] text-blue-100">{s.caption}</div>
     </div>
@@ -433,7 +433,7 @@ function Code({ s, t, beatStarts, clock }: K<'code'>) {
   const shake = err > 0 && err < 1 ? Math.sin(clock * 60) * (1 - err) * 0.6 : 0;
   // Shrink long lines to fit the 80cqw window (monospace ≈ 0.6em per character); wrap anything still too long.
   const longest = Math.max(...s.lines.map((l) => l.length), 1);
-  const fontCqw = Math.max(1.35, Math.min(2.1, 116 / longest));
+  const fontCqw = Math.max(1.35, Math.min(2.1, 116 / longest, 17 / s.lines.length)); // nine lines still fit the frame
   return (
     <div className="flex h-full w-full flex-col">
       <Heading text={s.title} t={t} />

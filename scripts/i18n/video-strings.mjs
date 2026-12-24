@@ -24,16 +24,20 @@ const LIST_KEYS = new Set(['say', 'labels', 'options', 'points', 'items', 'lines
  * would run backwards. Sums and money are isolated left to right; a number with a unit gets a mark.
  */
 const SUM = /\$?\d[\d.,^]*(?:\s*[×/=+]\s*\$?\d[\d.,^]*)+|\$\d[\d.,]*\d|\$\d/g;
-export function bidi(s) {
-  if (!/[\u0600-\u06FF]/.test(s)) return s;
-  return s.replace(/[\u200e\u2066\u2069]/g, '').split(new RegExp(`(${SUM.source})`)).map((part, i) =>
+// The same with units inside: "45 × 63 patches = 2,835 tokens".
+const UNIT = String.raw`(?: ?(?:%|[A-Za-z][A-Za-z/]*))?`;
+const SUM_UNITS = new RegExp(String.raw`[~≈]?\$?\d[\d.,^]*${UNIT}(?:\s*[×/=+÷]\s*\$?\d[\d.,^]*${UNIT})+|\$\d[\d.,]*\d|\$\d`, 'g');
+/** `screen` is for text that is only shown. Spoken lines keep the first form, because the recording's hash covers them. */
+export function bidi(s, screen = false) {
+  if (!/[\u0600-\u06FF]/.test(s)) return screen && /\d/.test(s) ? `\u2066${s}\u2069` : s;
+  return s.replace(/[\u200e\u2066\u2069]/g, '').split(new RegExp(`(${(screen ? SUM_UNITS : SUM).source})`)).map((part, i) =>
     i % 2 ? `\u2066${part}\u2069` : part.replace(/(?<![\w.])([~≈]?\d[\d.,]*)(?=[- ]?[A-Za-z%])/g, '\u200e$1')).join('');
 }
 
 /** Calls fn(string) for each translatable string in reading order and stores what it returns. */
 function mapScene(scene, fn) {
   const walk = (node, key) => {
-    if (typeof node === 'string') return TEXT_KEYS.has(key) || LIST_KEYS.has(key) ? fn(node) : node;
+    if (typeof node === 'string') return TEXT_KEYS.has(key) || LIST_KEYS.has(key) ? fn(node, key) : node;
     if (Array.isArray(node)) return node.map((x) => walk(x, key));
     if (node && typeof node === 'object') return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, walk(v, k)]));
     return node;
@@ -61,7 +65,7 @@ function build(id) {
   const en = load(id);
   let i = 0;
   const pairs = [];
-  const ar = mapVideo(en, (s) => { pairs.push([s, lines[i]]); return bidi(lines[i++] ?? ''); });
+  const ar = mapVideo(en, (s, key) => { pairs.push([s, lines[i]]); return bidi(lines[i++] ?? '', key !== 'say'); });
   if (i !== lines.length) {
     // Show where the two lists drift apart: numbers in the text are a good landmark.
     throw new Error(`${id}: ${lines.length} translated lines for ${i} strings`);

@@ -41,7 +41,7 @@ try {
     for (const id of list) {
       const lines = fs.readFileSync(path.join(TXT, `${id}.txt`), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('# '));
       let i = 0;
-      const ar = mapChapter(get(id), () => bidi(lines[i++] ?? ''));
+      const ar = mapChapter(get(id), () => { const l = lines[i++] ?? ''; return bidi(l, /[\u0600-\u06FF]/.test(l)); });
       if (i !== lines.length) { console.error(`${id}: ${lines.length} translated lines for ${i} strings`); process.exitCode = 1; continue; }
       fs.writeFileSync(path.join(OUT, `${id}.json`), JSON.stringify(ar));
       console.log(`${id}: ${i} strings`);

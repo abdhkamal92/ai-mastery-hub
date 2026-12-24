@@ -13,6 +13,7 @@ import { useLogActivity } from '../lib/useLogActivity';
 import { askTutor } from '../lib/tutorBus';
 import { useSettings } from '../lib/settings';
 import { useArabicChapter } from '../lib/arabic';
+import { Inline } from '../lib/inline';
 import LessonLanguageSwitch from '../components/LessonLanguage';
 import { slugify } from '../lib/search';
 import { hasMotionVideo } from '../lib/videos';
@@ -236,13 +237,13 @@ export default function ChapterPage() {
           <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Lab on your own work</div>
           <h2 id="lab-h" className="text-lg font-semibold">{ch.lab.title}</h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{ch.lab.goal}</p>
-          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{ch.lab.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{ch.lab.steps.map((s) => <li key={s}><Inline text={s} /></li>)}</ol>
           <div className="mt-4">
             <div className="label">Starter prompt</div>
             <pre className="whitespace-pre-wrap rounded-xl bg-slate-100 p-3 text-xs dark:bg-slate-800">{ch.lab.prompt}</pre>
             <div className="mt-2"><OpenIn prompt={ch.lab.prompt} /></div>
           </div>
-          <p className="mt-2 text-sm"><strong>Deliverable:</strong> {ch.lab.deliverable}</p>
+          <p className="mt-2 text-sm"><strong>Deliverable:</strong> <Inline text={ch.lab.deliverable} /></p>
           <label className="label mt-4" htmlFor="lab-notes">Your lab notes</label>
           <DebouncedTextarea key={ch.id} id="lab-notes" className="input h-28" value={lab.notes} onSave={(v) => setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), notes: v } }))} placeholder="Results, numbers, what surprised you…" />
           <label className="mt-2 flex items-center gap-2 text-sm">
