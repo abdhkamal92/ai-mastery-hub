@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T12:13:02.885Z",
+ "updatedAt": "2026-12-26T11:41:20.263Z",
  "sources": [
   {
    "source": "OpenAI News",
@@ -29,12 +29,12 @@
   {
    "source": "arXiv cs.AI",
    "ok": true,
-   "count": 40
+   "count": 0
   },
   {
    "source": "arXiv cs.CL",
    "ok": true,
-   "count": 40
+   "count": 0
   },
   {
    "source": "Claude Code releases",
@@ -43,6 +43,224 @@
   }
  ],
  "items": [
+  {
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "link": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage t",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "link": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+   "summary": "This post examines recursive self-improving AI (RSI) architectural patterns across six enterprise domains, including agent harness evolution, system optimization, cybersecurity defenses, and content workflows. It details closed-loop evaluation architectures, safety gates, and engineering trade-offs for deploying governed, self-evolving agents on the Gemini Agent Platform. Developers learn how to b",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents",
+    "research",
+    "security"
+   ]
+  },
+  {
+   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+   "link": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
+   "summary": "Learn how upgrading from TensorFlow Lite to LiteRT unlocks faster GPU inference via ML Drift, dedicated NPU acceleration, and seamless cross-platform deployment for mobile and edge devices. This migration guide covers keeping your existing Interpreter code while adopting modern APIs like CompiledModel and LiteRT-LM for high-performance generative AI models. Explore sample implementations and Andro",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+   "link": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/",
+   "summary": "We expand Google Antigravity's robotics support across domains, from planning and control, simulation, hardware design and human-robot interaction to help developers build faster with Gemini Helium.",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+   "link": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+   "summary": "LiteRT is expanding Gemma 4 acceleration on desktop across three vendor-native backends: NVIDIA TensorRT RTX, Apple Core AI, and OpenVINO™. Desktop-grade models are now available on Hugging Face and runnable with the Google AI Edge stack. Read on for hardware benchmarks and demos in the Antigravity SDK, Foresight, and Eloquent.",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "link": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+   "summary": "Learn how to invoke custom ADK, A2A, Dialogflow, and Workflow Builder chat agents registered in Gemini Enterprise from external apps, custom portals, and multi-agent orchestrators without standing up a standalone A2A server. This guide covers the managed A2A 0.3.0 (HTTP+JSON) proxy architecture, when to pick A2A versus streamAssist, least-privilege IAM, and runnable curl, Python, and ADK code.",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "link": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
+   "summary": "Agent Development Kit (ADK) for Java 2.0 brings graph-based workflow orchestration to Java with a fluent builder DSL, strongly typed function and tool nodes, ClassifierNode routing, declarative retries, and human-in-the-loop pause and resume. Alongside workflow graphs, the release builds on recent enterprise additions including Spring AI and Spring Boot integration that works both ways (use Spring",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+   "link": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+   "summary": "When an agent modifies files, databases, or services, checking only its final reply or trajectory cannot prove the resulting state is right. Managed Harbor sandbox evaluation, now in Public Preview in Gemini platform's evaluation service, runs open-source Harbor tasks inside gVisor sandboxes in your Google Cloud project and pairs deterministic test scripts with trajectory metrics, versioned datase",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Google AI Studio: Publish more, see your data, track usage",
+   "link": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
+   "summary": "Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic with automatic Published App Analytics.",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "pricing"
+   ]
+  },
+  {
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "link": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+   "summary": "Built-in AutoRaters give you zero-setup triage across simulated and production agent traces, but hill-climbing prompt, tool, and harness fixes needs metrics tuned to your domain rules. This walkthrough shows how to inspect failing sessions with an open-source coding-agent skill, implement deterministic trace checks and multi-step judges in Gemini platform Evaluation Service, calibrate against huma",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents",
+    "research"
+   ]
+  },
+  {
+   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+   "link": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/",
+   "summary": "Learn how to use ARD and AI Catalog to federate agent discovery with verifiable trust across domains.",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "link": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
+   "summary": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Gateway, and a Task), runs it on a local Kubernetes cluster, checks what its sandbox can see, and copies the same manifests to GKE. It follows the previous post, ",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "link": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+   "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside workflow graphs, the release includes bidirectional live streaming (Runner.runLive), first-party Claude, OpenAI, and Spring AI adapters, EnvironmentToolset, OpenT",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "What's new in TensorFlow 2.22",
+   "link": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
+   "summary": "TensorFlow 2.22 has been released! Highlights include Python 3.14 support, NVIDIA tensorflow-cuda13 ...",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Securing machine-to-machine access to Gemini Enterprise agents",
+   "link": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
+   "summary": "This post explains how to secure machine-to-machine access to Gemini Enterprise agents using a two-layer Cloud IAM architecture to enforce least-privilege isolation. It outlines three keyless authentication patterns—Direct Google Identity, Direct Workload Identity Federation (WIF), and WIF with Service Account impersonation—allowing developers to restrict programmatic callers without relying on st",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)",
+   "link": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/",
+   "summary": "This post explores how to optimize Splash Attention on Ironwood (TPU v7x) using standard JAX primitives and targeted XLA compiler co-design instead of custom low-level kernels. By leveraging declarative layout constraints, user-guided fusions, and multi-buffering, we achieved up to a 1.10x speedup over specialized kernels on benchmark MHA configurations and a 1.15x geomean speedup across 20 attent",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": [
+    "research"
+   ]
+  },
+  {
+   "title": "Bringing Health AI to the Edge with MedGemma 2",
+   "link": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/",
+   "summary": "MedGemma 2 E4B is now available for Google AI Edge, enabling developers to run multimodal, tool-enabled health AI models 100% offline with mixed-precision INT4 quantization (~4–5 GB active RAM). Developers can quickly prototype using pre-converted .litertlm checkpoints via LiteRT-LM or fine-tune and convert custom weights across mobile, desktop, and web environments. Additionally, a new Biosafety ",
+   "date": "2026-12-26T11:41:19.767Z",
+   "undated": true,
+   "source": "Google Developers Blog",
+   "platform": "google",
+   "topics": []
+  },
+  {
+   "title": "Quoting Sholto Douglas, Anthropic",
+   "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+   "summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-com",
+   "date": "2026-12-26T05:10:47.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "model"
+   ]
+  },
+  {
+   "title": "Pelican brass band Christmas carols",
+   "link": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+   "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
+   "date": "2026-12-25T15:45:33.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
   {
    "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
    "link": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
@@ -4767,248 +4985,6 @@
    "summary": "arXiv:2612.29580v1 Announce Type: cross Abstract: Serving engines such as vLLM often store the recurrent state of hybrid language models in bf16 to save memory. On problems from recent math competitions, all ten reasoning models we test hit the token limit more often with bf16 than with fp32. At budgets up to 32K tokens, accuracy drops by up to 9.2 points where vLLM defaults to bf16 and 20 points ",
    "date": "2026-12-21T05:00:00.000Z",
    "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Same Image, Different Ranking: Task Formulation Matters in MLLM Evaluation",
-   "link": "https://arxiv.org/abs/2612.29722",
-   "summary": "arXiv:2612.29722v1 Announce Type: cross Abstract: Multimodal Large Language Models (MLLMs) are typically evaluated using benchmark scores that are often interpreted as stable measures of model capability. In this work we demonstrate inconsistencies in the VLM/MLLM performance measures in popular benchmarks. Instead, rankings tend to align with benchmark identity. That is, tasks within a single ben",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Delta Steering: Can RLVR Math Reasoning Transfer Across Models?",
-   "link": "https://arxiv.org/abs/2612.29747",
-   "summary": "arXiv:2612.29747v1 Announce Type: cross Abstract: Reinforcement Learning with Verifiable Rewards (RLVR) can substantially improve the mathematical reasoning performance of large language models. Recent work shows that some of these improvements are concentrated in low-rank weight updates, which raises a natural question: can we extract these updates and transfer them to another model without retra",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Should the Gate Read the Agent's Explanation? A Pre-Registered Test of Correlated Failure in LLM Action Gates",
-   "link": "https://arxiv.org/abs/2612.29776",
-   "summary": "arXiv:2612.29776v1 Announce Type: cross Abstract: To prevent AI agents from executing costly mistakes, such as improper refunds or access grants, teams increasingly place a second LLM \"gate\" in front of the agent to approve or block actions before execution. A design question is whether the gate should see the agent's explanation. While explanations can provide context, a plausible rationale for a",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
-    "research"
-   ]
-  },
-  {
-   "title": "DuoGate: Action and Context Control for Reliable Language Agents",
-   "link": "https://arxiv.org/abs/2612.29806",
-   "summary": "arXiv:2612.29806v1 Announce Type: cross Abstract: LLM agents can report success without executing the actions a task requires. When runtime checks correct such failures, their explanations provide learning signals beyond the final task outcome. Using this feedback effectively requires deciding when an interaction warrants learning and which lessons to retain. We introduce DuoGate, a framework that",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "ForgeLM: a solver-grounded language model for steel frame design",
-   "link": "https://arxiv.org/abs/2612.29850",
-   "summary": "arXiv:2612.29850v1 Announce Type: cross Abstract: Language-model design agents can return a structural design that fails the code check with no sign that it does. Borrowing the world-model idea from model-based reinforcement learning, we fine-tune an 8B language model on finite-element results to predict, before any analysis, whether a planar steel frame under one load combination passes the code ",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Compiling Natural Language Governance into Executable Enforcement Systems for AI Agents",
-   "link": "https://arxiv.org/abs/2612.29911",
-   "summary": "arXiv:2612.29911v1 Announce Type: cross Abstract: AI agentic autonomy must remain within organizational, safety, privacy, and operational constraints while in production. As policy decisions may depend on various surfaces of the agent environment, e.g., tool arguments, user attributes, session state, and semantic signals derived from agent inputs or outputs, natural-language instructions or direct",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
-    "research",
-    "security"
-   ]
-  },
-  {
-   "title": "AffectLedger: Preserving Affective Evidence and Reconstructing Longitudinal Context for LLM Agents",
-   "link": "https://arxiv.org/abs/2612.30089",
-   "summary": "arXiv:2612.30089v1 Announce Type: cross Abstract: For memory-augmented LLM agents, retaining a longitudinal history does not guarantee that downstream reasoning receives the relevant evidence or its cross-time relationships. This gap is especially salient in affective histories, where interpreting local expressions often requires relating observations across interactions. We investigate longitudin",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Depth Is a Privacy Surface: Auditing, Unlearning, and Controlling Privacy in Looped Language Models",
-   "link": "https://arxiv.org/abs/2612.30129",
-   "summary": "arXiv:2612.30129v1 Announce Type: cross Abstract: Looped language models scale test-time compute by iterating a weight-tied core across recurrent steps, with optional early exit on easy tokens. Because every step decodes through the shared output head, early exit can serve intermediate steps directly to users, yet existing privacy tools inspect only the final step. We argue that recurrent depth it",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research",
-    "security"
-   ]
-  },
-  {
-   "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
-   "link": "https://arxiv.org/abs/2612.29645",
-   "summary": "arXiv:2612.29645v1 Announce Type: new Abstract: Computer-use agents operate a machine through its graphical interface, browser, and shell, which lets them complete workflows that no application API exposes. Such an agent acts with a user's authority while it reads content that anyone may have written, so the central security question is whether it can complete an authorized task while controls out",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
-    "research",
-    "security"
-   ]
-  },
-  {
-   "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
-   "link": "https://arxiv.org/abs/2612.29781",
-   "summary": "arXiv:2612.29781v1 Announce Type: new Abstract: Current autonomous research systems follow two designs: single-model extended thinking that runs one continuous reasoning trace for hours per problem, or context-engineered multi-agent loops that pass growing narrative summaries across turns. We audit 809 long-context sessions (74,175 planner steps, 123,786 tool calls) and 44 cross-platform transcrip",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
-    "research"
-   ]
-  },
-  {
-   "title": "GEvol: Graph-Guided Benchmark Evolution for Terminal Agents",
-   "link": "https://arxiv.org/abs/2612.29820",
-   "summary": "arXiv:2612.29820v1 Announce Type: new Abstract: As terminal agents become increasingly capable, fixed benchmarks may become less effective at distinguishing their performance. Evolving existing tasks introduces new challenges while preserving their original goals and verifiers. However, task complexity depends not only on the requirements introduced, but also on how they are connected through shar",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Verify Before You Sign: Benchmark Sensitivity and Tool-Output Deference in LLM Portfolio Advice",
-   "link": "https://arxiv.org/abs/2612.29821",
-   "summary": "arXiv:2612.29821v1 Announce Type: new Abstract: A financial agent can produce a plausible portfolio and still be unsafe to sign. We audit two distinct failure modes on 16 synthetic household-allocation tasks: sensitivity to the evaluator's portfolio benchmark and deference to provided tool-like output. Relative to a declared one-year CRRA surplus benchmark, gpt-5.6-luna has a mean certainty-equiva",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "model",
-    "agents",
-    "research"
-   ]
-  },
-  {
-   "title": "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment",
-   "link": "https://arxiv.org/abs/2612.29823",
-   "summary": "arXiv:2612.29823v1 Announce Type: new Abstract: Neurosymbolic AI brings together sound formal reasoning and fast neural-based machine learning to provide a methodology for AI design, development and deployment. Key advantages of this methodology are the principled design and formal verification of AI systems that can be safely deployed in industry. Large Language Model-based agent models have made",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
-    "research"
-   ]
-  },
-  {
-   "title": "Fast Reward Evaluation in Reinforcement Learning via Simulation Optimization",
-   "link": "https://arxiv.org/abs/2612.29901",
-   "summary": "arXiv:2612.29901v1 Announce Type: new Abstract: Reinforcement learning (RL) plays an increasingly critical role in modern artificial intelligence, including decision-making tasks and large language model (LLM) training. In RL, the reward function determines what behavior the policy is optimized to learn. In practice, different candidate rewards can lead to substantially different policy performanc",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation",
-   "link": "https://arxiv.org/abs/2612.29957",
-   "summary": "arXiv:2612.29957v1 Announce Type: new Abstract: Vision-and-Language Navigation (VLN) requires an agent to make long-horizon, closed-loop decisions in continuous environments by following natural-language instructions. Existing trajectory-based approaches typically treat trajectories as disposable action outputs, while representing historical context using sequences of raw observations or textual a",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
-    "research"
-   ]
-  },
-  {
-   "title": "Hidden in Plain Pieces: Jailbreaking LVLM-based Embodied Agents via Compositional Environment Injection",
-   "link": "https://arxiv.org/abs/2612.29963",
-   "summary": "arXiv:2612.29963v1 Announce Type: new Abstract: Large Vision-Language Models (LVLMs) are widely integrated into embodied agents to improve multimodal understanding and planning capabilities, and recent research has increasingly explored jailbreak attacks to reveal their vulnerabilities. However, existing methods have not systematically investigated how multimodal environments affect the safety of ",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research",
-    "security"
-   ]
-  },
-  {
-   "title": "OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World",
-   "link": "https://arxiv.org/abs/2612.29976",
-   "summary": "arXiv:2612.29976v1 Announce Type: new Abstract: Mobile agents can perform an increasingly broad range of tasks on behalf of users. Yet the mobile world continues to change after an agent has acted: application and system states evolve, new information arrives, and users revise their plans. In conventional mobile interaction, the operating system (OS) delivers relevant changes and governs access to",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
-    "research"
-   ]
-  },
-  {
-   "title": "DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents",
-   "link": "https://arxiv.org/abs/2612.30014",
-   "summary": "arXiv:2612.30014v1 Announce Type: new Abstract: The capability of a large language model (LLM) agent depends jointly on its policy and its harness, the executable runtime that mediates interaction with the environment. Existing work either optimizes one side or updates both, but learning still remains essentially one-sided. Co-optimization is difficult because the policy and harness control separa",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
-    "research"
-   ]
-  },
-  {
-   "title": "A Steel Torrent in the Renaissance: Learning Empire Development in Balanced Civilization VI",
-   "link": "https://arxiv.org/abs/2612.30046",
-   "summary": "arXiv:2612.30046v1 Announce Type: new Abstract: Competitive Civilization VI is played with community balance mods rather than the original rules. AI research on the series, however, has so far evaluated language-model agents under the original rules, without a trained policy or a human baseline. The mods balance the abilities of the civilizations and the starting positions of the players, which ma",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.AI",
    "platform": "research",
    "topics": [
     "paper",
