@@ -133,8 +133,8 @@ Context    250 pages, internal. 5,500 questions a month.
            Data must stay inside the company.
 
 Options    A  approved cloud model + RAG  86% (79-91)
-           B  local 27B model + RAG       81% (74-87)
-           C  fine-tuned local 8B         74% (66-81)
+           B  local 27B model + RAG       81% (72-87)
+           C  fine-tuned local 8B         74% (65-82)
            100 real questions, same retrieval
 
 Decision   B. The gap to A is inside the uncertainty,

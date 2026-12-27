@@ -1,0 +1,145 @@
+# The path of one token || رحلة token واحد
+== flow : From a word to a prediction || من كلمة لتوقّع
+> The model does this complete trip for every token it writes. || الـ model بيعمل الرحلة دي كاملة لكل token بيكتبه.
+- Token id | "mirror" becomes the number 12,481. || Token id | "mirror" بتبقى الرقم 12,481.
+- Embedding | A table turns the id into a list of some thousand numbers. || Embedding | جدول بيحوّل الـ id لقايمة كام ألف رقم.
+- Layers | Dozens of blocks, all with the same structure. || Layers | عشرات الـ blocks، كلهم نفس التركيب.
+- Scores | One score (logit) for each word piece in the vocabulary. || Scores | درجة (logit) لكل token في الـ vocabulary.
+- Softmax | Scores become probabilities. One token is chosen. || Softmax | الدرجات بتبقى احتمالات. وبيتختار token واحد.
+!like A signal through a chain of identical stages. Each stage adds a little, and the last one drives the output. || إشارة ماشية في سلسلة stages زي بعض. كل stage بتضيف شوية، والأخيرة بتسوق الـ output.
+== layers : Inside one layer || جوه layer واحدة
+> Learn this block once. A large model is the same block repeated, often 30 to 100 times. || اتعلم الـ block ده مرة. الـ model الكبير هو نفس الـ block متكرر، غالبًا 30 لـ 100 مرة.
+- Attention | Tokens exchange information with each other. | "Who is relevant to me?" || Attention | الـ tokens بتتبادل معلومات. | "مين يهمني؟"
+- Add | The result is added to the vector. The old content stays. | The residual connection || Add | النتيجة بتتجمع على الـ vector. والقديم بيفضل. | الـ residual connection
+- Feed-forward | Each token is processed alone. Much stored knowledge sits here. | "What do I know about this?" || Feed-forward | كل token بيتعالج لوحده. ومعرفة كتير متخزنة هنا. | "أنا عارف إيه عن ده؟"
+- Add | Added again, then on to the next layer. | The same connection again || Add | بتتجمع تاني، وبعدها الـ layer اللي بعدها. | نفس الـ connection تاني
+!fact The additions form a direct path from the first layer to the last. Without it, very deep networks are hard to train. || الجمع ده بيعمل طريق مباشر من أول layer لآخر layer. من غيره الـ networks العميقة صعب تتدرب.
+== cols : Order must be added || الترتيب لازم يتضاف
+> Attention looks at a set of tokens. By itself it cannot tell "A drives B" from "B drives A". || الـ attention بتبص على مجموعة tokens. لوحدها ماتعرفش تفرّق "A drives B" من "B drives A".
+* The problem || المشكلة
+- Same words, opposite meaning || نفس الكلمات ومعنى عكسي
+- Without position both look equal || من غير position الاتنين زي بعض
+*+ A common solution: RoPE || حل منتشر: RoPE
+- Each vector is rotated by an angle || كل vector بيتلف بزاوية
+- The angle grows with the position || الزاوية بتزيد مع المكان
+- The difference of angles tells the distance || فرق الزوايا بيقول المسافة
+!like Phase in a clock tree: the absolute phase is not interesting, the difference between two points is. || زي الـ phase في الـ clock tree: القيمة نفسها مش مهمة، الفرق بين نقطتين هو المهم.
+
+# Attention || الـ attention
+== layers : Query, key, value || Query و key و value
+> Each token produces three vectors from its own content. || كل token بيطلّع تلات vectors من محتواه.
+- Query | What am I looking for? | "it": I need a noun that can oscillate || Query | بدوّر على إيه؟ | "it": محتاج noun ممكن يعمل oscillation
+- Key | What do I offer? | "amplifier": a noun, a circuit || Key | عندي إيه؟ | "amplifier": noun ودايرة
+- Value | What do I hand over if chosen? | The meaning of "amplifier" || Value | هسلّم إيه لو اتختارت؟ | معنى "amplifier"
+!like A library search. The query is your question, the key is the label on the spine, the value is the book. || بحث في مكتبة. الـ query سؤالك، والـ key الملصق على الكتاب، والـ value الكتاب نفسه.
+== formula : The equation, read slowly || المعادلة بالراحة
+f: output = softmax( \frac{Q K<sup>T</sup>}{√d} ) × V
+- Q K<sup>T</sup> | How well each query fits each key: a table of scores || Q K<sup>T</sup> | كل query مناسبة لكل key قد إيه: جدول درجات
+- √d | Keeps the scores from growing with the vector size || √d | بيمنع الدرجات تكبر مع حجم الـ vector
+- softmax | Turns each row into weights that add up to 1 || softmax | بيحوّل كل صف لأوزان مجموعها 1
+- × V | A weighted average of the values || × V | متوسط موزون للـ values
+== steps : Calculate it for "it" || احسبها لـ "it"
+> "The amplifier oscillates because it has too little phase margin." Suppose the scaled scores are 2, 1 and 0. || "The amplifier oscillates because it has too little phase margin." افترض الدرجات 2 و 1 و 0.
+- Scores for amplifier, oscillates, because | 2, 1, 0 || الدرجات لـ amplifier و oscillates و because | 2, 1, 0
+- e to the power of each score | 7.39, 2.72, 1.00 || e أس كل درجة | 7.39, 2.72, 1.00
+- Sum | 11.11 || المجموع | 11.11
+- Divide by the sum | 0.67, 0.24, 0.09 || اقسم على المجموع | 0.67, 0.24, 0.09
+- New vector for "it" | about two thirds "amplifier" || الـ vector الجديد لـ "it" | حوالي تلتين "amplifier"
+!fact Nobody wrote a grammar rule. Training found scores that make the next token easier to predict. || محدش كتب قاعدة grammar. الـ training لقى درجات بتسهّل توقّع الـ token الجاي.
+== heat : Who looks at whom || مين بيبص على مين
+> Each row is one token, looking left. The empty cells are the **causal mask**: a token must not see the future. Example weights. || كل صف token بيبص وراه. الخانات الفاضية هي الـ **causal mask**: الـ token ممنوع يشوف المستقبل. أوزان مثال.
+cols: The | amplifier | oscillates | because | it
+- The | 1.0 - - - -
+- amplifier | 0.2 0.8 - - -
+- oscillates | 0.1 0.6 0.3 - -
+- because | 0.1 0.2 0.5 0.2 -
+- it | 0.02 0.60 0.21 0.08 0.09
+!tip Each row adds up to 1. The darkest cell in the last row is the link from "it" to "amplifier". || كل صف مجموعه 1. أغمق خانة في آخر صف هي الربط من "it" لـ "amplifier".
+== cards : Many heads, many relations || heads كتير، علاقات كتير
+> A layer runs many of these tables side by side. Each one is called a **head** and can follow something different. || الـ layer بتشغّل جداول كتير جنب بعض. كل واحد اسمه **head** وممكن يتابع حاجة مختلفة.
+- One may follow grammar | The verb looks at its subject. || واحد يتابع الـ grammar | الـ verb بيبص على الـ subject.
+- One may follow repetition | "L-42 … L-" looks for 42. || واحد يتابع التكرار | "L-42 … L-" بيدوّر على 42.
+- One may follow brackets | `)` looks for its `(`. || واحد يتابع الأقواس | `)` بيدوّر على `(` بتاعه.
+!warn These are typical findings, not a rule. Attention weights show where information flowed. They are not the reason for an answer. || دي ملاحظات معروفة مش قاعدة. الـ attention weights بتوري المعلومة مشيت منين. مش سبب الإجابة.
+
+# Speed || السرعة
+== cols : Reading is parallel, writing is serial || القراية parallel والكتابة serial
+* Prefill: reading the prompt || Prefill: قراية الـ prompt
+- All tokens are known || كل الـ tokens معروفة
+- They are processed together || بتتعالج مع بعض
+- Limited by arithmetic || الحد هو الحسابات
+* Decode: writing the answer || Decode: كتابة الإجابة
+- Token 2 needs token 1 || الـ token 2 محتاج token 1
+- One full trip for each token || رحلة كاملة لكل token
+- Limited by reading the weights from memory || الحد هو قراية الـ weights من الـ memory
+!fact That is why output tokens cost more, and why "answer in five lines" is the easiest way to be faster. || عشان كده الـ output أغلى، و"answer in five lines" أسهل طريقة تسرّع.
+== formula : The KV cache: where long context lives || الـ KV cache: الـ context الطويل عايش فين
+> The model keeps the keys and values of all earlier tokens, so it does not calculate them again. || الـ model بيحتفظ بالـ keys والـ values لكل الـ tokens اللي فاتت عشان مايحسبهاش تاني.
+f: memory = 2 × L × n<sub>kv</sub> × d<sub>head</sub> × T × b
+- 2 | One store for K, one for V || 2 | مخزن للـ K ومخزن للـ V
+- L | Layers: 32 || L | عدد الـ layers: 32
+- n<sub>kv</sub> × d<sub>head</sub> | 8 heads × 128 numbers || n<sub>kv</sub> × d<sub>head</sub> | 8 heads × 128 رقم
+- T | Tokens in the context || T | عدد الـ tokens في الـ context
+- b | Bytes per number: 2 || b | bytes لكل رقم: 2
+- Result | 128 KiB for each token || النتيجة | 128 KiB لكل token
+== bars : Cache size for the same 8B model || حجم الـ cache لنفس الـ 8B model
+> The weights stay the same size. The cache grows with every token, and each user needs a separate one. || الـ weights حجمها ثابت. الـ cache بيكبر مع كل token، وكل مستخدم محتاج واحد لوحده.
+- 8k context | 1 | 1 GiB || context 8k | 1 | 1 GiB
+- 32k | 4 | 4 GiB
+- 64k | 8 | 8 GiB
+* 128k | 16 | 16 GiB
+- For comparison: weights in 16-bit | 15 | 15 GiB || للمقارنة: الـ weights بـ 16-bit | 15 | 15 GiB
+!tip Several query heads share one key and value head to make this smaller. The name on model cards is **grouped-query attention**. || كذا query head بيشتركوا في key و value واحد عشان ده يصغر. الاسم على الـ model card هو **grouped-query attention**.
+
+# Mixture of experts || الـ mixture of experts
+== graph : A router picks a few experts per token || الـ router بيختار كام expert لكل token
+> The feed-forward part is split into several experts. Each token uses only some of them. Here 2 of 4 are active. || جزء الـ feed-forward مقسوم لكذا expert. كل token بيستخدم بعضهم بس. هنا 2 من 4 شغالين.
+h: 360
+nh: 480
+n: t 10 50 0 | One token || token واحد
+n: r 33 50 5 | Router | small and learned || Router | صغير ومتدرب
+n: a 62 8 1 | Expert 1 | active || Expert 1 | شغال
+n: b 62 36 0 | Expert 2 | waits || Expert 2 | مستني
+n: c 62 64 1 | Expert 3 | active || Expert 3 | شغال
+n: d 62 92 0 | Expert 4 | waits || Expert 4 | مستني
+n: o 88 50 4 | Weighted sum || مجموع موزون
+e: t r
+e: r a
+e: r c
+e: a o
+e: c o
+== cols : What it saves, and what it does not || بيوفّر إيه ومش بيوفّر إيه
+> Mixtral 8x7B: about 47 billion parameters in total, about 13 billion used for each token. || Mixtral 8x7B: حوالي 47 مليار parameter في المجموع، وحوالي 13 مليار لكل token.
+*+ Saves computation || بيوفّر حسابات
+- It runs at about the speed of a 13B model || سرعته حوالي سرعة 13B model
+- Quality closer to a larger one || وجودته أقرب للأكبر
+*- Does not save memory || مش بيوفّر memory
+- The next token may need any expert || الـ token الجاي ممكن يحتاج أي expert
+- All 47 billion must be loaded || الـ 47 مليار كلهم لازم يتحمّلوا
+!warn Experts are not "the doctor" and "the programmer". The router works per token and rarely follows human topics. || الـ experts مش "الدكتور" و"المبرمج". الـ router شغال لكل token ونادرًا ما يمشي على مواضيع البشر.
+== table : Reading a model card || تقرا model card إزاي
+- Line on the card | What it decides | Your question || السطر | بيحدد إيه | سؤالك
+- 47B total | Memory | Does it fit on my hardware? || 47B total | الـ memory | بيدخل على جهازي؟
+- 13B active | Speed | How many tokens per second? || 13B active | السرعة | كام token في الثانية؟
+- Context 128k | The maximum input | How good is it at 100k? Test it || Context 128k | أقصى input | كويس قد إيه عند 100k؟ جرّب
+- Base or instruct | Continues text, or follows requests | For chat you need "instruct" || Base أو instruct | بيكمّل نص ولا بينفّذ طلبات | للـ chat محتاج "instruct"
+- Licence | What you may do | Commercial use allowed? || Licence | مسموحلك إيه | الاستخدام التجاري مسموح؟
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- The model searches a database of sentences. | It calculates with weights. The texts are not stored as files. || الـ model بيدوّر في database جمل. | بيحسب بـ weights. النصوص مش متخزنة كملفات.
+- A window of 1M tokens means perfect use of 1M. | It means it accepts them. || window مليون token يعني بيستخدمهم ممتاز. | يعني بيقبلهم.
+- More parameters always answer better. | Training, data and thinking matter as much. || parameters أكتر يعني إجابة أحسن دايمًا. | الـ training والـ data والتفكير مهمين زيهم.
+- Darker attention shows the reason. | It shows one flow in one head of one layer. || الـ attention الغامق بيوري السبب. | بيوري مسار واحد في head واحد في layer واحدة.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- What can attention do that feed-forward cannot? | Move information between tokens. || الـ attention بتعمل إيه الـ feed-forward مابيعملوش؟ | بتنقل معلومات بين الـ tokens.
+- The cache needs 1 GiB at 8k. What does it need at 128k? | 16 GiB. || الـ cache محتاج 1 GiB عند 8k. محتاج كام عند 128k؟ | 16 GiB.
+- 47B total, 13B active. Which number decides if it fits? | 47B. || 47B total و 13B active. أنهي رقم بيحدد هيدخل ولا لأ؟ | 47B.
+- Why does the mask exist? | In training the model must not see the answer it should predict. || الـ mask موجودة ليه؟ | في الـ training الـ model ماينفعش يشوف الإجابة اللي المفروض يتوقعها.
+== recap : What to remember || اللي تفتكره
+- Attention mixes tokens, feed-forward works on each alone. || الـ attention بتخلط الـ tokens، والـ feed-forward على كل واحد لوحده.
+- Query asks, key offers, value delivers. || الـ query بتسأل والـ key بيعرض والـ value بيسلّم.
+- Reading is parallel, writing is one by one. || القراية parallel والكتابة واحد واحد.
+- Context costs memory, for every user. || الـ context بياخد memory لكل مستخدم.
+- MoE: total for memory, active for speed. || MoE: الـ total للـ memory والـ active للسرعة.
+- Attention maps are not explanations. || الـ attention maps مش تفسير.
