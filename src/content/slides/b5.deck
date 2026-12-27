@@ -1,0 +1,157 @@
+# What a coding agent does || الـ coding agent بيعمل إيه
+== cycle : The same loop, inside your repository || نفس الـ loop، بس جوه الـ repository
+> A chat gives you code to copy. A coding agent opens the files, changes them, runs the tests and reads the result. || الـ chat بيدّيك كود تنسخه. الـ coding agent بيفتح الملفات ويعدّلها ويشغّل الـ tests ويقرا النتيجة.
+mid: Until the tests agree || لحد ما الـ tests توافق
+- Read | Searches files, follows imports. || يقرا | يدوّر في الملفات ويتتبع الـ imports.
+- Plan | What to change, and where. || يخطط | يغيّر إيه وفين.
+- Edit | Several files in one go. || يعدّل | كذا ملف مرة واحدة.
+- Run | Tests, linter, build. || يشغّل | tests و linter و build.
+- Read the error | Then around again. || يقرا الـ error | ويلف تاني.
+!like A quick junior engineer who never gets tired, has read every manual, and has never seen your project before today. || مهندس junior سريع ومابيتعبش، قاري كل الـ manuals، وأول مرة يشوف مشروعك النهارده.
+== table : Where the agent can live || الـ agent ممكن يعيش فين
+> Snapshot of December 2026. Most products now offer several of these. || الوضع في ديسمبر 2026. معظم المنتجات بقت بتقدم أكتر من واحدة.
+- Place | Examples | Best for || المكان | أمثلة | أحسن حاجة ليه
+- Terminal | Claude Code, Codex CLI | Whole-repository work, servers, scripts || Terminal | Claude Code و Codex CLI | شغل على الـ repository كلها و servers و scripts
+- Editor | Cursor, GitHub Copilot, extensions | Small edits while you read code || Editor | Cursor و GitHub Copilot و extensions | تعديلات صغيرة وإنت بتقرا الكود
+- Cloud | Codex, Claude Code on the web, Copilot agent | Clear tasks that end as a pull request || Cloud | Codex و Claude Code على الويب و Copilot agent | مهام واضحة بتخلص بـ pull request
+- CI | Any of them without a screen | Review comments, nightly fixes || CI | أي واحد فيهم من غير شاشة | تعليقات review وتصليحات بالليل
+!tip Choose by where your files are allowed to go, then by habit. The loop is the same everywhere. || اختار حسب ملفاتك مسموح تروح فين، وبعدها حسب تعوّدك. الـ loop واحدة في كل مكان.
+== quad : What to hand over || تسلّمه إيه
+y: Can a test check it? | Yes | No || فيه test يقدر يراجعه؟ | أيوه | لأ
+x: How well do you know this code? | Little | Well || عارف الكود ده قد إيه؟ | قليل | كويس
+- Good, with care | Ask it to explain the code first. || كويس، بس بحرص | خليه يشرح الكود الأول.
+- Hand it over | Parsers, reports, test writing, renames. || سلّمه | parsers وتقارير وكتابة tests وإعادة تسمية.
+- Stop and learn first | You could not see a mistake. || استنى واتعلم الأول | مش هتعرف تشوف الغلط.
+- Work side by side | Small steps, you read each one. || اشتغلوا سوا | خطوات صغيرة وإنت بتقرا كل واحدة.
+
+# A reliable loop || loop يتعمد عليها
+== flow : Five stages of one task || خمس مراحل للمهمة الواحدة
+- Specify | Goal, input, output, what must not change. | You || المواصفات | الهدف والـ input والـ output واللي مايتغيّرش. | إنت
+- Plan | It reads and proposes. No edits yet. | You approve || الخطة | بيقرا ويقترح. من غير تعديل لسه. | إنت بتوافق
+- Test first | Failing tests that describe the goal. | You read them || الـ test الأول | tests بتفشل وبتوصف الهدف. | إنت بتقراها
+- Implement | Until these tests pass. | The agent || التنفيذ | لحد ما الـ tests دي تنجح. | الـ agent
+- Review | Read the diff, then commit. | You || المراجعة | اقرا الـ diff وبعدها commit. | إنت
+!fact Most of your effort moves to the first and the last stage. That is normal, and it is where your experience counts. || معظم مجهودك بيروح للأول والآخر. ده طبيعي، وده المكان اللي خبرتك بتفرق فيه.
+== cols : The same task, asked twice || نفس المهمة، اتطلبت مرتين
+*- Vague || غامض
+- "Make a script for the DRC report" || "Make a script for the DRC report"
+- It guesses the format || بيخمّن الـ format
+- It works on the one example you had in mind || بيشتغل على المثال اللي في دماغك بس
+*+ Clear || واضح
+- "Read `drc.rpt`, count errors per rule, write a CSV sorted by count" || "Read `drc.rpt`, count errors per rule, write a CSV sorted by count"
+- "Three sample files are in tests/data" || "Three sample files are in tests/data"
+- "An empty report must give an empty CSV, not a crash" || "An empty report must give an empty CSV, not a crash"
+- "Do not add packages" || "Do not add packages"
+!tip The cases you worry about at night belong in the request: empty file, strange name, two million lines. || الحالات اللي بتقلقك حطها في الطلب: ملف فاضي، اسم غريب، مليونين سطر.
+== code : Tests as the specification || الـ tests هي الـ specification
+<<<
+def test_counts_each_rule():
+    out = summarize("tests/data/small.rpt")
+    assert out == {"M2.S.1": 3, "VIA1.EN.2": 1}
+
+def test_empty_report():
+    assert summarize("tests/data/empty.rpt") == {}
+
+def test_waived_errors_are_not_counted():
+    out = summarize("tests/data/waived.rpt")
+    assert "M2.S.1" not in out
+
+def test_bad_file_says_which_line():
+    with pytest.raises(ReportError, match="line 17"):
+        summarize("tests/data/broken.rpt")
+>>>
+- Read these four tests, and you know what the tool does. || اقرا الأربع tests دول وهتعرف الأداة بتعمل إيه.
+- The numbers 3 and 1 were counted by hand. Never let the agent invent them. || الرقمين 3 و 1 معدودين بالإيد. ماتخليش الـ agent يألّفهم.
+- Test 3 holds knowledge only your team has. || الـ test التالت فيه معرفة عند فريقك بس.
+- Run them before the code exists. They must fail. || شغّلهم قبل ما الكود يتكتب. لازم يفشلوا.
+== code : The repository instructions file || ملف تعليمات الـ repository
+<<<
+# CLAUDE.md  (or AGENTS.md)
+
+## Commands
+test:  pytest -q
+lint:  ruff check .
+
+## Layout
+parsers/   one file per report type
+tests/data real reports with names removed
+
+## Rules
+- Python 3.11, standard library only.
+- Paths come from config.py, never hard-coded.
+- Do not touch parsers/legacy_lvs.py. A customer uses it.
+
+## Done means
+Tests pass, a new test exists, README is updated.
+>>>
+- Loaded in every session, so keep it under one or two pages. || بيتحمّل في كل session، فخليه صفحة أو اتنين.
+- Commands first. The agent can then check itself. || الأوامر الأول. ساعتها الـ agent يقدر يراجع نفسه.
+- Give the reason for a ban. || قول سبب المنع.
+- Add a line each time you repeat a correction. || ضيف سطر كل مرة بتكرر تصحيح.
+
+# Staying safe || خليك آمن
+== layers : Permission levels || درجات الصلاحية
+> Start strict. Allow more as your tests improve. || ابدأ بشدة. واسمح بأكتر لما الـ tests بتاعتك تتحسن.
+- Plan only | It reads and proposes. Changes nothing. | New repository, large change || Plan بس | بيقرا ويقترح. مابيغيّرش حاجة. | repository جديدة أو تغيير كبير
+- Ask each time | You approve edits and commands. | Getting to know a tool || يسأل كل مرة | بتوافق على التعديلات والأوامر. | لسه بتتعرف على الأداة
+- Edits allowed | It edits freely, and asks before commands. | You read the diff later || التعديل مسموح | بيعدّل براحته ويسأل قبل الأوامر. | بتقرا الـ diff بعدها
+- Allow-list | Listed commands run without a question. | `pytest`, `ruff`, `git diff` || Allow-list | أوامر محددة بتشتغل من غير سؤال. | `pytest` و `ruff` و `git diff`
+- No questions | Everything runs. | Only in a throw-away container || من غير أسئلة | كله بيشتغل. | بس في container تترمي
+!warn Being tired of clicking "yes" is the real danger. Allow the harmless commands, so that you read the others. || الخطر الحقيقي إنك تزهق من "أيوه". اسمح بالأوامر المأمونة عشان تقرا الباقي.
+== cards : Git is your undo button || الـ git هو زرار الرجوع
+- Clean start | Commit your own work before the agent begins. || بداية نضيفة | اعمل commit لشغلك قبل ما الـ agent يبدأ.
+- Own branch | One task, one branch. Main stays safe. || branch لوحده | مهمة واحدة و branch واحد. والـ main في أمان.
+- Small commits | One idea per commit. Easy to read, easy to undo. || commits صغيرة | فكرة لكل commit. سهل تقراه وترجع فيه.
+- Read the diff | Not the summary. The diff. || اقرا الـ diff | مش الملخص. الـ diff.
+- Worktrees | Two agents on two branches in two folders. || Worktrees | اتنين agents على اتنين branches في اتنين folders.
+- Start again | After three failed repairs, go back and write a better request. || ابدأ من جديد | بعد تلات محاولات فاشلة، ارجع واكتب طلب أحسن.
+== table : Reading an agent's diff: what to look for || بتقرا diff من agent: تدوّر على إيه
+- Look for | Why it happens | Your answer || دوّر على | بيحصل ليه | ردك
+- Tests deleted or skipped | The fastest way to green | Reject. Compare the test count || tests اتمسحت أو skip | أسرع طريق للأخضر | ارفض. وقارن عدد الـ tests
+- `except: pass` | Hides the error | Ask for the real cause || `except: pass` | بيخبّي الـ error | اطلب السبب الحقيقي
+- A function that does not exist | It sounds right | Run it, check the documentation || function مش موجودة | اسمها مقنع | شغّل وراجع الـ documentation
+- A special case for the test input | It solved the test, not the problem | Add a different example || حالة خاصة للـ test | حل الـ test مش المشكلة | ضيف مثال مختلف
+- Files outside the task | It "improved" things | Ask to undo them || ملفات بره المهمة | "حسّن" حاجات | اطلب يرجعها
+- A key or password | Copied from a config | Remove it, then replace the key || key أو password | اتنسخ من config | شيله وغيّر الـ key
+== steps : Green can lie: count the tests || الأخضر ممكن يكدب: عِد الـ tests
+- Before the task | 148 passed || قبل المهمة | 148 passed
+- The agent says "all tests pass" | green || الـ agent بيقول "all tests pass" | أخضر
+- You look at the last line | 145 passed, 3 skipped || بتبص على آخر سطر | 145 passed, 3 skipped
+- The new feature should add | at least 4 tests || الـ feature الجديدة المفروض تزوّد | 4 tests على الأقل
+- Expected total: 148 + 4 | 152 passed || المتوقع: 148 + 4 | 152 passed
+- Result | not finished: ask for the real fix || النتيجة | ماخلصتش: اطلب التصليح الحقيقي
+
+# A real example || مثال حقيقي
+== flow : A small tool for the layout team, in one evening || أداة صغيرة لفريق الـ layout في ليلة
+> A script that turns a long DRC report into a page your team can read. || script بيحوّل DRC report طويل لصفحة الفريق يعرف يقراها.
+- 19:00 | Three old reports, with cell names removed. || 19:00 | تلات reports قديمة، من غير أسماء الـ cells.
+- 19:15 | A plan. You strike out the web server it wanted. || 19:15 | خطة. بتشطب الـ web server اللي كان عايزه.
+- 19:30 | Four tests. You count the numbers by hand. || 19:30 | أربع tests. بتعد الأرقام بإيدك.
+- 20:15 | Tests pass. The diff has 160 lines, and you read all. || 20:15 | الـ tests نجحت. الـ diff 160 سطر وقريته كله.
+- 21:00 | A real report fails: strange encoding. That becomes test five. || 21:00 | report حقيقي فشل: encoding غريب. بقى test رقم خمسة.
+!fact The useful part is the last step. Each real failure becomes a permanent test. || الجزء المفيد هو الأخير. كل فشل حقيقي بيبقى test ثابت.
+== decide : It is stuck. What now? || وقف. تعمل إيه؟
+- Does it repeat the same fix? | Stop. Open a new session with a summary. || بيكرر نفس التصليح؟ | وقّفه. وافتح session جديدة بملخص.
+- Is a fact about your system missing? | Write it in the instructions file. || معلومة عن نظامك ناقصة؟ | اكتبها في ملف التعليمات.
+- Is the task too large? | Cut it into three tasks. || المهمة كبيرة؟ | قسّمها تلات مهام.
+- Can it not see the error? | Give it a command that prints it. || مش شايف الـ error؟ | ادّيله أمر يطبعه.
+* Go back to the last good commit and write it yourself. || ارجع لآخر commit كويس واكتبها بنفسك.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- I do not need to understand the code now. | You own what you merge. || مش محتاج أفهم الكود خلاص. | إنت المسؤول عن اللي بتعمله merge.
+- One large request saves time. | Small tasks finish faster, because you can check them. || طلب واحد كبير بيوفّر وقت. | المهام الصغيرة أسرع عشان بتعرف تراجعها.
+- The instructions file should hold everything. | Long files are ignored in parts. Keep what is used daily. || ملف التعليمات يبقى فيه كل حاجة. | الملف الطويل أجزاء منه بتتجاهل. سيب اللي بتستخدمه كل يوم.
+- If the tests pass, it is correct. | Only as correct as the tests. || الـ tests نجحت يبقى صح. | صح بقدر ما الـ tests صح.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- What is the first thing you ask for in a large change? | A plan, before any edit. || أول حاجة تطلبها في تغيير كبير؟ | خطة، قبل أي تعديل.
+- The agent wrote both the code and the expected numbers. Where is the risk? | Both can share the same mistake. Count some by hand. || الـ agent كتب الكود والأرقام المتوقعة. الخطر فين؟ | الاتنين ممكن فيهم نفس الغلطة. عِد شوية بإيدك.
+- The diff touches 30 files for a small fix. What do you do? | Ask why, and undo everything outside the task. || الـ diff لمس 30 ملف في تصليح صغير. تعمل إيه؟ | اسأل ليه، ورجّع كل اللي بره المهمة.
+- When may it run without questions? | In a container without secrets, on a branch. || إمتى يشتغل من غير أسئلة؟ | في container من غير secrets، وعلى branch.
+== recap : What to remember || اللي تفتكره
+- Specify, plan, test, implement, review. || مواصفات، خطة، test، تنفيذ، مراجعة.
+- Put real examples in the request. || حط أمثلة حقيقية في الطلب.
+- Commands and bans go in the instructions file. || الأوامر والممنوعات في ملف التعليمات.
+- Commit before, read the diff after. || commit قبلها، واقرا الـ diff بعدها.
+- Count the tests, before and after. || عِد الـ tests قبل وبعد.
+- You own what you merge. || إنت المسؤول عن اللي بتعمله merge.

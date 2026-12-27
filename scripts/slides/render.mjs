@@ -7,14 +7,21 @@ const esc = (s) => s.replace(/&(?!\w+;)/g, '&amp;').replace(/<(?!\/?(sub|sup|i|b
 const W = 'A-Za-z0-9µΩαβθλσΔΣ√∞';
 const TOKEN = `[$~≈≤≥±−<>]?[${W}][${W}_@#&/+*=%$°^-]*(?:[.,:'’·][${W}][${W}_@#&/+*=%$°^-]*)*`;
 const RUN = new RegExp(`${TOKEN}(?:(?: [+×÷=→&/−–≈<>-] |, | )${TOKEN})*`, 'g');
-const ltrRuns = (s) => s.replace(RUN, (m) => `<bdi dir="ltr">${m}</bdi>`);
+const ltr = (m) => `<bdi dir="ltr"${m.length < 24 && !m.includes(' ') ? ' class="nb"' : ''}>${m}</bdi>`;
+const balanced = (m) => { let n = 0; for (const c of m) { if (c === '(') n++; if (c === ')' && --n < 0) return false; } return n === 0; };
+/** A calculation between Arabic words moves as one piece, brackets included. */
+const ltrRuns = (s) =>
+  s.replace(/[^\u0600-\u06FF]+/g, (run) => {
+    const [, a, core, z] = run.match(/^([\s.,:;!?"]*)([\s\S]*?)([\s.,:;!?"]*)$/);
+    return /[=×÷√]/.test(core) && /[A-Za-z0-9]/.test(core) && balanced(core) ? a + ltr(core) + z : run.replace(RUN, ltr);
+  });
 
 const ARABIC = /[\u0600-\u06FF]/;
 // A quotation in English inside an Arabic sentence stays one left-to-right piece, punctuation included.
 const QUOTE = /("[^"\u0600-\u06FF]*[A-Za-z][^"\u0600-\u06FF]*")/;
 
 export function inline(text, ar) {
-  if (ar && /[A-Za-z]/.test(text) && !ARABIC.test(text)) return `<bdi dir="ltr">${inline(text, false)}</bdi>`;
+  if (ar && /[A-Za-z0-9]/.test(text) && !ARABIC.test(text)) return `<bdi dir="ltr">${inline(text, false)}</bdi>`;
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/);
   return parts
     .map((p) => {
@@ -173,7 +180,7 @@ const R = {
     return `<div class="heatw"><table class="heat" dir="ltr"><thead><tr><td></td>${cols[0].map((_, k) => `<th>${t(cols, k)}</th>`).join('')}</tr></thead><tbody>${s.items.map((i) => `<tr><th>${t(i.v, 0)}</th>${i.v[0][1].split(/\s+/).map((v) => (v === '-' ? '<td class="na"></td>' : `<td style="--h:${v}" class="${Number(v) > 0.45 ? 'dk' : ''}">${v}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
   },
   scatter(s, t) {
-    return `<div class="scatter" dir="ltr">${s.items.map((i) => `<span class="g${i.v[0][3] ?? 0} ${i.mark === '*' ? 'star' : ''}" style="left:${i.v[0][1]}%;bottom:${i.v[0][2]}%"><i></i>${t(i.v, 0)}</span>`).join('')}${s.opt.x ? `<em class="x">${t(s.opt.x[0], 0)}</em>` : ''}${s.opt.y ? `<em class="y">${t(s.opt.y[0], 0)}</em>` : ''}</div>`;
+    return `<div class="scatter" dir="ltr">${s.items.map((i) => `<span class="g${i.v[0][3] ?? 0} ${i.mark === '*' ? 'star' : ''}" style="left:${i.v[0][1]}%;bottom:${i.v[0][2]}%"><i></i><bdi>${t(i.v, 0)}</bdi></span>`).join('')}${s.opt.x ? `<em class="x">${t(s.opt.x[0], 0)}</em>` : ''}${s.opt.y ? `<em class="y">${t(s.opt.y[0], 0)}</em>` : ''}</div>`;
   },
   graph(s, t, li) {
     // n: id x y tone | label | sub     e: from to | label

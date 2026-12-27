@@ -88,7 +88,7 @@ pre{background:#0c1634;color:#e3eaff;border-radius:.7em;padding:1em 1.2em;line-h
 .decide .a{background:var(--okb);border-radius:.6em;padding:.55em .95em;font-weight:600}.decide .end .to{color:var(--mut)}.decide .end .a{background:var(--b2)}
 .time{display:flex;gap:.8em}.time li{flex:1 1 0;border-top:.3em solid var(--line);padding-top:.7em;position:relative;min-width:0}
 .time li:before{content:"";position:absolute;top:-.68em;inset-inline-start:0;width:1.05em;height:1.05em;border-radius:50%;background:var(--acc);border:.2em solid #fff}
-.time b{color:var(--acc);display:block;line-height:1.35}.time .hot{border-color:var(--acc)}.time p{font-size:.95em}
+.time li>b{color:var(--acc);display:block;line-height:1.35}.time .hot{border-color:var(--acc)}.time p{font-size:.95em}
 .chiprows{display:grid;gap:1.1em}.chips{display:flex;flex-wrap:wrap;gap:.35em;margin:.35em 0}.chips span{background:var(--b);color:var(--c);border-radius:.4em;padding:.18em .6em;font-weight:600;border:1.5px solid var(--c)}
 .chiprows p{color:var(--mut);font-size:.95em}
 .heatw{display:grid;place-items:center}.heat{width:auto}.heat th,.heat td{border:3px solid #fff;text-align:center;padding:.5em 1.05em}.heat thead th{color:var(--ink);border-bottom:3px solid #fff}.heat tbody th{text-align:end}
@@ -146,5 +146,5 @@ body.narrow{background:#fff;overflow:hidden}
 .slide{position:relative;display:flex!important;left:0;transform:none!important;break-after:page;break-inside:avoid}.slide:last-child{break-after:auto}
 .check details{display:none}.ca{display:block}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
-.nb{white-space:nowrap}[lang=ar] :is(.xl,.yl,.el,.lg li,.heat th,.scatter span,.scatter em){direction:rtl;unicode-bidi:isolate}.narrow .dense .node{max-width:31%;min-width:56px;font-size:12.5px;padding:.3em .4em}
+.nb{white-space:nowrap}[lang=ar] :is(.xl,.yl,.el,.lg li,.heat th,.scatter em){direction:rtl;unicode-bidi:isolate}.narrow .dense .node{max-width:31%;min-width:56px;font-size:12.5px;padding:.3em .4em}
 .narrow .scatter span{max-width:42%;white-space:normal;line-height:1.3}
