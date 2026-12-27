@@ -1,0 +1,147 @@
+# Where Gemini is strong || Gemini قوي في إيه
+== cards : Four reasons to open Gemini || أربع أسباب تفتح عشانهم Gemini
+> Snapshot of December 2026. Features depend on your plan, country and account type. || الوضع في ديسمبر 2026. الـ features بتعتمد على الـ plan والبلد ونوع الحساب.
+- Many kinds of input | Text, images, audio, video and PDF in one question. | A lecture recording plus the slides || أنواع input كتير | نص وصور وصوت وفيديو و PDF في سؤال واحد. | تسجيل محاضرة ومعاه الـ slides
+- Long context | Whole books or long recordings at once. | A 400-page manual || context طويل | كتب كاملة أو تسجيلات طويلة مرة واحدة. | manual بـ 400 صفحة
+- Google Workspace | It works inside Gmail, Docs, Sheets and Drive. | "Summarise this thread" || Google Workspace | شغال جوه Gmail و Docs و Sheets و Drive. | "Summarise this thread"
+- Gemini Notebook | Answers only from the sources you add, with citations. | Your PhD papers || Gemini Notebook | بيجاوب بس من المصادر اللي إنت حاططها، وبـ citations. | أبحاث الـ PhD بتاعتك
+== flow : How a model reads a picture or a sound || الـ model بيقرا الصورة أو الصوت إزاي
+> Everything becomes tokens. This explains both the power and the limits. || كل حاجة بتتحول tokens. وده بيفسّر القوة والحدود مع بعض.
+- Cut into pieces | An image into small squares, audio into short slices, video into frames. || تقطيع | الصورة مربعات صغيرة، والصوت شرايح قصيرة، والفيديو frames.
+- Turn into vectors | Each piece becomes a list of numbers. || تحويل لـ vectors | كل حتة بتبقى قايمة أرقام.
+- Join the text | The same model reads words and pieces together. || تتضم للنص | نفس الـ model بيقرا الكلمات والحتت مع بعض.
+- Answer | Text that can refer to a page, a minute or a region. || إجابة | نص ممكن يشاور على صفحة أو دقيقة أو مكان.
+!warn A small label in a large layout screenshot can disappear when the image is shrunk. Crop and zoom before you ask. || الكتابة الصغيرة في screenshot كبيرة للـ layout ممكن تضيع لما الصورة تتصغّر. قص وقرّب قبل ما تسأل.
+== table : Good and weak uses of image input || استخدامات كويسة وضعيفة للصور
+- You give it | It is good at | Do not trust it for || بتدّيله | شاطر في | ماتعتمدش عليه في
+- A photo of a whiteboard | Turning it into clean notes | Exact arrows in a crowded drawing || صورة whiteboard | يحوّلها لملاحظات مرتبة | الأسهم بالظبط في رسمة زحمة
+- A plot from a paper | Explaining the trend and the axes | Reading values to two digits || plot من ورقة بحثية | شرح الاتجاه والمحاور | قراية قيم بدقة رقمين
+- A layout screenshot | Naming structures, general advice | Spacing, DRC or matching decisions || screenshot للـ layout | تسمية الـ structures ونصايح عامة | مسافات أو DRC أو قرارات matching
+- A lecture recording | Chapters, summary, questions | Exact quotes without checking || تسجيل محاضرة | فصول وملخص وأسئلة | اقتباسات بالحرف من غير مراجعة
+!fact Measurements come from tools. The model may explain the picture, but the ruler and the DRC deck decide. || القياسات بتيجي من الـ tools. الـ model ممكن يشرح الصورة، بس الـ ruler والـ DRC deck هم اللي بيقرروا.
+
+# Grounded notebooks || الـ notebooks المعتمدة على مصادر
+== cols : A normal chat and a grounded notebook || chat عادي و notebook معتمد على مصادر
+> **Grounding** means the answer must come from given sources, not from general memory. || **Grounding** يعني الإجابة لازم تيجي من مصادر محددة، مش من الذاكرة العامة.
+* Normal chat || Chat عادي
+- Uses everything it learned in training || بيستخدم كل اللي اتعلمه في التدريب
+- Broad, creative, good for ideas || واسع ومبدع وحلو للأفكار
+- You rarely know where a sentence came from || صعب تعرف الجملة جاية منين
+* Gemini Notebook || Gemini Notebook
+- Uses the sources you added || بيستخدم المصادر اللي إنت ضفتها
+- Narrow, careful, good for study || ضيق وحريص وحلو للمذاكرة
+- Each statement links to a passage || كل جملة ليها لينك على الجزء بتاعها
+!like An exam from memory, compared with an open-book exam where you must write the page number. || امتحان من الذاكرة، قصاد امتحان open-book لازم تكتب فيه رقم الصفحة.
+== graph : What happens when you ask a notebook || بيحصل إيه لما تسأل الـ notebook
+h: 380
+nh: 540
+n: s 13 24 1 | Your sources | PDF, Docs, links, video || مصادرك | PDF و Docs ولينكات وفيديو
+n: q 13 78 0 | Your question || سؤالك
+n: f 40 50 2 | Find passages | the closest ones || يلاقي الأجزاء | الأقرب للسؤال
+n: m 65 50 5 | Model | "use only these" || الـ model | "use only these"
+n: a 89 24 3 | Answer | with numbers [1] [2] || إجابة | بأرقام [1] [2]
+n: c 89 78 4 | You | open the citation || إنت | بتفتح الـ citation
+e: s f
+e: q f
+e: f m
+e: m a
+e: a c
+!tip This is retrieval-augmented generation, or RAG. Module 8 builds it piece by piece. || ده اسمه retrieval-augmented generation أو RAG. الـ Module 8 بيبنيه حتة حتة.
+== layers : Grounded can still be wrong, in four ways || grounded وممكن برضه يغلط، بأربع طرق
+- The source is wrong | An old spec gives an old answer, with a perfect citation. | Put dates in file names || المصدر نفسه غلط | spec قديمة بتدّي إجابة قديمة، و citation مظبوط. | حط التاريخ في اسم الملف
+- The wrong passage | It found a similar paragraph, not the right one. | Open the citation || الجزء الغلط | لقى فقرة شبهها، مش الصح. | افتح الـ citation
+- It misread the passage | "Up to 5%" became "5%". | Compare the exact words || فهم الجزء غلط | "Up to 5%" بقت "5%". | قارن الكلام بالظبط
+- Something is missing | A contradicting paper was never uploaded. | Ask what is not covered || فيه حاجة ناقصة | ورقة بتقول العكس ماترفعتش أصلًا. | اسأل إيه اللي مش متغطي
+!warn Click the citation for anything you will publish, teach or decide on. || دوس على الـ citation لأي حاجة هتنشرها أو تدرّسها أو تاخد بيها قرار.
+== table : Study aids and what each is good for || أدوات المذاكرة، وكل واحدة تنفع في إيه
+- Aid | Best use | Your part || الأداة | أحسن استخدام | دورك
+- Audio overview | A first pass, in the car | Note what sounds surprising || Audio overview | أول لفة، وإنت في العربية | سجّل اللي استغربته
+- Mind map | Seeing how topics connect | Redraw it from memory || Mind map | تشوف المواضيع مرتبطة إزاي | ارسمها تاني من دماغك
+- Flashcards | Terms and definitions | Answer before turning || Flashcards | مصطلحات وتعريفات | جاوب قبل ما تقلب
+- Quiz | Finding what you do not know | Go back to the source || Quiz | تكتشف اللي مش عارفه | ارجع للمصدر
+- Study guide | Preparing a class | Correct it with your experience || Study guide | تحضير محاضرة | صححه بخبرتك
+!fact Remembering comes from pulling the answer out of your head, not from reading a good summary. || التثبيت بييجي لما تطلّع الإجابة من دماغك، مش من قراية ملخص حلو.
+
+# Three notebooks worth building || تلات notebooks يستاهلوا
+== flow : For the layout course || لكورس الـ layout
+> From your lecture notes to a tested class, with your check in the middle. || من ملاحظات المحاضرة لحصة متجربة، ومراجعتك في النص.
+- Load | One notebook per lecture: notes, slides, one book chapter. || حمّل | notebook لكل محاضرة: ملاحظات و slides وفصل من كتاب.
+- Generate | 15 questions: 5 easy, 5 medium, 5 that need a drawing. || ولّد | 15 سؤال: 5 سهل، 5 متوسط، 5 محتاجين رسمة.
+- Check | Open every citation. Delete what you would not ask. || راجع | افتح كل citation. وامسح اللي ماكنتش هتسأله.
+- Teach | Ask students to explain why each wrong option is wrong. || درّس | خلي الطلبة يشرحوا كل اختيار غلط ليه غلط.
+- Improve | The most missed question shows what to explain again. || حسّن | أكتر سؤال اتغلط فيه بيقولك تشرح إيه تاني.
+== code : For the PhD: questions across papers || للـ PhD: أسئلة على كذا ورقة
+<<<
+Using only the sources in this notebook:
+
+1. Make a table of every paper that attacks an
+   arbiter PUF: year, attack type, number of CRPs,
+   accuracy, and the page of each number.
+
+2. Which papers disagree about how many CRPs
+   are needed? Quote both sentences.
+
+3. Which of these papers test on real silicon,
+   and which only on simulation?
+
+4. What does no paper here measure?
+>>>
+- One notebook per cluster: PUF types, attacks, blockchain. || notebook لكل مجموعة: أنواع PUF، هجمات، blockchain.
+- Ask for the page of every number. || اطلب رقم الصفحة لكل رقم.
+- Disagreement between papers is where research questions live. || الاختلاف بين الأبحاث هو مكان الأسئلة البحثية.
+- Question 4 finds gaps, but only inside your sources. || سؤال 4 بيطلّع الناقص، بس جوه مصادرك إنت.
+== cols : For new engineers: allowed or not? || للمهندسين الجداد: مسموح ولا لأ؟
+> The tool is excellent for onboarding. The question is which documents may go into it. || الأداة ممتازة للـ onboarding. السؤال أنهي مستندات مسموح تدخلها.
+*+ Usually fine || غالبًا تمام
+- Your own teaching notes || ملاحظات التدريس بتاعتك
+- Published papers and books you may use || أبحاث وكتب منشورة مسموحلك تستخدمها
+- General methods: matching, shielding, floorplanning || طرق عامة: matching و shielding و floorplanning
+*- Ask your company first || اسأل الشركة الأول
+- PDK documents and design rules || مستندات الـ PDK والـ design rules
+- Customer specifications || specs بتاعة عملاء
+- Screenshots of real layouts || screenshots من layouts حقيقية
+!warn A foundry document under NDA does not become public because the tool is convenient. || مستند foundry تحت NDA مش بيبقى عام عشان الأداة سهلة.
+
+# Skills, research and prices || Skills و research وأسعار
+== time : From Gems to skills || من Gems لـ skills
+> A Gem was a saved assistant with instructions. Google is replacing Gems with skills, which you can call by typing "/". The video in this module still says Gems. || الـ Gem كان مساعد محفوظ بتعليمات. Google بتبدّله بـ skills، وبتناديها لما تكتب "/". فيديو الـ module ده لسه بيقول Gems.
+* 17 December 2026 | Personal accounts move to skills. || 17 ديسمبر 2026 | الحسابات الشخصية بتتنقل لـ skills.
+- March 2027 | Workspace accounts. || مارس 2027 | حسابات Workspace.
+- June 2027 | Education accounts. || يونيو 2027 | حسابات التعليم.
+!tip Copy the instructions of any Gem you like into a text file now. Plain text works in every tool. || انسخ تعليمات أي Gem بتحبه في ملف نص دلوقتي. النص العادي بينفع في كل الأدوات.
+== decide : Which Google tool? || أنهي أداة من Google؟
+- Must the answer come only from my files? | Gemini Notebook. || الإجابة لازم تيجي من ملفاتي بس؟ | Gemini Notebook.
+- Is the answer spread over the web? | Deep Research. || الإجابة متفرقة على الويب؟ | Deep Research.
+- Is it in my mail, calendar or Drive? | Gemini inside Workspace. || في الـ mail أو الـ calendar أو Drive؟ | Gemini جوه Workspace.
+- Do I repeat these steps every week? | A skill. || بكرر نفس الخطوات كل أسبوع؟ | skill.
+- Will my own program call it? | The Gemini API. || البرنامج بتاعي هو اللي هيناديه؟ | الـ Gemini API.
+* The Gemini app is enough. || الـ Gemini app كفاية.
+== cols : Same company, two doors || نفس الشركة، بابين
+* For people || للناس
+- Gemini app and Gemini Notebook || Gemini app و Gemini Notebook
+- You pay per month, or use the free plan || بتدفع بالشهر أو على الـ free plan
+- No public API for consumer notebooks || مفيش public API للـ notebooks الشخصية
+* For programs || للبرامج
+- Gemini API and Google Cloud || Gemini API و Google Cloud
+- You pay per token || بتدفع بالـ token
+- This is what the hub's document chat uses || ده اللي الـ document chat في الـ hub بيستخدمه
+!tip A monthly subscription does not include API use. They are separate bills. || الاشتراك الشهري مش شامل الـ API. دول فاتورتين مختلفتين.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- A citation proves the sentence. | It proves there is a passage. Read it. || الـ citation بيثبت الجملة. | بيثبت إن فيه جزء. اقراه.
+- Upload everything into one notebook. | Mixed topics give mixed passages. Use one per question area. || ارفع كل حاجة في notebook واحد. | المواضيع المخلوطة بتجيب أجزاء مخلوطة. واحد لكل مجال.
+- It saw the picture, so it measured it. | It described it. Use a tool to measure. || شاف الصورة يبقى قاسها. | وصفها. القياس بـ tool.
+- NotebookLM was cancelled. | It was renamed Gemini Notebook in July 2026. || NotebookLM اتلغى. | اسمه بقى Gemini Notebook في يوليو 2026.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- You want ideas for a new course. Notebook or chat? | Chat. A notebook only knows what you gave it. || عايز أفكار لكورس جديد. Notebook ولا chat؟ | Chat. الـ notebook مايعرفش غير اللي إنت حاططه.
+- The answer says 5%, the citation says "up to 5%". What happened? | The passage was right, but the reading was wrong. || الإجابة بتقول 5% والـ citation بيقول "up to 5%". حصل إيه؟ | الجزء صح بس القراية غلط.
+- The model reads a value of 0.37 from a plot. Do you use it? | Only as a rough guess. Take the number from the table or the author. || الـ model قرا 0.37 من plot. تستخدمها؟ | كتقدير بس. هات الرقم من الجدول أو من المؤلف.
+- Can your own program query a personal notebook? | Not through a public API. Build a RAG system instead. || برنامجك يقدر يسأل notebook شخصي؟ | مش بـ public API. اعمل RAG system بدالها.
+== recap : What to remember || اللي تفتكره
+- Use Gemini for mixed inputs, long material and Google files. || استخدم Gemini للـ inputs المخلوطة والمواد الطويلة وملفات Google.
+- A notebook answers from your sources only. || الـ notebook بيجاوب من مصادرك بس.
+- Open the citation before you publish or teach. || افتح الـ citation قبل ما تنشر أو تدرّس.
+- One notebook per question area. || notebook واحد لكل مجال.
+- Pictures are described, not measured. || الصور بتتوصف، مابتتقاسش.
+- Save your instructions as plain text. || احفظ تعليماتك كنص عادي.

@@ -104,6 +104,26 @@ for (const ch of CHAPTERS) {
   }, STEPS);
   for (const l of ['en', 'ar']) fits[l].forEach((k, i) => { if (!k) { problems.push(`${ch.id} ${l} slide ${i + 1} overflows: ${deck.slides[i - 2]?.title[0]}`); fits[l][i] = 0.75; } else if (k < 0.8) problems.push(`${ch.id} ${l} slide ${i + 1} is small (${k})`); });
   writeFileSync(file, html(ch, ar, deck, fits));
+  // Boxes of a diagram must not touch each other, on a laptop or on a phone.
+  for (const [w, h, name] of [[1280, 772, 'laptop'], [360, 740, 'phone']]) {
+    await page.setViewport({ width: w, height: h });
+    for (const l of ['en', 'ar']) {
+      await page.goto(`${url}?lang=${l}`);
+      const hits = await page.evaluate((l) => [...document.getElementById(l).children].flatMap((s, i) => {
+        s.style.display = 'flex';
+        const g = s.querySelector('.graph');
+        const f = g?.getBoundingClientRect();
+        const b = g ? [...g.querySelectorAll('.node')].map((e) => ({ r: e.getBoundingClientRect(), t: e.textContent })) : [];
+        const k = f ? g.offsetWidth / f.width : 1;
+        const bad = b.flatMap((p, x) => [...(p.r.left < f.left - 12 / k || p.r.right > f.right + 12 / k ? [`${p.t} leaves the page`] : []), ...b.slice(x + 1).filter((q) => p.r.left < q.r.right && q.r.left < p.r.right && p.r.top < q.r.bottom && q.r.top < p.r.bottom).map((q) => `${p.t} / ${q.t}`)]);
+        if (s.scrollWidth > s.clientWidth + 1) bad.push('wider than the screen');
+        s.style.display = '';
+        return bad.map((t) => `slide ${i + 1}: ${t}`);
+      }), l);
+      problems.push(...hits.map((t) => `${ch.id} ${l} ${name} ${t}`));
+    }
+  }
+  await page.setViewport({ width: 1280, height: 772 });
   let sizes = '';
   if (!args.includes('--no-pdf')) {
     for (const l of ['en', 'ar']) {

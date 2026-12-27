@@ -9,7 +9,12 @@ const TOKEN = `[$~≈≤≥±−<>]?[${W}][${W}_@#&/+*=%$°^-]*(?:[.,:'’·][${
 const RUN = new RegExp(`${TOKEN}(?:(?: [+×÷=→&/−–≈<>-] |, | )${TOKEN})*`, 'g');
 const ltrRuns = (s) => s.replace(RUN, (m) => `<bdi dir="ltr">${m}</bdi>`);
 
+const ARABIC = /[\u0600-\u06FF]/;
+// A quotation in English inside an Arabic sentence stays one left-to-right piece, punctuation included.
+const QUOTE = /("[^"\u0600-\u06FF]*[A-Za-z][^"\u0600-\u06FF]*")/;
+
 export function inline(text, ar) {
+  if (ar && /[A-Za-z]/.test(text) && !ARABIC.test(text)) return `<bdi dir="ltr">${inline(text, false)}</bdi>`;
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/);
   return parts
     .map((p) => {
@@ -22,7 +27,7 @@ export function inline(text, ar) {
 const rich = (s, ar) =>
   esc(s)
     .split(/(<[^>]+>|&\w+;)/)
-    .map((t) => (ar && !/^[<&]/.test(t) ? ltrRuns(t) : t))
+    .map((t) => (ar && !/^[<&]/.test(t) ? t.split(QUOTE).map((q, k) => (k % 2 ? `<bdi dir="ltr">${q}</bdi>` : ltrRuns(q))).join('') : t))
     .join('');
 
 const math = (s) => esc(s).replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>');
@@ -147,7 +152,7 @@ const R = {
     return `<div class="formula"><div class="fx">${s.opt.f.map((f) => `<div dir="ltr">${math(f[0])}</div>`).join('')}</div>${s.items.length ? `<dl>${s.items.map((i) => `<div><dt dir="ltr">${math(i.v[0][0])}</dt><dd>${t(i.v, 1)}</dd></div>`).join('')}</dl>` : ''}</div>`;
   },
   code(s, t) {
-    return `<div class="code ${s.items.length ? 'two' : ''}"><pre dir="ltr">${s.code.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>${s.items.length ? `<ul>${s.items.map((i) => `<li>${t(i.v, 0)}</li>`).join('')}</ul>` : ''}</div>`;
+    return `<div class="code ${s.items.length ? 'two' : ''}"><pre dir="ltr">${s.code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/[-=]>/g, '<span class="nb">$&</span>')}</pre>${s.items.length ? `<ul>${s.items.map((i) => `<li>${t(i.v, 0)}</li>`).join('')}</ul>` : ''}</div>`;
   },
   quad(s, t) {
     return `<div class="quad"><div class="ql y"><span>${t(s.opt.y[0], 1)}</span><b>${t(s.opt.y[0], 0)}</b><span>${t(s.opt.y[0], 2)}</span></div><div class="qg">${s.items.map((i, k) => `<div class="t${k % 6}"><h3>${t(i.v, 0)}</h3><p>${t(i.v, 1)}</p></div>`).join('')}</div><div class="ql x"><span>${t(s.opt.x[0], 1)}</span><b>${t(s.opt.x[0], 0)}</b><span>${t(s.opt.x[0], 2)}</span></div></div>`;
@@ -174,6 +179,11 @@ const R = {
     // n: id x y tone | label | sub     e: from to | label
     const N = {};
     for (const n of s.opt.n) { const [id, x, y, tone = '0'] = n[0][0].split(/\s+/); N[id] = { x: +x, y: +y, tone, v: [n[0].slice(1), n[1][0] === n[0][0] ? n[1].slice(1) : n[1]] }; if (N[id].v[0].length !== N[id].v[1].length) throw new Error(`node ${id}: the two languages have different fields`); }
+    // On a phone the drawing is turned: x runs down the page. Rows with more than two boxes are staggered to fit.
+    const rows = [];
+    for (const q of Object.values(N).sort((a, b) => a.x - b.x || a.y - b.y)) { const g = rows.find((z) => Math.abs(z[0].x - q.x) < 6); if (g) g.push(q); else rows.push([q]); }
+    const dense = rows.some((g) => g.length > 2);
+    for (const g of rows) { g.sort((a, b) => a.y - b.y); g.forEach((q, k) => { q.nx = Math.min(95, Math.max(5, q.x + (g.length > 3 ? (k % 2 ? 9 : -7) : 0))); q.ny = Math.min(dense ? 83 : 79, Math.max(dense ? 17 : 21, q.y)); }); }
     const H = Number(s.opt.h?.[0][0][0] ?? 400);
     const NH = Number(s.opt.nh?.[0][0][0] ?? 520);
     const draw = (W, h, sw, cls) => {
@@ -181,7 +191,7 @@ const R = {
       for (const e of s.opt.e ?? []) {
         const [a, b, both] = e[0][0].split(/\s+/);
         if (!N[a] || !N[b]) throw new Error(`edge ${a} ${b}: no such node`);
-        const p = (n) => (sw ? [n.y * W / 100, n.x * h / 100] : [n.x * W / 100, n.y * h / 100]);
+        const p = (n) => (sw ? [n.ny * W / 100, n.nx * h / 100] : [n.x * W / 100, n.y * h / 100]);
         const [x1, y1] = p(N[a]), [x2, y2] = p(N[b]);
         const d = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
         const f = 0.54, mx = x1 + (x2 - x1) * f, my = y1 + (y2 - y1) * f;
@@ -192,7 +202,7 @@ const R = {
       return [`<svg class="${cls}" viewBox="0 0 ${W} ${h}" aria-hidden="true">${lines}</svg>`, labs];
     };
     const w = draw(1160, H, false, 'wideonly'), n = draw(360, NH, true, 'narrowonly');
-    return `<div class="graph" dir="ltr" style="--gh:${H}px;--nr:${360 / NH}">${w[0]}${n[0]}${Object.values(N).map((q) => `<div class="node k${q.tone}" dir="${li ? 'rtl' : 'ltr'}" style="--x:${q.x}%;--y:${q.y}%"><b>${t(q.v, 0)}</b>${q.v[0][1] ? `<small>${t(q.v, 1)}</small>` : ''}</div>`).join('')}${w[1]}${n[1]}</div>`;
+    return `<div class="graph${dense ? ' dense' : ''}" dir="ltr" style="--gh:${H}px;--nr:${360 / NH}">${w[0]}${n[0]}${Object.values(N).map((q) => `<div class="node k${q.tone}" dir="${li ? 'rtl' : 'ltr'}" style="--x:${q.x}%;--y:${q.y}%;--nx:${q.nx}%;--ny:${q.ny}%"><b>${t(q.v, 0)}</b>${q.v[0][1] ? `<small>${t(q.v, 1)}</small>` : ''}</div>`).join('')}${w[1]}${n[1]}</div>`;
   },
   myth(s, t, li) {
     return `<div class="myth"><div class="mh"><span>${L.myth[li]}</span><span>${L.real[li]}</span></div>${s.items.map((i) => `<div class="mr"><p class="w">${icon('no')}<span>${t(i.v, 0)}</span></p><p class="r">${icon('fact')}<span>${t(i.v, 1)}</span></p></div>`).join('')}</div>`;

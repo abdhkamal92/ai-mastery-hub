@@ -1,0 +1,138 @@
+# What makes Copilot different || إيه اللي مميز Copilot
+== cols : Its strength is your work data || قوته في الـ data بتاعة شغلك
+> The model behind it is similar to others. The difference is that it can read your mail, meetings, chats and files, within your permissions. || الـ model اللي وراه شبه غيره. الفرق إنه يقدر يقرا الـ mail والـ meetings والـ chats والملفات، جوه صلاحياتك.
+* A general assistant || مساعد عام
+- Knows the world || عارف الدنيا
+- You paste the background each time || بتلزقله الخلفية كل مرة
+- "Write an email about a delay" || "Write an email about a delay"
+* Microsoft 365 Copilot || Microsoft 365 Copilot
+- Knows your work, if licensed || عارف شغلك، لو فيه licence
+- Finds the background itself || بيلاقي الخلفية لوحده
+- "Write to the PLL team about the delay we discussed on Tuesday" || "Write to the PLL team about the delay we discussed on Tuesday"
+!like A capable new hire compared with a colleague who sat in every meeting. || زي موظف جديد شاطر، قصاد زميل كان قاعد في كل meeting.
+== graph : How a question becomes a grounded answer || السؤال بيبقى إجابة إزاي
+> **Microsoft Graph** is the index of your organisation's mail, files, chats and calendar. Copilot searches it as you, never as an administrator. || **Microsoft Graph** هو الـ index بتاع الـ mail والملفات والـ chats والـ calendar. Copilot بيدوّر فيه باسمك إنت، مش كـ admin.
+h: 370
+nh: 540
+n: y 10 50 0 | You | in Teams or Word || إنت | في Teams أو Word
+n: c 35 50 5 | Copilot || Copilot
+n: g 62 20 1 | Microsoft Graph | mail, files, meetings || Microsoft Graph | mail وملفات و meetings
+n: p 90 20 2 | Permission check | only what you may open || فحص الصلاحيات | اللي مسموحلك تفتحه بس
+n: m 62 82 4 | Model | writes the answer || الـ model | بيكتب الإجابة
+n: r 90 82 3 | Answer | with links to files || الإجابة | ولينكات للملفات
+e: y c
+e: c g b
+e: g p b
+e: c m
+e: m r
+!fact Your colleague's Copilot may know about a meeting that yours cannot see. Same tool, different permissions. || Copilot عند زميلك ممكن يعرف meeting اللي عندك مايشوفهاش. نفس الأداة، صلاحيات مختلفة.
+== table : Copilot is a family, not one thing || Copilot عيلة مش حاجة واحدة
+> Snapshot of December 2026. What you see depends on your licence and on your administrator. || الوضع في ديسمبر 2026. اللي بتشوفه بيعتمد على الـ licence وعلى الـ admin.
+- Name | What it does | Sees work data? || الاسم | بيعمل إيه | بيشوف data الشغل؟
+- Copilot Chat | Questions and drafts | Only with the right licence || Copilot Chat | أسئلة و drafts | بس بالـ licence المناسبة
+- Copilot in apps | Works inside Word, Excel, Teams, Outlook | Yes, within your permissions || Copilot جوه الـ apps | شغال جوه Word و Excel و Teams و Outlook | أيوه، جوه صلاحياتك
+- Copilot Cowork | Longer jobs across several apps | Yes, with approvals || Copilot Cowork | شغل أطول على كذا app | أيوه، وبموافقات
+- Agents | One repeated job, set up once | What you connect || Agents | شغلانة متكررة، بتتجهز مرة | اللي توصله بيها
+- GitHub Copilot | A separate product, for code | Repositories || GitHub Copilot | منتج تاني، للكود | الـ repositories
+
+# A team lead's week || أسبوع قائد الفريق
+== flow : From meeting to action || من الـ meeting للتنفيذ
+> The recap is a draft. The value comes from the two minutes in which you correct it. || الـ recap مجرد draft. القيمة في الدقيقتين اللي بتصححه فيهم.
+- Before | Turn on the transcript and tell people. || قبلها | شغّل الـ transcript وعرّف الناس.
+- During | Say decisions aloud: "Decision: we keep the 2-row bias." || وإنتوا فيها | قول القرارات بصوت: "Decision: we keep the 2-row bias."
+- After | Ask for decisions, owners, dates and open questions. || بعدها | اطلب القرارات والمسؤولين والتواريخ والأسئلة المفتوحة.
+- Correct | Names, numbers and "maybe" that became "yes". || صحّح | أسماء وأرقام و"ممكن" اللي بقت "أيوه".
+- Send | From you, with your name on it. || ابعت | منك إنت، وباسمك.
+== code : Prompts for a Thursday report || prompts لتقرير الخميس
+<<<
+1) From this week's meetings and Teams messages about
+   the RX project, list decisions made.
+   Columns: decision, who decided, date, link.
+
+2) List blockers people mentioned that have no owner.
+
+3) Compare with last week's report /RX-week-49.docx.
+   What moved, what did not move?
+
+4) Draft a one-page status for the design manager.
+   Start with the largest risk. No adjectives.
+
+5) What are you least sure about in this draft?
+>>>
+- One question per step is easier to check than one large request. || سؤال في كل خطوة أسهل في المراجعة من طلب كبير واحد.
+- Name the exact project, period and file. || حدد المشروع والفترة والملف بالظبط.
+- Ask for a link, so you can open the source. || اطلب لينك عشان تفتح المصدر.
+- Step 5 shows where to look first. || خطوة 5 بتقولك تبص فين الأول.
+== table : One good use in each app || استخدام واحد مفيد في كل app
+- App | Ask for | Then check || الـ app | اطلب | وراجع
+- Teams | "What was decided, and what is still open?" | A decision that was only an idea || Teams | "What was decided, and what is still open?" | قرار كان مجرد فكرة
+- Outlook | "Summarise this thread. What do they need from me?" | The last mail in the thread || Outlook | "Summarise this thread. What do they need from me?" | آخر mail في الـ thread
+- Word | "Turn these notes into a one-page proposal" | Claims without a source || Word | "Turn these notes into a one-page proposal" | كلام من غير مصدر
+- Excel | "Explain this formula. Then show blocks over 10% late" | One row by hand || Excel | "Explain this formula. Then show blocks over 10% late" | صف واحد بإيدك
+- PowerPoint | "Six slides from this document" | Whether each slide has one message || PowerPoint | "Six slides from this document" | كل slide فيها رسالة واحدة؟
+== steps : What is it worth? A small calculation || يستاهل قد إيه؟ حسبة صغيرة
+> Example numbers. Replace them with your own before you ask for budget. || أرقام مثال. حط أرقامك إنت قبل ما تطلب ميزانية.
+- Meetings per week that need notes | 6 || عدد الـ meetings في الأسبوع اللي محتاجة notes | 6
+- Minutes to write the notes by hand | 20 each || دقايق كتابة الـ notes بإيدك | 20 لكل واحدة
+- Minutes to correct a Copilot recap | 6 each || دقايق تصحيح الـ recap | 6 لكل واحدة
+- Saved per week: 6 × (20 − 6) | 84 minutes || التوفير في الأسبوع: 6 × (20 − 6) | 84 دقيقة
+- Saved in a year of 46 weeks: 84 × 46 ÷ 60 | about 64 hours || التوفير في سنة 46 أسبوع: 84 × 46 ÷ 60 | حوالي 64 ساعة
+!tip Always subtract the correction time. Many "time saved" claims forget it. || دايمًا اطرح وقت التصحيح. ناس كتير بتقول "وفّرنا وقت" وبتنساه.
+
+# Data boundaries || حدود الـ data
+== layers : Your data passes through these gates || الـ data بتاعتك بتعدي على البوابات دي
+> A **tenant** is your organisation's private area in Microsoft's cloud. || الـ **tenant** هو المكان الخاص بشركتك في cloud بتاع Microsoft.
+- Company policy | Decides which tools and which data are allowed. | Ask first when unsure || سياسة الشركة | بتحدد أنهي أدوات وأنهي data مسموحة. | لو مش متأكد اسأل
+- Tenant | Business data stays under the company's contract. | Different from a personal account || الـ tenant | data الشغل تحت عقد الشركة. | غير الحساب الشخصي
+- Permissions | Copilot opens only what you can open. | The same rule as for you || الصلاحيات | Copilot بيفتح بس اللي إنت تقدر تفتحه. | نفس القاعدة اللي عليك
+- Labels | "Confidential" labels can block or mark content. | Set by your administrator || الـ labels | علامة "Confidential" ممكن تمنع أو تعلّم المحتوى. | الـ admin بيظبطها
+- You | You decide what is sent and to whom. | The last gate || إنت | بتقرر إيه يتبعت ولمين. | آخر بوابة
+== cols : Oversharing: an old problem becomes visible || الـ oversharing: مشكلة قديمة بانت
+> Copilot does not break permissions. It makes bad permissions easy to find. || Copilot مش بيكسر الصلاحيات. هو بيخلي الصلاحيات الغلط تبان بسهولة.
+*- Before Copilot || قبل Copilot
+- A salary file was shared with "everyone" by mistake || ملف مرتبات اتشارك مع "everyone" بالغلط
+- Nobody knew the folder existed || محدش كان عارف إن الـ folder موجود
+- Hidden, but never protected || مستخبي، بس عمره ما كان محمي
+*+ What to do now || تعمل إيه دلوقتي
+- Search your team's sites for open links || دوّر في مواقع الفريق على لينكات مفتوحة
+- Share with named people, not "anyone" || شارك مع ناس بالاسم مش "anyone"
+- Tell IT when Copilot shows something it should not || بلّغ الـ IT لو Copilot ورّى حاجة ماينفعش تظهر
+== decide : May I paste this here? || ينفع ألزق ده هنا؟
+- Is it public already? | Any tool is fine. || هو أصلًا عام؟ | أي أداة تمام.
+- Is it under a foundry or customer NDA? | Only a tool that the contract and your company allow. || تحت NDA بتاع foundry أو عميل؟ | بس أداة العقد والشركة سامحين بيها.
+- Is it internal but not secret? | The approved company Copilot. || داخلي بس مش سري؟ | Copilot المعتمد من الشركة.
+- Does it name a person's performance or health? | Do not paste it. Write that yourself. || فيه تقييم أو صحة شخص؟ | ماتلزقوش. اكتبه بنفسك.
+* Ask before you paste. || اسأل قبل ما تلزق.
+
+# Agents in Copilot || الـ agents في Copilot
+== layers : Three ways to automate a repeated job || تلات طرق لأتمتة شغلانة متكررة
+- A saved prompt | You run it, and you read the result. | Start here. No approval needed || prompt محفوظ | إنت بتشغّله وبتقرا النتيجة. | ابدأ هنا. مش محتاج موافقات
+- A simple agent | Instructions plus a few files, built inside Copilot. | "Answers questions from our layout guide" || agent بسيط | تعليمات وشوية ملفات، بتتعمل جوه Copilot. | "Answers questions from our layout guide"
+- Copilot Studio | Connections, steps, triggers and actions. | Needs an administrator and may bill by use || Copilot Studio | connections وخطوات و triggers و actions. | محتاج admin وممكن يتحاسب بالاستخدام
+!warn From the second level on, someone must own it: who updates the files, and who reads its mistakes? || من المستوى التاني لازم يبقى فيه مسؤول: مين بيحدّث الملفات، ومين بيقرا الأخطاء؟
+== flow : A first agent for new engineers || أول agent للمهندسين الجداد
+- Collect 20 questions | Real ones that new people asked you. || اجمع 20 سؤال | حقيقيين سألهم الجداد.
+- Add the guide | One current document, checked by you. || ضيف الدليل | مستند واحد حديث، إنت مراجعه.
+- Write the limits | "If the guide does not say it, send them to me." || اكتب الحدود | "If the guide does not say it, send them to me."
+- Test the 20 | Count correct, wrong, and "I don't know". || جرّب الـ 20 | عدّ الصح والغلط و"معرفش".
+- Open it to two people | Then to the whole team. || افتحه لاتنين | وبعدها للفريق كله.
+!fact A clear "I don't know, ask Ahmed" is a correct answer. Count it as one. || إجابة "معرفش، اسأل أحمد" واضحة هي إجابة صح. احسبها صح.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Copilot reads the whole company. | Only what you could open yourself. || Copilot بيقرا الشركة كلها. | بس اللي إنت تقدر تفتحه.
+- The recap is the official record. | It is a draft until a person corrects it. || الـ recap هو الـ record الرسمي. | ده draft لحد ما حد يصححه.
+- No answer means the information does not exist. | It may be outside your licence or permissions. || مفيش إجابة يعني المعلومة مش موجودة. | ممكن تكون بره الـ licence أو الصلاحيات.
+- An approved tool may see all data. | Approval covers certain kinds of data. Check which. || أداة معتمدة يبقى تشوف كل الـ data. | الموافقة على أنواع معينة. اعرف أنهي.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- Copilot says "no meeting found", but your colleague sees it. Why? | You were not invited, or your permissions differ. || Copilot بيقول "no meeting found" وزميلك شايفها. ليه؟ | ماكنتش معزوم، أو صلاحياتك مختلفة.
+- The recap says "Mona will finish by Sunday". Mona said "I will try". What now? | Correct it before you send it. || الـ recap بيقول "Mona will finish by Sunday" ومنى قالت "هحاول". تعمل إيه؟ | صححها قبل ما تبعت.
+- You do the same report every Thursday. Do you build an agent at once? | Save the prompt first. Build an agent when the prompt is stable. || بتعمل نفس التقرير كل خميس. تعمل agent على طول؟ | احفظ الـ prompt الأول. ولما يثبت اعمل agent.
+- Why is a company Copilot better than a personal account for design notes? | It works under the company's contract and rules. || ليه Copilot الشركة أحسن من حساب شخصي لملاحظات التصميم؟ | شغال تحت عقد الشركة وقواعدها.
+== recap : What to remember || اللي تفتكره
+- The advantage is your work data, not the model. || الميزة في data شغلك مش في الـ model.
+- It sees exactly what you may see. || بيشوف بالظبط اللي مسموحلك تشوفه.
+- Correct each recap before you send it. || صحّح كل recap قبل ما تبعته.
+- Good permissions come before good AI. || صلاحيات مظبوطة قبل AI كويس.
+- Prompt first, agent later. || prompt الأول، و agent بعدين.
+- When unsure about data, ask before you paste. || مش متأكد من الـ data؟ اسأل قبل ما تلزق.
