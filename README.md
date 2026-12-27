@@ -47,18 +47,18 @@ In-app AI (tutor panel, document chat, indexing, sandbox "Run") uses a **free Ge
 
 | Item | Cost |
 | --- | --- |
-| Hosting (GitHub Pages, public repo) | $0 |
-| CI, news cron, APK builds (GitHub Actions, public repo) | $0 |
+| Hosting (Vercel and Supabase free plans) | $0 |
+| CI and APK builds (GitHub Actions) | $0 within the free monthly minutes of a private repo |
 | Gemini API free tier | $0, with per-minute and per-day limits shown in Google AI Studio |
 | Optional custom domain | about $10-15 / year |
 | Optional Google Play listing | one-time developer fee |
 
 ## Setup
 
-1. **Enable Pages:** repo Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-2. Merge to `main`. CI runs tests, then deploys the site.
-3. **News:** runs daily at 05:17 UTC; trigger it now from Actions → News feed → Run workflow.
-4. **Android:** open https://github.com/abdhkamal92/ai-mastery-hub/releases/latest/download/ai-mastery-hub.apk on your phone and install it (allow installs from unknown sources). Every push to `main` rebuilds that release. Push a tag like `v0.1.0` to publish a versioned release too.
+1. **Website:** private, on Vercel with Supabase. Follow [docs/web-deploy.md](docs/web-deploy.md). Keep this repository private.
+2. **CI** runs typecheck, tests and the build on every push to `main`. Vercel deploys from GitHub.
+3. **News** is read from the daily feed of the older public repository. Refresh the bundled copy with `npm run news`.
+4. **Android:** run the "Android APK" workflow by hand, or push a tag like `v1.1.0`.
 5. **Gemini key (optional):** create one at Google AI Studio, paste it into Settings in the app. It is stored only on that device.
 
 ## Develop
