@@ -79,7 +79,7 @@ tbody th{font-weight:700}.lab{display:none}
 sub,sup{font-size:.68em;line-height:0}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:.5em 1.8em}dl>div{display:flex;gap:.8em;align-items:baseline}dt{font-weight:700;color:var(--acc);min-width:3.6em}
 .code{display:grid;gap:1.3em;align-items:center}.code.two{grid-template-columns:1.45fr 1fr}
-pre{background:#0c1634;color:#e3eaff;border-radius:.7em;padding:1em 1.2em;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8em;text-align:left}
+pre{background:#0c1634;color:#e3eaff;border-radius:.7em;padding:1em 1.2em;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:min(.8em,max(14px,var(--fit)));text-align:left}.narrow pre{font-size:.8em}
 .code ul{display:grid;gap:.65em}
 .quad{display:grid;grid-template-columns:7em 1fr;gap:.5em}
 .qg{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.qg>div{background:var(--b);border-radius:.7em;padding:.9em 1.1em;min-height:7.2em}.qg h3{color:var(--c)}
@@ -123,6 +123,7 @@ pre{background:#0c1634;color:#e3eaff;border-radius:.7em;padding:1em 1.2em;line-h
 .narrowonly{display:none}
 body.narrow{background:#fff;overflow:hidden}
 .narrow .slide{position:fixed;left:0;right:0;top:0;bottom:52px;width:auto;height:auto;transform:none!important;overflow-y:auto;padding:16px 18px 26px;-webkit-overflow-scrolling:touch}
+@media (min-width:700px){.narrow .slide{zoom:1.22;bottom:43px}.narrow .graph{width:430px;margin-inline:auto}}
 .narrow h2{font-size:24px}.narrow .body{flex:none;font-size:16.5px!important}.narrow .top{font-size:13px;gap:12px}
 .narrow .main{display:block}
 .narrow :is(.cards,.cols,.srcs,dl,.code.two,.recap,.intro:has(.note)){grid-template-columns:minmax(0,1fr)!important}
@@ -144,7 +145,7 @@ body.narrow{background:#fff;overflow:hidden}
 .narrow .scatter{height:330px}.narrow .scatter span{font-size:12px}
 .narrow .cover h1{font-size:34px}.narrow .cover p{font-size:17px}.narrow .cover .m{font-size:17px}
 @media print{@page{size:1280px 720px;margin:0}html,body{height:auto;overflow:visible;background:#fff}.nav,.over{display:none!important}
-.slide{position:relative;display:flex!important;left:0;transform:none!important;break-after:page;break-inside:avoid}.slide:last-child{break-after:auto}
+.slide{position:relative;display:flex!important;left:0;transform:none!important;break-after:page;break-inside:avoid}.slide:last-child{break-after:auto}.slide{contain:size layout paint;width:1280px;height:720px}
 .check details{display:none}.ca{display:block}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 .nb{white-space:nowrap}[lang=ar] :is(.xl,.yl,.el,.lg li,.heat th,.scatter em){direction:rtl;unicode-bidi:isolate}.narrow .dense .node{max-width:31%;min-width:56px;font-size:12.5px;padding:.3em .4em}
@@ -170,7 +171,7 @@ body.narrow{background:#fff;overflow:hidden}
 <div class="body" style="--k:1.24"><div class="main"><div class="cols c2"><section class="bad"><h3><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Vague</h3><ul><li>"Make a script for the DRC report"</li><li>It guesses the format</li><li>It works on the one example you had in mind</li></ul></section><section class="good"><h3><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Clear</h3><ul><li>"Read <code dir="ltr">drc.rpt</code>, count errors per rule, write a CSV sorted by count"</li><li>"Three sample files are in tests/data"</li><li>"An empty report must give an empty CSV, not a crash"</li><li>"Do not add packages"</li></ul></section></div></div><aside class="note tip"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><p><b>Tip.</b> The cases you worry about at night belong in the request: empty file, strange name, two million lines.</p></aside></div></section>
 <section class="slide"><div class="top"><span>A reliable loop</span><span class="pg" dir="ltr">8 / 19</span></div>
 <h2>Tests as the specification</h2>
-<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr">def test_counts_each_rule():
+<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr" style="--fit:19.3px">def test_counts_each_rule():
     out = summarize("tests/data/small.rpt")
     assert out == {"M2.S.1": 3, "VIA1.EN.2": 1}
 
@@ -186,7 +187,7 @@ def test_bad_file_says_which_line():
         summarize("tests/data/broken.rpt")</pre><ul><li>Read these four tests, and you know what the tool does.</li><li>The numbers 3 and 1 were counted by hand. Never let the agent invent them.</li><li>Test 3 holds knowledge only your team has.</li><li>Run them before the code exists. They must fail.</li></ul></div></div></div></section>
 <section class="slide"><div class="top"><span>A reliable loop</span><span class="pg" dir="ltr">9 / 19</span></div>
 <h2>The repository instructions file</h2>
-<div class="body" style="--k:1.18"><div class="main"><div class="code two"><pre dir="ltr"># CLAUDE.md  (or AGENTS.md)
+<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr" style="--fit:18px"># CLAUDE.md  (or AGENTS.md)
 
 ## Commands
 test:  pytest -q
@@ -250,7 +251,7 @@ Tests pass, a new test exists, README is updated.</pre><ul><li>Loaded in every s
 <div class="body" style="--k:1.24"><div class="main"><div class="cols c2"><section class="bad"><h3><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>غامض</h3><ul><li><bdi dir="ltr">"Make a script for the DRC report"</bdi></li><li>بيخمّن الـ <bdi dir="ltr" class="nb">format</bdi></li><li>بيشتغل على المثال اللي في دماغك بس</li></ul></section><section class="good"><h3><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>واضح</h3><ul><li><bdi dir="ltr">"Read <code dir="ltr">drc.rpt</code>, count errors per rule, write a CSV sorted by count"</bdi></li><li><bdi dir="ltr">"Three sample files are in tests/data"</bdi></li><li><bdi dir="ltr">"An empty report must give an empty CSV, not a crash"</bdi></li><li><bdi dir="ltr">"Do not add packages"</bdi></li></ul></section></div></div><aside class="note tip"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><p><b>نصيحة.</b> الحالات اللي بتقلقك حطها في الطلب: ملف فاضي، اسم غريب، مليونين سطر.</p></aside></div></section>
 <section class="slide"><div class="top"><span><bdi dir="ltr" class="nb">loop</bdi> يتعمد عليها</span><span class="pg" dir="ltr">8 / 19</span></div>
 <h2>الـ <bdi dir="ltr" class="nb">tests</bdi> هي الـ <bdi dir="ltr" class="nb">specification</bdi></h2>
-<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr">def test_counts_each_rule():
+<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr" style="--fit:19.3px">def test_counts_each_rule():
     out = summarize("tests/data/small.rpt")
     assert out == {"M2.S.1": 3, "VIA1.EN.2": 1}
 
@@ -266,7 +267,7 @@ def test_bad_file_says_which_line():
         summarize("tests/data/broken.rpt")</pre><ul><li>اقرا الأربع <bdi dir="ltr" class="nb">tests</bdi> دول وهتعرف الأداة بتعمل إيه.</li><li>الرقمين <bdi dir="ltr" class="nb">3</bdi> و <bdi dir="ltr" class="nb">1</bdi> معدودين بالإيد. ماتخليش الـ <bdi dir="ltr" class="nb">agent</bdi> يألّفهم.</li><li>الـ <bdi dir="ltr" class="nb">test</bdi> التالت فيه معرفة عند فريقك بس.</li><li>شغّلهم قبل ما الكود يتكتب. لازم يفشلوا.</li></ul></div></div></div></section>
 <section class="slide"><div class="top"><span><bdi dir="ltr" class="nb">loop</bdi> يتعمد عليها</span><span class="pg" dir="ltr">9 / 19</span></div>
 <h2>ملف تعليمات الـ <bdi dir="ltr" class="nb">repository</bdi></h2>
-<div class="body" style="--k:1.18"><div class="main"><div class="code two"><pre dir="ltr"># CLAUDE.md  (or AGENTS.md)
+<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr" style="--fit:18px"># CLAUDE.md  (or AGENTS.md)
 
 ## Commands
 test:  pytest -q

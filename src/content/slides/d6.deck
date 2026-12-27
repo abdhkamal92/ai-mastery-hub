@@ -108,7 +108,7 @@ n: o 77 34 1 | Create order | with request number || اعمل الطلب | بر�
 n: z 94 80 0 | Confirm || تأكيد
 e: m x
 e: x c
-e: c o | within budget || جوه الميزانية
+e: c o | ok || تمام
 e: c w | above || أعلى
 e: w o | approved || اتوافق
 e: o z

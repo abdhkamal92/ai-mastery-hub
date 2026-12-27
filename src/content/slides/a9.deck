@@ -96,7 +96,7 @@ n: r 34 50 0 | Reader model | no tools || Reader model | من غير tools
 n: c 59 50 1 | Code check | date, name, enum || مراجعة بالكود | تاريخ واسم و enum
 n: a 84 50 5 | Actor model | calendar tool || Actor model | tool الـ calendar
 e: w r
-e: r c | fields only || خانات بس
+e: r c
 e: c a
 == cards : A checklist before release || checklist قبل الإصدار
 - Rights | Read-only unless writing is the purpose. One token per system. || الصلاحيات | قراية بس، إلا لو الكتابة هي الهدف. و token لكل نظام.

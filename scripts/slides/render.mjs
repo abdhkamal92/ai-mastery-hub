@@ -5,7 +5,7 @@ const esc = (s) => s.replace(/&(?!\w+;)/g, '&amp;').replace(/<(?!\/?(sub|sup|i|b
 
 /** Keep Latin words, numbers and units in one left-to-right piece inside Arabic text. */
 const W = 'A-Za-z0-9µΩαβθλσΔΣ√∞';
-const TOKEN = `[$~≈≤≥±−<>]?[${W}][${W}_@#&/+*=%$°^-]*(?:[.,:'’·][${W}][${W}_@#&/+*=%$°^-]*)*`;
+const TOKEN = `[$~≈≤≥±−<>.]?[${W}][${W}_@#&/+*=%$°^-]*(?:[.,:'’·][${W}][${W}_@#&/+*=%$°^-]*)*`;
 const RUN = new RegExp(`${TOKEN}(?:(?: [+×÷=→&/−–≈<>-] |, | )${TOKEN})*`, 'g');
 const ltr = (m) => `<bdi dir="ltr"${m.length < 24 && !m.includes(' ') ? ' class="nb"' : ''}>${m}</bdi>`;
 const balanced = (m) => { let n = 0; for (const c of m) { if (c === '(') n++; if (c === ')' && --n < 0) return false; } return n === 0; };
@@ -159,7 +159,7 @@ const R = {
     return `<div class="formula"><div class="fx">${s.opt.f.map((f) => `<div dir="ltr">${math(f[0])}</div>`).join('')}</div>${s.items.length ? `<dl>${s.items.map((i) => `<div><dt dir="ltr">${math(i.v[0][0])}</dt><dd>${t(i.v, 1)}</dd></div>`).join('')}</dl>` : ''}</div>`;
   },
   code(s, t) {
-    return `<div class="code ${s.items.length ? 'two' : ''}"><pre dir="ltr">${s.code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/[-=]>/g, '<span class="nb">$&</span>')}</pre>${s.items.length ? `<ul>${s.items.map((i) => `<li>${t(i.v, 0)}</li>`).join('')}</ul>` : ''}</div>`;
+    return `<div class="code ${s.items.length ? 'two' : ''}"><pre dir="ltr" style="--fit:${Math.floor((10 * (s.items.length ? 622 : 1105)) / (0.605 * Math.max(...s.code.split('\n').map((l) => l.length)))) / 10}px">${s.code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/[-=]>/g, '<span class="nb">$&</span>')}</pre>${s.items.length ? `<ul>${s.items.map((i) => `<li>${t(i.v, 0)}</li>`).join('')}</ul>` : ''}</div>`;
   },
   quad(s, t) {
     return `<div class="quad"><div class="ql y"><span>${t(s.opt.y[0], 1)}</span><b>${t(s.opt.y[0], 0)}</b><span>${t(s.opt.y[0], 2)}</span></div><div class="qg">${s.items.map((i, k) => `<div class="t${k % 6}"><h3>${t(i.v, 0)}</h3><p>${t(i.v, 1)}</p></div>`).join('')}</div><div class="ql x"><span>${t(s.opt.x[0], 1)}</span><b>${t(s.opt.x[0], 0)}</b><span>${t(s.opt.x[0], 2)}</span></div></div>`;
@@ -171,7 +171,7 @@ const R = {
     return `<ol class="time n${s.items.length}">${s.items.map((i) => `<li class="${i.mark === '*' ? 'hot' : ''}"><b>${t(i.v, 0)}</b><p>${t(i.v, 1)}</p></li>`).join('')}</ol>`;
   },
   chips(s, t) {
-    const row = (x) => `<div class="chips" dir="${/[\u0600-\u06FF]/.test(x[0]) ? 'rtl' : 'ltr'}">${x[0].split('|').map((c, k) => `<span class="t${k % 6}">${esc(c).replace(/ /g, '·')}</span>`).join('')}</div>`;
+    const row = (x) => `<div class="chips" dir="${/[\u0600-\u06FF]/.test(x[0]) ? 'rtl' : 'ltr'}">${x[0].split('|').map((c, k) => `<span class="t${k % 6}">${esc(c).replace(/^ /, '·')}</span>`).join('')}</div>`;
     const lab = s.items;
     return `<div class="chiprows">${s.opt.c.map((x, k) => `<div>${lab[k] ? `<h3>${t(lab[k].v, 0)}</h3>` : ''}${row(x)}${lab[k]?.v[0][1] ? `<p>${t(lab[k].v, 1)}</p>` : ''}</div>`).join('')}</div>`;
   },

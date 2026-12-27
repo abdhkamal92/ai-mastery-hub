@@ -103,11 +103,11 @@ yt: 60 | 70 | 80 | 90 | 100
 == graph : When the provider is down || لما الشركة تقع
 h: 360
 nh: 600
-n: r 9 40 0 | Request || Request
-n: a 32 40 5 | Main model | timeout 20 s || الـ model الأساسي | timeout 20 s
-n: b 56 40 1 | Backup model | tested with your eval || model احتياطي | متجرّب بالـ eval بتاعك
-n: c 80 40 2 | Reduced mode | search results only || وضع مخفّض | نتايج search بس
-n: o 45 92 3 | Answer | says which mode || الإجابة | بتقول أنهي mode
+n: r 7 40 0 | Request || Request
+n: a 29 40 5 | Main model | timeout 20 s || الـ model الأساسي | timeout 20 s
+n: b 57 40 1 | Backup model | tested with your eval || model احتياطي | متجرّب بالـ eval بتاعك
+n: c 88 40 2 | Reduced mode | search results only || وضع مخفّض | نتايج search بس
+n: o 43 92 3 | Answer | says which mode || الإجابة | بتقول أنهي mode
 e: r a
 e: a b | 2 failures || فشل مرتين
 e: b c | fails too || فشل كمان

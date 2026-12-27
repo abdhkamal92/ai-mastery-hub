@@ -14,6 +14,7 @@ import { askTutor } from '../lib/tutorBus';
 import { useSettings } from '../lib/settings';
 import { useArabicChapter } from '../lib/arabic';
 import { Inline } from '../lib/inline';
+import ModuleSlides from '../components/ModuleSlides';
 import LessonLanguageSwitch from '../components/LessonLanguage';
 import { slugify } from '../lib/search';
 import { hasMotionVideo } from '../lib/videos';
@@ -207,6 +208,7 @@ export default function ChapterPage() {
           <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Watch the video lesson</span><span className="block text-xs text-slate-500">A short animated summary with narration and captions. Works offline.</span></span>
         </button>
       )}
+      <ModuleSlides id={ch.id} />
       {mode === 'video' && !showText ? (
         <div className="card mb-6 text-center">
           <p className="text-sm text-slate-600 dark:text-slate-400">Video mode: the full reading and the interactives are folded away. The quiz and the lab are below.</p>

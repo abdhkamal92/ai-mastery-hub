@@ -79,7 +79,7 @@ tbody th{font-weight:700}.lab{display:none}
 sub,sup{font-size:.68em;line-height:0}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:.5em 1.8em}dl>div{display:flex;gap:.8em;align-items:baseline}dt{font-weight:700;color:var(--acc);min-width:3.6em}
 .code{display:grid;gap:1.3em;align-items:center}.code.two{grid-template-columns:1.45fr 1fr}
-pre{background:#0c1634;color:#e3eaff;border-radius:.7em;padding:1em 1.2em;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8em;text-align:left}
+pre{background:#0c1634;color:#e3eaff;border-radius:.7em;padding:1em 1.2em;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:min(.8em,max(14px,var(--fit)));text-align:left}.narrow pre{font-size:.8em}
 .code ul{display:grid;gap:.65em}
 .quad{display:grid;grid-template-columns:7em 1fr;gap:.5em}
 .qg{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.qg>div{background:var(--b);border-radius:.7em;padding:.9em 1.1em;min-height:7.2em}.qg h3{color:var(--c)}
@@ -123,6 +123,7 @@ pre{background:#0c1634;color:#e3eaff;border-radius:.7em;padding:1em 1.2em;line-h
 .narrowonly{display:none}
 body.narrow{background:#fff;overflow:hidden}
 .narrow .slide{position:fixed;left:0;right:0;top:0;bottom:52px;width:auto;height:auto;transform:none!important;overflow-y:auto;padding:16px 18px 26px;-webkit-overflow-scrolling:touch}
+@media (min-width:700px){.narrow .slide{zoom:1.22;bottom:43px}.narrow .graph{width:430px;margin-inline:auto}}
 .narrow h2{font-size:24px}.narrow .body{flex:none;font-size:16.5px!important}.narrow .top{font-size:13px;gap:12px}
 .narrow .main{display:block}
 .narrow :is(.cards,.cols,.srcs,dl,.code.two,.recap,.intro:has(.note)){grid-template-columns:minmax(0,1fr)!important}
@@ -144,7 +145,7 @@ body.narrow{background:#fff;overflow:hidden}
 .narrow .scatter{height:330px}.narrow .scatter span{font-size:12px}
 .narrow .cover h1{font-size:34px}.narrow .cover p{font-size:17px}.narrow .cover .m{font-size:17px}
 @media print{@page{size:1280px 720px;margin:0}html,body{height:auto;overflow:visible;background:#fff}.nav,.over{display:none!important}
-.slide{position:relative;display:flex!important;left:0;transform:none!important;break-after:page;break-inside:avoid}.slide:last-child{break-after:auto}
+.slide{position:relative;display:flex!important;left:0;transform:none!important;break-after:page;break-inside:avoid}.slide:last-child{break-after:auto}.slide{contain:size layout paint;width:1280px;height:720px}
 .check details{display:none}.ca{display:block}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 .nb{white-space:nowrap}[lang=ar] :is(.xl,.yl,.el,.lg li,.heat th,.scatter em){direction:rtl;unicode-bidi:isolate}.narrow .dense .node{max-width:31%;min-width:56px;font-size:12.5px;padding:.3em .4em}
@@ -164,7 +165,7 @@ body.narrow{background:#fff;overflow:hidden}
 <div class="body" style="--k:1.24"><div class="main"><div class="cycle" dir="ltr"><svg class="wideonly" viewBox="0 0 1160 420" aria-hidden="true"><ellipse cx="580" cy="210" rx="418" ry="155" fill="none"/><path d="M-9 -8 L7 0 L-9 8 Z" transform="translate(875.6 100.4) rotate(20.3)"/><path d="M-9 -8 L7 0 L-9 8 Z" transform="translate(875.6 319.6) rotate(159.7)"/><path d="M-9 -8 L7 0 L-9 8 Z" transform="translate(284.4 319.6) rotate(-159.7)"/><path d="M-9 -8 L7 0 L-9 8 Z" transform="translate(284.4 100.4) rotate(-20.3)"/></svg><div class="mid">About 5 hours a month</div><div class="card t0" dir="ltr" style="left:50.0%;top:13.0%"><h3><span class="n">1</span>Weekly, 10 minutes</h3><p>Read the news page. Note at most one thing.</p></div><div class="card t1" dir="ltr" style="left:86.0%;top:50.0%"><h3><span class="n">2</span>Weekly, 30 minutes</h3><p>One real task with AI, written in the log.</p></div><div class="card t2" dir="ltr" style="left:50.0%;top:87.0%"><h3><span class="n">3</span>Monthly, 2 hours</h3><p>One small build. Run one eval again.</p></div><div class="card t3" dir="ltr" style="left:14.0%;top:50.0%"><h3><span class="n">4</span>Quarterly, 1 hour</h3><p>Routing card, subscriptions, delete one tool.</p></div></div></div></div></section>
 <section class="slide"><div class="top"><span>The rhythm</span><span class="pg" dir="ltr">6 / 16</span></div>
 <h2>The log: three lines per week</h2>
-<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr">2027-W02
+<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr" style="--fit:20.9px">2027-W02
 task    Turned 6 review comments into a checklist
 saved   about 25 min, after 8 min of corrections
 learned It mixes up "spacing" and "pitch".
@@ -216,7 +217,7 @@ learned Do not use it for LDE without the guide
 <div class="body" style="--k:1.24"><div class="main"><div class="cycle" dir="ltr"><svg class="wideonly" viewBox="0 0 1160 420" aria-hidden="true"><ellipse cx="580" cy="210" rx="418" ry="155" fill="none"/><path d="M-9 -8 L7 0 L-9 8 Z" transform="translate(875.6 100.4) rotate(20.3)"/><path d="M-9 -8 L7 0 L-9 8 Z" transform="translate(875.6 319.6) rotate(159.7)"/><path d="M-9 -8 L7 0 L-9 8 Z" transform="translate(284.4 319.6) rotate(-159.7)"/><path d="M-9 -8 L7 0 L-9 8 Z" transform="translate(284.4 100.4) rotate(-20.3)"/></svg><div class="mid">حوالي <bdi dir="ltr" class="nb">5</bdi> ساعات في الشهر</div><div class="card t0" dir="rtl" style="left:50.0%;top:13.0%"><h3><span class="n">1</span>كل أسبوع، <bdi dir="ltr" class="nb">10</bdi> دقايق</h3><p>اقرا صفحة الأخبار. وسجّل حاجة واحدة بالكتير.</p></div><div class="card t1" dir="rtl" style="left:86.0%;top:50.0%"><h3><span class="n">2</span>كل أسبوع، <bdi dir="ltr" class="nb">30</bdi> دقيقة</h3><p>مهمة حقيقية بالـ <bdi dir="ltr" class="nb">AI</bdi> ومكتوبة في الـ <bdi dir="ltr" class="nb">log</bdi>.</p></div><div class="card t2" dir="rtl" style="left:50.0%;top:87.0%"><h3><span class="n">3</span>كل شهر، ساعتين</h3><p>بناء صغير. وشغّل <bdi dir="ltr" class="nb">eval</bdi> واحد تاني.</p></div><div class="card t3" dir="rtl" style="left:14.0%;top:50.0%"><h3><span class="n">4</span>كل ربع سنة، ساعة</h3><p>الـ <bdi dir="ltr">routing card</bdi> والاشتراكات وامسح أداة.</p></div></div></div></div></section>
 <section class="slide"><div class="top"><span>الإيقاع</span><span class="pg" dir="ltr">6 / 16</span></div>
 <h2>الـ <bdi dir="ltr" class="nb">log</bdi>: تلات سطور في الأسبوع</h2>
-<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr">2027-W02
+<div class="body" style="--k:1.24"><div class="main"><div class="code two"><pre dir="ltr" style="--fit:20.9px">2027-W02
 task    Turned 6 review comments into a checklist
 saved   about 25 min, after 8 min of corrections
 learned It mixes up "spacing" and "pitch".

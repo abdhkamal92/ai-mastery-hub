@@ -116,7 +116,7 @@ e: l m | no || لأ
 - Credentials that can only read || credentials للقراية بس
 - A virtual machine that you can delete || virtual machine تقدر تمسحها
 !fact The sandbox adds limits from the operating system and catches many accidents. Its own documentation says that it is not a security boundary. || الـ sandbox بيضيف حدود من الـ operating system وبيمسك حوادث كتير. والـ documentation بتاعته بتقول إنه مش security boundary.
-== code : A hook that blocks, in eight lines || hook بيمنع، في تمن سطور
+== code : A hook that blocks an action || hook بيمنع action
 <<<
 #!/bin/bash
 # .claude/hooks/protect.sh   (PreToolUse, Edit|Write)
