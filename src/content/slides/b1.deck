@@ -1,0 +1,133 @@
+# The idea behind expert use || الفكرة ورا الاستخدام المحترف
+== cols : Stop explaining yourself every morning || بطّل تشرح نفسك كل يوم الصبح
+> Beginners polish single questions. Experts set up a place where Claude already knows the job, the files and the standards. That is **persistent context**. || المبتدئ بيلمّع سؤال واحد. المحترف بيجهّز مكان Claude فيه عارف الشغل والملفات والمعايير من الأول. ده اسمه **persistent context**.
+*- Every chat starts from zero || كل chat من الصفر
+- "I lead a layout team, we do 112G receivers…" typed again || "I lead a layout team, we do 112G receivers…" بتتكتب تاني
+- Old files uploaded again || نفس الملفات بتترفع تاني
+- Different style each time || أسلوب مختلف كل مرة
+*+ Every chat starts from your setup || كل chat من التجهيز بتاعك
+- Role and rules sit in project instructions || الدور والقواعد في الـ project instructions
+- Three current files are always there || تلات ملفات حديثة موجودة دايمًا
+- Repeated work is a skill || الشغل المتكرر بقى skill
+!like Hiring a temp every day, or keeping one assistant who has read the handbook. || زي إنك تجيب موظف مؤقت كل يوم، أو يبقى عندك مساعد واحد قاري الدليل.
+== layers : The building blocks, from light to heavy || الأجزاء من الخفيف للتقيل
+> Start at the top. Move down only when the level above is not enough. || ابدأ من فوق. انزل تحت بس لما اللي فوقه مايكفيش.
+- Chat | One question, one answer, some files. | For thinking and one-off tasks || Chat | سؤال وإجابة وشوية ملفات. | للتفكير والمهام اللي مرة واحدة
+- Project | Instructions and files shared by every chat inside it. | For an ongoing role or topic || Project | تعليمات وملفات مشتركة لكل الـ chats اللي جواه. | لدور أو موضوع مستمر
+- Skill | A written procedure that Claude loads when the task fits. | For work you repeat || Skill | طريقة شغل مكتوبة Claude بيحمّلها لما المهمة تناسبها. | للشغل المتكرر
+- Connector | A signed-in link to another system, such as Drive or GitHub. | For live data || Connector | ربط بحسابك على نظام تاني زي Drive أو GitHub. | للـ data الحية
+- Claude Code and Cowork | Works with real files, runs commands or longer tasks. | For work that changes things || Claude Code و Cowork | بيشتغل على ملفات حقيقية ويشغّل أوامر أو مهام أطول. | للشغل اللي بيغيّر حاجات
+
+# Projects || الـ projects
+== graph : What a project does to every chat || الـ project بيعمل إيه في كل chat
+> Instructions and files are placed in front of each new conversation. Chats in the same project share this base, and what you type in one chat does not automatically appear in another. || التعليمات والملفات بتتحط قدام كل محادثة جديدة. الـ chats في نفس الـ project بتشترك في الأساس ده، واللي بتكتبه في chat مش بيظهر لوحده في التاني.
+h: 330
+nh: 480
+n: i 14 25 0 | Instructions | who, what, how || تعليمات | مين وإيه وإزاي
+n: f 14 75 1 | Knowledge files | a few, current || ملفات معرفة | قليلة وحديثة
+n: p 46 50 5 | Project | "SerDes team lead" || Project | "SerDes team lead"
+n: a 82 14 2 | Chat A | review comments || Chat A | تعليقات مراجعة
+n: b 82 50 2 | Chat B | weekly report || Chat B | تقرير الأسبوع
+n: c 82 86 2 | Chat C | interview questions || Chat C | أسئلة interview
+e: i p
+e: f p
+e: p a
+e: p b
+e: p c
+!tip One project per role works better than one per file: team lead, PhD, layout course, startup. || project لكل دور أحسن من project لكل ملف: قائد فريق، PhD، كورس الـ layout، الـ startup.
+== code : Project instructions that work || project instructions بتشتغل بجد
+<<<
+You help me lead a 21-person analog layout team.
+
+Readers: design managers and senior engineers.
+They know matching, LDE and EM. Do not explain basics.
+
+Good output:
+- starts with the decision or the risk
+- gives the number and where it came from
+- fits on one page
+
+Never:
+- invent a rule value. Write "check the PDK" instead
+- soften a real problem
+
+If my request is unclear, ask one question first.
+>>>
+- Write it as a briefing for a smart new colleague. || اكتبها كأنها briefing لزميل جديد شاطر.
+- Say what good looks like. It guides more than a list of bans. || قول الشغل الحلو شكله إيه. ده بيوجّه أكتر من لستة ممنوعات.
+- Name the readers and what they already know. || سمّي القرّاء وقول هم عارفين إيه.
+- Give an escape for missing facts, so nothing is invented. || ادّيله مخرج لما المعلومة تنقص، عشان مايألّفش.
+== cards : Keep the knowledge files healthy || خلي ملفات المعرفة سليمة
+- Few | Three sharp files beat thirty loose ones. || قليلة | تلات ملفات مركزة أحسن من تلاتين مفرطين.
+- Current | Put the date and revision in the file name. || حديثة | حط التاريخ والـ revision في اسم الملف.
+- Consistent | Two versions of a spec produce mixed answers. Delete the old one. || متفقة | نسختين من نفس الـ spec بيدّوا إجابات ملخبطة. امسح القديمة.
+- Readable | Text and tables work better than photos of pages. || مقروءة | النص والجداول أحسن من صور الصفحات.
+- Allowed | Check the data policy before you upload anything from work. || مسموحة | راجع سياسة الـ data قبل ما ترفع أي حاجة من الشغل.
+- Tested | Ask one question whose answer you know, after every change. || متجربة | بعد كل تغيير اسأل سؤال إنت عارف إجابته.
+
+# Making things || إنك تعمل حاجات
+== flow : Artifacts: work on the thing, not on the chat || الـ artifacts: اشتغل على الحاجة نفسها مش على الـ chat
+> An artifact is a separate output beside the conversation: a document, a page, a diagram or a small app. You improve the same object in rounds. || الـ artifact هو output لوحده جنب المحادثة: مستند أو صفحة أو diagram أو app صغير. وبتحسّن نفس الحاجة على جولات.
+- Describe the use | "A one-page checklist my team opens on a phone." || قول هيتستخدم في إيه | "A one-page checklist my team opens on a phone."
+- Look at version 1 | Judge the structure first, not the colours. || بص على أول نسخة | احكم على التركيب الأول مش الألوان.
+- Change one area | Point at the exact part to change. || غيّر جزء واحد | حدد الجزء بالظبط.
+- Check the facts | Every number, before anyone else sees it. || راجع الحقايق | كل رقم، قبل ما حد تاني يشوفها.
+- Share | It is private until you choose to share it. || شارك | هي private لحد ما تختار تشاركها.
+== table : Web search, research or connector? || Web search ولا research ولا connector؟
+> All three bring outside facts into the context. They differ in depth, time and source. || التلاتة بيجيبوا معلومات من بره للـ context. الفرق في العمق والوقت والمصدر.
+- Tool | Use it when | What you get | Check || الأداة | إمتى | بتاخد إيه | راجع إيه
+- Web search | You need one current fact | A short answer with links | Open the link || Web search | محتاج معلومة حديثة واحدة | إجابة قصيرة بلينكات | افتح اللينك
+- Research | The question has many sides | A longer report with sources | Are the sources good? || Research | السؤال ليه جوانب كتير | تقرير أطول بمصادر | المصادر كويسة؟
+- Connector | The answer is in your own files or mail | Results from your account | Which file and which date? || Connector | الإجابة في ملفاتك أو الـ mail | نتايج من حسابك | أنهي ملف وتاريخه إيه؟
+!warn A connector acts with your account. Allow reading first. Keep sending and deleting behind a confirmation. || الـ connector بيتصرف بحسابك. اسمح بالقراية الأول. وخلي الإرسال والمسح بموافقتك.
+
+# Skills || الـ skills
+== layers : A skill loads in three stages || الـ skill بتتحمّل على تلات مراحل
+> Twenty skills cost almost nothing until one is needed. This is called **progressive disclosure**. || عشرين skill مش بيكلّفوا تقريبًا حاجة لحد ما واحدة تتطلب. ده اسمه **progressive disclosure**.
+- Always loaded | The name and a short description. | "Use for weekly layout status reports." || متحمّل دايمًا | الاسم ووصف قصير. | "Use for weekly layout status reports."
+- When the task fits | The full instructions in `SKILL.md`. | Steps, format, checks || لما المهمة تناسب | التعليمات كاملة في `SKILL.md`. | خطوات و format ومراجعات
+- Only if needed | Extra files: a template, an example, a script. | Opened one at a time || لو احتاج بس | ملفات زيادة: template أو مثال أو script. | بتتفتح واحد واحد
+!tip The description decides when the skill is used. Write the words you actually say when you ask for that job. || الوصف هو اللي بيحدد الـ skill تشتغل إمتى. اكتب الكلام اللي بتقوله فعلًا لما تطلب الشغلانة دي.
+== decide : Where should this knowledge go? || المعلومة دي تتحط فين؟
+> Ask from the top and stop at the first yes. || اسأل من فوق، وأول أيوه اقف.
+- Only for this question? | Type it in the message. || للسؤال ده بس؟ | اكتبها في الرسالة.
+- True for everything in one role or topic? | Project instructions. || صح لكل حاجة في دور أو موضوع واحد؟ | الـ project instructions.
+- A procedure with steps that I repeat? | A skill. || طريقة شغل بخطوات بتكررها؟ | skill.
+- Data that changes in another system? | A connector. || data بتتغيّر في نظام تاني؟ | connector.
+- Files that must be edited and tested? | Claude Code. || ملفات لازم تتعدّل وتتجرّب؟ | Claude Code.
+* Leave it out. Extra context is noise. || سيبها بره. الـ context الزيادة دوشة.
+
+# Daily habits || عادات كل يوم
+== cards : Five habits that pay off || خمس عادات بتفرق
+- Ask for the critique | "List the three weakest points in this argument." Praise is easy to get and useless. || اطلب النقد | "List the three weakest points in this argument." المدح سهل ومالوش لازمة.
+- Start fresh | When the topic changes, ask for a summary and open a new chat with it. || ابدأ من جديد | لما الموضوع يتغيّر، اطلب ملخص وافتح بيه chat جديد.
+- Show an example | Paste one past report you liked. || ورّي مثال | الزق تقرير قديم عجبك.
+- Ask for the check | "How would I verify this in five minutes?" || اطلب طريقة المراجعة | "How would I verify this in five minutes?"
+- Choose the right model and effort | Hard design question: strongest model. Short rewrite: a fast one. || اختار الـ model والـ effort المناسبين | سؤال تصميم صعب: الأقوى. إعادة صياغة: السريع.
+- Write down what worked | After three good uses, turn it into a skill. || سجّل اللي نجح | بعد تلات مرات كويسة، حوّله skill.
+== time : A first week that sets you up || أول أسبوع يظبطك
+- Day 1 | Create one project for your main role. Write 15 lines of instructions. || يوم 1 | اعمل project للدور الأساسي. واكتب 15 سطر تعليمات.
+- Day 2 | Add two or three current files. Ask questions you can check. || يوم 2 | ضيف ملفين أو تلاتة حديثين. واسأل أسئلة تعرف تراجعها.
+- Day 3 | Do one real task. Note every correction you make. || يوم 3 | اعمل مهمة حقيقية. واكتب كل تصحيح عملته.
+- Day 4 | Move those corrections into the instructions. || يوم 4 | انقل التصحيحات دي للتعليمات.
+- Day 5 | Turn one repeated job into a skill. || يوم 5 | حوّل شغلانة متكررة لـ skill.
+!fact The corrections you type again and again are your best source for instructions. || التصحيحات اللي بتكررها هي أحسن مصدر للتعليمات.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- One huge project for everything. | Unrelated files compete. Split by role. || project واحد ضخم لكل حاجة. | الملفات اللي مالهاش علاقة بتنافس بعض. قسّم حسب الدور.
+- Files in a project are always read in full. | Large collections are searched, so a passage can be missed. Ask for the source. || ملفات الـ project بتتقري كلها دايمًا. | المجموعات الكبيرة بيتعمل فيها search، فممكن جزء يفوته. اطلب المصدر.
+- A skill gives Claude permission. | It gives know-how. Permission is separate (Module 10). || الـ skill بتدّي Claude صلاحية. | بتدّيه طريقة الشغل. الصلاحية حاجة تانية (Module 10).
+- The longer the chat, the better it knows me. | Long chats get slower and lose details. || كل ما الـ chat يطول، بيعرفني أكتر. | الـ chats الطويلة بتبقى أبطأ وبتفقد تفاصيل.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- You explain your role in every chat. What do you change? | Create a project and move the explanation into its instructions. || بتشرح دورك في كل chat. تغيّر إيه؟ | اعمل project وانقل الشرح للتعليمات.
+- Answers mix the old and the new spec. What is the likely cause? | Both files are in the project. Remove the old one. || الإجابات بتخلط الـ spec القديمة بالجديدة. السبب غالبًا؟ | الملفين موجودين في الـ project. شيل القديم.
+- Every Thursday you build the same report. What do you create? | A skill with the steps, the template and the checks. || كل خميس بتعمل نفس التقرير. تعمل إيه؟ | skill فيها الخطوات والـ template والمراجعات.
+- You need to change code in 14 files and run tests. Which tool? | Claude Code, because it works on the real files. || محتاج تعدّل كود في 14 ملف وتشغّل tests. أنهي أداة؟ | Claude Code، عشان بيشتغل على الملفات الحقيقية.
+== recap : What to remember || اللي تفتكره
+- Set up the place once. Then ask short questions. || جهّز المكان مرة. وبعدها اسأل أسئلة قصيرة.
+- One project per role, with few and current files. || project لكل دور، وملفاته قليلة وحديثة.
+- Repeated procedure: skill. Live data: connector. || طريقة متكررة: skill. و data حية: connector.
+- Ask for weaknesses and for a way to check. || اطلب نقط الضعف وطريقة المراجعة.
+- Move to Claude Code when files must change. || روح لـ Claude Code لما ملفات لازم تتغيّر.
+- Product names change. Confirm in the help center. || أسماء الـ features بتتغيّر. اتأكد من الـ help center.
