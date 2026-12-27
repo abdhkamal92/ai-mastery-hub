@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T11:41:20.263Z",
+ "updatedAt": "2026-12-27T11:47:44.397Z",
  "sources": [
   {
    "source": "OpenAI News",
@@ -271,6 +271,15 @@
    "topics": [
     "agents"
    ]
+  },
+  {
+   "title": "datasette-sparklines 0.1",
+   "link": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
+   "summary": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette",
+   "date": "2026-12-25T08:57:27.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
   },
   {
    "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
@@ -4976,18 +4985,6 @@
    "topics": [
     "paper",
     "agents",
-    "research"
-   ]
-  },
-  {
-   "title": "Cannot Forget, Cannot Stop: Rounding to Nearest Stalls the Recurrent State of Hybrid Reasoning Models",
-   "link": "https://arxiv.org/abs/2612.29580",
-   "summary": "arXiv:2612.29580v1 Announce Type: cross Abstract: Serving engines such as vLLM often store the recurrent state of hybrid language models in bf16 to save memory. On problems from recent math competitions, all ten reasoning models we test hit the token limit more often with bf16 than with fp32. At budgets up to 32K tokens, accuracy drops by up to 9.2 points where vLLM defaults to bf16 and 20 points ",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
     "research"
    ]
   }
