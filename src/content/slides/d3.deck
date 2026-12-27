@@ -1,0 +1,128 @@
+# How a model sees || الـ model بيشوف إزاي
+== flow : A picture becomes tokens || الصورة بتبقى tokens
+> After this step the model treats picture pieces and words alike. Both sit in the same context window. || بعد الخطوة دي الـ model بيعامل حتت الصورة والكلمات زي بعض. الاتنين في نفس الـ context window.
+- Shrink | If the image is above the limit. Fine print can disappear here. || تصغير | لو الصورة أكبر من الحد. الكتابة الصغيرة ممكن تضيع هنا.
+- Cut | Squares of 28 × 28 pixels, called patches. || تقطيع | مربعات 28 × 28 pixel اسمها patches.
+- Convert | Each patch becomes one vector: one token. || تحويل | كل patch بيبقى vector: token واحد.
+- Read | Together with your question. || قراية | مع سؤالك.
+!like You look at a page through a sheet of squared paper, and remember one short note per square. || بتبص على صفحة من ورا ورق مربعات، وبتفتكر ملاحظة قصيرة لكل مربع.
+== steps : What does one scanned page cost? || الصفحة الممسوحة بكام token؟
+> An A4 page at 150 dots per inch is 1,240 × 1,754 pixels. The formula is for current Claude models, others differ. || صفحة A4 بـ 150 dpi تبقى 1,240 × 1,754 pixel. المعادلة لـ Claude models الحالية، وغيرها مختلف.
+- Columns: 1,240 ÷ 28 = 44.3, rounded up | 45 || الأعمدة: 1,240 ÷ 28 = 44.3 وبتتقرب لفوق | 45
+- Rows: 1,754 ÷ 28 = 62.6, rounded up | 63 || الصفوف: 1,754 ÷ 28 = 62.6 وبتتقرب لفوق | 63
+- Tokens: 45 × 63 | 2,835
+- Standard models accept at most | 1,568 per image, so the page is shrunk || الـ models العادية بتقبل بالكتير | 1,568 للصورة، فالصفحة بتتصغّر
+- High-resolution models accept up to | 4,784, so it stays sharp || الـ high-resolution models بتقبل لحد | 4,784، فبتفضل واضحة
+!tip When small text matters, send half a page twice. Do not send a full page once. || لما الكتابة الصغيرة مهمة، ابعت نص صفحة مرتين. ماتبعتش صفحة كاملة مرة.
+== bars : Tokens for common images || tokens لصور معروفة
+> Before any shrinking, with 28 × 28 patches. || قبل أي تصغير، و patches بـ 28 × 28.
+- Small crop of a table, 560 × 280 | 200 | 200 || جزء من جدول، 560 × 280 | 200 | 200
+- Phone screenshot, 1170 × 2532 | 3822 | 3,822 || screenshot موبايل، 1170 × 2532 | 3822 | 3,822
+- A4 at 150 dpi | 2835 | 2,835 || A4 بـ 150 dpi | 2835 | 2,835
+* Full HD screen, 1920 × 1080 | 2691 | 2,691 || شاشة Full HD، 1920 × 1080 | 2691 | 2,691
+!fact A page of plain text is only about 500 to 800 tokens. If you have the text, send the text. || صفحة نص عادي حوالي 500 لـ 800 token بس. لو عندك النص، ابعت النص.
+
+# Reliable answers from images || إجابات يتعمد عليها من الصور
+== flow : Transcribe first, analyse second || انسخ الأول وحلّل بعدين
+- Crop | Only the table or the area in question. || قص | الجدول أو الجزء المطلوب بس.
+- "Copy it as a table" | No opinion yet. || "Copy it as a table" | من غير رأي لسه.
+- Compare | Thirty seconds, with your own eyes. || قارن | تلاتين ثانية بعينك.
+- "Now analyse the table" | On text that you have checked. || "Now analyse the table" | على نص إنت راجعته.
+!tip This separates two kinds of error: reading wrong, and thinking wrong. || ده بيفصل نوعين غلط: قراية غلط وتفكير غلط.
+== table : Strong and weak in reading images || قوي وضعيف في قراية الصور
+- Reliable | Use with care | Avoid || مضمون | بحرص | ابعد
+- Printed text | Handwriting | Tiny or blurred text || نص مطبوع | خط إيد | نص صغير أو مش واضح
+- "What kind of chart is this?" | Values from a chart with labels | Values from a chart without labels || "ده أنهي نوع chart؟" | قيم من chart عليه أرقام | قيم من chart من غير أرقام
+- Describing a schematic | Naming each connection | Counting 60 small devices || وصف schematic | تسمية كل connection | عد 60 device صغير
+- Main parts of a layout | Which layer is on top | Distances and spacing || الأجزاء الأساسية في layout | أنهي layer فوق | مسافات و spacing
+!warn A photo from a stranger can contain hidden instructions, just like a web page. || صورة من حد غريب ممكن فيها تعليمات مخفية، زي صفحة الويب.
+== cards : Video: search the words first || الفيديو: دوّر في الكلام الأول
+> A video is usually read as single frames plus the sound. What happens between two frames can be missed. || الفيديو غالبًا بيتقري كـ frames منفصلة ومعاها الصوت. اللي بيحصل بين اتنين frames ممكن يفوت.
+- Transcript first | Two hours of speech are about 20,000 words. Searchable at once. || الـ transcript الأول | ساعتين كلام حوالي 20,000 كلمة. وبيتبحث فيها فورًا.
+- Find the minutes | "Where does the speaker explain guard rings?" || لاقي الدقايق | "Where does the speaker explain guard rings?"
+- Then the frames | Only from minute 41 to 44. || وبعدها الـ frames | من الدقيقة 41 لـ 44 بس.
+
+# Making pictures and video || تعمل صور وفيديو
+== layers : Describe the picture, not the mood || اوصف الصورة مش الإحساس
+- Subject | Who or what, doing what? | "An engineer points at a wafer map" || الموضوع | مين أو إيه، وبيعمل إيه؟ | "An engineer points at a wafer map"
+- Setting | Where and when? | "Small meeting room, morning light" || المكان | فين وإمتى؟ | "Small meeting room, morning light"
+- Composition | How near, from which side? | "Half figure, from the left, empty space on the right" || التكوين | قريب قد إيه ومن أنهي ناحية؟ | "Half figure, from the left, empty space on the right"
+- Style | Photo, drawing, flat? | "Clean flat illustration, two colours" || الأسلوب | صورة ولا رسم ولا flat؟ | "Clean flat illustration, two colours"
+- Not wanted | What must not appear? | "No text, no logos" || الممنوع | إيه اللي مايظهرش؟ | "No text, no logos"
+== cols : Pixels or code? || pixels ولا كود؟
+> A generated picture can look perfect and be technically wrong. For anything exact, ask for code that draws it. || الصورة المتولّدة ممكن شكلها ممتاز وهي غلط فنيًا. لأي حاجة دقيقة، اطلب كود يرسمها.
+* Image model || Image model
+- Covers, atmosphere, people, scenes || أغلفة وأجواء وناس ومشاهد
+- You check with your eyes || بتراجع بعينك
+- Changing one detail may change all || تغيير تفصيلة ممكن يغيّر الكل
+*+ SVG, chart or diagram code || كود SVG أو chart أو diagram
+- Circuits, charts, block diagrams || دواير و charts و block diagrams
+- You check each value and each line || بتراجع كل قيمة وكل خط
+- Change one number and nothing else moves || غيّر رقم واحد ومفيش حاجة تانية بتتحرك
+!fact The diagrams in these slides are drawn by code, for exactly this reason. || الرسومات في الـ slides دي مرسومة بكود، عشان السبب ده بالظبط.
+== decide : May I publish it? || ينفع أنشرها؟
+- Does it show or imitate a real person without consent? | No. || بتوري أو بتقلّد شخص حقيقي من غير موافقة؟ | لأ.
+- Does the tool's licence forbid this use? | No. || ترخيص الأداة بيمنع الاستخدام ده؟ | لأ.
+- Could somebody believe that it is a real event? | Only with a clear label. || حد ممكن يفتكرها حدث حقيقي؟ | بس مع label واضح.
+* Yes, and say that it was made with AI. || أيوه، وقول إنها معمولة بـ AI.
+
+# Voice agents || الـ voice agents
+== graph : Design A: a chain of three || تصميم A: سلسلة من تلاتة
+> Every stage can be logged, checked and replaced. The waiting times add up. || كل مرحلة تتسجل وتتراجع وتتبدّل. وأوقات الانتظار بتتجمع.
+h: 330
+nh: 640
+n: c 8 40 0 | Caller || المتصل
+n: s 29 40 1 | Speech to text || Speech to text
+n: m 52 40 5 | Text model | plus tools || Text model | ومعاه tools
+n: t 75 40 1 | Text to speech || Text to speech
+n: o 93 40 0 | Reply || الرد
+n: k 52 90 2 | Check and log | before it is spoken || مراجعة و log | قبل ما يتقال
+e: c s
+e: s m
+e: m t
+e: t o
+e: m k b
+== cols : Chain, or one speech model? || سلسلة ولا speech model واحد؟
+* Chained || Chained
+- The text can be approved before it is spoken || النص ممكن يتراجع قبل ما يتقال
+- Any text model, any tool || أي text model وأي tool
+- Tone of voice is lost on the way || نبرة الصوت بتضيع في الطريق
+- For banking, health, records || للبنوك والصحة والسجلات
+* Speech to speech || Speech to speech
+- Hears tone, laughter, hesitation || بيسمع النبرة والضحك والتردد
+- Handles interruptions naturally || بيتعامل مع المقاطعة بشكل طبيعي
+- Less control over the exact words || تحكم أقل في الكلام بالظبط
+- For tutoring, practice, free conversation || للتدريس والتمرين والكلام الحر
+== segs : Where 1.3 seconds of silence come from || الـ 1.3 ثانية سكوت جايين منين
+> Example values for a chained agent. In normal talk people answer after about 0.2 to 0.5 seconds. || أرقام مثال لـ chained agent. في الكلام العادي الناس بترد بعد حوالي 0.2 لـ 0.5 ثانية.
+- Notice that the caller has finished | 400 | The largest part. Too short interrupts people || يلاحظ إن المتصل خلّص | 400 | أكبر جزء. لو قصير زيادة بيقاطع الناس
+- Finish the transcript | 200 | Transcribe while the person speaks || يخلّص الـ transcript | 200 | انسخ والشخص بيتكلم
+- First words of the model | 500 | Small model, short context || أول كلام الـ model | 500 | model صغير و context قصير
+- First sound | 200 | Begin with the first sentence || أول صوت | 200 | ابدأ من أول جملة
+== cards : What makes it pleasant to use || إيه اللي بيخليه مريح
+- Stops when interrupted | At once, in the middle of a word. || بيسكت لما تقاطعه | فورًا، في نص الكلمة.
+- Short sentences | One or two. No lists, no tables. || جمل قصيرة | واحدة أو اتنين. من غير قوايم ولا جداول.
+- Repeats risky details | "Two thousand five hundred. Correct?" || بيكرر التفاصيل الخطيرة | "ألفين وخمسمية. صح؟"
+- A way to a person | With a summary, so nobody repeats the story. || طريق لإنسان | ومعاه ملخص عشان محدش يعيد الحكاية.
+- Fills silence honestly | "One moment, I am checking the order." || بيملا السكوت بأمانة | "لحظة، بشوف الطلب."
+- Tested on real calls | Noise, dialect, Arabic mixed with English. || متجرّب على مكالمات حقيقية | دوشة ولهجة وعربي مخلوط بإنجليزي.
+!warn Never clone a voice without the owner's clear consent. Tell people when they speak with an AI. In the EU such rules apply from August 2026. || ماتستنسخش صوت من غير موافقة واضحة من صاحبه. وقول للناس إنهم بيكلموا AI. في أوروبا قواعد زي دي سارية من أغسطس 2026.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- A sharper photo is always read better. | Above the limit it is shrunk. Crop instead. || الصورة الأعلى دقة دايمًا بتتقري أحسن. | فوق الحد بتتصغّر. قص بدالها.
+- It saw the entire video. | It saw samples and heard the sound. || شاف الفيديو كله. | شاف عينات وسمع الصوت.
+- A screenshot of the table is enough. | The CSV file is cheaper and exact. || screenshot للجدول كفاية. | ملف الـ CSV أرخص ومظبوط.
+- A natural voice means it understood. | Voice quality and correctness are separate. || صوت طبيعي يعني فاهم. | جودة الصوت حاجة والصح حاجة تانية.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- How many tokens has an image of 840 × 560? | 30 × 20 = 600. || صورة 840 × 560 كام token؟ | 30 × 20 = 600.
+- The model misreads one cell of a scanned table. What do you do first? | Crop closer, and ask for a transcription only. || الـ model قرا خانة غلط في جدول ممسوح. تعمل إيه الأول؟ | قص أقرب واطلب نسخ بس.
+- A clinic must store each sentence before it is spoken. Which design? | Chained. || عيادة لازم تسجّل كل جملة قبل ما تتقال. أنهي تصميم؟ | Chained.
+- You need a correct PLL block diagram. What do you ask for? | SVG or diagram code, then you check it. || محتاج PLL block diagram صح. تطلب إيه؟ | كود SVG أو diagram، وتراجعه.
+== recap : What to remember || اللي تفتكره
+- An image is a grid of tokens, and it costs like text. || الصورة شبكة tokens وتكلفتها زي النص.
+- Crop, transcribe, check, then analyse. || قص وانسخ وراجع وبعدها حلّل.
+- Original data beats a picture of the data. || الـ data الأصلية أحسن من صورتها.
+- Exact drawings come from code. || الرسومات الدقيقة بتيجي من كود.
+- Chain for control, speech model for naturalness. || السلسلة للتحكم والـ speech model للطبيعية.
+- Consent and a label, always. || موافقة و label دايمًا.

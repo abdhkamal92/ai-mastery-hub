@@ -1,0 +1,168 @@
+# How a model learns || الـ model بيتعلم إزاي
+== flow : One training step || خطوة training واحدة
+> Training repeats these four actions millions of times. Nothing else is happening. || الـ training بيكرر الأربع حاجات دول ملايين المرات. مفيش حاجة تانية بتحصل.
+- Predict | "The bias mirror must be ___" || توقّع | "The bias mirror must be ___"
+- Measure the loss | One number: how surprised was it by the real word? || قيس الـ loss | رقم واحد: استغرب الكلمة الحقيقية قد إيه؟
+- Find the gradient | For each weight: which direction makes the loss smaller? || هات الـ gradient | لكل weight: أنهي اتجاه بيقلل الـ loss؟
+- Move a little | All weights take one small step. || اتحرك شوية | كل الـ weights بتاخد خطوة صغيرة.
+!like Walking down a mountain in fog. You cannot see the valley, but you feel the slope under your feet and take a step downhill. || نازل جبل في الضباب. مش شايف الوادي، بس حاسس بالميل تحت رجلك وبتاخد خطوة لتحت.
+== formula : The step in one line || الخطوة في سطر واحد
+f: w_new = w − η × \frac{dL}{dw}
+- w | One weight: a single number among billions || w | weight واحد: رقم من وسط مليارات
+- L | The loss: large means wrong || L | الـ loss: كبير يعني غلط
+- dL/dw | The slope: what happens to L if w grows a little || dL/dw | الميل: L هيحصله إيه لو w زاد شوية
+- η | The learning rate: the size of the step || η | الـ learning rate: حجم الخطوة
+!fact **Backpropagation** is the efficient way to calculate all these slopes in one backward pass. || الـ **backpropagation** هي الطريقة السريعة لحساب كل الميول دي في لفة واحدة لورا.
+== steps : Do it by hand || اعملها بإيدك
+> One weight. The loss is L = (w − 3)<sup>2</sup>, so the best value is 3. The slope is 2(w − 3). Start at w = 0 with η = 0.25. || weight واحد. الـ loss هو L = (w − 3)<sup>2</sup>، يعني أحسن قيمة 3. الميل 2(w − 3). ابدأ من w = 0 و η = 0.25.
+- Slope at 0: 2 × (0 − 3) = −6, new w = 0 − 0.25 × (−6) | w = 1.5 || الميل عند 0: 2 × (0 − 3) = −6، و w = 0 − 0.25 × (−6) | w = 1.5
+- Slope −3, new w = 1.5 + 0.75 | w = 2.25 || الميل −3، و w = 1.5 + 0.75 | w = 2.25
+- Slope −1.5, new w = 2.25 + 0.375 | w = 2.625 || الميل −1.5، و w = 2.25 + 0.375 | w = 2.625
+- The distance to 3: 3, 1.5, 0.75, 0.375 | halved each time || المسافة لحد 3: 3 ثم 1.5 ثم 0.75 ثم 0.375 | النص كل مرة
+- With η = 1.1 the distance is multiplied by −1.2 | it explodes || مع η = 1.1 المسافة بتتضرب في −1.2 | بينفجر
+== line : Step size decides everything || حجم الخطوة بيحدد كل حاجة
+> Same problem, three learning rates. An engineer sees a feedback loop here: when the gain per step is larger than 1, it oscillates and grows. || نفس المسألة بتلات learning rates. المهندس هيشوف feedback loop: لما الـ gain في الخطوة أكبر من 1، بيتذبذب ويكبر.
+x: Training step || خطوة الـ training
+y: Value of w (target is 3) || قيمة w (الهدف 3)
+min: -4
+max: 11
+xt: 0 | 2 | 4 | 6
+yt: -3 | 0 | 3 | 6 | 9
+- η = 0.05, slow || η = 0.05، بطيء | 0,0 1,0.3 2,0.57 3,0.81 4,1.03 5,1.23 6,1.41
+- η = 0.25, good || η = 0.25، كويس | 0,0 1,1.5 2,2.25 3,2.63 4,2.81 5,2.91 6,2.95
+- η = 1.1, diverges || η = 1.1، بيبعد | 0,0 1,6.6 2,-1.32 3,8.18 4,-3.22 5,10.46
+== line : Overfitting: learning the answers by heart || الـ overfitting: حافظ الإجابات صم
+> The model gets better on the training examples, and worse on new ones. Stop where the validation loss is lowest. || الـ model بيتحسن على أمثلة الـ training وبيسوء على الجديدة. اقف عند أقل validation loss.
+x: Training time || وقت الـ training
+y: Loss
+max: 1.05
+xt: 0 | 5=best | 12
+yt: 0 | 0.5 | 1
+- Training loss | 0,1 1,.78 2,.62 3,.51 4,.43 5,.37 6,.32 8,.24 10,.18 12,.13
+- Validation loss | 0,1 1,.82 2,.69 3,.61 4,.57 5,.555 6,.565 8,.62 10,.7 12,.79
+!like A circuit tuned to one corner. It is perfect there, and it fails at the others. || دايرة متظبطة على corner واحد. ممتازة عنده وبتفشل عند الباقي.
+== cols : Three piles of data || تلات مجموعات data
+* Training set || Training set
+- About 80% || حوالي 80%
+- Changes the weights || بيغيّر الـ weights
+- The textbook || كتاب المذاكرة
+* Validation set || Validation set
+- About 10% || حوالي 10%
+- Chooses settings and when to stop || بيختار الإعدادات وإمتى نقف
+- The practice exam || الامتحان التجريبي
+* Test set || Test set
+- About 10% || حوالي 10%
+- Used once, at the end || بيتستخدم مرة واحدة في الآخر
+- The real exam || الامتحان الحقيقي
+!warn If you look at the test set and then improve, it has become a second validation set. || لو بصيت على الـ test set وبعدها حسّنت، بقى validation set تاني.
+
+# How a modern model is made || model حديث بيتعمل إزاي
+== flow : From raw text to a helpful assistant || من نص خام لمساعد مفيد
+- Pre-training | Predicts the next token in trillions of tokens. | Knowledge and language || Pre-training | بيتوقع الـ token الجاي في تريليونات. | معرفة ولغة
+- SFT | Learns from good example answers. | Follows instructions || SFT | بيتعلم من إجابات مثالية. | بيتبع تعليمات
+- Preferences | People or an AI choose the better of two answers. | Helpful, careful || Preferences | ناس أو AI بيختاروا الأحسن من اتنين. | مفيد وحريص
+- RL with checks | Reward when tests pass or the answer is right. | Reasoning || RL with checks | مكافأة لما الـ tests تنجح أو الإجابة صح. | Reasoning
+- Your prompt | Changes nothing inside. | Uses all of it || الـ prompt بتاعك | مابيغيّرش حاجة جوه. | بيستخدم كل ده
+!fact Most knowledge comes from the first stage, which also costs by far the most. The later stages mainly shape behaviour. || معظم المعرفة من أول مرحلة، وهي الأغلى بكتير. المراحل اللي بعدها بتشكّل السلوك.
+== table : Terms you will meet || مصطلحات هتقابلها
+- Term | In plain words || المصطلح | بالبلدي
+- RLHF | People rank answers, a reward model learns their taste, training follows it || RLHF | ناس بترتب إجابات، و reward model بيتعلم ذوقهم، والـ training بيمشي وراه
+- DPO | The same goal, directly from pairs "this one, not that one" || DPO | نفس الهدف، مباشرة من أزواج "ده مش ده"
+- RLAIF | An AI judge with written principles replaces many human ratings || RLAIF | AI judge بمبادئ مكتوبة بدل تقييمات بشر كتير
+- Distillation | A small model learns to imitate a large one || Distillation | model صغير بيتعلم يقلّد كبير
+- LoRA | Freeze the model, train a small addition || LoRA | جمّد الـ model ودرّب إضافة صغيرة
+- Quantization | Store each weight with fewer bits || Quantization | خزّن كل weight بـ bits أقل
+
+# LoRA and memory || LoRA والـ memory
+== formula : LoRA: a thin correction on a frozen matrix || LoRA: تصحيح رفيع على matrix مجمّدة
+> Instead of changing a large matrix W, learn two thin matrices B and A. Their product is the correction. || بدل ما تغيّر matrix كبيرة W، اتعلم اتنين رفيعين B و A. وحاصل ضربهم هو التصحيح.
+f: W_new = W + B × A
+- W | 4096 × 4096 = 16,777,216 numbers, frozen || W | 4096 × 4096 = 16,777,216 رقم، مجمّدين
+- B | 4096 × 8 || B | 4096 × 8
+- A | 8 × 4096 || A | 8 × 4096
+- Trained | 65,536 numbers: 0.39% of W || اللي بيتدرب | 65,536 رقم: 0.39% من W
+!like A transparent sheet laid over a printed drawing. You draw corrections on the sheet and can swap it at any time. || ورقة شفافة فوق رسمة مطبوعة. بترسم التصحيحات على الشفافة وتقدر تبدّلها في أي وقت.
+== bars : Memory to train a model with 7 billion weights || memory عشان تدرّب model بـ 7 مليار weight
+> Rough numbers for the weights and the training state, without batch data. || أرقام تقريبية للـ weights والـ training state، من غير data الـ batch.
+max: 60
+- Full training, 16-bit: weights + gradients + optimiser | 56 | about 56 GB or more || Full training بـ 16-bit: weights + gradients + optimizer | 56 | حوالي 56 GB أو أكتر
+- LoRA on 16-bit weights | 15 | about 15 GB || LoRA على 16-bit | 15 | حوالي 15 GB
+* QLoRA: 4-bit weights with LoRA | 5 | about 5 GB || QLoRA: weights بـ 4-bit ومعاها LoRA | 5 | حوالي 5 GB
+!tip Weights alone: 7 billion × 2 bytes = 14 GB. With 4 bits: 7 billion × 0.5 byte = 3.5 GB. || الـ weights لوحدها: 7 مليار × 2 bytes = 14 GB. وبـ 4 bits: 7 مليار × 0.5 byte = 3.5 GB.
+
+# Choosing the lever || اختيار الرافعة
+== layers : The escalation ladder || سلم التصعيد
+> Climb only when your eval shows that the step below is not enough. || اطلع بس لما الـ eval يقول إن الدرجة اللي تحت مش كفاية.
+- 1. A better prompt | Structure, examples, criteria. | Minutes, almost free || 1. prompt أحسن | تركيب وأمثلة ومعايير. | دقايق، وتقريبًا ببلاش
+- 2. Retrieval or tools | When facts are missing. | Days || 2. Retrieval أو tools | لما المعلومات ناقصة. | أيام
+- 3. A stronger model | When it understands, but reasons badly. | An hour to test, more per call || 3. model أقوى | لما فاهم بس بيفكر غلط. | ساعة تجربة، وأغلى لكل call
+- 4. Fine-tuning | When style, format or a narrow job must be very stable. | Weeks, plus upkeep || 4. Fine-tuning | لما أسلوب أو format أو شغلانة ضيقة لازم تبقى ثابتة جدًا. | أسابيع، وصيانة بعدها
+== table : Read the symptom, choose the lever || اقرا العَرَض واختار الرافعة
+- Symptom | Lever | Why || العَرَض | الرافعة | ليه
+- "It does not know our new spec" | Retrieval | The fact is not in the weights || "مايعرفش الـ spec الجديدة" | Retrieval | المعلومة مش في الـ weights
+- "The format changes every time" | Schema, examples | Enforce it, do not teach it || "الـ format بيتغيّر كل مرة" | Schema وأمثلة | افرضه، ماتعلّموش
+- "The calculation is wrong" | A tool | Code calculates exactly || "الحساب غلط" | tool | الكود بيحسب بالظبط
+- "It misses step 4 of a long argument" | A stronger or reasoning model | Needs more thinking || "بيفوّت خطوة 4 في تفكير طويل" | model أقوى أو reasoning | محتاج تفكير أكتر
+- "Right, but too expensive for 2 million short texts" | Fine-tune a small model | One narrow job, large volume || "صح بس غالي على 2 مليون نص قصير" | fine-tune لـ model صغير | شغلانة ضيقة وحجم كبير
+!warn Fine-tuning teaches behaviour. It is an unreliable way to add facts, and new facts need a new training run. || الـ fine-tuning بيعلّم سلوك. مش طريقة مضمونة لإضافة معلومات، وكل معلومة جديدة محتاجة training جديد.
+== cols : API model or open weights? || API model ولا open weights؟
+* API model || API model
+- The strongest quality || أعلى جودة
+- Nothing to operate || مفيش تشغيل عليك
+- Pay per token || بتدفع بالـ token
+- Data leaves your building || الـ data بتخرج من المبنى
+* Open weights on your hardware || Open weights على جهازك
+- Data stays with you || الـ data عندك
+- Any fine-tuning you like || أي fine-tuning تحبه
+- You buy, run and update GPUs || بتشتري وتشغّل وتحدّث GPUs
+- Usually a step behind in quality || غالبًا أقل خطوة في الجودة
+!fact OpenAI closed its self-serve fine-tuning in December 2026. If you need to train, open weights or a cloud service are the usual ways now. || OpenAI قفلت الـ self-serve fine-tuning في ديسمبر 2026. لو محتاج تدرّب، الـ open weights أو cloud service هم الطريق المعتاد دلوقتي.
+== steps : When do your own GPUs pay off? || إمتى GPUs بتاعتك توفّر؟
+> Example: a server for $30,000, used three years, plus $500 a month for power and care. || مثال: server بـ $30,000 لتلات سنين، و $500 في الشهر كهربا وصيانة.
+- Per month: 30,000 ÷ 36 + 500 | about $1,330 || في الشهر: 30,000 ÷ 36 + 500 | حوالي $1,330
+- API price per request in our example | $0.022 || سعر الـ request على الـ API في مثالنا | $0.022
+- Break-even: 1,330 ÷ 0.022 | about 60,000 requests a month || نقطة التعادل: 1,330 ÷ 0.022 | حوالي 60,000 request في الشهر
+- 21 engineers send | about 5,500 || 21 مهندس بيبعتوا | حوالي 5,500
+- So cost is not the reason | confidential data can be || يعني التكلفة مش السبب | الـ data السرية ممكن تكون
+== code : Write the decision down || اكتب القرار
+<<<
+DECISION 7: model for the layout guide assistant
+Date: 2026-12-20      Owner: layout lead
+
+Context    250 pages, internal. 5,500 questions a month.
+           Data must stay inside the company.
+
+Options    A  approved cloud model + RAG  86% (79-91)
+           B  local 27B model + RAG       81% (72-87)
+           C  fine-tuned local 8B         74% (65-82)
+           100 real questions, same retrieval
+
+Decision   B. The gap to A is inside the uncertainty,
+           and B needs no new approval.
+
+Revisit    when a better local model appears,
+           or when B falls below 75%.
+>>>
+- Half a page. Future you will thank you. || نص صفحة. هتشكر نفسك بعدين.
+- Options come with numbers and their range. || الخيارات بأرقام ومعاها المدى.
+- The reason is written, not only the choice. || السبب مكتوب مش الاختيار بس.
+- "Revisit" says when the decision expires. || الـ "Revisit" بيقول القرار بيخلص إمتى.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Fine-tune it on our documents, then it knows them. | It learns their tone. For facts use retrieval. || اعمله fine-tune على مستنداتنا يبقى عارفها. | هيتعلم أسلوبها. للمعلومات استخدم retrieval.
+- Chatting with it trains it. | Your chat does not change the weights. || لما بكلمه بيتدرب. | الـ chat مش بيغيّر الـ weights.
+- LoRA makes the model smaller. | It adds a little. Quantization makes it smaller. || LoRA بيصغّر الـ model. | بيزوّد شوية. الـ quantization هي اللي بتصغّر.
+- Lower training loss is always better. | Watch the validation loss. || training loss أقل دايمًا أحسن. | بص على الـ validation loss.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- Loss jumps up and down and grows. What do you change first? | A smaller learning rate. || الـ loss بيطلع وينزل ويكبر. تغيّر إيه الأول؟ | learning rate أصغر.
+- Next month a new PDK revision arrives. Which lever? | Retrieval, with the revision in the citation. || الشهر الجاي revision جديد للـ PDK. أنهي رافعة؟ | retrieval، والـ revision في الـ citation.
+- Rank 16 instead of 8 on the same matrix. How many weights? | 131,072: double. || rank 16 بدل 8 على نفس الـ matrix. كام weight؟ | 131,072: الضعف.
+- How large are 27 billion weights at 4 bits? | About 13.5 GB, plus working memory. || 27 مليار weight بـ 4 bits حجمهم كام؟ | حوالي 13.5 GB، وفوقها working memory.
+== recap : What to remember || اللي تفتكره
+- Training: predict, measure, slope, small step. || الـ training: توقّع، قيس، ميل، خطوة صغيرة.
+- Too large a step diverges, like a loop with too much gain. || الخطوة الكبيرة زيادة بتبعد، زي loop الـ gain فيها عالي.
+- Prompt, retrieval, stronger model, then training. || prompt ثم retrieval ثم model أقوى ثم training.
+- Facts through retrieval, behaviour through training. || المعلومات بالـ retrieval والسلوك بالـ training.
+- LoRA: which weights. Quantization: how many bits. || LoRA: أنهي weights. الـ quantization: كام bit.
+- Your eval decides, and the reason gets written. || الـ eval بتاعك بيقرر، والسبب بيتكتب.

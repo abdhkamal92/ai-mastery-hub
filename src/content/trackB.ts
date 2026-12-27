@@ -61,21 +61,21 @@ export const trackB: Chapter[] = [
   {
     id: 'b2', track: 'B', week: 7, minutes: 80, asOf: '2026-12',
     title: 'ChatGPT like an expert',
-    summary: 'Projects, custom GPTs, memory, deep research, agent mode and Codex, compared head-to-head.',
+    summary: 'Projects, skills and plugins, memory, deep research, ChatGPT Work and Codex, compared head-to-head.',
     objectives: [
       'Configure ChatGPT projects, instructions and memory deliberately',
       'Use deep research and agent features for the right tasks',
       'Run a fair side-by-side comparison with Claude',
     ],
     blocks: [
-      { type: 'callout', kind: 'fact', text: SNAP },
+      { type: 'callout', kind: 'fact', text: SNAP + ' The video for this module was recorded before custom GPTs and agent mode were replaced, so follow the text where they differ.' },
       { type: 'p', text: 'ChatGPT offers parallel building blocks with different strengths. The expert move is not loyalty to one tool but knowing which one wins for which job, which you establish with your own side-by-side tests.' },
       { type: 'list', items: [
         '**Projects**: group chats and files with project instructions.',
         '**Custom instructions and memory**: standing preferences and facts ChatGPT remembers; review and prune memory regularly.',
-        '**Custom GPTs**: shareable configured assistants with instructions, knowledge and actions.',
+        '**Skills and plugins**: a skill is a saved procedure; a plugin bundles skills with connected apps so others can install it. They replace custom GPTs, which OpenAI retired for most accounts on 11 December 2026.',
         '**Deep research**: multi-step web research that produces a cited report.',
-        '**Agent mode**: ChatGPT operating a browser and tools to complete multi-step tasks, asking before consequential actions.',
+        '**ChatGPT Work**: longer multi-step tasks in the cloud or on your computer, with a browser and plugins, asking before consequential actions. It took over from agent mode, which is no longer available.',
         '**Codex**: OpenAI\'s coding agent that works on repository tasks.',
         '**Image, voice and data analysis** built into chat.',
       ] },
@@ -106,23 +106,25 @@ export const trackB: Chapter[] = [
     },
     sources: [
       { label: 'OpenAI Help Center', url: 'https://help.openai.com/' },
+      { label: 'OpenAI: Custom GPT retirement and migration', url: 'https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq' },
+      { label: 'ChatGPT: Get started with Work', url: 'https://learn.chatgpt.com/docs/get-started-with-work' },
       { label: 'ChatGPT release notes', url: 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes' },
     ],
   },
   {
     id: 'b3', track: 'B', week: 8, minutes: 85, asOf: '2026-12',
     title: 'Gemini and Gemini Notebook',
-    summary: 'Long context, Google Workspace, Gems, Deep Research and source-grounded notebooks (formerly NotebookLM).',
+    summary: 'Long context, Google Workspace, skills, Deep Research and source-grounded notebooks (formerly NotebookLM).',
     objectives: [
       'Use Gemini where it is strong: long context, multimodal, Workspace',
       'Use Gemini Notebook for source-grounded study and teaching material',
       'Know the boundary: no public consumer API for notebooks',
     ],
     blocks: [
-      { type: 'callout', kind: 'fact', text: SNAP + ' NotebookLM was renamed Gemini Notebook in July 2026 and remains a standalone product, now also reachable from the Gemini app.' },
+      { type: 'callout', kind: 'fact', text: SNAP + ' NotebookLM was renamed Gemini Notebook in July 2026 and remains a standalone product, now also reachable from the Gemini app. The video for this module still says Gems: read that as skills.' },
       { type: 'list', items: [
         '**Gemini app**: chat with long context and strong multimodal input (images, audio, video, PDFs).',
-        '**Gems**: reusable configured assistants with instructions.',
+        '**Skills**: saved instructions for a job you repeat, started with / or picked automatically. They replace Gems, which left personal accounts on 17 December 2026; Workspace accounts follow in March 2027 and education accounts in June 2027.',
         '**Deep Research**: multi-step web research reports.',
         '**Workspace integration**: Gemini in Gmail, Docs, Sheets, Drive (plan-dependent).',
         '**Gemini Notebook**: upload sources (PDFs, Docs, slides, web links, YouTube) and get answers grounded only in them with citations, plus study aids such as audio overviews, mind maps, flashcards and quizzes.',
@@ -155,6 +157,7 @@ export const trackB: Chapter[] = [
     },
     sources: [
       { label: 'Google blog: NotebookLM is now Gemini Notebook (July 2026)', url: 'https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/' },
+      { label: 'Gemini Apps Help: Gems are becoming skills', url: 'https://support.google.com/gemini/answer/18560919' },
       { label: 'Gemini Apps Help', url: 'https://support.google.com/gemini/' },
     ],
   },
@@ -175,6 +178,7 @@ export const trackB: Chapter[] = [
         '**Teams**: meeting recaps, action items, "what did I miss".',
         '**Outlook**: thread summaries and drafts.',
         '**Word / PowerPoint / Excel**: drafting from files, deck generation, formula and analysis help.',
+        '**Copilot Cowork**: hands Copilot a longer task that runs over several steps and apps, billed by usage in many plans.',
         '**Agents**: prebuilt and custom agents (built in Copilot Studio or agent builders) for repeated tasks.',
       ] },
       { type: 'callout', kind: 'tip', text: 'For confidential employer work, an approved enterprise Copilot inside your tenant is usually the compliant choice, unlike a personal consumer subscription.' },

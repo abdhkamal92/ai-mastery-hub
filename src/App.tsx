@@ -27,6 +27,7 @@ const Exam = lazy(() => import('./pages/Exam'));
 const CertificatePage = lazy(() => import('./pages/CertificatePage'));
 const Verify = lazy(() => import('./pages/Verify'));
 const About = lazy(() => import('./pages/About'));
+const SlidesPage = lazy(() => import('./pages/SlidesPage'));
 const RenderVideo = lazy(() => import('./pages/RenderVideo'));
 
 /** Remount the chapter page per chapter so quiz answers, notes and widgets never carry over. */
@@ -69,6 +70,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/learn" element={<Learn />} />
             <Route path="/learn/:id" element={<ChapterRoute />} />
+            <Route path="/slides/:id" element={<SlidesPage />} />
             <Route path="/lab" element={<Lab />} />
             <Route path="/arch" element={<ArchLabPage />} />
             <Route path="/review" element={<Review />} />

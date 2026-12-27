@@ -1,0 +1,110 @@
+# Why teams stall || الفرق بتقف ليه
+== cols : A skilled lead is not a skilled team || قائد شاطر مش يعني فريق شاطر
+*- What usually happens || اللي بيحصل عادة
+- Two people use AI a lot, and quietly || اتنين بيستخدموا AI كتير وفي السر
+- Ten tried it once and were disappointed || عشرة جرّبوه مرة وزعلوا
+- Nine are afraid of breaking a rule || تسعة خايفين يكسروا قاعدة
+*+ What you want || اللي إنت عايزه
+- Everyone knows what is allowed || الكل عارف المسموح
+- Five good examples that anyone can copy || خمس أمثلة كويسة أي حد ينسخها
+- Failures are shared without embarrassment || الفشل بيتحكي من غير كسوف
+!fact Fear about data rules is the most common brake. It costs nothing to remove: one clear page. || الخوف من قواعد الـ data هو أكبر فرامل. وإزالته ببلاش: صفحة واحدة واضحة.
+== cycle : How a team learns || الفريق بيتعلم إزاي
+mid: One use case per month || use case واحد كل شهر
+- Pick a real pain | Not a demo. || اختار وجع حقيقي | مش demo.
+- Try with three people | For two weeks. || جرّب مع تلاتة | لمدة أسبوعين.
+- Measure | Before and after, the same number. || قيس | قبل وبعد، نفس الرقم.
+- Write it down | One page and the prompt. || اكتبه | صفحة والـ prompt.
+- Teach the others | Fifteen minutes, live. || علّم الباقي | ربع ساعة live.
+
+# The playbook || الـ playbook
+== layers : A playbook fits on two pages || الـ playbook صفحتين
+- Tools and data | Which tool for which kind of data. | The part that removes fear || أدوات و data | أنهي أداة لأنهي نوع data. | الجزء اللي بيشيل الخوف
+- Starter use cases | Five, each with a tested prompt. | The part that saves time || use cases للبداية | خمسة، ولكل واحد prompt متجرّب. | الجزء اللي بيوفّر وقت
+- Quality rule | AI output is a draft. Who submits it, owns it. | The part that keeps trust || قاعدة الجودة | output الـ AI هو draft. واللي بيسلّمه مسؤول عنه. | الجزء اللي بيحافظ على الثقة
+- Sharing | One channel for good prompts and for failures. | The part that keeps it alive || المشاركة | channel واحد للـ prompts الحلوة والفشل. | الجزء اللي بيخليه عايش
+== code : Page one, ready to adapt || أول صفحة جاهزة تعدّلها
+<<<
+AI IN THE LAYOUT TEAM          version 3, Jan 2027
+
+GREEN   public papers, general questions, own notes
+        -> any tool
+
+RED     layouts, schematics, PDK, customer names,
+        anything about a colleague
+        -> only the approved company tool
+
+NOT SURE?  Treat it as red and ask. Asking is never
+           a mistake.
+
+EVERY OUTPUT IS A DRAFT
+  You submit it, you own it.
+  Numbers are checked against the source.
+  "The AI said so" is not a reason in a review.
+
+SHARE   #ai-tips : what worked, and what went wrong
+>>>
+- Colours are quicker than paragraphs. || الألوان أسرع من الفقرات.
+- "Not sure" needs a rule too. || "مش متأكد" محتاجة قاعدة برضه.
+- Ownership in one sentence. || المسؤولية في جملة واحدة.
+- Ask your security people to approve it before you send it. || خلي ناس الـ security توافق قبل ما تبعته.
+== table : Five starter use cases for a layout team || خمس use cases لبداية فريق layout
+- Use case | Input | Output | Check || الـ use case | الـ input | الـ output | المراجعة
+- Review preparation | Checklist and design notes | Open points, missing numbers | The block owner || تحضير review | checklist وملاحظات التصميم | نقط مفتوحة وأرقام ناقصة | صاحب الـ block
+- Questions on guides | Team guide | An answer with the page | Open the page || أسئلة على الـ guides | دليل الفريق | إجابة ومعاها الصفحة | افتح الصفحة
+- Meeting actions | Transcript | Who, what, when | You, in two minutes || actions الـ meeting | transcript | مين وإيه وإمتى | إنت في دقيقتين
+- Small scripts | Example report | Script with tests | Tests and one reader || scripts صغيرة | report مثال | script و tests | الـ tests وحد يقراه
+- Documentation | Rough notes | A clean draft | The author || Documentation | ملاحظات خام | draft نضيف | الكاتب
+
+# Measuring value || قياس القيمة
+== cols : Activity or value? || نشاط ولا قيمة؟
+*- Looks good, says little || شكله حلو ومابيقولش حاجة
+- Prompts per week || prompts في الأسبوع
+- Licences activated || licences متفعّلة
+- "80% of the team uses AI" || "80% من الفريق بيستخدم AI"
+*+ Says something || بيقول حاجة
+- Days until a new engineer closes a first block || أيام لحد ما مهندس جديد يقفل أول block
+- Hours from "ready" to "review done" || ساعات من "ready" لـ "review done"
+- Problems found before the review, not in it || مشاكل اتلقت قبل الـ review مش فيه
+!warn People optimise what you count. If you count prompts, you will receive prompts. || الناس بتحسّن اللي بتعدّه. لو عدّيت prompts هتاخد prompts.
+== steps : A pilot with real numbers || pilot بأرقام حقيقية
+> Review preparation, four weeks before and four weeks with the assistant. Example data. || تحضير الـ review، أربع أسابيع قبل وأربعة مع المساعد. أرقام مثال.
+- Before: 12 reviews, average preparation | 95 minutes || قبل: 12 review، متوسط التحضير | 95 دقيقة
+- After: 11 reviews, average preparation | 61 minutes || بعد: 11 review، متوسط التحضير | 61 دقيقة
+- Time to correct the AI draft, already included | 14 minutes || وقت تصحيح draft الـ AI، محسوب جوه | 14 دقيقة
+- Open points found late, in the meeting | from 3.1 to 2.8 || نقط اتلقت متأخر في الـ meeting | من 3.1 لـ 2.8
+- Honest summary | about a third faster, quality unchanged || ملخص أمين | أسرع حوالي التلت، والجودة زي ما هي
+!tip "Quality unchanged" is good news. Do not turn it into "quality improved". || "الجودة زي ما هي" خبر حلو. ماتحوّلهاش لـ "الجودة اتحسنت".
+== flow : Onboarding in four weeks || onboarding في أربع أسابيع
+> The new engineer asks the assistant first, and you second. You read the questions every Friday. || المهندس الجديد بيسأل المساعد الأول وإنت التاني. وإنت بتقرا الأسئلة كل أسبوع.
+- Week 1 | The team guide as a searchable assistant. Rules first. || أسبوع 1 | دليل الفريق كمساعد. والقواعد الأول.
+- Week 2 | One small block, with a checklist assistant. || أسبوع 2 | block صغير، ومعاه مساعد checklist.
+- Week 3 | They review an old block. The AI plays the other reviewer. || أسبوع 3 | يراجع block قديم. والـ AI يمثّل الـ reviewer التاني.
+- Week 4 | They improve one page of the guide. || أسبوع 4 | يحسّن صفحة في الدليل.
+!fact Questions that the assistant could not answer show you which page of the guide is missing. || الأسئلة اللي المساعد ماعرفش يجاوبها بتقولك أنهي صفحة ناقصة.
+== quad : Different people need different help || كل حد محتاج مساعدة مختلفة
+y: Attitude | Curious | Doubtful || الموقف | فضولي | متشكك
+x: Experience in the job | Junior | Senior || الخبرة في الشغل | Junior | Senior
+- Guide them | They trust it too fast. Teach checking. || وجّههم | بيثقوا بسرعة. علّمهم المراجعة.
+- Give them a pilot | They find the best use cases. || ادّيهم pilot | هم اللي بيلاقوا أحسن use cases.
+- Start with one safe task | Together, for half an hour. || ابدأ بمهمة آمنة | سوا، نص ساعة.
+- Ask them to break it | Their criticism improves your rules. || خليهم يكسروه | نقدهم بيحسّن قواعدك.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Buy licences first, and use will follow. | Rules and examples first. || اشتري licences والاستخدام هييجي. | القواعد والأمثلة الأول.
+- Use must be compulsory. | A colleague's good example convinces better. || الاستخدام لازم يبقى إجباري. | مثال حلو من زميل بيقنع أكتر.
+- AI wrote it, so the AI made the error. | The person who submitted it owns it. || الـ AI اللي كتبه يبقى غلطته. | اللي سلّمه هو المسؤول.
+- Juniors no longer need the basics. | Without basics they cannot see the error. || الـ juniors مش محتاجين basics خلاص. | من غيرها مش هيشوفوا الغلط.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- What do you write first: use cases or data rules? | Data rules. Without them nobody dares to start. || تكتب إيه الأول: use cases ولا قواعد الـ data؟ | قواعد الـ data. من غيرها محدش هيجرؤ يبدأ.
+- The manager wants "prompts per person". What do you offer instead? | Preparation time for reviews, before and after. || المدير عايز "prompts لكل شخص". تعرض إيه بدالها؟ | وقت تحضير الـ review قبل وبعد.
+- The pilot saved nothing. What do you tell the team? | Exactly that, and why. It builds trust for the next one. || الـ pilot ماوفّرش حاجة. تقول إيه للفريق؟ | ده بالظبط، وليه. ده بيبني ثقة للي بعده.
+- An AI draft with a wrong number reached the board. What do you change? | The checking step, not the ban on AI. || draft من AI فيه رقم غلط وصل للـ board. تغيّر إيه؟ | خطوة المراجعة، مش تمنع الـ AI.
+== recap : What to remember || اللي تفتكره
+- One clear page removes the fear. || صفحة واضحة بتشيل الخوف.
+- Five tested examples beat a long training. || خمس أمثلة متجربة أحسن من تدريب طويل.
+- The one who submits owns it. || اللي بيسلّم هو المسؤول.
+- Count value, never prompts. || عِد القيمة مش الـ prompts.
+- Two weeks, three people, one number. || أسبوعين، تلات ناس، رقم واحد.
+- Report small and bad results too. || اذكر النتايج الصغيرة والوحشة كمان.

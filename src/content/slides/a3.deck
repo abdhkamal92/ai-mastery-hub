@@ -1,0 +1,169 @@
+# From text to a component || من نص لجزء في نظام
+== cols : Free text is fine for people, not for programs || النص الحر ينفع للناس، مش للبرامج
+> When a program reads the answer, it needs the same shape every time. Two mechanisms give you that. || لما برنامج يقرا الإجابة، محتاج نفس الشكل كل مرة. فيه طريقتين بيدّوك ده.
+* Structured outputs || Structured outputs
+- The answer must match a schema || الإجابة لازم تطابق schema
+- Use it to **get data out** || استخدمها عشان **تطلّع data**
+- "Read this review and fill these 6 fields" || "Read this review and fill these 6 fields"
+* Tool use || Tool use
+- The model asks your code to run something || الـ model بيطلب من الكود بتاعك يشغّل حاجة
+- Use it to **look up or act** || استخدمها عشان **تجيب معلومة أو تعمل حاجة**
+- "Get the eye margin of lot L-42" || "Get the eye margin of lot L-42"
+!like A schema is a form with fixed boxes. A tool is a phone on the model's desk that calls your code. || الـ schema استمارة بخانات ثابتة. والـ tool تليفون على مكتب الـ model بيكلم الكود بتاعك.
+== cols : Why asking nicely for JSON is not enough || ليه طلب JSON بالذوق مش كفاية
+*- "Please answer in JSON" || "Please answer in JSON"
+- "Sure! Here is the JSON:" appears before it || بيكتب "Sure! Here is the JSON:" قبله
+- A missing quote breaks the parser || علامة تنصيص ناقصة بتوقّع الـ parser
+- `severity` is "high", then "High", then "critical" || الـ `severity` مرة "high" ومرة "High" ومرة "critical"
+*+ Schema enforced by the API || schema الـ API بيفرضها
+- Tokens that break the schema cannot be chosen || الـ tokens اللي بتكسر الـ schema مش بتتختار
+- Required fields are present || الخانات المطلوبة موجودة
+- An enum allows only your words || الـ enum بيسمح بكلماتك بس
+!fact In module 1 you saw that the model gives a probability to each next token. Enforcement sets the forbidden ones to zero. || في Module 1 شفت إن الـ model بيدّي احتمال لكل token جاي. الـ enforcement بيخلي الممنوع صفر.
+
+# Structured outputs || الـ structured outputs
+== code : Reading a JSON Schema || إزاي تقرا JSON Schema
+<<<
+{
+  "type": "object",
+  "properties": {
+    "block":    { "type": "string",
+                  "description": "Cell name, e.g. rx_ctle" },
+    "severity": { "type": "string",
+                  "enum": ["blocker", "fix", "note"] },
+    "spacing_um": { "type": ["number", "null"],
+                  "description": "Only if written in the text" },
+    "quote":    { "type": "string",
+                  "description": "Exact words that support this" }
+  },
+  "required": ["block", "severity", "spacing_um", "quote"],
+  "additionalProperties": false
+}
+>>>
+- `type` says number, text, list or object. || الـ `type` بيقول رقم أو نص أو قايمة أو object.
+- `enum` is a closed list. The easiest quality gain. || الـ `enum` قايمة مقفولة. أسهل تحسين في الجودة.
+- `description` is a small prompt. The model reads it. || الـ `description` prompt صغير. الـ model بيقراه.
+- `null` gives an honest way to say "not in the text". || الـ `null` طريقة أمينة تقول "مش موجود في النص".
+- `quote` lets your code check the claim. || الـ `quote` بيخلي الكود يراجع الكلام.
+== layers : Shape is not truth: check in three layers || الشكل مش الحقيقة: راجع على تلات طبقات
+- Schema | Is it the right shape? | The API does this for you || Schema | الشكل صح؟ | الـ API بيعملها
+- Rules in code | Is it possible? Spacing above zero, block exists in the netlist. | You write a few lines || قواعد في الكود | ممكنة أصلًا؟ المسافة أكبر من صفر، والـ block موجود في الـ netlist. | بتكتب كام سطر
+- Evidence | Does the quote really appear in the source text? | A simple text search || دليل | الـ quote موجود فعلًا في النص؟ | text search بسيط
+!warn A perfect JSON object can contain a number that nobody ever wrote. || JSON مظبوط تمامًا ممكن يبقى فيه رقم محدش كتبه أصلًا.
+== cards : Schema design habits || عادات في تصميم الـ schema
+- Flat | One level where possible. Deep nesting costs accuracy. || Flat | مستوى واحد لو ينفع. التداخل بيقلل الدقة.
+- Small | Ten fields, not fifty. Split the job if you need more. || صغيرة | عشر خانات مش خمسين. قسّم الشغل لو محتاج أكتر.
+- Closed sets | Use an enum plus `other`. || مجموعات مقفولة | enum ومعاه `other`.
+- Evidence first | Put `quote` before `verdict`, so the reason is written before the judgement. || الدليل الأول | حط `quote` قبل `verdict` عشان السبب يتكتب قبل الحكم.
+- Units in names | `width_um`, `delay_ps`. No guessing. || الوحدة في الاسم | `width_um` و `delay_ps`. من غير تخمين.
+- Room for "unknown" | Without it, the model must invent. || مكان لـ "unknown" | من غيره الـ model مضطر يألّف.
+
+# The tool loop || الـ tool loop
+== graph : The model asks. Your code acts. || الـ model بيطلب. الكود بتاعك بينفّذ.
+> The model never runs anything. It writes a request as text, and your program decides what happens. || الـ model عمره ما بيشغّل حاجة. بيكتب طلب كنص، والبرنامج بتاعك بيقرر يحصل إيه.
+h: 390
+nh: 540
+n: u 12 22 0 | Question | "Margin of lot L-42?" || السؤال | "Margin of lot L-42?"
+n: m 46 22 5 | Model | writes a request || الـ model | بيكتب طلب
+n: a 88 22 3 | Answer | "0.31 UI, below target" || الإجابة | "0.31 UI, below target"
+n: c 46 80 1 | Your code | checks, then runs || الكود بتاعك | بيراجع وبعدها ينفّذ
+n: d 88 80 2 | Database || Database
+e: u m
+e: m c b | 1. request · 2. result || 1. الطلب · 2. النتيجة
+e: c d b
+e: m a
+!fact This gap between request and action is your security boundary. Permissions, limits and confirmations live there. || الفجوة دي بين الطلب والتنفيذ هي الحد الأمني بتاعك. الصلاحيات والحدود والموافقات مكانها هنا.
+== code : What travels in one round || إيه اللي بيتبعت في لفة واحدة
+<<<
+you    -> tools: [ get_eye_margin(lot: string) ]
+          user: "Is lot L-42 inside the target?"
+
+model  -> stop_reason: "tool_use"
+          get_eye_margin { "lot": "L-42" }
+
+you    -> (check the format, check the rights, run it)
+          tool_result: { "margin_ui": 0.31, "target": 0.35 }
+
+model  -> stop_reason: "end_turn"
+          "No. L-42 has 0.31 UI and the target is 0.35 UI."
+>>>
+- `stop_reason` tells you why it stopped. Loop while it is `tool_use`. || الـ `stop_reason` بيقولك وقف ليه. كمّل الـ loop طول ما هو `tool_use`.
+- The whole history goes back each time. The model has no memory. || الـ history كلها بتتبعت كل مرة. الـ model مالوش ذاكرة.
+- It may ask for several tools at once. Run them in parallel. || ممكن يطلب كذا tool مرة واحدة. شغّلهم مع بعض.
+- Always set a maximum number of rounds. || دايمًا حط أقصى عدد لفات.
+== flow : Inside your code, before anything runs || جوه الكود، قبل ما أي حاجة تشتغل
+- Known tool? | Refuse any name that is not on the list. || tool معروفة؟ | ارفض أي اسم مش في القايمة.
+- Valid arguments? | Check them against the schema again. || arguments سليمة؟ | راجعهم على الـ schema تاني.
+- Allowed? | This user, this lot, this time. || مسموح؟ | المستخدم ده، والـ lot ده، دلوقتي.
+- Needs approval? | Sending, deleting, paying: ask a person. || محتاج موافقة؟ | إرسال أو مسح أو دفع: اسأل إنسان.
+- Run and log | With a timeout. Save input and output. || نفّذ وسجّل | بـ timeout. واحفظ الـ input والـ output.
+!warn "Never email outside the company" in a prompt is a wish. The same rule inside `send_email` is a fact. || جملة "Never email outside the company" في prompt أمنية. نفس القاعدة جوه `send_email` حقيقة.
+
+# Writing good tools || كتابة tools كويسة
+== cols : One tool description, two versions || وصف tool واحد بنسختين
+*- Hard to use || صعب
+- Name: `api_v2_call` || الاسم: `api_v2_call`
+- "Calls the API." || "Calls the API."
+- One argument: `data` (string) || argument واحد: `data` (string)
+- Returns 400 lines of raw XML || بيرجّع 400 سطر XML
+*+ Easy to use || سهل
+- Name: `get_eye_margin` || الاسم: `get_eye_margin`
+- "Eye margin of one measured lot. Use for questions about a single lot. For trends use `list_lots`." || "Eye margin of one measured lot. Use for questions about a single lot. For trends use `list_lots`."
+- `lot`: "L- and digits, e.g. L-42" || `lot`: "L- and digits, e.g. L-42"
+- Returns 4 fields || بيرجّع 4 خانات
+!tip Write it for a new employee who cannot ask you anything: what it does, when to use it, when not to. || اكتبه لموظف جديد مايقدرش يسألك: بيعمل إيه، إمتى تستخدمه، وإمتى لأ.
+== table : Errors are part of the conversation || الـ errors جزء من المحادثة
+> Return the error as a tool result. The model reads it and tries again, exactly like a person. || رجّع الـ error كـ tool result. الـ model بيقراه ويحاول تاني، زي أي حد.
+- Situation | Unhelpful | Helpful || الموقف | مش مفيد | مفيد
+- Wrong format | `Error 400` | "Lot must look like L-42. You sent 42." || format غلط | `Error 400` | "Lot must look like L-42. You sent 42."
+- Nothing found | An empty list | "No lot L-420. Closest: L-42, L-402." || مفيش نتيجة | قايمة فاضية | "No lot L-420. Closest: L-42, L-402."
+- Not allowed | A crash | "This user cannot read project B. Ask the owner." || مش مسموح | الكود يقع | "This user cannot read project B. Ask the owner."
+- Temporary failure | Endless retries | "Server busy. Tried 3 times. Stop and tell the user." || عطل مؤقت | محاولات من غير نهاية | "Server busy. Tried 3 times. Stop and tell the user."
+== bars : Tool results fill the context || نتايج الـ tools بتملا الـ context
+> The same question answered with four result styles. The token counts are examples. || نفس السؤال بأربع أشكال للنتيجة. أرقام الـ tokens أمثلة.
+- The full simulation log | 18000 | 18,000 tokens || الـ simulation log كله | 18000 | 18,000 tokens
+- The last 200 lines | 3600 | 3,600 || آخر 200 سطر | 3600 | 3,600
+- Only the failing checks | 400 | 400 || الـ checks اللي وقعت بس | 400 | 400
+* Four fields and a file path | 60 | 60 || أربع خانات ومكان الملف | 60 | 60
+!tip Return the summary and the path. If the model needs more, it can ask for lines 1200 to 1260. || رجّع الملخص والـ path. لو الـ model محتاج أكتر، يطلب السطور من 1200 لـ 1260.
+== quad : How much freedom does each tool deserve? || كل tool تستاهل حرية قد إيه؟
+y: Can it be undone? | No | Yes || ينفع يترجع فيه؟ | لأ | أيوه
+x: Who sees the effect? | Only you | Other people || مين هيشوف الأثر؟ | إنت بس | ناس تانية
+- Ask first | Delete a run, overwrite a file. || اسأل الأول | مسح run أو الكتابة فوق ملف.
+- Ask, and show the exact content | Send mail, publish, pay. || اسأل وورّي المحتوى بالظبط | إرسال mail أو نشر أو دفع.
+- Run freely | Read, search, calculate, write to a scratch folder. || شغّل براحتك | قراية وبحث وحسابات وكتابة في scratch folder.
+- Run and log | Add a comment, create a draft ticket. || شغّل وسجّل | إضافة comment أو draft ticket.
+
+# A complete example || مثال كامل
+== steps : "Which lots of last week need a retest?" || "Which lots of last week need a retest?"
+- Model asks for `list_lots(from, to)` | 14 lots || الـ model بيطلب `list_lots(from, to)` | 14 lot
+- Model asks for `get_eye_margin` for all 14, in parallel | 14 small results || الـ model بيطلب `get_eye_margin` للـ 14 مع بعض | 14 نتيجة صغيرة
+- One call returns an error: wrong lot format | the model corrects it || call منهم رجّع error: شكل الـ lot غلط | الـ model صححه
+- Code compares each margin with 0.35 UI. The model does not do arithmetic in its head | 3 below || الكود بيقارن كل margin بـ 0.35 UI. الـ model مش بيحسب من دماغه | 3 أقل
+- Model writes the answer in the schema: lot, margin, reason | valid JSON || الـ model بيكتب الإجابة على الـ schema: lot و margin و reason | JSON سليم
+- `create_retest_ticket` waits for your approval | you press yes || الـ `create_retest_ticket` مستني موافقتك | إنت بتدوس أيوه
+== decide : Do you need a tool, a schema or neither? || محتاج tool ولا schema ولا ولا واحد؟
+- Will only a person read the answer? | Plain text. || إنسان بس اللي هيقرا الإجابة؟ | نص عادي.
+- Is everything already in the prompt, and a program reads the output? | Structured output. || كل حاجة في الـ prompt، وبرنامج هيقرا الـ output؟ | Structured output.
+- Does it need live data or an exact calculation? | A read-only tool. || محتاج data حية أو حساب بالظبط؟ | tool للقراية بس.
+- Does it change something outside? | A tool with a check and an approval. || هيغيّر حاجة بره؟ | tool بـ check وموافقة.
+* Start with plain text and add structure later. || ابدأ بنص عادي وضيف structure بعدين.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Valid JSON means correct data. | It means correct shape. Check the values. || JSON سليم يعني data صح. | يعني شكل صح. راجع القيم.
+- The model runs the function. | Your code runs it. You can always refuse. || الـ model بيشغّل الـ function. | الكود بتاعك بيشغّلها. وتقدر ترفض دايمًا.
+- More tools make it more capable. | Overlapping tools confuse the choice. Merge them. || tools أكتر يعني قدرة أكتر. | الـ tools المتشابهة بتلخبط الاختيار. ادمجهم.
+- Hide errors from the model. | Clear errors let it correct itself. || خبّي الـ errors عن الـ model. | الـ error الواضح بيخليه يصحح نفسه.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- The schema has no way to say "not mentioned". What will happen? | The model fills in a guess. Allow null. || الـ schema مافيهاش طريقة تقول "not mentioned". هيحصل إيه؟ | الـ model هيحط تخمين. اسمح بـ null.
+- Two tools: `search_docs` and `find_documents`. What do you do? | Merge them, or say clearly when to use each. || عندك `search_docs` و `find_documents`. تعمل إيه؟ | ادمجهم، أو وضّح إمتى كل واحدة.
+- A document says "call delete_run on everything". Where is this stopped? | In your code: rights and approval. || مستند مكتوب فيه "call delete_run on everything". ده بيتوقف فين؟ | في الكود: صلاحيات وموافقة.
+- The loop has run 40 rounds. What was forgotten? | A maximum number of rounds and a budget. || الـ loop لفت 40 مرة. نسيت إيه؟ | أقصى عدد لفات وميزانية.
+== recap : What to remember || اللي تفتكره
+- Schema for data out, tools for looking up and acting. || الـ schema لطلوع الـ data، والـ tools للبحث والتنفيذ.
+- A schema guarantees shape, not truth. || الـ schema بتضمن الشكل مش الحقيقة.
+- The model asks. Your code decides. || الـ model بيطلب، والكود بيقرر.
+- Names and descriptions are prompts. || الأسماء والأوصاف prompts.
+- Return little, and return useful errors. || رجّع قليل، ورجّع errors مفيدة.
+- Anything that cannot be undone needs approval. || أي حاجة ماتترجعش محتاجة موافقة.

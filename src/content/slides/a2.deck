@@ -1,0 +1,174 @@
+# The real job || الشغلانة الحقيقية
+== cols : Prompting is one part of context engineering || الـ prompting جزء واحد من الـ context engineering
+> The model knows only what is in its window at the moment of the call. So the real skill is choosing **what** goes in, in **which order**, and what stays out. || الـ model بيعرف بس اللي جوه الـ window لحظة الـ call. فالمهارة الحقيقية إنك تختار **إيه** يدخل، و**بأنهي ترتيب**، وإيه يفضل بره.
+* Prompt engineering || الـ prompt engineering
+- The wording of one request || صياغة طلب واحد
+- "Ask it better" || "اسأله أحسن"
+- You improve a sentence || بتحسّن جملة
+* Context engineering || الـ context engineering
+- Everything the model sees, on every call || كل اللي الـ model بيشوفه، في كل call
+- "Give it the right material" || "ادّيله المادة الصح"
+- You improve a system that assembles the input || بتحسّن نظام بيجمّع الـ input
+!like Briefing a brilliant contractor who has no memory and cannot leave the room. Whatever is not on the table does not exist. || بتشرح شغل لـ contractor عبقري بس من غير ذاكرة ومحبوس في الأوضة. أي حاجة مش على الترابيزة مش موجودة.
+== graph : The application builds the context, not the model || التطبيق هو اللي بيجمّع الـ context، مش الـ model
+> Before every call, software collects pieces from many places and packs them into one input under a fixed budget. When an answer is bad, look at this input first. || قبل كل call، الـ software بيلم حتت من أماكن كتير ويحطها في input واحد جوه ميزانية ثابتة. لما الإجابة تبقى وحشة، بص على الـ input ده الأول.
+h: 390
+nh: 540
+n: s 13 8 0 | Instructions | role and rules || التعليمات | الدور والقواعد
+n: r 13 30 0 | Rules file | CLAUDE.md, AGENTS.md || ملف القواعد | CLAUDE.md, AGENTS.md
+n: k 13 52 1 | Documents | found by search || مستندات | الـ search جابها
+n: t 13 74 2 | Tool results | the latest ones || نتايج الـ tools | آخر حاجة
+n: h 13 95 3 | History | or a summary of it || المحادثة | أو ملخص ليها
+n: b 50 50 5 | Context builder | keeps to the budget || الـ context builder | بيحافظ على الميزانية
+n: m 85 50 4 | Model | one call || الـ model | call واحد
+e: s b
+e: r b
+e: k b
+e: t b
+e: h b
+e: b m
+!tip When you debug, print the exact text that was sent. It is often not what you imagined. || وإنت بتدوّر على المشكلة، اطبع النص اللي اتبعت بالظبط. كتير بيطلع غير اللي في خيالك.
+
+# Writing the prompt || كتابة الـ prompt
+== layers : Five parts of a strong prompt || خمس أجزاء للـ prompt القوي
+> You do not need all five every time. When an answer disappoints, one of them is usually missing. || مش لازم الخمسة كل مرة. لما الإجابة تطلع مش حلوة، غالبًا فيه واحد منهم ناقص.
+- Role and audience | "You are a senior SerDes reviewer writing for a design board." | Sets the level and the vocabulary. || الدور والجمهور | "You are a senior SerDes reviewer writing for a design board." | بيحدد المستوى والمفردات.
+- Task | One clear verb and one outcome: "List the three highest risks." | Two tasks are better as two prompts. || المهمة | فعل واحد واضح ونتيجة واحدة: "List the three highest risks." | مهمتين يبقى أحسن اتنين prompts.
+- Context | The material itself, inside clear tags such as `<document>`. | Tags show where your words end and the data begins. || الـ context | المادة نفسها، جوه tags واضحة زي `<document>`. | الـ tags بتوضّح كلامك بيخلص فين والـ data بتبدأ فين.
+- Format | "A table: risk, evidence, page number. At most 6 rows." | The easiest part to check. || الـ format | "A table: risk, evidence, page number. At most 6 rows." | أسهل جزء تراجعه.
+- Limits and criteria | "Use only the document. If it is not there, say so." | Allows an honest "I don't know". || الحدود والمعايير | "Use only the document. If it is not there, say so." | بيسمح بـ "معرفش" بأمانة.
+== cols : The same request, before and after || نفس الطلب، قبل وبعد
+*- Before || قبل
+- "Review this layout document and tell me what you think." || "Review this layout document and tell me what you think."
+- No reader, no goal, no limit || مفيش قارئ ولا هدف ولا حد
+- You get praise, a summary and generic advice || هتاخد مدح وملخص ونصايح عامة
+*+ After || بعد
+- "You review 112G receiver layouts for a tape-out board." || "You review 112G receiver layouts for a tape-out board."
+- "In the document, find statements about matching that lack a number." || "In the document, find statements about matching that lack a number."
+- "Return a table: quote, page, what is missing. If there are none, say none." || "Return a table: quote, page, what is missing. If there are none, say none."
+!tip Test yourself: could a new colleague do this task from your prompt alone, without asking you anything? || اختبر نفسك: زميل جديد يقدر يعمل المهمة من الـ prompt ده بس، من غير ما يسألك في حاجة؟
+== code : Examples teach faster than descriptions || الأمثلة بتعلّم أسرع من الوصف
+<<<
+Classify each review comment as BLOCKER, FIX or NOTE.
+
+<example>
+"Guard ring is open on the left side"  -> BLOCKER
+</example>
+<example>
+"Please rename net vb1 to vbias_n"     -> FIX
+</example>
+<example>
+"Nice symmetry in the input pair"      -> NOTE
+</example>
+
+<comments>
+{{comments}}
+</comments>
+>>>
+- One to three examples usually beat a paragraph of rules, above all for format and tone. || من مثال لتلاتة غالبًا أحسن من فقرة قواعد، خصوصًا في الـ format والأسلوب.
+- Make them different from each other. If all are short, the model learns "short". || خليهم مختلفين عن بعض. لو كلهم قصيرين، الـ model هيتعلم "قصير".
+- Include a hard case near the border, because that is where mistakes happen. || حط حالة صعبة على الحدود، عشان الأخطاء بتحصل هناك.
+- Tags keep examples apart from the real input. || الـ tags بتفصل الأمثلة عن الـ input الحقيقي.
+== table : Who is speaking? The instruction hierarchy || مين اللي بيتكلم؟ ترتيب التعليمات
+> Each piece of text arrives with a role. Models are trained to trust the upper rows more. || كل نص بيوصل ومعاه role. الـ models متدربة تثق في الصفوف اللي فوق أكتر.
+- Role | Who writes it | What it is for | Trust || الـ role | مين بيكتبه | لازمته إيه | الثقة
+- System | The application | Lasting behaviour: role, rules, style | Highest || System | التطبيق | سلوك ثابت: دور وقواعد وأسلوب | الأعلى
+- User | The person | The task and its data | High || User | المستخدم | المهمة والـ data بتاعتها | عالية
+- Assistant | The model, earlier | What was already said | Context only || Assistant | الـ model قبل كده | اللي اتقال | context بس
+- Tool result or document | Anyone at all | Material to read | Treat as data || Tool result أو مستند | أي حد في الدنيا | مادة تتقري | عاملها كـ data
+!warn The ordering is a tendency, not a wall. Text inside a document can still steer the model. That gap is called prompt injection (Module 14). || الترتيب ده ميل مش حيطة. نص جوه مستند ممكن برضه يوجّه الـ model. الفجوة دي اسمها prompt injection (Module 14).
+
+# Long context || الـ context الطويل
+== line : Middle pages get less attention || الصفحات اللي في النص بتاخد انتباه أقل
+> Researchers hid one fact at different positions in a long input. Models found it more often near the start or the end. The curve shows the shape, not a measurement of today's models. || باحثين خبّوا معلومة في أماكن مختلفة في input طويل. الـ models لقوها أكتر لما كانت قريبة من الأول أو الآخر. المنحنى بيوضّح الشكل، مش قياس لـ models النهارده.
+x: Position of the fact in the input || مكان المعلومة في الـ input
+y: Chance of finding it || فرصة إنه يلاقيها
+min: 40
+max: 100
+xt: 0=0% | 50=50% | 100=100%
+yt: 40=– | 100=+
+- Recall | 0,92 10,86 20,78 30,71 40,66 50,64 60,65 70,69 80,76 90,84 100,90 || الـ recall | 0,92 10,86 20,78 30,71 40,66 50,64 60,65 70,69 80,76 90,84 100,90
+!tip Newer models are better at this but not perfect. Hide a "needle" in your own documents at three depths and test. || الـ models الجديدة أحسن في ده بس مش مثالية. خبّي معلومة في مستنداتك على تلات أعماق وجرّب.
+== flow : A good order for a long input || ترتيب كويس للـ input الطويل
+> This order helps twice: the model reads the question last, and the unchanged beginning can be cached. || الترتيب ده بيفيد مرتين: الـ model بيقرا السؤال آخر حاجة، والأول الثابت ينفع يتعمله cache.
+- Stable rules | Role, limits, format. The same on every call. | Cached || قواعد ثابتة | الدور والحدود والـ format. زي ما هي كل مرة. | Cached
+- Documents | Each in its own tag with a title and date. | Cached if unchanged || المستندات | كل واحد في tag لوحده بعنوان وتاريخ. | Cached لو ماتغيّرتش
+- Recent state | A summary, the last tool results. | Changes || الحالة الأخيرة | ملخص وآخر نتايج tools. | بتتغيّر
+- The question | One clear task, and the output format once more. | Changes || السؤال | مهمة واحدة واضحة، والـ format مرة تانية. | بيتغيّر
+!fact A cached start costs a fraction of the normal input price. On current Claude models a cache read costs 10% of it or less. || الأول اللي معموله cache سعره جزء صغير من سعر الـ input. في Claude models الحالية قرايته بـ 10% أو أقل.
+== segs : Spend the window like a budget || اصرف الـ window زي ميزانية
+> An example plan for one call of an agent that works in a repository. Decide the shares before you start, not when the window is full. || مثال لخطة call واحد لـ agent شغال في repository. حدد النسب قبل ما تبدأ، مش لما الـ window تتملي.
+- Rules and tools | 10 | Short and stable || قواعد و tools | 10 | قصيرة وثابتة
+- Retrieved text | 25 | The five best passages || نص متجاب بالـ search | 25 | أحسن خمس أجزاء
+- Tool results | 20 | 20 useful lines, not the full log || نتايج tools | 20 | 20 سطر مفيدين، مش الـ log كله
+- History summary | 15 | Decisions and open points || ملخص المحادثة | 15 | القرارات والنقط المفتوحة
+- Left free for output | 30 | Thinking and the answer || فاضي للـ output | 30 | التفكير والإجابة
+!warn Old, repeated or contradictory text is **context pollution**. It costs money and also pulls the answer the wrong way. || النص القديم أو المتكرر أو المتناقض اسمه **context pollution**. بيكلّف فلوس وكمان بيشد الإجابة لناحية غلط.
+== steps : Why agents eat so many tokens || ليه الـ agents بتاكل tokens كتير
+> An agent sends its whole context again at every step. || الـ agent بيبعت الـ context كله من الأول في كل خطوة.
+- Context at each step | 60,000 tokens || الـ context في كل خطوة | 60,000 tokens
+- Steps to finish the task | 40 || عدد الخطوات لحد ما يخلّص | 40
+- Input sent in total: 60,000 × 40 | 2,400,000 tokens || مجموع الـ input: 60,000 × 40 | 2,400,000 tokens
+- At an example price of $2 per million, without a cache | $4.80 || بسعر $2 للمليون كمثال، من غير cache | $4.80
+- If 90% is read from a cache at one tenth of the price: 0.48 + 0.43 | about $0.91 || لو 90% بتتقري من الـ cache بعُشر السعر: 0.48 + 0.43 | حوالي $0.91
+!tip Two levers matter most in a loop: a stable beginning, and small tool results. || أهم حاجتين في الـ loop: أول ثابت، ونتايج tools صغيرة.
+
+# Memory || الـ memory
+== table : Seven places to keep information || سبع أماكن تحفظ فيها المعلومات
+> "Where should this live?" is a design decision. Choose by how long it must survive. || "المعلومة دي تعيش فين؟" ده قرار تصميم. اختار حسب هي محتاجة تعيش قد إيه.
+- Place | Lives for | Good for || المكان | بيعيش قد إيه | مناسب لـ
+- Context window | One call | The question at hand || الـ context window | call واحد | السؤال اللي قدامك
+- History | One conversation | What we just said || الـ history | محادثة واحدة | اللي لسه قايلينه
+- Session state | One session | Open files, current step || الـ session state | session واحدة | الملفات المفتوحة والخطوة الحالية
+- Scratchpad file | One task | Progress and to-do list || ملف scratchpad | مهمة واحدة | اللي خلص واللي فاضل
+- Persistent memory | Until you delete it | Your role and preferences || الـ persistent memory | لحد ما تمسحها | دورك وتفضيلاتك
+- Knowledge store | Managed separately | Specs, papers, manuals || الـ knowledge store | بيتدار لوحده | specs وأبحاث ومراجع
+- Weights | Until a new model | General knowledge; not yours to edit || الـ weights | لحد model جديد | معرفة عامة، مش إنت اللي بتعدّلها
+!like The window is the desk. Persistent memory is the filing cabinet. The weights are what you learned at university. || الـ window هي المكتب. الـ persistent memory هي الدولاب. والـ weights هي اللي اتعلمته في الكلية.
+== cycle : How a stateless model seems to remember || إزاي model من غير ذاكرة شكله فاكر
+> There is no hidden memory. Software writes text down and pastes it back later. || مفيش ذاكرة مستخبية. الـ software بيكتب نص ويرجّع يلزقه بعدين.
+mid: The model itself never changes || الـ model نفسه مابيتغيّرش
+- You say something | "I lead a team of 21 engineers." || بتقول حاجة | "أنا قائد فريق 21 مهندس."
+- The app saves it | As a line of plain text. || التطبيق بيحفظها | كسطر نص عادي.
+- A new chat starts | The window is empty. || chat جديد بيبدأ | الـ window فاضية.
+- The app pastes it in | Before your first message. || التطبيق بيلزقها | قبل أول رسالة منك.
+!warn A wrong or old memory quietly shapes every answer. Open the memory page once a month and delete what is no longer true. || memory غلط أو قديمة بتأثر على كل إجابة من غير ما تحس. افتح صفحة الـ memory مرة في الشهر وامسح اللي مابقاش صح.
+== flow : Compaction: how a rule gets lost || الـ compaction: القاعدة بتضيع إزاي
+> When the window fills up, the tool replaces old messages with a summary. The main story survives. Small details may not. || لما الـ window تتملي، الأداة بتبدّل الرسايل القديمة بملخص. القصة الأساسية بتفضل، والتفاصيل الصغيرة ممكن لأ.
+- 09:00 | You type: "Never move M1 to M4." || 09:00 | بتكتب: "Never move M1 to M4."
+- 10:40 | The window is almost full. || 10:40 | الـ window قربت تتملي.
+- 10:41 | Summary: "User wants a denser layout." || 10:41 | الملخص: "User wants a denser layout."
+- 11:15 | The agent moves M2. The rule is gone. || 11:15 | الـ agent بيحرّك M2. القاعدة راحت.
+!tip Say it once in chat, and expect to lose it. Write it in a file, and it comes back every session. || لو قلتها في الـ chat بس، توقّع إنها تضيع. اكتبها في ملف، ترجعلك كل session.
+== cards : Three safe homes for a rule || تلات أماكن آمنة للقاعدة
+- A rules file | `CLAUDE.md`, `AGENTS.md` or project instructions. Loaded again at every start. | For conventions and warnings. || ملف قواعد | `CLAUDE.md` أو `AGENTS.md` أو project instructions. بيتحمّل كل مرة. | للعادات والتحذيرات.
+- A progress file | `progress.md`: done, next, decisions and why. | For long tasks across sessions. || ملف تقدّم | `progress.md`: اللي خلص، واللي جاي، والقرارات وسببها. | للمهام الطويلة على كذا session.
+- Code | A hook or validator that refuses the action. | For anything that must never happen. || كود | hook أو validator بيرفض الـ action. | لأي حاجة ممنوع تحصل أبدًا.
+!warn The first two are requests that the model reads. Only the third is a guarantee. || أول اتنين طلبات الـ model بيقراها. التالت بس هو الضمان.
+
+# Prompts are code || الـ prompts كود
+== cycle : Improve a prompt with evidence || حسّن الـ prompt بالدليل
+> "Vibe tuning" means editing until one example looks good, while five others break unseen. This loop prevents it. || الـ "vibe tuning" يعني تعدّل لحد ما مثال واحد يبقى حلو، وخمسة غيره يبوّظوا من غير ما تاخد بالك. الـ loop دي بتمنع ده.
+mid: Keep every version in git || احفظ كل نسخة في git
+- Collect 20 real cases | With the answer you expect. || اجمع 20 حالة حقيقية | ومعاهم الإجابة المتوقعة.
+- Run and score | Write down the number. || شغّل وقيّم | واكتب الرقم.
+- Change one thing | One sentence or one example. || غيّر حاجة واحدة | جملة أو مثال.
+- Run again | Keep it only if the score rises. || شغّل تاني | سيب التغيير بس لو الرقم زاد.
+== myth : Habits that sound right || عادات شكلها صح
+- Longer prompts work better. | Every line that does not help competes with those that do. || الـ prompt الأطول أحسن. | كل سطر مالوش لازمة بينافس السطور المهمة.
+- Always write "think step by step". | Reasoning models already do that. Give the goal and the checks instead. || دايمًا اكتب "think step by step". | الـ reasoning models بتعمل ده لوحدها. ادّيها الهدف وطريقة المراجعة.
+- Capital letters make a rule stronger. | Explain the reason. It helps in cases you did not foresee. || الحروف الكبيرة بتقوّي القاعدة. | اشرح السبب. ده بيساعد في الحالات اللي ماتوقعتهاش.
+- The system prompt is secret. | Assume users can extract it. Never put keys in it. || الـ system prompt سر. | افترض إن المستخدم يقدر يطلّعه. ماتحطش فيه keys أبدًا.
+- More documents mean more accuracy. | Five good passages beat fifty loose ones. || مستندات أكتر يعني دقة أكتر. | خمس أجزاء كويسة أحسن من خمسين أي كلام.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- You paste 40 pages and ask one question. Where does the question go? | At the end, after the documents. || لزقت 40 صفحة وعندك سؤال واحد. السؤال يتحط فين؟ | في الآخر، بعد المستندات.
+- The output format changes from run to run. What is the best fix? | One or two examples of the exact format, or a schema. || الـ format بيتغيّر كل مرة. أحسن حل؟ | مثال أو اتنين بالـ format بالظبط، أو schema.
+- An agent ignored a rule you gave two hours ago. What probably happened? | Compaction dropped it. Put it in the rules file, or in a hook if it is critical. || الـ agent تجاهل قاعدة قلتها من ساعتين. غالبًا إيه اللي حصل؟ | الـ compaction شالتها. حطها في ملف القواعد، أو في hook لو خطيرة.
+- Why put stable text first? | An identical beginning can be cached, which is cheaper and faster. || ليه النص الثابت في الأول؟ | الأول المتطابق ينفع يتعمله cache، فأرخص وأسرع.
+== recap : What to remember || اللي تفتكره
+- The model knows only what is in the window right now. || الـ model بيعرف بس اللي في الـ window دلوقتي.
+- Role, task, context, format, limits. Check which one is missing. || دور ومهمة و context و format وحدود. شوف أنهي ناقص.
+- Stable text first, documents next, question last. || الثابت الأول، بعده المستندات، والسؤال آخر حاجة.
+- Trim tool results. Loops multiply everything. || قصّر نتايج الـ tools. الـ loops بتضرب كل حاجة.
+- Important rules live in files. Critical rules live in code. || القواعد المهمة في ملفات. والقواعد الخطيرة في كود.
+- Change a prompt only against a test set. || غيّر الـ prompt بس قدام test set.

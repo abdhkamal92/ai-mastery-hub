@@ -1,0 +1,166 @@
+# The idea || الفكرة
+== cols : Give it the page, not the whole library || ادّيله الصفحة مش المكتبة كلها
+> **RAG** means retrieval-augmented generation. Before answering, the system finds the few passages that matter and puts them in the prompt. || **RAG** يعني retrieval-augmented generation. قبل الإجابة، النظام بيلاقي كام جزء مهم ويحطهم في الـ prompt.
+*- Without RAG || من غير RAG
+- It answers from training memory || بيجاوب من ذاكرة التدريب
+- It has never seen your documents || عمره ما شاف مستنداتك
+- No source to check || مفيش مصدر تراجعه
+*+ With RAG || مع RAG
+- It answers from passages you own || بيجاوب من أجزاء من عندك
+- New documents work the same day || المستند الجديد شغال من نفس اليوم
+- Every claim points to a page || كل معلومة بتشاور على صفحة
+!like A lawyer who opens the right file before speaking, instead of answering from memory. || محامي بيفتح الملف الصح قبل ما يتكلم، بدل ما يجاوب من دماغه.
+== decide : RAG, long context or fine-tuning? || RAG ولا long context ولا fine-tuning؟
+- Does all the material fit in the window, and do you ask rarely? | Paste it all. No RAG needed. || المادة كلها بتدخل في الـ window وبتسأل كل فين وفين؟ | الزقها كلها. مش محتاج RAG.
+- Is it large, changing, or needs citations? | RAG. || كبيرة أو بتتغيّر أو محتاجة citations؟ | RAG.
+- Do you need a style or a format, not facts? | Good examples, then perhaps fine-tuning (Module 17). || محتاج أسلوب أو format مش معلومات؟ | أمثلة كويسة، وبعدها ممكن fine-tuning (Module 17).
+- Is the answer in a table or database? | A tool that runs a query. || الإجابة في جدول أو database؟ | tool بتشغّل query.
+* Start with the simplest one that works. || ابدأ بأبسط حاجة شغالة.
+== flow : Two phases: prepare once, answer many times || مرحلتين: جهّز مرة، وجاوب كتير
+> Steps 1 to 3 happen when a document arrives. Steps 4 to 6 happen for each question. || خطوات 1 لـ 3 لما مستند يوصل. وخطوات 4 لـ 6 مع كل سؤال.
+- Extract | PDF to clean text and tables. | Once || استخراج | PDF لنص وجداول نضيفة. | مرة
+- Chunk | Cut into passages. | Once || Chunk | تقطيع لأجزاء. | مرة
+- Embed | One vector per passage. | Once || Embed | vector لكل جزء. | مرة
+- Retrieve | Find the closest passages. | Per question || Retrieve | يلاقي أقرب الأجزاء. | لكل سؤال
+- Rerank | Keep the best few. | Per question || Rerank | يسيب أحسن كام واحد. | لكل سؤال
+- Generate | Answer with citations. | Per question || Generate | إجابة بـ citations. | لكل سؤال
+!warn A mistake in step 1 cannot be repaired in step 6. Always read the extracted text of a few pages yourself. || الغلطة في خطوة 1 مابتتصلحش في خطوة 6. اقرا بنفسك النص المستخرج لكام صفحة.
+
+# Meaning as numbers || المعنى كأرقام
+== scatter : An embedding is a position on a map of meaning || الـ embedding مكان على خريطة المعنى
+> An embedding model turns text into a list of numbers. Texts with similar meaning land near each other. Real maps have hundreds or thousands of dimensions. This drawing has two. || الـ embedding model بيحوّل النص لقايمة أرقام. النصوص اللي معناها قريب بتقع جنب بعض. الخرايط الحقيقية فيها مئات أو آلاف الـ dimensions. الرسمة دي فيها اتنين.
+- current mirror matching | 18 | 72 | 0
+- bias mirror mismatch | 30 | 84 | 0
+- common-centroid layout | 34 | 64 | 0
+- PUF bit error rate | 74 | 76 | 1
+- SRAM start-up noise | 66 | 62 | 1
+- vacation policy | 70 | 18 | 2
+- days off per year | 82 | 30 | 2
+* "How do I match a mirror?" | 24 | 46 | 3
+!fact "Vacation policy" and "days off per year" share no word, and still sit together. That is the power of embeddings. || "vacation policy" و "days off per year" مفيش بينهم كلمة مشتركة، ومع ذلك جنب بعض. دي قوة الـ embeddings.
+== formula : Cosine similarity: the angle between two texts || الـ cosine similarity: الزاوية بين نصين
+> Similar texts point in the same direction, so the angle is small and the cosine is close to 1. Length does not matter. || النصوص المتشابهة بتشاور في نفس الاتجاه، فالزاوية صغيرة والـ cosine قريب من 1. الطول مش بيفرق.
+f: cos θ = \frac{q · d}{|q| |d|}
+- q · d | Multiply matching numbers and add them up || q · d | اضرب الأرقام المتقابلة واجمعهم
+- |q|, |d| | The length of each vector || |q|, |d| | طول كل vector
+- cos θ = 1 | Same direction: same meaning || cos θ = 1 | نفس الاتجاه: نفس المعنى
+- cos θ ≈ 0 | Unrelated texts || cos θ ≈ 0 | نصوص مالهاش علاقة ببعض
+== steps : Calculate one by hand || احسب واحدة بإيدك
+> Two tiny vectors with only two numbers each: q = (3, 4) and d = (4, 3). || اتنين vectors صغيرين، كل واحد رقمين بس: q = (3, 4) و d = (4, 3).
+- q · d = 3 × 4 + 4 × 3 | 24
+- |q| = √(9 + 16) and |d| = √(16 + 9) | 5 and 5 || |q| = √(9 + 16) و |d| = √(16 + 9) | 5 و 5
+- cos θ = 24 ÷ (5 × 5) | 0.96
+- Compare with e = (4, −3): q · e = 12 − 12 | 0, so unrelated || قارن مع e = (4, −3): q · e = 12 − 12 | 0، يعني مفيش علاقة
+- The search returns d before e | d wins || الـ search بيرجّع d قبل e | d كسبت
+!tip Most systems store vectors with length 1. Then the cosine is just the dot product, which is very fast. || معظم الأنظمة بتخزّن vectors طولها 1. ساعتها الـ cosine هو الـ dot product بس، وده سريع جدًا.
+
+# Chunking || الـ chunking
+== cols : Too small, too large, about right || صغير زيادة، كبير زيادة، مظبوط
+* Too small: 60 tokens || صغير زيادة: 60 token
+- "…must not exceed 0.4." 0.4 what? || "…must not exceed 0.4." 0.4 إيه؟
+- The fact is separated from its subject || المعلومة اتفصلت عن موضوعها
+* Too large: 3,000 tokens || كبير زيادة: 3,000 token
+- Six topics share one vector || ست مواضيع في vector واحد
+- Each question pays for text it does not need || كل سؤال بيدفع تمن نص مش محتاجه
+*+ Often good: 300 to 800 || غالبًا كويس: 300 لـ 800
+- One idea, with its heading || فكرة واحدة ومعاها عنوانها
+- Tune the size with your own questions || ظبّط الحجم على أسئلتك إنت
+== chips : Overlap protects a sentence on the border || الـ overlap بيحمي الجملة اللي على الحد
+> Without overlap, a sentence that crosses the border is cut in half, and neither half can answer the question. || من غير overlap، الجملة اللي على الحد بتتقطع نصين، ولا نص فيهم يعرف يجاوب.
+c: The bias mirror must|stay within 40 µm|of the output device.
+c: The bias mirror must stay within 40 µm|must stay within 40 µm of the output device.
+- No overlap | "Within 40 µm of what?" is lost || من غير overlap | معلومة "within 40 µm of what?" ضاعت
+- With overlap | The complete fact survives in one piece || مع overlap | المعلومة الكاملة موجودة في جزء واحد
+!tip 10 to 20% overlap is a common start. Better still, cut at headings and keep each table in one piece. || من 10 لـ 20% بداية معروفة. والأحسن تقطع عند العناوين وتسيب كل جدول حتة واحدة.
+== code : Give each chunk its address || ادّي كل chunk عنوانه
+<<<
+{
+  "text": "Keep dummies on both sides of the
+           array. Edge devices see a different
+           etch environment.",
+  "title": "Matching guide",
+  "section": "3.2 Current mirrors",
+  "page": 14,
+  "revision": "2026-09",
+  "access": ["layout-team"]
+}
+>>>
+- Add title and section to the text before embedding. A lone sentence is hard to find. || ضيف العنوان والـ section للنص قبل الـ embedding. الجملة لوحدها صعب تتلاقى.
+- `page` makes a real citation possible. || الـ `page` بيخلي الـ citation حقيقي.
+- `revision` lets you drop old versions. || الـ `revision` بيخليك تشيل النسخ القديمة.
+- `access` is filtered before the search, not after the answer. || الـ `access` بيتفلتر قبل الـ search مش بعد الإجابة.
+
+# Better retrieval || retrieval أحسن
+== cols : Two searches with opposite weaknesses || اتنين search كل واحد ضعفه عكس التاني
+* Vector search || Vector search
+- Finds the same meaning in other words || بيلاقي نفس المعنى بكلام تاني
+- "mirror mismatch" finds "matching of bias devices" || "mirror mismatch" بيلاقي "matching of bias devices"
+- Weak with exact codes: TX-112G-A3 || ضعيف في الأكواد: TX-112G-A3
+* Keyword search (BM25) || Keyword search (BM25)
+- Finds the exact word, and values rare words || بيلاقي الكلمة نفسها، وبيقدّر الكلمات النادرة
+- "TX-112G-A3" is found at once || "TX-112G-A3" بيتلاقى فورًا
+- Blind to synonyms || مش شايف المرادفات
+!tip Run both and merge the lists. This is **hybrid search**, usually the first upgrade worth making. || شغّل الاتنين وادمج القوايم. ده **hybrid search**، وغالبًا أول تحسين يستاهل.
+== table : Merging two rankings: reciprocal rank fusion || دمج ترتيبين: reciprocal rank fusion
+> The scores of two searches cannot be added, because they use different scales. So add 1 ÷ (60 + rank) instead. || الـ scores بتاعة نوعين search مابتتجمعش لأن المقاييس مختلفة. فاجمع 1 ÷ (60 + الترتيب) بدالها.
+- Passage | Vector rank | Keyword rank | Sum || الجزء | ترتيب vector | ترتيب keyword | المجموع
+- Matching guide 3.2 | 1 | 3 | 0.0164 + 0.0159 = **0.0323**
+- Mirror checklist | 2 | 2 | 0.0161 + 0.0161 = **0.0323**
+- TX-112G-A3 note | 9 | 1 | 0.0145 + 0.0164 = **0.0309**
+- Old newsletter | 3 | 40 | 0.0159 + 0.0100 = **0.0259**
+!fact A passage that both searches like wins over one that a single search loves. || الجزء اللي الاتنين موافقين عليه بيكسب اللي واحد بس بيحبه.
+== flow : A reranker reads the question and passage together || الـ reranker بيقرا السؤال والجزء مع بعض
+> Vector search compares two summaries made separately. A reranker is slower but reads both texts side by side. || الـ vector search بيقارن ملخصين معمولين لوحدهم. الـ reranker أبطأ بس بيقرا النصين جنب بعض.
+- 50,000 chunks | Everything you own. || 50,000 chunk | كل اللي عندك.
+- Hybrid search | Fast and rough. Keeps 40. || Hybrid search | سريع وتقريبي. بيسيب 40.
+- Reranker | Slow and careful. Keeps 5. || Reranker | بطيء ودقيق. بيسيب 5.
+- Model | Reads 5 and answers. || الـ model | بيقرا 5 ويجاوب.
+!like First you scan the shelf by the titles. Then you open the best candidates and read them. || الأول بتبص على الرف بالعناوين. وبعدها بتفتح أحسن المرشحين وتقراهم.
+
+# Cost and quality || التكلفة والجودة
+== steps : The price of one question || سعر السؤال الواحد
+> Example prices: $2 per million input tokens and $10 per million output tokens. || أسعار مثال: $2 لكل مليون input token و $10 لكل مليون output token.
+- Instructions 500 + question 100 | 600 tokens || تعليمات 500 + سؤال 100 | 600 token
+- 10 chunks × 800 | 8,000 tokens || 10 chunks × 800 | 8,000 token
+- Input: 8,600 × $2 ÷ 1,000,000 | $0.0172
+- Output: 400 × $10 ÷ 1,000,000 | $0.0040
+- Per question | about 2 cents || لكل سؤال | حوالي 2 سنت
+- With a reranker and 4 chunks: 3,800 tokens in | about 1.2 cents || بـ reranker و 4 chunks: 3,800 token | حوالي 1.2 سنت
+!tip Retrieved text dominates the bill. Fewer and better chunks save money and improve the answer. || النص المتجاب هو أكبر جزء في الفاتورة. chunks أقل وأحسن بتوفّر فلوس وتحسّن الإجابة.
+== table : Find which half is broken || اعرف أنهي نص هو اللي بايظ
+> For each wrong answer ask one question first: was the right passage in the prompt? || مع كل إجابة غلط اسأل سؤال واحد الأول: الجزء الصح كان في الـ prompt؟
+- What you see | The fault | What to try || اللي بتشوفه | العيب | جرّب
+- Right passage was missing | Retrieval | Hybrid search, other chunk size, more metadata || الجزء الصح ماكانش موجود | Retrieval | hybrid search أو حجم chunk تاني أو metadata أكتر
+- It was there but ranked 30th | Ranking | Add a reranker || كان موجود بس ترتيبه 30 | Ranking | ضيف reranker
+- It was there and ignored | Generation | Fewer chunks, stricter instruction || كان موجود واتجاهله | Generation | chunks أقل وتعليمات أشد
+- It is in no document | Content | The right answer is "not found" || مش في أي مستند | المحتوى | الإجابة الصح "not found"
+!tip Build a list of 50 questions with the page that answers each. Then **recall at 5** tells you how often that page is in the top five. || اعمل قايمة 50 سؤال ومع كل واحد الصفحة اللي بتجاوبه. وبعدها **recall at 5** بيقولك الصفحة دي بتظهر في أول خمسة كام مرة.
+== line : Recall rises, and so does the cost || الـ recall بيزيد، والتكلفة كمان
+> An example curve of how often the right passage is among the top k. The gain slows down, the bill does not. || منحنى مثال: الجزء الصح بيبقى في أول k كام مرة. التحسين بيبطّأ، والفاتورة لأ.
+x: Number of chunks sent (k) || عدد الـ chunks المبعوتة (k)
+y: Right passage found (%) || الجزء الصح اتلاقى (%)
+min: 40
+max: 100
+xt: 1 | 5 | 10 | 20
+yt: 40 | 60 | 80 | 100
+- Vector only || vector بس | 1,52 2,62 3,68 5,75 8,81 10,83 15,86 20,88
+- Hybrid with reranker || Hybrid مع reranker | 1,70 2,81 3,87 5,92 8,94 10,95 15,96 20,96
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- RAG stops hallucination. | It lowers it. The model can still misread or ignore a passage. || الـ RAG بيمنع الـ hallucination. | بيقلله. الـ model ممكن برضه يفهم غلط أو يتجاهل.
+- A better model will fix it. | Often the right passage was never sent. || model أحسن هيحلها. | كتير الجزء الصح ماتبعتش أصلًا.
+- The highest similarity is the correct answer. | It is the most similar text. It may be an old revision. || أعلى similarity هو الإجابة الصح. | هو أكتر نص شبهه. ممكن يبقى revision قديم.
+- Change the embedding model at any time. | Vectors from two models cannot be compared. Embed everything again. || غيّر الـ embedding model وقت ما تحب. | vectors من موديلين مابتتقارنش. اعمل embed لكله تاني.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- Search for "TX-112G-A3" fails. What do you add? | Keyword search next to the vector search. || البحث عن "TX-112G-A3" بيفشل. تضيف إيه؟ | keyword search جنب الـ vector.
+- The answer quotes a rule from 2023, but the rule changed. What is missing? | A revision field, and removal of old versions. || الإجابة بتقول قاعدة من 2023 وهي اتغيّرت. ناقص إيه؟ | خانة revision ومسح النسخ القديمة.
+- Recall at 5 is 95%, yet many answers are wrong. Where do you look? | At generation: the instruction, the number of chunks, the model. || الـ recall at 5 هو 95% بس إجابات كتير غلط. تبص فين؟ | على الـ generation: التعليمات وعدد الـ chunks والـ model.
+- You have only 30 pages. Do you build RAG? | No. Put them all in the prompt. || عندك 30 صفحة بس. تعمل RAG؟ | لأ. حطهم كلهم في الـ prompt.
+== recap : What to remember || اللي تفتكره
+- Find a few good passages, then answer only from them. || لاقي كام جزء كويس، وجاوب منهم بس.
+- Read the extracted text before you build anything. || اقرا النص المستخرج قبل ما تبني أي حاجة.
+- One idea per chunk, with title, page and revision. || فكرة لكل chunk، ومعاها عنوان وصفحة و revision.
+- Hybrid search first, reranker second. || hybrid search الأول، والـ reranker بعده.
+- Measure retrieval and generation separately. || قيس الـ retrieval والـ generation كل واحد لوحده.
+- "Not found" must be an allowed answer. || "Not found" لازم تبقى إجابة مسموحة.

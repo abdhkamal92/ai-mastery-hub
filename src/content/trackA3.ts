@@ -134,7 +134,7 @@ export const trackA3: Chapter[] = [
         '**1. Prompt better**: structure, examples, clear criteria. Cheapest and fastest.',
         '**2. Add retrieval** when the model lacks facts (private, recent or niche).',
         '**3. Use a stronger or reasoning model** when the task needs more reasoning.',
-        '**4. Fine-tune** for consistent style or format, narrow classification, or to make a small model do a big model\'s narrow job cheaply. Fine-tuning is poor at teaching new facts.',
+        '**4. Fine-tune** for consistent style or format, narrow classification, or to make a small model do a big model\'s narrow job cheaply. Fine-tuning is poor at teaching new facts. Check first that you still can: OpenAI closed its self-serve fine-tuning in December 2026, so today this mostly means open-weight models.',
       ] },
       { type: 'interactive', id: 'model-matrix' },
       { type: 'h', text: 'Open-weight versus API models' },
