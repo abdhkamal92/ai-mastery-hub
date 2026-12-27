@@ -288,7 +288,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     "term": "Sampling (MCP)",
-    "def": "Capability letting a server ask the host's model to generate text.",
+    "def": "Older capability letting a server ask the host's model to generate text. Deprecated since the July 2026 specification.",
     "chapter": "a6"
   },
   {
@@ -448,7 +448,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     "term": "Custom GPT",
-    "def": "A configured, shareable ChatGPT assistant with instructions and knowledge.",
+    "def": "A shareable ChatGPT assistant with instructions and knowledge. Retired for most accounts in December 2026; skills and plugins replace it.",
     "chapter": "b2"
   },
   {
@@ -457,8 +457,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     "chapter": "b2"
   },
   {
-    "term": "Agent mode",
-    "def": "ChatGPT operating a browser and tools for multi-step tasks.",
+    "term": "ChatGPT Work",
+    "def": "ChatGPT running longer multi-step tasks with a browser and plugins. It replaced agent mode in 2026.",
     "chapter": "b2"
   },
   {
