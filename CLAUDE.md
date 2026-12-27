@@ -9,3 +9,6 @@
 - Do not use drei `<Html>`: its per-label React roots crash React 19 on unmount. Use `LabelProjector` + `LabelLayer` in `src/interactives/three.tsx`.
 - Effects must use block bodies (`useEffect(() => { ... })`); `tests/effects.test.ts` enforces it.
 - Uses HashRouter and `base: './'` so the build works on GitHub Pages and in the Android WebView.
+- Hosted version: `docs/web-deploy.md`. `npm run build:web` also builds the sign-in page. `middleware.ts` keeps every file private to the owner; anything new under `public/` is private automatically. Do not add paths to its `PUBLIC` list.
+- User data goes through `src/lib/store.ts` so `src/lib/sync.ts` can sync it. Merge rules are in `src/lib/merge.ts`; a new free-text or counter field may need a line there. Keep device-only keys in `LOCAL_ONLY`.
+- This repository must stay private: the narration voice is licensed for non-commercial use only.

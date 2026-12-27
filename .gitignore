@@ -4,8 +4,11 @@ android
 ios
 .env
 .env.*
+!.env.example
 *.log
 coverage
 .DS_Store
 .tts-cache/
 __pycache__/
+tsconfig.tsbuildinfo
+.vercel

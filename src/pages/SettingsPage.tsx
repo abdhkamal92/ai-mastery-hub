@@ -7,6 +7,8 @@ import { speechAvailable } from '../lib/speech';
 import { NEWS_SOURCES } from '../content/newsSources';
 import { Link } from 'react-router-dom';
 import { listModels } from '../lib/gemini';
+import { cloudEnabled } from '../lib/cloudConfig';
+import CloudSection from '../components/CloudSection';
 
 export default function SettingsPage() {
   const [s, setS] = useSettings();
@@ -79,13 +81,15 @@ export default function SettingsPage() {
         {models.length > 0 && <pre className="max-h-48 overflow-auto rounded-lg bg-slate-100 p-2 text-[11px] dark:bg-slate-800">{models.join('\n')}</pre>}
       </section>
 
+      {cloudEnabled && <CloudSection />}
+
       <section className="card space-y-3">
         <h2 className="font-semibold">Your data</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">Progress, notes, exam results, certificates and flashcards live only on this device. Export a backup to move them between web and phone. The API key is never exported. Library files are not included.</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{cloudEnabled ? 'A backup file moves progress between the Android app and this website. Importing one adds to what you already have here.' : 'Progress, notes, exam results, certificates and flashcards live only on this device. Export a backup to move them between web and phone.'} The API key is never exported. Library files are not included.</p>
         <div className="flex flex-wrap gap-2">
           <button className="btn-ghost" onClick={() => { void saveTextFile(`ai-mastery-backup-${new Date().toISOString().slice(0, 10)}.json`, exportAll(), 'application/json').catch((e: Error) => setMsg(`Could not save the backup: ${e.message}`)); }}>Export backup</button>
-          <label className="btn-ghost cursor-pointer">Import backup<input type="file" accept="application/json" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setMsg(`Imported ${importAll(await f.text())} items. Reloading…`); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
-          <button className="btn-ghost !text-rose-600" onClick={async () => { if (!window.confirm('Erase all progress, notes, exam results, certificates, flashcards, library files and settings on this device? This cannot be undone. Export a backup first if you may want it back.')) return; await eraseAll(); setMsg('Everything was erased. Reloading…'); setTimeout(() => location.reload(), 600); }}>Erase all data on this device</button>
+          <label className="btn-ghost cursor-pointer">Import backup<input type="file" accept="application/json" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setMsg(`Imported ${importAll(await f.text(), cloudEnabled)} items. Reloading…`); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
+          {!cloudEnabled && <button className="btn-ghost !text-rose-600" onClick={async () => { if (!window.confirm('Erase all progress, notes, exam results, certificates, flashcards, library files and settings on this device? This cannot be undone. Export a backup first if you may want it back.')) return; await eraseAll(); setMsg('Everything was erased. Reloading…'); setTimeout(() => location.reload(), 600); }}>Erase all data on this device</button>}
         </div>
         <p className="text-xs text-slate-500">See the <Link className="underline" to="/privacy">privacy policy</Link> for what the app sends and where.</p>
       </section>

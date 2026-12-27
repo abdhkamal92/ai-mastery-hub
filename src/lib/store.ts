@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react';
+import { merge3 } from './merge';
 
 /** Tiny typed localStorage store with cross-component subscriptions. */
 const listeners = new Map<string, Set<() => void>>();
@@ -15,7 +16,33 @@ export function readKey<T>(key: string, fallback: T): T {
 
 export function writeKey<T>(key: string, value: T): void {
   localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  changed(key);
+}
+
+export function removeKey(key: string): void {
+  localStorage.removeItem(PREFIX + key);
+  changed(key);
+}
+
+/** Every hub key on this device, without the prefix. */
+export function listKeys(): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i)!;
+    if (k.startsWith(PREFIX)) out.push(k.slice(PREFIX.length));
+  }
+  return out;
+}
+
+const writeHooks = new Set<(key: string) => void>();
+/** Be told about every write (used by cloud sync). */
+export function onWrite(fn: (key: string) => void): void {
+  writeHooks.add(fn);
+}
+
+function changed(key: string) {
   listeners.get(key)?.forEach((l) => l());
+  writeHooks.forEach((f) => f(key));
 }
 
 const cache = new Map<string, { raw: string | null; value: unknown }>();
@@ -86,7 +113,11 @@ export function exportAll(): string {
   return JSON.stringify({ app: 'ai-mastery-hub', version: 1, exportedAt: new Date().toISOString(), data: out }, null, 2);
 }
 
-export function importAll(json: string): number {
+/**
+ * Restore a backup. `combine` merges it with what is already here instead of replacing it: with cloud sync on,
+ * replacing would delete newer progress on every device.
+ */
+export function importAll(json: string, combine = false): number {
   const parsed = JSON.parse(json) as { app?: string; data?: Record<string, unknown> };
   if (parsed.app !== 'ai-mastery-hub' || !parsed.data) throw new Error('Not an AI Mastery Hub backup file');
   let n = 0;
@@ -98,7 +129,7 @@ export function importAll(json: string): number {
       n++;
       continue;
     }
-    writeKey(k, v);
+    writeKey(k, combine ? merge3(undefined, readKey<unknown>(k, undefined), v, [k]) : v);
     n++;
   }
   return n;
