@@ -1,0 +1,131 @@
+# Where the money goes || الفلوس بتروح فين
+== formula : The price of one request || سعر الـ request الواحد
+> Providers charge for input and output tokens separately. Output usually costs about five times as much. || الشركات بتحاسب على الـ input والـ output كل واحد لوحده. الـ output غالبًا أغلى حوالي خمس مرات.
+f: cost = \frac{(input × price_in) + (output × price_out)}{1,000,000}
+- input | Everything you send: rules, history, documents, tools || input | كل اللي بتبعته: قواعد و history ومستندات و tools
+- output | The answer, and the hidden thinking || output | الإجابة، والتفكير المخفي
+- price | Dollars per million tokens || price | دولار لكل مليون token
+- Example | 3,000 in, 500 out at $2 and $10 = $0.011 || مثال | 3,000 in و 500 out بـ $2 و $10 = $0.011
+!tip Every API answer contains a `usage` field with the exact counts. Save it from the first day. || كل إجابة من الـ API فيها خانة `usage` بالأعداد بالظبط. احفظها من أول يوم.
+== steps : From one request to a monthly bill || من request واحد لفاتورة الشهر
+> A question assistant for a team. Example prices: $2 in and $10 out per million tokens. || مساعد أسئلة لفريق. أسعار مثال: $2 للـ in و $10 للـ out لكل مليون token.
+- 21 engineers × 12 questions × 22 days | 5,544 requests || 21 مهندس × 12 سؤال × 22 يوم | 5,544 request
+- Input per request | 8,000 tokens || الـ input لكل request | 8,000 token
+- Output per request | 600 tokens || الـ output لكل request | 600 token
+- One request: 0.0160 + 0.0060 | $0.022 || الـ request الواحد: 0.0160 + 0.0060 | $0.022
+- One month: 5,544 × $0.022 | about $122 || الشهر: 5,544 × $0.022 | حوالي $122
+!fact Input is 73% of this bill. So the first question is "why do we send 8,000 tokens?" || الـ input هو 73% من الفاتورة. فأول سؤال "ليه بنبعت 8,000 token؟"
+== cards : Four levers, in the order to try them || أربع روافع، بترتيب التجربة
+- Send less | Shorter tool results, fewer chunks, a summary of the history. | Often improves quality too || ابعت أقل | نتايج tools أقصر و chunks أقل وملخص للـ history. | غالبًا بيحسّن الجودة كمان
+- Reuse | Cache the beginning that never changes. | Same quality || أعد الاستخدام | اعمل cache للأول الثابت. | نفس الجودة
+- Generate less | Ask for a table, not an essay. | Faster too || ولّد أقل | اطلب جدول مش مقال. | وأسرع كمان
+- Use a smaller model | Where your eval says it is good enough. | Needs an eval || استخدم model أصغر | لما الـ eval يقول كفاية. | محتاج eval
+
+# Caching || الـ caching
+== flow : What a cache really saves || الـ cache بيوفّر إيه بجد
+> Reading a prompt costs computation. If the beginning is identical to last time, the provider can continue from saved work. || قراية الـ prompt بتاخد حسابات. لو الأول زي المرة اللي فاتت بالظبط، الشركة بتكمّل من شغل محفوظ.
+- Request 1 | Reads all 8,000 tokens, stores the first 6,000. || request 1 | يقرا الـ 8,000 token كلهم ويحفظ أول 6,000.
+- Request 2 | The first 6,000 match. Only 2,000 are read again. || request 2 | أول 6,000 متطابقين. 2,000 بس بيتقروا.
+- One letter changes at the top | Nothing matches after it. || حرف اتغيّر في الأول | مفيش حاجة بعده بتتطابق.
+- Quiet for some minutes | The cache expires. || هدوء كام دقيقة | الـ cache بيخلص.
+!like Reading a book with a bookmark. The bookmark is useless if someone changes page one. || زي كتاب فيه bookmark. الـ bookmark مالوش لازمة لو حد غيّر أول صفحة.
+== cols : Order decides whether it works || الترتيب بيحدد هيشتغل ولا لأ
+*- Broken cache || cache مكسور
+- "Today is 27 December, 14:03" as the first line || "Today is 27 December, 14:03" في أول سطر
+- The user's name inside the system prompt || اسم المستخدم جوه الـ system prompt
+- Tools listed in a different order each time || الـ tools بترتيب مختلف كل مرة
+*+ Working cache || cache شغال
+- Tools, rules and guide first, never changing || tools وقواعد ودليل الأول، ومابيتغيّروش
+- Then the conversation || وبعدهم المحادثة
+- Date, name and question at the end || التاريخ والاسم والسؤال في الآخر
+!tip Look at the cached tokens in `usage`. If they stay at zero, something near the top is changing. || بص على الـ cached tokens في `usage`. لو صفر دايمًا، يبقى فيه حاجة في الأول بتتغيّر.
+== steps : Does caching pay? A calculation || الـ caching يستاهل؟ حسبة
+> A fixed start of 6,000 tokens at $2 per million. Example rules: writing costs 1.25×, reading 0.1×. || أول ثابت 6,000 token بـ $2 للمليون. قواعد مثال: الكتابة بـ 1.25× والقراية بـ 0.1×.
+- Without a cache, each request | $0.0120 || من غير cache، كل request | $0.0120
+- First request writes: 0.012 × 1.25 | $0.0150 || أول request بيكتب: 0.012 × 1.25 | $0.0150
+- Each later one reads: 0.012 × 0.1 | $0.0012 || كل واحد بعده بيقرا: 0.012 × 0.1 | $0.0012
+- Two requests: 0.0162 against 0.0240 | it already pays || اتنين requests: 0.0162 قصاد 0.0240 | بقى يستاهل خلاص
+- Twenty requests: 0.0378 against 0.2400 | 84% less || عشرين request: 0.0378 قصاد 0.2400 | أقل بـ 84%
+!fact Prices differ by provider and model, and the newest models read from cache even more cheaply. Check the price page. || الأسعار بتختلف حسب الشركة والـ model، وأحدث models قرايتها من الـ cache أرخص كمان. راجع صفحة الأسعار.
+
+# Batch and routing || batch و routing
+== decide : When does the answer have to arrive? || الإجابة لازم توصل إمتى؟
+- Is a person waiting in front of the screen? | Normal request, streamed. || فيه إنسان مستني قدام الشاشة؟ | request عادي و streaming.
+- Is an agent waiting in a loop? | Normal request, small context. || فيه agent مستني في loop؟ | request عادي و context صغير.
+- Is tomorrow morning early enough? | Batch, about 50% cheaper. || بكرة الصبح كفاية؟ | batch، أرخص حوالي 50%.
+* Ask who really needs it, and when. || اسأل مين محتاجها بجد وإمتى.
+== graph : Routing by difficulty || routing حسب الصعوبة
+> Most questions are easy. Send those to a small model, and keep the large one for the rest. || معظم الأسئلة سهلة. ابعتها لـ model صغير، وخلي الكبير للباقي.
+h: 340
+nh: 520
+n: q 9 50 0 | 100 questions || 100 سؤال
+n: r 34 50 5 | Router | rules or a tiny model || Router | قواعد أو model صغير جدًا
+n: s 66 18 1 | Small model | 70 questions || Model صغير | 70 سؤال
+n: l 66 82 4 | Large model | 30 questions || Model كبير | 30 سؤال
+n: c 91 18 2 | Check | is it good enough? || مراجعة | كويسة كفاية؟
+e: q r
+e: r s
+e: r l
+e: s c
+e: c l | not sure || مش متأكد
+== line : What routing saves || الـ routing بيوفّر كام
+> Blended cost = (1 − r) × large + r × small, where r is the share sent to the small model. || التكلفة المخلوطة = (1 − r) × الكبير + r × الصغير، و r نسبة اللي رايح للصغير.
+x: Share sent to the small model (%) || النسبة اللي رايحة للـ model الصغير (%)
+y: Cost compared with "large only" (%) || التكلفة مقارنة بـ "الكبير بس" (%)
+max: 100
+xt: 0 | 20 | 40 | 60 | 80 | 100
+yt: 0 | 25 | 50 | 75 | 100
+- Small model costs 1/10 || الصغير بـ 1/10 | 0,100 20,82 40,64 60,46 80,28 100,10
+- Small model costs 1/3 || الصغير بـ 1/3 | 0,100 20,86.7 40,73.3 60,60 80,46.7 100,33.3
+!warn A wrong cheap answer that someone repairs by hand is the most expensive answer. Measure quality on the routed part. || الإجابة الرخيصة الغلط اللي حد بيصلحها بإيده هي أغلى إجابة. قيس الجودة على الجزء اللي اتحوّل.
+== bars : The same workload, step by step || نفس الشغل، خطوة خطوة
+> The $122 assistant from before. Example numbers, one change after another. || المساعد أبو $122 اللي فات. أرقام مثال، تغيير ورا التاني.
+- At the start | 122 | $122 || في الأول | 122 | $122
+- 5 chunks, not 10 (4,000 tokens less) | 78 | $78 || 5 chunks بدل 10 (أقل 4,000 token) | 78 | $78
+- Cache 2,000 fixed tokens | 58 | $58 || cache لـ 2,000 token ثابتين | 58 | $58
+- Shorter answers: 400, not 600 | 47 | $47 || إجابات أقصر: 400 بدل 600 | 47 | $47
+* 60% to a model at 1/10 the price | 21 | $21 || 60% لـ model بـ 1/10 السعر | 21 | $21
+!tip The first three changes do not touch the model at all. Do them before you discuss models. || أول تلات تغييرات مالمسوش الـ model خالص. اعملهم قبل ما تتناقش في models.
+
+# Speed || السرعة
+== segs : What the user waits for || المستخدم بيستنى إيه
+> An example of one answer that takes 9 seconds. || مثال لإجابة بتاخد 9 ثواني.
+- Search the documents | 0.6 | Your own code || البحث في المستندات | 0.6 | الكود بتاعك
+- Read the prompt | 1.0 | Shorter or cached input helps || قراية الـ prompt | 1.0 | input أقصر أو cached بيساعد
+- Thinking | 3.2 | Lower effort helps || التفكير | 3.2 | effort أقل بيساعد
+- Write the answer | 4.2 | Shorter output helps || كتابة الإجابة | 4.2 | output أقصر بيساعد
+!fact Two different measures: **time to first token** (when something appears) and **tokens per second** (how fast it continues). || قياسين مختلفين: **time to first token** (إمتى حاجة تظهر) و **tokens per second** (بيكمّل بسرعة قد إيه).
+== table : Which change helps which wait? || أنهي تغيير بيقلل أنهي انتظار؟
+- Change | First token | Total time | Cost || التغيير | أول token | الوقت الكلي | التكلفة
+- Streaming | Feels faster at once | Same | Same || Streaming | بيحس أسرع فورًا | زي ما هو | زي ما هي
+- Prompt cache | Lower | A little lower | Lower || Prompt cache | أقل | أقل شوية | أقل
+- Shorter output | Same | Much lower | Lower || output أقصر | زي ما هو | أقل بكتير | أقل
+- Parallel calls | Same | Much lower | Same || calls متوازية | زي ما هو | أقل بكتير | زي ما هي
+- Less thinking effort | Lower | Lower | Lower, check quality || effort تفكير أقل | أقل | أقل | أقل، وراجع الجودة
+- Batch | Hours | Hours | About half || Batch | ساعات | ساعات | حوالي النص
+== cards : Rules for daily work || قواعد للشغل اليومي
+- Measure per feature | Tag each request: search, summary, agent. || قيس لكل feature | علّم كل request: بحث، ملخص، agent.
+- Set an alarm | A daily limit with a mail at 80%. || حط إنذار | حد يومي و mail عند 80%.
+- Watch the heavy users | The top 5% can be half of the bill. || راقب الاستخدام العالي | أعلى 5% ممكن يبقوا نص الفاتورة.
+- Cost per solved task | A cheap model that needs three tries is not cheap. || تكلفة المهمة المحلولة | model رخيص محتاج تلات محاولات مش رخيص.
+- Limit agents | Steps and dollars, for each run. || حدد الـ agents | خطوات ودولارات لكل run.
+- Check again | Prices fall. Repeat the calculation every quarter. || راجع تاني | الأسعار بتنزل. كرر الحسبة كل ربع سنة.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Choose the cheapest model first. | Send less first. It is free, and quality often rises. || اختار أرخص model الأول. | ابعت أقل الأول. ببلاش، والجودة غالبًا بتزيد.
+- Streaming makes it faster. | It feels faster. The end comes at the same time. || الـ streaming بيسرّع. | بيحسسك إنه أسرع. النهاية في نفس الوقت.
+- Thinking is free, because I do not see it. | It is billed as output. || التفكير ببلاش عشان مش شايفه. | بيتحاسب كـ output.
+- The cache works with similar text. | Only with an identical beginning. || الـ cache بيشتغل مع نص شبهه. | مع أول متطابق بس.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- 60% of traffic goes to a model at 1/10 of the price. How much do you save? | 54%. || 60% من الشغل راح لـ model بـ 1/10 السعر. وفّرت كام؟ | 54%.
+- Cached tokens are always zero. Where do you look first? | A date, name or id near the top of the prompt. || الـ cached tokens دايمًا صفر. تبص فين الأول؟ | تاريخ أو اسم أو id في أول الـ prompt.
+- 50,000 records must be classified tonight. How? | Batch, with a small model that passed your eval. || 50,000 record تتصنف الليلة. إزاي؟ | batch، و model صغير نجح في الـ eval بتاعك.
+- Users say it is slow, but total time is only 6 seconds. What do you do? | Stream it, and show what it is doing. || الناس بتقول بطيء والوقت كله 6 ثواني. تعمل إيه؟ | streaming، ووريهم بيعمل إيه.
+== recap : What to remember || اللي تفتكره
+- Save the `usage` numbers from day one. || احفظ أرقام `usage` من أول يوم.
+- Send less, reuse, write less, then change the model. || ابعت أقل، أعد الاستخدام، اكتب أقل، وبعدها غيّر الـ model.
+- Fixed text first, changing text last. || الثابت الأول والمتغيّر في الآخر.
+- Nobody is waiting? Use batch. || محدش مستني؟ استخدم batch.
+- Route only where an eval agrees. || اعمل routing بس لما الـ eval يوافق.
+- Count cost per solved task. || احسب تكلفة المهمة المحلولة.

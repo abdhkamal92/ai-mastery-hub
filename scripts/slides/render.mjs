@@ -33,8 +33,8 @@ export function inline(text, ar) {
 }
 const rich = (s, ar) =>
   esc(s)
-    .split(/(<[^>]+>|&\w+;)/)
-    .map((t) => (ar && !/^[<&]/.test(t) ? t.split(QUOTE).map((q, k) => (k % 2 ? `<bdi dir="ltr">${q}</bdi>` : ltrRuns(q))).join('') : t))
+    .split(/([\w.]+<su[bp]>[^<]*<\/su[bp]>|<[^>]+>|&\w+;)/)
+    .map((t) => (ar && /^[\w.]+<su[bp]>/.test(t) ? ltr(t) : ar && !/^[<&]/.test(t) ? t.split(QUOTE).map((q, k) => (k % 2 ? `<bdi dir="ltr">${q}</bdi>` : ltrRuns(q))).join('') : t))
     .join('');
 
 const math = (s) => esc(s).replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>');
