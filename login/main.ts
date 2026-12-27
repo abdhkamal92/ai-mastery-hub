@@ -8,7 +8,7 @@ const say = (t: string) => { $('msg').textContent = t; };
 const WHY: Record<string, string> = {
   'not-configured': 'The site is missing a setting in Vercel. Check VITE_SUPABASE_URL and OWNER_EMAIL, then redeploy.',
   'not-owner': 'This account is not the owner of the site. Check OWNER_EMAIL in Vercel.',
-  'bad-token': 'The site could not verify this sign-in. In Supabase, check that JWT signing keys use an asymmetric key (ES256).',
+  'bad-token': 'The site could not verify this sign-in. In Supabase, open JWT signing keys and switch from the legacy secret to an ES256 key.',
   'auth-unreachable': 'Supabase is not answering. A free project pauses after a week without use: open the Supabase dashboard and restore it.',
 };
 

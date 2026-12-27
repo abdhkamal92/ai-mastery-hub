@@ -9,7 +9,7 @@ A private website for one person. Supabase handles sign-in and stores progress a
 1. Create a project (the free plan is enough).
 2. SQL Editor: paste all of `supabase/setup.sql` and run it. Running it twice is harmless.
 3. Authentication → Users → Add user: the owner's email, a strong password, and auto-confirm on. After this first account the database refuses any other.
-4. Settings → JWT Keys: the current signing key must be asymmetric (ES256). This is the default for new projects. If it says "Legacy HS256", migrate to signing keys there, or the site will answer "could not verify this sign-in".
+4. Settings → JWT signing keys: the current key must be asymmetric (ES256). If it is the legacy HS256 secret, press **Migrate JWT secret**, then **Rotate keys**. Otherwise the site answers "could not verify this sign-in".
 5. Note the project URL (`https://….supabase.co`) and the **publishable** key (`sb_publishable_…`). Never use the secret or service_role key.
 
 ## Vercel
