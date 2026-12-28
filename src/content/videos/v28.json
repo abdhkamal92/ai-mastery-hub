@@ -220,10 +220,10 @@
      "predict": true,
      "question": "An agent reads web pages and can post to your team chat. Is injection a risk?",
      "options": [
-      "No, chat is internal",
+      "No, because the team chat is internal and private",
       "Yes: a page could make it post private data or phishing links",
-      "Only with old models",
-      "Only if the user asks"
+      "Only with older models that follow any instruction they read",
+      "Only if the user asks it to read that exact page on purpose"
      ],
      "answer": 1,
      "why": "Untrusted pages plus any outward channel, even internal chat, is an attack path.",
@@ -394,10 +394,10 @@
      "kind": "checkpoint",
      "question": "Which control best stops an injected 'email this to me' instruction?",
      "options": [
-      "A sterner system prompt",
+      "A sterner system prompt that forbids sending email to anyone",
       "No email tool for this task, or human approval on every send",
-      "A bigger model",
-      "Lower temperature"
+      "A bigger model that recognises injected instructions itself",
+      "Lower temperature, so it follows the user's instructions only"
      ],
      "answer": 1,
      "why": "Removing the capability or gating it with a person makes the attack fail regardless of the model.",
@@ -509,10 +509,10 @@
    {
     "q": "What is indirect prompt injection?",
     "options": [
-     "A user typing 'ignore instructions'",
+     "A user typing 'ignore your instructions' in the chat",
      "Instructions hidden in content the system processes",
-     "A network attack",
-     "A slow prompt"
+     "A network attack on the connection to the provider",
+     "A slow prompt that times out before it finishes"
     ],
     "answer": 1,
     "why": "The attacker plants text where the agent will read it."
@@ -520,10 +520,10 @@
    {
     "q": "Why can't a system prompt line fully stop injection?",
     "options": [
-     "Models ignore system prompts",
+     "Models ignore system prompts when a user disagrees",
      "It's advice to the same model being attacked, not a boundary",
-     "It's too short",
-     "It costs tokens"
+     "It's too short to cover all the attacks out there today",
+     "It costs tokens on every request, so providers drop it"
     ],
     "answer": 1,
     "why": "Attackers rephrase; controls must not depend on the model resisting."
@@ -531,10 +531,10 @@
    {
     "q": "Why block images from unknown domains in agent output?",
     "options": [
-     "They're slow",
+     "They're slow and make the output take longer to load",
      "Image URLs can carry stolen data to an attacker's server",
-     "They're ugly",
-     "Copyright"
+     "They're ugly and clutter the answer for the reader",
+     "Copyright: the images may belong to someone else"
     ],
     "answer": 1,
     "why": "A classic exfiltration channel."
@@ -542,10 +542,10 @@
    {
     "q": "What does 'separation' mean as a control?",
     "options": [
-     "Using two monitors",
+     "Using two monitors: one for the agent's work and one for the person who approves it",
      "The model reading untrusted content holds no powerful tools; actors see only validated fields",
-     "Separate billing",
-     "Splitting prompts in half"
+     "Separate billing for each tool, so that costs show you which part of it was attacked",
+     "Splitting prompts in half so that no single message ever holds a whole instruction"
     ],
     "answer": 1,
     "why": "Injected text has nowhere to go."
@@ -553,10 +553,10 @@
    {
     "q": "Best control for irreversible actions?",
     "options": [
-     "Louder prompts",
+     "Louder prompts that forbid it",
      "Human confirmation",
-     "Higher temperature",
-     "Longer context"
+     "Higher temperature for caution",
+     "A longer context with warnings"
     ],
     "answer": 1,
     "why": "A person approves what can't be undone."

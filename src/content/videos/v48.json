@@ -131,10 +131,10 @@
      "predict": true,
      "question": "A school wants AI to decide which students get a scholarship. Which level?",
      "options": [
-      "Low: it only reads forms",
-      "Medium: it saves time",
+      "Low: it only reads the application forms",
+      "Medium: it saves the school a lot of time",
       "High: it affects money and education",
-      "No level: the model is popular"
+      "No level at all: the model is very popular"
      ],
      "answer": 2,
      "why": "The result changes a person's money and education. A person must decide, with specialist and legal review.",
@@ -359,8 +359,8 @@
      "options": [
       "Require approval before the send tool",
       "Add \"please be careful\" to the prompt",
-      "Remove the PDF from the test",
-      "Raise the temperature"
+      "Remove that PDF from the test set",
+      "Raise the temperature of the agent"
      ],
      "answer": 0,
      "why": "Architecture first: approval in code holds even when the model is fooled. Then improve the prompt.",
@@ -449,8 +449,8 @@
      "predict": true,
      "question": "You add 10 known wrong cases to a reviewer's list. The reviewer approves all 10. What does this show?",
      "options": [
-      "The AI is always right",
-      "The cases were too easy",
+      "The AI is always right about it",
+      "The cases were much too easy",
       "The reviewer should go faster",
       "The review does not catch errors"
      ],
@@ -507,10 +507,10 @@
    {
     "q": "Which statement about the NIST AI RMF is true?",
     "options": [
-     "It is a European law",
+     "It is a European law with fines for breaking it",
      "It is free and voluntary, and works for small teams too",
-     "It is only for companies that build models",
-     "It replaces legal advice"
+     "It is only for companies that build their own models",
+     "It replaces legal advice for any AI product you ship"
     ],
     "answer": 1,
     "why": "It is a framework with four functions: Govern, Map, Measure and Manage."
@@ -518,9 +518,9 @@
    {
     "q": "The course chatbot test has 10 questions with no answer in the document. Why?",
     "options": [
-     "To make the test longer",
-     "To confuse the students",
-     "To test the speed",
+     "To make the test longer, so that the final score is more stable",
+     "To confuse the students and see how the bot copes with them",
+     "To test the speed of the bot on the harder kinds of question",
      "To check that the bot says it does not know, and invents nothing"
     ],
     "answer": 3,
@@ -530,9 +530,9 @@
     "q": "You found an attack that works. What do you do after the fix?",
     "options": [
      "Add the attack to your regression tests",
-     "Delete the record",
-     "Stop red teaming",
-     "Tell nobody"
+     "Delete the record of it so it can't be reused",
+     "Stop red teaming, since the hole is now closed",
+     "Tell nobody, so attackers don't hear about it"
     ],
     "answer": 0,
     "why": "Then every later version is tested against the same attack."
@@ -540,10 +540,10 @@
    {
     "q": "Why did excessive agency move up in the OWASP list of 2026?",
     "options": [
-     "Models became slower",
-     "Prompts became longer",
+     "Models became slower at answering",
+     "Prompts became much longer overall",
      "Agents now act on real systems",
-     "Users asked for more agents"
+     "Users asked for many more agents"
     ],
     "answer": 2,
     "why": "An agent with too much power can cause real damage. It was in sixth place before."
@@ -551,10 +551,10 @@
    {
     "q": "Your average error rate is good. Why compare groups as well?",
     "options": [
-     "It is faster",
+     "It is faster than checking the whole test set",
      "A good average can hide a group that is treated badly",
-     "Averages are always wrong",
-     "It removes the need for tests"
+     "Averages are always wrong for this kind of data",
+     "It removes the need for any other tests at all"
     ],
     "answer": 1,
     "why": "Look at the error rate of each group, not only at the total."

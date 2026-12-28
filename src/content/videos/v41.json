@@ -167,9 +167,9 @@
      "question": "Take the position information out of a model. What does attention lose?",
      "options": [
       "The meaning of each word",
-      "The vocabulary",
+      "The vocabulary it knows",
       "The order of the words",
-      "The user's question"
+      "The user's actual question"
      ],
      "answer": 2,
      "why": "Attention compares vectors. Without position, it does not know word order.",
@@ -405,8 +405,8 @@
      "question": "A short question gets a very long, slow answer. What helps most?",
      "options": [
       "Ask for a shorter answer",
-      "Shorten the question",
-      "Upload fewer files",
+      "Shorten the question itself",
+      "Upload fewer files with it",
       "Turn off the causal mask"
      ],
      "answer": 0,
@@ -574,9 +574,9 @@
     "q": "What does the query vector of a token say?",
     "options": [
      "What the token is looking for",
-     "How long the answer will be",
-     "Which user sent it",
-     "Where the token is stored"
+     "How long the answer to the question will be",
+     "Which of the users sent the message to the model",
+     "Where the token is stored in the model's memory"
     ],
     "answer": 0,
     "why": "The query is compared with the keys of the tokens it can see."
@@ -584,10 +584,10 @@
    {
     "q": "Why are attention scores divided by the square root of the key size?",
     "options": [
-     "To save memory",
-     "To hide later tokens",
+     "To save memory while the scores are computed",
+     "To hide the later tokens from the earlier ones",
      "To stop them growing with the dimension",
-     "To pick the next token"
+     "To pick the next token from the highest score"
     ],
     "answer": 2,
     "why": "Without scaling, larger vectors give larger scores."
@@ -595,10 +595,10 @@
    {
     "q": "What does a residual connection do?",
     "options": [
-     "Deletes old tokens",
+     "Deletes old tokens from the context to make room",
      "Adds a part's result to the vector instead of replacing it",
-     "Connects two users",
-     "Chooses an expert"
+     "Connects two users who are talking to the same model",
+     "Chooses which expert handles each token in a layer"
     ],
     "answer": 1,
     "why": "This is how information from early layers survives."
@@ -606,7 +606,7 @@
    {
     "q": "What does grouped-query attention reduce?",
     "options": [
-     "The vocabulary",
+     "The vocabulary of tokens",
      "The price of the licence",
      "The number of layers",
      "The size of the KV cache"

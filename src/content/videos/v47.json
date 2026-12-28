@@ -551,10 +551,10 @@
    {
     "q": "What is a span in a trace?",
     "options": [
-     "The price of one request",
+     "The price of one request, split into input and output tokens",
      "One step of the work, such as a model call or a tool call",
-     "A group of users",
-     "A backup model"
+     "A group of users who share the same settings and limits",
+     "A backup model that takes over when the main one fails"
     ],
     "answer": 1,
     "why": "A trace is made of spans, one for each step, nested like the work itself."
@@ -562,9 +562,9 @@
    {
     "q": "Which backup model is safe to use when the provider is down?",
     "options": [
-     "The newest one on the market",
-     "The cheapest one",
-     "Any model with a large context",
+     "The newest model released on the market",
+     "The cheapest model that you can find",
+     "Any model with a large context window",
      "One you already tested with your evals"
     ],
     "answer": 3,
@@ -574,9 +574,9 @@
     "q": "What happens in the canary step?",
     "options": [
      "A small share of users gets the new version, and you compare the signals",
-     "Nobody sees the new version",
-     "All users get it at once",
-     "The logs are deleted"
+     "Nobody sees the new version until every test in the suite has passed",
+     "All users get it at once, and you roll back if complaints come in",
+     "The old logs are deleted so the new version starts with clean data"
     ],
     "answer": 0,
     "why": "For example 5% of users. If the signals get worse, you go back."
@@ -584,10 +584,10 @@
    {
     "q": "Why pin an exact model version when the provider allows it?",
     "options": [
-     "It makes answers longer",
-     "It removes the need for evals",
+     "It makes the answers longer and more detailed",
+     "It removes the need to keep running your evals",
      "An alias such as \"latest\" may point to a new version",
-     "It hides the model name"
+     "It hides the model name from the people using it"
     ],
     "answer": 2,
     "why": "Then the model does not change without your decision. Note its retirement date too."
@@ -595,10 +595,10 @@
    {
     "q": "You read traces every week. What do you do after you fix the largest group of failures?",
     "options": [
-     "Delete the traces",
+     "Delete the traces you have read",
      "Add its examples to the test set",
-     "Change the model",
-     "Stop monitoring"
+     "Change to a different model",
+     "Stop monitoring that group"
     ],
     "answer": 1,
     "why": "Then every later release is tested against these failures."

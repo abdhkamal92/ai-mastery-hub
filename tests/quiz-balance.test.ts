@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../src/content';
 
+const videos = import.meta.glob<{ activities?: { quiz: Q[] }; chapters: { scenes: { kind: string; question?: string; options?: string[]; answer?: number }[] }[] }>('../src/content/videos/v*.json', { import: 'default', eager: true });
+
 type Q = { q: string; options: string[]; answer: number };
 
 /** Share of questions whose correct option is strictly the longest, plus the worst length ratio. */
@@ -23,6 +25,18 @@ describe('quiz options do not give the answer away by length', () => {
     const qs = CHAPTERS.flatMap((c) => c.quiz as Q[]);
     const { share, worst } = lengthBias(qs);
     // Random placement would make the right answer the longest about 25% of the time.
+    expect(share).toBeLessThanOrEqual(0.35);
+    expect(worst).toBeLessThanOrEqual(1.3);
+  });
+  it('video quizzes', () => {
+    const { share, worst } = lengthBias(Object.values(videos).flatMap((v) => v.activities?.quiz ?? []));
+    expect(share).toBeLessThanOrEqual(0.35);
+    expect(worst).toBeLessThanOrEqual(1.3);
+  });
+  it('video checkpoints', () => {
+    const cps = Object.values(videos).flatMap((v) => v.chapters.flatMap((c) => c.scenes)).filter((s) => s.kind === 'checkpoint' && s.options);
+    const { share, worst } = lengthBias(cps.map((s) => ({ q: s.question ?? '', options: s.options!, answer: s.answer ?? 0 })));
+    expect(cps.length).toBeGreaterThan(100);
     expect(share).toBeLessThanOrEqual(0.35);
     expect(worst).toBeLessThanOrEqual(1.3);
   });

@@ -197,8 +197,8 @@
      "options": [
       "Rules file: it should always be in context",
       "Skill: it loads only when the task matches",
-      "Neither: paste it each time",
-      "A hook"
+      "Neither: paste it into the chat every time",
+      "A hook that runs the steps automatically"
      ],
      "answer": 1,
      "why": "A weekly procedure in the rules file wastes tokens every session; a skill loads on demand.",
@@ -355,10 +355,10 @@
      "kind": "checkpoint",
      "question": "A rule says 'never push to main'. The agent pushed anyway. What was missing?",
      "options": [
-      "A longer rules file",
+      "A longer rules file with the rule in capitals",
       "A hook or a deny permission",
-      "A new skill",
-      "A bigger context window"
+      "A new skill that explains how to push safely",
+      "A bigger context window so the rule stays in view"
      ],
      "answer": 1,
      "why": "Rules files are advice; a hook or deny rule makes the action impossible.",
@@ -506,10 +506,10 @@
    {
     "q": "Which can block an action whatever the model intends?",
     "options": [
-     "A rules file",
-     "A skill",
+     "A rules file that says the action is not allowed",
+     "A skill describing how the action should be done",
      "A PreToolUse hook",
-     "A subagent"
+     "A subagent asked to review the action first"
     ],
     "answer": 2,
     "why": "Hooks are deterministic code run by the harness."
@@ -517,10 +517,10 @@
    {
     "q": "What is progressive disclosure in skills?",
     "options": [
-     "Showing users more UI",
+     "Showing users more of the interface as they learn it over time",
      "Only name and description stay in context until a task matches",
-     "Releasing features slowly",
-     "Compressing files"
+     "Releasing new features slowly to a few users at a time first",
+     "Compressing skill files so that more of them fit into context"
     ],
     "answer": 1,
     "why": "The body loads only when needed, keeping context lean."
@@ -539,10 +539,10 @@
    {
     "q": "Why use a subagent for a broad code search?",
     "options": [
-     "It is always cheaper",
+     "It is always cheaper, since subagents use smaller models",
      "It reads many files in its own context and returns a summary",
-     "It has no permissions",
-     "It avoids tools"
+     "It has no permissions, so it can't change files by mistake",
+     "It avoids tools, which keeps the search fast and simple"
     ],
     "answer": 1,
     "why": "It protects the main agent's context."

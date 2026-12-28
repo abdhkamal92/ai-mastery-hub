@@ -234,8 +234,8 @@
      "options": [
       "Retrieval",
       "Generation: the model misused a good passage",
-      "Text extraction",
-      "The embedding model"
+      "Text extraction from the source PDF went wrong somewhere",
+      "The embedding model that was used to build the index"
      ],
      "answer": 1,
      "why": "If the right chunk was retrieved, retrieval did its job. Look at the prompt and generation step.",
@@ -456,10 +456,10 @@
      "kind": "checkpoint",
      "question": "Recall at 5 is 60%. Before touching the prompt, what should you try?",
      "options": [
-      "A bigger generation model",
+      "A bigger generation model for better answers",
       "Chunking changes, hybrid search, or a larger k",
-      "Higher temperature",
-      "Shorter answers"
+      "Higher temperature so it explores more chunks",
+      "Shorter answers so less can go wrong"
      ],
      "answer": 1,
      "why": "If the right chunk isn't retrieved, no prompt or model can fix it. Improve retrieval first.",
@@ -503,10 +503,10 @@
    {
     "q": "Why is retrieval usually better than fine-tuning for document facts?",
     "options": [
-     "It's always cheaper to run",
+     "It's always cheaper to run than any fine-tuned model",
      "Updates are just new files, and answers can cite sources",
-     "Fine-tuning is impossible",
-     "Retrieval needs no model"
+     "Fine-tuning on documents is impossible with current models",
+     "Retrieval needs no model at all to produce an answer"
     ],
     "answer": 1,
     "why": "Retrieval keeps facts current and citable; fine-tuning blurs facts and is slow to update."
@@ -514,10 +514,10 @@
    {
     "q": "What does cosine similarity measure?",
     "options": [
-     "Text length",
+     "The length of the two texts",
      "The angle between two vectors",
      "The number of shared words",
-     "Token cost"
+     "The token cost of a query"
     ],
     "answer": 1,
     "why": "Similar meanings point in similar directions; cosine of the angle scores that."
@@ -536,10 +536,10 @@
    {
     "q": "Why prefix chunks with a title path?",
     "options": [
-     "Decoration",
+     "Decoration that makes the chunks easier for people to read",
      "It adds context for retrieval and makes citations readable",
-     "It's required by PDFs",
-     "It reduces cost"
+     "It's required by the PDF format for every section heading",
+     "It reduces cost, because short titles compress very well"
     ],
     "answer": 1,
     "why": "The title path tells retriever and model where the passage belongs."
@@ -547,10 +547,10 @@
    {
     "q": "What is recall at k?",
     "options": [
-     "Accuracy of the final answer",
+     "Accuracy of the final answer that is given to the user",
      "Share of questions whose right chunk is in the top k retrieved",
-     "Model memory size",
-     "Number of chunks stored"
+     "Size of the model's working memory, measured in tokens",
+     "Number of chunks stored in the vector index for search"
     ],
     "answer": 1,
     "why": "It measures retrieval alone, before generation."

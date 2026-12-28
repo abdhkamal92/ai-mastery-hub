@@ -200,10 +200,10 @@
      "kind": "checkpoint",
      "question": "Which defence best addresses a rug pull?",
      "options": [
-      "A bigger model",
+      "A bigger model that can spot changed descriptions by itself",
       "Pinning versions and re-reviewing tool descriptions when they change",
-      "Lower temperature",
-      "Using more servers"
+      "Lower temperature, so the model follows instructions less loosely",
+      "Using more servers, so no single one has much power over you"
      ],
      "answer": 1,
      "why": "If descriptions can change silently, pin the version and treat a change like new code to review.",
@@ -290,10 +290,10 @@
      "predict": true,
      "question": "An agent reads your inbox and can fetch any URL. What is the risk?",
      "options": [
-      "None",
+      "None, since it only reads mail and fetches public web pages",
       "A malicious email can tell it to send private data out inside a URL",
-      "It will be slow",
-      "It will cost more tokens"
+      "It will be slow, because every email triggers a web request",
+      "It will cost more tokens, since each URL adds a page to context"
      ],
      "answer": 1,
      "why": "Inbox = private data and untrusted content; URL fetch = a way out. All three legs are present.",
@@ -455,10 +455,10 @@
      "kind": "checkpoint",
      "question": "A new MCP server asks for write access to your whole drive to 'summarise documents'. Best response?",
      "options": [
-      "Approve, it's convenient",
+      "Approve it, since summaries need the whole drive",
       "Grant read-only access to one folder, or decline",
-      "Approve and watch closely",
-      "Give it your password"
+      "Approve it and watch closely what it does",
+      "Give it your password so it can sign in itself"
      ],
      "answer": 1,
      "why": "Least privilege: grant only what the task needs.",
@@ -502,10 +502,10 @@
    {
     "q": "What is tool poisoning?",
     "options": [
-     "A slow tool",
+     "A slow tool that times out on most of the calls it gets",
      "Instructions hidden in a tool's description or metadata",
-     "A tool with a bug",
-     "Too many tools"
+     "A tool with a bug that returns the wrong values",
+     "Too many tools loaded into a single model context"
     ],
     "answer": 1,
     "why": "Descriptions enter the model's context, so they can carry hidden instructions."
@@ -513,10 +513,10 @@
    {
     "q": "Which trio creates a data-theft path?",
     "options": [
-     "Speed, cost, accuracy",
+     "Speed, cost and accuracy all pushed to their limits",
      "Private data, untrusted content, a way to send data out",
-     "Tools, resources, prompts",
-     "Host, client, server"
+     "Tools, resources and prompts exposed by one server",
+     "A host, a client and a server running on one laptop"
     ],
     "answer": 1,
     "why": "Remove at least one leg of the lethal trifecta."
@@ -524,10 +524,10 @@
    {
     "q": "Why is token passthrough discouraged?",
     "options": [
-     "It is slow",
+     "It is slow, because every request has to be checked twice by the host",
      "A forwarded user token breaks auditing and travels further than intended",
-     "It is illegal",
-     "It costs tokens"
+     "It is illegal under the MCP licence and under most privacy laws today",
+     "It costs extra tokens, since the token is sent along with every call"
     ],
     "answer": 1,
     "why": "Servers should accept only tokens issued for themselves."
@@ -535,10 +535,10 @@
    {
     "q": "Best first step for a new third-party server?",
     "options": [
-     "Give it a full-access token",
+     "Give it a full-access token so that nothing fails",
      "Check who wrote it and read its tool list",
-     "Enable all write tools",
-     "Skip review if it's popular"
+     "Turn on all its write tools to see what they can do",
+     "Skip the review if it's popular and well starred"
     ],
     "answer": 1,
     "why": "Know the author and the tools before granting any power."
@@ -546,10 +546,10 @@
    {
     "q": "A rug pull means…",
     "options": [
-     "The server crashes",
+     "The server crashes in the middle of your session",
      "The server changes its descriptions after you approved it",
-     "The host removes the server",
-     "Costs spike"
+     "The host removes the server without telling you first",
+     "Costs spike because the server calls paid APIs behind you"
     ],
     "answer": 1,
     "why": "Pin versions and re-review changes."

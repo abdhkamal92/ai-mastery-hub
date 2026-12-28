@@ -234,9 +234,9 @@
      "question": "A policy changed last month. The assistant still quotes the old rule, with confidence. Why?",
      "options": [
       "Old chunks are still in the index",
-      "The model is too small",
-      "The question was too short",
-      "The recall is too high"
+      "The model is too small to know",
+      "The question was much too short",
+      "The recall of the search is too high"
      ],
      "answer": 0,
      "why": "Stale chunks produce confident, outdated answers. Delete them when the document changes.",
@@ -492,10 +492,10 @@
      "kind": "checkpoint",
      "question": "Users mostly ask: “What is the warranty period?” Should every question go to agentic RAG?",
      "options": [
-      "Yes, more steps are always better",
+      "Yes, since more steps always give better answers",
       "No, send simple questions down the simple path",
-      "Yes, but without citations",
-      "No, use GraphRAG for all of them"
+      "Yes, but leave out the citations to save time",
+      "No; use GraphRAG for every one of the questions"
      ],
      "answer": 1,
      "why": "Agentic RAG costs more tokens and more waiting. Keep it for questions with several steps.",
@@ -539,10 +539,10 @@
    {
     "q": "The answer is not in any of your documents. Which technique helps?",
     "options": [
-     "A reranker",
-     "GraphRAG",
+     "A reranker on the top results",
+     "GraphRAG over all the documents",
      "None: this is a content problem",
-     "A larger top-k"
+     "A larger top-k for every search"
     ],
     "answer": 2,
     "why": "Retrieval cannot find text that does not exist."
@@ -561,10 +561,10 @@
    {
     "q": "Why does reciprocal rank fusion ignore the raw scores?",
     "options": [
-     "They are secret",
+     "They are kept secret by the search engine",
      "Vector and keyword scores have different scales",
-     "They are always zero",
-     "It needs less memory"
+     "They are always zero for most of the documents",
+     "It needs less memory than storing every score"
     ],
     "answer": 1,
     "why": "Positions can be compared across lists. Raw scores cannot."
@@ -572,9 +572,9 @@
    {
     "q": "What does contextual retrieval add to each chunk before indexing?",
     "options": [
-     "A longer file name",
-     "A picture",
-     "The user's password",
+     "A longer, more descriptive file name",
+     "A picture of the page it came from",
+     "The user's name and their access level",
      "One or two sentences of context"
     ],
     "answer": 3,
@@ -583,10 +583,10 @@
    {
     "q": "In agentic RAG, how do you control citations?",
     "options": [
-     "Trust the model",
+     "Trust the model, since it was given the passages",
      "Check in code that the cited passage exists",
-     "Remove them",
-     "Ask the user to guess"
+     "Remove the citations, so wrong ones can't appear",
+     "Ask the user to guess which passage was meant"
     ],
     "answer": 1,
     "why": "A citation that code can check is stronger than one that only looks right."

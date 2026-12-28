@@ -160,9 +160,9 @@
      "question": "Small print on a scanned page comes back wrong. What is the likely reason?",
      "options": [
       "The page was shrunk before reading",
-      "The file name is too long",
-      "The model dislikes scans",
-      "The text was in black and white"
+      "The file name is far too long to read",
+      "The model dislikes scanned documents",
+      "The text was printed in black and white"
      ],
      "answer": 0,
      "why": "Above the limit, the image is made smaller first, and small print is lost.",
@@ -358,9 +358,9 @@
      "predict": true,
      "question": "A generated circuit image looks perfect. Can you put it in a manual?",
      "options": [
-      "Yes, it looks professional",
-      "Yes, after you make it bigger",
-      "Only in black and white",
+      "Yes, since it looks professional and clean",
+      "Yes, after you make it bigger and sharper",
+      "Only if you print it in black and white",
       "No, make it from code and review it"
      ],
      "answer": 3,
@@ -482,10 +482,10 @@
      "kind": "checkpoint",
      "question": "A caller says: “Send four thousand to Mona.” What should the agent do next?",
      "options": [
-      "Send it at once",
-      "Say nothing",
+      "Send it at once, as the caller asked",
+      "Say nothing and wait for more details",
       "Repeat the amount and the name, and ask",
-      "Read out a table of accounts"
+      "Read out a table of all the accounts"
      ],
      "answer": 2,
      "why": "Risky details are confirmed before acting. Speech is easy to mishear.",
@@ -529,10 +529,10 @@
    {
     "q": "What happens to an image before the model reads it?",
     "options": [
-     "It is translated to English",
+     "It is translated into English text first",
      "It is cut into patches that become vectors",
-     "It is printed",
-     "It is stored in the weights"
+     "It is printed and scanned again at low resolution",
+     "It is stored in the weights for later use"
     ],
     "answer": 1,
     "why": "The vectors join the text in the same context."
@@ -562,10 +562,10 @@
    {
     "q": "What is the main weakness of the chained voice design?",
     "options": [
-     "It cannot be logged",
-     "It has no text in the middle",
+     "It cannot be logged for later review",
+     "It has no text in the middle stage",
      "The delays of its stages add up",
-     "It works only in English"
+     "It works only in the English language"
     ],
     "answer": 2,
     "why": "Every stage adds waiting time before the caller hears something."

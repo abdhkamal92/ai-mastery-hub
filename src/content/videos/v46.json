@@ -138,9 +138,9 @@
      "question": "An agent with two read-only tools answers in seconds. Nothing is saved. What fits?",
      "options": [
       "A small loop or a light framework",
-      "A graph with checkpoints",
-      "Several agents and A2A",
-      "A new model"
+      "A graph with checkpoints at every step",
+      "Several agents that talk over A2A",
+      "A new model fine-tuned for the task"
      ],
      "answer": 0,
      "why": "There is no waiting, no restart and no complex path, so there is little for a heavy framework to do.",
@@ -228,10 +228,10 @@
      "kind": "checkpoint",
      "question": "A tool works, but the model calls it at the wrong moments. What do you check first?",
      "options": [
-      "The LangSmith plan",
-      "The colour of the interface",
+      "The LangSmith plan that you are on",
+      "The colour scheme of the interface",
       "The tool's name, types and description",
-      "The number of nodes"
+      "The number of nodes in the graph"
      ],
      "answer": 2,
      "why": "The model chooses a tool from its name, types and description. It never sees the code inside.",
@@ -386,10 +386,10 @@
      "predict": true,
      "question": "The program crashes just after \"create order\". It resumes and runs that step again. What prevents a second order?",
      "options": [
-      "A longer prompt",
+      "A longer prompt that warns about duplicates",
       "A request number that the code checks first",
-      "A bigger model",
-      "A faster database"
+      "A bigger model that remembers what it did",
+      "A faster database so the step finishes first"
      ],
      "answer": 1,
      "why": "The code sees that this request number already has an order, and does not create another one.",
@@ -614,9 +614,9 @@
    {
     "q": "Your company works with Microsoft tools and .NET. Which framework is the natural choice?",
     "options": [
-     "CrewAI",
-     "LangSmith",
-     "Google ADK",
+     "CrewAI with its role-based crews",
+     "LangSmith for tracing and evals",
+     "Google's Agent Development Kit",
      "Microsoft Agent Framework"
     ],
     "answer": 3,

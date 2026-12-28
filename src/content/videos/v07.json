@@ -145,10 +145,10 @@
      "kind": "checkpoint",
      "question": "ChatGPT keeps suggesting a tool your team dropped last year. Most likely cause?",
      "options": [
-      "The model was trained on your data",
+      "The model was trained on your team's private data",
       "A stale memory or instruction is being re-injected",
-      "Temperature is too high",
-      "Your internet is slow"
+      "Temperature is set too high, so it drifts to old tools",
+      "Your internet connection is slow and loads old pages"
      ],
      "answer": 1,
      "why": "Memory and instructions are re-added to every chat. One stale entry can bend many answers.",
@@ -349,10 +349,10 @@
      "predict": true,
      "question": "Agent mode reaches a payment page while booking travel. What should happen?",
      "options": [
-      "It pays automatically",
+      "It pays automatically to keep the booking",
       "It stops and asks you to confirm",
-      "It closes the browser",
-      "It retries until it succeeds"
+      "It closes the browser and starts over",
+      "It retries the payment until it succeeds"
      ],
      "answer": 1,
      "why": "Consequential, hard-to-undo actions should always need your confirmation. If a tool doesn't ask, don't give it that task.",
@@ -508,10 +508,10 @@
    {
     "q": "Why review ChatGPT's memory regularly?",
     "options": [
-     "It expires",
+     "Memories expire after a few weeks unless renewed",
      "Stale or wrong memories silently shape answers",
-     "It costs tokens you pay for directly",
-     "It is required by law"
+     "Each stored memory costs tokens you pay for directly",
+     "Regular review is required by data protection law"
     ],
     "answer": 1,
     "why": "Remembered facts are injected into context; outdated ones mislead."
@@ -530,10 +530,10 @@
    {
     "q": "What must never go into a shared custom GPT?",
     "options": [
-     "A role description",
-     "An output format",
+     "A role description for the assistant",
+     "An output format for every answer",
      "Secrets or private data",
-     "Example answers"
+     "A few example answers to copy"
     ],
     "answer": 2,
     "why": "Assume users can extract a GPT's instructions and files."
@@ -541,10 +541,10 @@
    {
     "q": "Which task suits deep research best?",
     "options": [
-     "Fix a typo",
+     "Fix a single typo in a short paragraph that you wrote today",
      "A cited overview of tools released in the last three years",
-     "Convert units",
-     "Rewrite an email"
+     "Convert the units in a long table from imperial to metric",
+     "Rewrite a short email so it sounds more polite and warm"
     ],
     "answer": 1,
     "why": "Multi-step, current, source-heavy questions are what deep research is for."
@@ -552,10 +552,10 @@
    {
     "q": "Why ask data analysis to show its code?",
     "options": [
-     "Code is prettier",
+     "Code looks more professional in a shared report",
      "So you can check the computation, not just the answer",
-     "It is faster",
-     "It lowers cost"
+     "Showing code makes the analysis run noticeably faster",
+     "It lowers the cost because code uses fewer tokens"
     ],
     "answer": 1,
     "why": "Visible code lets you verify how numbers were produced."

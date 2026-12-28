@@ -113,10 +113,10 @@
      "kind": "checkpoint",
      "question": "Tool A gave a brilliant answer yesterday. Tool B gave a weak one today. What can you conclude?",
      "options": [
-      "Tool A is better",
+      "Tool A is better, since its answer was brilliant and B's was weak",
       "Almost nothing yet: one task, different days, maybe different setups",
-      "Tool B is broken",
-      "Switch everything to Tool A"
+      "Tool B is broken and should be reported to the vendor right away",
+      "Switch everything to Tool A from now on and cancel Tool B today"
      ],
      "answer": 1,
      "why": "One task on different days with different context is an anecdote. You need the same inputs and several tasks.",
@@ -277,10 +277,10 @@
      "predict": true,
      "question": "Answer A is twice as long as B. They score the same on accuracy. Who should win on usefulness?",
      "options": [
-      "A, it covers more",
+      "A, because it covers more ground and detail",
       "Usually B, if it needs less editing",
-      "Neither, it's a tie",
-      "Whichever came first"
+      "Neither of them; it is simply a tie overall",
+      "Whichever answer came first in the comparison"
      ],
      "answer": 1,
      "why": "Usefulness is about the editing you'd need. Extra length often means extra work.",
@@ -495,10 +495,10 @@
      "kind": "checkpoint",
      "question": "Tool A wins on your 20 cases, but you wrote the prompts while using tool A. What's the risk?",
      "options": [
-      "None",
+      "None, since the same cases were used for both tools",
       "The prompts are tuned to A, so the comparison is biased",
-      "Tool B is broken",
-      "20 cases is too many"
+      "Tool B is broken and cannot follow these prompts",
+      "20 cases is far too many for a fair comparison"
      ],
      "answer": 1,
      "why": "Give each tool a fair chance: adapt prompts for each, or use neutral prompts.",
@@ -542,10 +542,10 @@
    {
     "q": "How many tasks before concluding one platform is better for you?",
     "options": [
-     "1",
+     "1 good task is enough",
      "At least 5 representative tasks",
-     "Only benchmark scores matter",
-     "50 random tasks"
+     "None; benchmark scores decide it",
+     "50 random tasks from the web"
     ],
     "answer": 1,
     "why": "One task is an anecdote; a handful of representative tasks gives a usable signal."
@@ -553,10 +553,10 @@
    {
     "q": "Which setup is a fair comparison?",
     "options": [
-     "Your longest existing chat in each tool",
+     "Your longest existing chat in each tool, with its full history",
      "Same prompt and files, fresh chats, same day, scored with a rubric",
-     "Whichever answer you read first",
-     "One task you already know the answer to"
+     "Whichever answer you happen to read first that day, judged by feel",
+     "One task you already know the answer to, run once in each tool"
     ],
     "answer": 1,
     "why": "Hold everything constant except the tool, and score against a rubric."
@@ -564,10 +564,10 @@
    {
     "q": "Why write the rubric before reading the answers?",
     "options": [
-     "It is faster",
+     "It makes the scoring faster to finish",
      "So you can't bend it towards a favourite",
-     "Rubrics expire",
-     "AI judges require it"
+     "Rubrics expire once you read the answers",
+     "AI judges require the rubric in advance"
     ],
     "answer": 1,
     "why": "A rubric written afterwards tends to reward whatever you already liked."
@@ -575,10 +575,10 @@
    {
     "q": "An AI judge picks Answer 1, then picks Answer 1 again after you swap the order (now it's the other text). What does that suggest?",
     "options": [
-     "Strong evidence",
+     "Strong evidence that Answer 1 is really the better of the two",
      "Position bias: the verdict follows the slot, not the content",
-     "The answers are identical",
-     "The rubric is perfect"
+     "The two answers must be identical in content, word for word",
+     "The rubric is working well, since the verdict stayed stable"
     ],
     "answer": 1,
     "why": "If the winner follows the position, the verdict is noise."
@@ -586,10 +586,10 @@
    {
     "q": "What can overrule your scores in the router?",
     "options": [
-     "Nothing",
+     "Nothing; the highest score always wins the job",
      "Data rules about which tool is approved for that data",
-     "The tool's logo",
-     "Answer length"
+     "The tool's brand, logo and the look of its interface",
+     "The length of each answer and how complete it feels"
     ],
     "answer": 1,
     "why": "Compliance comes first: an unapproved tool is not an option for that data."

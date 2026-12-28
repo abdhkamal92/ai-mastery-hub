@@ -157,10 +157,10 @@
      "predict": true,
      "question": "An agent has made the same failing tool call three times in a row. What should the harness do?",
      "options": [
-      "Let it keep trying",
+      "Let it keep trying, it may work next time",
       "Stop and escalate: it's stuck",
-      "Raise its budget",
-      "Delete the logs"
+      "Raise its step budget so that it can finish",
+      "Delete the logs so the next run starts clean"
      ],
      "answer": 1,
      "why": "Repeating an action without progress is a classic stuck signal. Escalate with the state so far.",
@@ -297,10 +297,10 @@
      "kind": "checkpoint",
      "question": "An agent run cost ten times the usual. What do you look at first?",
      "options": [
-      "The model's apology",
+      "The model's own explanation of why it went over",
       "The trace: steps, tokens per step, repeated calls",
-      "The provider's homepage",
-      "Nothing, costs vary"
+      "The provider's status page for outages that day",
+      "Nothing much, since costs vary from run to run anyway"
      ],
      "answer": 1,
      "why": "The trace shows where tokens went: a loop, a huge tool result, or a context that never got trimmed.",
@@ -366,10 +366,10 @@
      "kind": "checkpoint",
      "question": "Your agent only needs to read logs and open tickets. Which tool set is right?",
      "options": [
-      "A shell with admin rights",
+      "A shell with admin rights, so no step it needs is ever blocked",
       "read_logs() and create_ticket(), with ticket creation needing approval",
-      "Full database access",
-      "Email sending, just in case"
+      "Full database access, so it can read logs from any table directly",
+      "Email sending as well, just in case someone needs to be told"
      ],
      "answer": 1,
      "why": "Least privilege: only the tools the task needs, with approval on the outward-facing one.",
@@ -458,10 +458,10 @@
      "predict": true,
      "question": "After a context reset, the agent redoes work it already finished. What was missing?",
      "options": [
-      "A bigger model",
+      "A bigger model that remembers more of what it has done before",
       "External state: a progress file it reads at the start",
-      "More tools",
-      "Lower temperature"
+      "More tools, so it could look up its own past work by itself",
+      "Lower temperature, so it repeats the same steps less often"
      ],
      "answer": 1,
      "why": "Without state outside the context, a reset erases what was done. A progress file restores it in seconds.",
@@ -516,10 +516,10 @@
    {
     "q": "Which is NOT a sound stop condition?",
     "options": [
-     "Goal verified by tests",
-     "Step budget",
+     "The goal is verified by a passing test suite",
+     "A step budget that caps how many steps it takes",
      "The model says it's probably done",
-     "Wall-clock limit"
+     "A wall-clock limit on how long the run may last"
     ],
     "answer": 2,
     "why": "“Done” must be verified by code, not claimed."
@@ -527,10 +527,10 @@
    {
     "q": "Where are human approvals most valuable?",
     "options": [
-     "On every step",
+     "On every single step, so nothing happens without a person seeing it",
      "Before irreversible or outward-facing actions, and at the plan",
-     "Never",
-     "Only at the end"
+     "Never, because approvals slow the agent down and defeat the purpose",
+     "Only at the very end, once the whole task is finished and checked"
     ],
     "answer": 1,
     "why": "Few meaningful checkpoints beat many ignored ones."
@@ -538,10 +538,10 @@
    {
     "q": "Why do late agent steps cost more?",
     "options": [
-     "Prices rise during the day",
+     "Prices rise during the busiest hours of the day",
      "The context grows as tool results accumulate",
-     "Models slow down",
-     "Logging is expensive"
+     "Models slow down after many steps in a single run",
+     "Logging each step gets more expensive as runs grow"
     ],
     "answer": 1,
     "why": "Each step re-sends a larger context."
@@ -549,10 +549,10 @@
    {
     "q": "Which tool design follows least privilege?",
     "options": [
-     "One run_shell tool",
+     "One run_shell tool that can do whatever the task needs",
      "Narrow tools like read_file and run_tests",
-     "Admin database access",
-     "All tools, just in case"
+     "Admin access to the database, so no step ever gets blocked",
+     "Every tool you have connected, just in case it's needed"
     ],
     "answer": 1,
     "why": "Narrow tools are easy to permission and limit mistakes."
@@ -560,10 +560,10 @@
    {
     "q": "What makes a long task survive a context reset?",
     "options": [
-     "A bigger window",
+     "A bigger context window, so nothing is ever compacted away",
      "A progress file the agent reads and updates",
-     "Higher temperature",
-     "More tools"
+     "Higher temperature, so the agent explores where it stopped",
+     "More tools, so it can look up what it did in other places"
     ],
     "answer": 1,
     "why": "External state outlives the context."

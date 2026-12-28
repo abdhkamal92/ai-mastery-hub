@@ -111,9 +111,9 @@
      "predict": true,
      "question": "A small shop sends 40 short questions a day. The data is public. Local or API?",
      "options": [
-      "Local, because it is free",
-      "Two graphics cards, to be safe",
-      "Neither can do it",
+      "Local, because running it yourself is free",
+      "Two graphics cards, so that it stays safe",
+      "Neither of them can do this kind of job",
       "An API is usually the better choice"
      ],
      "answer": 3,
@@ -328,9 +328,9 @@
      "question": "The model runs, but suddenly much slower after you raised the context. Why?",
      "options": [
       "Part of it moved to the CPU",
-      "The licence expired",
-      "The questions got harder",
-      "The vocabulary grew"
+      "The model's licence has expired",
+      "The questions got harder to answer",
+      "The model's vocabulary grew larger"
      ],
      "answer": 0,
      "why": "A longer context needs a bigger KV cache. What no longer fits runs on the CPU.",
@@ -478,10 +478,10 @@
    {
     "q": "What does running an open-weight model locally give you?",
     "options": [
-     "Better answers than any hosted model",
+     "Better answers than any hosted model can give",
      "Control and privacy, with your own maintenance",
-     "Free electricity",
-     "Automatic updates"
+     "Free electricity and no cost for the hardware",
+     "Automatic updates whenever a new version ships"
     ],
     "answer": 1,
     "why": "You own the hardware, the updates and the quality checks."
@@ -501,9 +501,9 @@
     "q": "Why is a Q4_K_M file not exactly 4 bits per weight?",
     "options": [
      "Important tensors are kept at a higher precision",
-     "The file contains the licence",
-     "It stores the chat history",
-     "It is a rounding error"
+     "The file also contains the licence and the model card",
+     "It stores the chat history alongside the weights",
+     "It is a rounding error in how file sizes are reported"
     ],
     "answer": 0,
     "why": "The average is about 4.9 bits."
@@ -522,10 +522,10 @@
    {
     "q": "Why prefer safetensors or GGUF over an old pickle file?",
     "options": [
-     "They are always smaller",
+     "They are always smaller than the original files",
      "A pickle file can run code when it is loaded",
-     "They need no licence",
-     "They make the model smarter"
+     "They need no licence, unlike older formats",
+     "They make the model smarter at the same size"
     ],
     "answer": 1,
     "why": "Loading an untrusted pickle file is a security risk."

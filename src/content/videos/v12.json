@@ -203,10 +203,10 @@
      "predict": true,
      "question": "The model requests delete_records(all=true). What happens?",
      "options": [
-      "The records are deleted instantly",
+      "The records are deleted instantly by the model",
       "Nothing, unless your code chooses to run it",
-      "The provider deletes them",
-      "The model is blocked automatically"
+      "The provider deletes them on the model's behalf",
+      "The model is blocked automatically by the API"
      ],
      "answer": 1,
      "why": "The request is just JSON. Your code decides. That's why destructive tools need checks or confirmations.",
@@ -325,10 +325,10 @@
      "kind": "checkpoint",
      "question": "The model keeps calling search_docs when it should call search_tickets. Best fix?",
      "options": [
-      "Add more tools",
+      "Add more search tools so that the model has extra options to pick",
       "Sharpen both descriptions with when-to-use and when-not-to-use",
-      "Raise the temperature",
-      "Rename both to search"
+      "Raise the temperature so it tries the other tool some of the time",
+      "Rename both tools to search and let the model decide between them"
      ],
      "answer": 1,
      "why": "Tool selection is driven by names and descriptions. Make the boundary between them explicit.",
@@ -531,10 +531,10 @@
    {
     "q": "Who executes a tool call?",
     "options": [
-     "The model",
-     "The provider",
+     "The model, inside the provider's servers",
+     "The provider, on behalf of the model",
      "Your application code",
-     "The user's browser, always"
+     "The user's browser, always and only"
     ],
     "answer": 2,
     "why": "The model returns a request; your code validates and runs it."
@@ -542,10 +542,10 @@
    {
     "q": "Where should a rule like “read-only” be enforced?",
     "options": [
-     "Only in the system prompt",
+     "Only in the system prompt, stated firmly",
      "In code: read-only credentials and allow-lists",
-     "In the tool's name",
-     "In the temperature"
+     "In the tool's name, such as read_only_db",
+     "In the temperature, kept at zero for safety"
     ],
     "answer": 1,
     "why": "Instructions guide; code enforces."
@@ -553,10 +553,10 @@
    {
     "q": "Which tool name is best?",
     "options": [
-     "api_v2_call",
-     "tool1",
+     "api_v2_call_generic",
+     "tool1_measurement",
      "get_eye_margin",
-     "doStuff"
+     "doStuff_with_data"
     ],
     "answer": 2,
     "why": "Name by intent so the model knows what it does."
@@ -564,10 +564,10 @@
    {
     "q": "A tool fails. Which error helps the model most?",
     "options": [
-     "Error 500",
-     "Invalid input",
+     "Error 500: internal server error, the request failed, retry",
+     "Invalid input: the request could not be processed by the tool",
      "Lot L42 not found; valid format is L- plus digits, e.g. L-42",
-     "Something went wrong"
+     "Something went wrong on our side; please try again in a moment"
     ],
     "answer": 2,
     "why": "Actionable errors let the model fix and retry once."
@@ -575,10 +575,10 @@
    {
     "q": "Which action needs a human confirmation in code?",
     "options": [
-     "Reading a file",
-     "Searching tickets",
+     "Reading a file from the project folder",
+     "Searching tickets in the support system",
      "Sending an email to a customer",
-     "Listing tools"
+     "Listing tools available to the model"
     ],
     "answer": 2,
     "why": "Outward-facing and irreversible actions need a deterministic check or a human yes."

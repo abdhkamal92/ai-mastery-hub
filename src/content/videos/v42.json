@@ -226,9 +226,9 @@
      "predict": true,
      "question": "Which task deserves high effort?",
      "options": [
-      "Turn a list into a table",
-      "Find the city in an address",
-      "Translate a button label",
+      "Turn a short list of items into a table",
+      "Find the name of the city in an address",
+      "Translate one button label into French",
       "Plan a migration with conflicting deadlines"
      ],
      "answer": 3,
@@ -521,10 +521,10 @@
    {
     "q": "What is test-time compute?",
     "options": [
-     "Training a bigger model",
+     "Training a bigger model for longer",
      "More thinking on one question",
-     "Testing the network speed",
-     "A cheaper licence"
+     "Testing the network speed first",
+     "A cheaper licence for testing use"
     ],
     "answer": 1,
     "why": "You pay for it in extra tokens and extra waiting."
@@ -533,9 +533,9 @@
     "q": "When does asking several times and voting work well?",
     "options": [
      "When answers can be compared exactly",
-     "When answers are long essays",
-     "Only for images",
-     "Never"
+     "When answers are long essays on open topics",
+     "Only for images, where many views can be compared",
+     "Never, since every answer is different each time"
     ],
     "answer": 0,
     "why": "Self-consistency takes the most common answer, so answers must be comparable."
@@ -543,10 +543,10 @@
    {
     "q": "In the Claude API, what replaced the fixed budget of thinking tokens?",
     "options": [
-     "A lower temperature",
-     "A second system prompt",
+     "A lower temperature for thinking",
+     "A second system prompt for planning",
      "Adaptive thinking with an effort level",
-     "A bigger context window"
+     "A bigger context window for thought"
     ],
     "answer": 2,
     "why": "The model decides when to think, and you steer it with effort."
@@ -565,10 +565,10 @@
    {
     "q": "Which prompt line gives the thinking something useful to do?",
     "options": [
-     "Take your time",
+     "Take your time and think about it carefully first",
      "Verify the result against the table before you answer",
-     "You are a genius",
-     "Use many words"
+     "You are a genius engineer who never makes a mistake",
+     "Use as many words as you need, and then a few more"
     ],
     "answer": 1,
     "why": "A concrete check directs the thinking."

@@ -107,10 +107,10 @@
      "predict": true,
      "question": "You paste a 120-page spec and ask one question. Where should the question go?",
      "options": [
-      "Before the spec",
+      "Before the spec, so the model knows what to look for",
       "After the spec, at the very end",
-      "In the middle",
-      "It doesn't matter"
+      "In the middle of the spec, near the key section",
+      "It doesn't matter where the question goes"
      ],
      "answer": 1,
      "why": "Long material first, the question and instructions last. Restating key rules at the end helps too.",
@@ -278,10 +278,10 @@
      "kind": "checkpoint",
      "question": "A tool returns a 40 MB simulation log. What should go back to the model?",
      "options": [
-      "The whole log, for completeness",
+      "The whole log, for completeness, so nothing is ever missed",
       "The few lines the next step needs, plus a pointer to the file",
-      "Nothing at all",
-      "A screenshot of the log"
+      "Nothing at all; the model can go and read the file itself later",
+      "A screenshot of the log so the model can see its full layout"
      ],
      "answer": 1,
      "why": "Trim tool results to what the next decision needs and keep a path to the full file, so the agent can fetch more if required.",
@@ -592,10 +592,10 @@
    {
     "q": "Why put stable instructions and tools at the top of every call?",
     "options": [
-     "Models read the top only",
+     "Models only read the top of the prompt",
      "So the provider can cache the identical prefix",
-     "It lowers the temperature",
-     "It hides them from users"
+     "It lowers the effective temperature of answers",
+     "It hides the instructions from the end users"
     ],
     "answer": 1,
     "why": "An identical prefix can be cached, cutting cost and latency. Any change above the boundary breaks the cache."
@@ -614,10 +614,10 @@
    {
     "q": "How does a chat app “remember” your role next week?",
     "options": [
-     "It retrains the model on your chats",
+     "It retrains the model on your chats each week",
      "It stores a note and re-injects it into the context",
-     "The weights update overnight",
-     "It cannot remember anything"
+     "The model's weights update overnight from chats",
+     "It cannot remember anything between sessions"
     ],
     "answer": 1,
     "why": "Memory is text stored outside the model and put back into the context later."
@@ -625,10 +625,10 @@
    {
     "q": "Where should a rule like “never touch M1–M4” live in a long agent task?",
     "options": [
-     "Said once in chat",
+     "Said once in chat at the start of the task",
      "In a rules or progress file, and enforced by a check",
-     "In the temperature setting",
-     "In the model's weights"
+     "In the temperature setting, kept low for safety",
+     "In the model's weights, through a quick fine-tune"
     ],
     "answer": 1,
     "why": "Compaction can drop chat-only instructions. Files are reloaded, and code enforces what must never happen."

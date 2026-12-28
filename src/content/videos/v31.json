@@ -106,10 +106,10 @@
      "predict": true,
      "question": "Your favourite chat tool is best at summarising, but your company hasn't approved it. A layout review needs summarising. What do you do?",
      "options": [
-      "Use it anyway, quickly",
+      "Use it anyway, but quickly and just this once",
       "Use the approved tool, even if it's a bit worse",
-      "Paste only half the data",
-      "Rename the files first"
+      "Paste only half of the data into the tool you like",
+      "Rename the files first so that nobody can tell"
      ],
      "answer": 1,
      "why": "Data rules override tool preference; partial or renamed data is still confidential.",
@@ -448,10 +448,10 @@
      "kind": "checkpoint",
      "question": "Gemini is already open, but your routing card says Claude for this job. When is it fine to ignore the card?",
      "options": [
-      "Never",
+      "Never; the card must be followed for every task",
       "For low-stakes tasks where any good tool will do",
-      "Always",
-      "Only on weekends"
+      "Always, since any open tool is good enough",
+      "Only on weekends, when the stakes are lower"
      ],
      "answer": 1,
      "why": "The card is for jobs where the choice matters; don't overthink trivial tasks.",
@@ -495,10 +495,10 @@
    {
     "q": "What overrides tool preference on a routing card?",
     "options": [
-     "Price",
+     "Price tag",
      "Data rules",
-     "Popularity",
-     "Speed"
+     "Habit first",
+     "Popularity"
     ],
     "answer": 1,
     "why": "If the data isn't allowed there, the best tool is irrelevant."
@@ -506,10 +506,10 @@
    {
     "q": "How should you compare tools for a job?",
     "options": [
-     "Read reviews",
+     "Read reviews and comparison posts written by other users",
      "Same real inputs and same prompt, scored against your criteria",
-     "Ask each tool which is best",
-     "Use the newest"
+     "Ask each tool directly which of the tools it thinks is best",
+     "Use the newest tool, since new ones usually beat the older ones"
     ],
     "answer": 1,
     "why": "Your evidence on your tasks is the benchmark that matters."
@@ -517,10 +517,10 @@
    {
     "q": "Two tools score 8.6 and 8.2 on 5 cases. Conclusion?",
     "options": [
-     "A is clearly better",
+     "A is clearly better, so switch everything to A today",
      "Effectively tied; decide on friction and data rules",
-     "B is better",
-     "Run zero more tests"
+     "B is better, since its scores vary less across cases",
+     "Run no more tests; five cases are enough to decide"
     ],
     "answer": 1,
     "why": "Small samples can't separate close scores."
@@ -528,10 +528,10 @@
    {
     "q": "When should you update the routing card?",
     "options": [
-     "Daily",
+     "Daily, so that it always reflects the latest news about each model",
      "Quarterly or when a relevant major release appears, if evidence changes",
-     "Never",
-     "Whenever a friend recommends a tool"
+     "Never; once it is written, a routing card should stay exactly as it is",
+     "Whenever a friend or a colleague recommends a new tool that they like"
     ],
     "answer": 1,
     "why": "Avoid churn; act on evidence."
@@ -539,10 +539,10 @@
    {
     "q": "Monthly subscription value is…",
     "options": [
-     "Price only",
+     "The price only, compared with other plans",
      "Hours saved × hourly value − price",
-     "Number of features",
-     "Tokens included"
+     "The number of features the plan includes",
+     "The tokens or messages included per month"
     ],
     "answer": 1,
     "why": "Measure hours saved honestly, including checking time."

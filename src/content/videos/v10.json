@@ -240,10 +240,10 @@
      "predict": true,
      "question": "The recap lists an action item nobody remembers agreeing to. Most likely cause?",
      "options": [
-      "Copilot is always right",
+      "Copilot is always right about decisions made in a meeting",
       "A suggestion in the discussion was turned into a commitment",
-      "Someone edited the transcript",
-      "Teams invented a person"
+      "Someone edited the transcript after the meeting had ended",
+      "Teams invented a person who was never in the meeting at all"
      ],
      "answer": 1,
      "why": "Summaries can harden “maybe we should” into “Sara will”. Compare with your notes and fix before sending.",
@@ -412,10 +412,10 @@
      "kind": "checkpoint",
      "question": "Your onboarding agent answers a question its guides don't cover. What should it do?",
      "options": [
-      "Make a best guess",
+      "Make a best guess based on general knowledge",
       "Say it isn't covered and point to a mentor",
-      "Search the public web silently",
-      "Refuse all questions"
+      "Search the public web silently and answer",
+      "Refuse all questions until the guides are updated"
      ],
      "answer": 1,
      "why": "A clear “not covered” keeps trust and shows you which guide is missing.",
@@ -471,10 +471,10 @@
      "kind": "checkpoint",
      "question": "You have a personal AI subscription and a company Copilot licence. Where do you summarise a confidential design review?",
      "options": [
-      "The personal tool, it's faster",
+      "The personal tool, because it's faster and you know it",
       "The approved company Copilot, inside the tenant",
-      "Either, they're the same",
-      "Paste half in each"
+      "Either one, since they are basically the same",
+      "Paste half in each so neither sees the whole review"
      ],
      "answer": 1,
      "why": "Confidential employer data belongs in the approved enterprise tool, under company agreements.",
@@ -518,10 +518,10 @@
    {
     "q": "What is Microsoft 365 Copilot's main advantage for a team lead?",
     "options": [
-     "A secret model",
+     "A private model that is stronger than any public model on the market",
      "Grounding in your mail, meetings, chats and files within your permissions",
-     "Unlimited free use",
-     "It never needs checking"
+     "Unlimited free use for every employee in the company, with no licence",
+     "It never needs checking, because every answer cites company files"
     ],
     "answer": 1,
     "why": "The value comes from gathering the right work context for you."
@@ -529,10 +529,10 @@
    {
     "q": "Copilot surfaces a sensitive file in a colleague's answer. Why?",
     "options": [
-     "Copilot ignores permissions",
+     "Copilot ignores file permissions whenever it searches for content",
      "The file was overshared, and Copilot respects existing access",
-     "It's a bug in Teams",
-     "The model memorised it"
+     "It's a bug in Teams that leaks files across users in the tenant",
+     "The model memorised the file during its training on company data"
     ],
     "answer": 1,
     "why": "It uses what each user can already open. Fix the sharing, not the AI."
@@ -540,10 +540,10 @@
    {
     "q": "Which items in a meeting recap need checking most?",
     "options": [
-     "Formatting",
+     "Formatting and heading styles",
      "Owners, dates and commitments",
-     "The meeting title",
-     "The number of bullet points"
+     "The meeting title and its date",
+     "The number of bullet points used"
     ],
     "answer": 1,
     "why": "Summaries can turn suggestions into commitments."
@@ -551,10 +551,10 @@
    {
     "q": "A feature from this video doesn't appear for you. First step?",
     "options": [
-     "Assume it doesn't exist",
+     "Assume it doesn't exist and that the video was simply wrong",
      "Check with IT: it may depend on licence or admin settings",
-     "Switch to a personal tool",
-     "Reinstall Office"
+     "Switch to a personal AI tool that already has the feature",
+     "Reinstall Office and sign in again to refresh the features"
     ],
     "answer": 1,
     "why": "Copilot features depend on licence and admin configuration."
@@ -562,10 +562,10 @@
    {
     "q": "Where should a confidential employer document be summarised?",
     "options": [
-     "A personal subscription",
+     "A personal subscription that you pay for yourself",
      "The approved enterprise Copilot inside the tenant",
-     "Any free chatbot",
-     "A public forum"
+     "Any free chatbot that does not require a sign-in",
+     "A public forum where specialists can review it"
     ],
     "answer": 1,
     "why": "Company agreements cover the enterprise tool, not personal accounts."

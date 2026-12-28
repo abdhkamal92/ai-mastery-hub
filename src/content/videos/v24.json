@@ -231,10 +231,10 @@
      "predict": true,
      "question": "Draft a spec, review it against a checklist, format it. Which pattern is this really?",
      "options": [
-      "Orchestrator + subagents",
+      "An orchestrator with its subagents",
       "A workflow with agent steps (pipeline)",
-      "Debate",
-      "Handoff"
+      "A debate between two reviewing agents",
+      "A handoff from one agent to another"
      ],
      "answer": 1,
      "why": "The order is fixed, so it's a workflow; each step may use a model or agent.",
@@ -425,10 +425,10 @@
      "kind": "checkpoint",
      "question": "Two subagents return conflicting numbers for the same spec. What should the orchestrator have?",
      "options": [
-      "A bigger context",
+      "A bigger context window, so it can read both full answers",
       "A tie-break rule: prefer primary sources, else flag for a human",
-      "Random choice",
-      "A third agent with no rules"
+      "A random choice between the two, to avoid any bias",
+      "A third agent with no rules that picks whichever it prefers"
      ],
      "answer": 1,
      "why": "Without a written rule, the lead picks arbitrarily; a rule makes the choice explicit and auditable.",
@@ -532,10 +532,10 @@
    {
     "q": "What is the main real benefit of multi-agent designs?",
     "options": [
-     "Smarter models",
+     "Smarter models, since each agent specialises",
      "Context isolation and parallel exploration",
-     "Lower cost",
-     "No need for evals"
+     "Lower cost, since each agent reads less",
+     "No need for evals, since agents check each other"
     ],
     "answer": 1,
     "why": "Each branch gets a clean context and runs in parallel."
@@ -554,10 +554,10 @@
    {
     "q": "A drafter → reviewer → formatter chain is really…",
     "options": [
-     "Debate",
+     "A debate between two agents that disagree",
      "A workflow with agent steps",
-     "A handoff",
-     "Not AI"
+     "A handoff from one agent to the next",
+     "Not really AI, just three plain scripts"
     ],
     "answer": 1,
     "why": "The order is fixed."
@@ -565,10 +565,10 @@
    {
     "q": "How do you prevent caveats being lost in summaries?",
     "options": [
-     "Longer prompts",
+     "Longer prompts that remind each agent about caveats",
      "A required 'conditions & caveats' field in each result",
-     "More agents",
-     "Higher temperature"
+     "More agents, each one checking the previous summary",
+     "Higher temperature, so summaries keep more of the detail"
     ],
     "answer": 1,
     "why": "Make it structural in the output format."
@@ -576,10 +576,10 @@
    {
     "q": "Which belongs in a subagent brief?",
     "options": [
-     "Only the topic",
+     "Only the topic, so the subagent is free to explore",
      "Objective, scope exclusions, output format, tools, budget",
-     "The whole chat history",
-     "Nothing; let it decide"
+     "The whole chat history, so it knows all that happened",
+     "Nothing at all; let the subagent decide for itself"
     ],
     "answer": 1,
     "why": "Brief like a contractor who can't ask questions."

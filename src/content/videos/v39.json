@@ -109,8 +109,8 @@
      "options": [
       "The prompt",
       "None yet: build owned data, integration or proven niche quality",
-      "The model choice",
-      "The logo"
+      "The model choice, since few competitors have picked that model for datasheets",
+      "The logo and the product name, which customers will remember and recommend"
      ],
      "answer": 1,
      "why": "Prompts and models are copyable; durable advantage needs something competitors can't rent.",
@@ -256,10 +256,10 @@
      "predict": true,
      "question": "Your average margin is 70%, but 5% of users cost more than they pay. What do you check first?",
      "options": [
-      "Nothing, the average is fine",
+      "Nothing, since the average margin is fine and that is what counts",
       "The cost distribution per user, then tiers or routing for the heavy tail",
-      "Raise prices for everyone",
-      "Remove the feature"
+      "Raise prices for everyone so that the heavy users are covered too",
+      "Remove the feature that the heavy users rely on the most for now"
      ],
      "answer": 1,
      "why": "Averages hide the tail; margins live or die by the distribution.",
@@ -576,10 +576,10 @@
    {
     "q": "Which is most likely a durable AI moat?",
     "options": [
-     "A clever prompt",
+     "A clever prompt that took months to tune",
      "Proprietary data with a feedback loop",
-     "Using the newest model",
-     "A chat UI"
+     "Using the newest model as soon as it ships",
+     "A polished chat interface over the model"
     ],
     "answer": 1,
     "why": "Competitors can rent models and copy prompts."
@@ -598,10 +598,10 @@
    {
     "q": "A heavy user costs $31/month on a $20 plan. Best response?",
     "options": [
-     "Ignore",
+     "Ignore it, since one heavy user won't change the average",
      "Tiers/quotas, routing, caching, or usage-based pricing",
-     "Raise prices for everyone",
-     "Remove AI"
+     "Raise prices for every user to cover the heaviest users",
+     "Remove AI from the product so that costs stay predictable"
     ],
     "answer": 1,
     "why": "Align cost and revenue for heavy usage."
@@ -609,10 +609,10 @@
    {
     "q": "How do you reduce provider dependency?",
     "options": [
-     "Hard-code one model",
+     "Hard-code one model and tune every prompt to it",
      "Provider abstraction, eval gate, tested second provider",
-     "Avoid evals",
-     "Never update"
+     "Avoid evals, so switching providers takes less work",
+     "Never update, so nothing changes under your users"
     ],
     "answer": 1,
     "why": "Portability makes switching safe and fast."
@@ -620,10 +620,10 @@
    {
     "q": "What do enterprise buyers often ask first?",
     "options": [
-     "Your logo colour",
+     "Your logo colours and how the product will look",
      "Where their data goes and whether it's used for training",
-     "Your favourite model",
-     "Office location"
+     "Your favourite model and why you picked it over others",
+     "Your office location and how many people work there"
     ],
     "answer": 1,
     "why": "Data handling often decides the sale."

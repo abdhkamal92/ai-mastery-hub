@@ -1,4 +1,5 @@
 import katex from 'katex';
+import { shuffleSeeded } from '../../lib/lessons';
 import 'katex/dist/katex.min.css';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -719,8 +720,8 @@ function Checkpoint({ s, t, beat, beatStarts, rtl, chosen, onChoose }: K<'checkp
       </div>
       <h3 className="mt-[1.4cqw] text-[3.2cqw] font-extrabold leading-tight" style={rise(enter(t, 0.15, 0.6))}>{s.question}</h3>
       <div className="mt-[2cqw] grid grid-cols-2 gap-[1.4cqw]">
-        {s.options.map((o, i) => {
-          const v = enter(t, 0.5 + i * 0.15, 0.5);
+        {shuffleSeeded(s.options.map((o, i) => ({ o, i })), s.question).map(({ o, i }, pos) => {
+          const v = enter(t, 0.5 + pos * 0.15, 0.5);
           const right = revealed && i === s.answer;
           const wrong = revealed && chosen === i && i !== s.answer;
           const picked = !revealed && chosen === i;
@@ -733,7 +734,7 @@ function Checkpoint({ s, t, beat, beatStarts, rtl, chosen, onChoose }: K<'checkp
               style={{ ...rise(v, 1.5), transform: `${rise(v, 1.5).transform} scale(${right ? 1 + rv * 0.03 : 1})` }}
               className={`flex items-center gap-[1.2cqw] rounded-[1.4cqw] p-[1.4cqw] text-start text-[2.1cqw] leading-snug ring-1 transition-colors ${right ? 'bg-emerald-400/25 ring-emerald-300' : wrong ? 'bg-rose-500/25 ring-rose-300' : picked ? 'bg-sky-500/35 ring-cyan-200' : 'bg-white/[.07] ring-white/20'} ${onChoose && !revealed ? 'cursor-pointer hover:bg-white/15' : 'cursor-default'} ${revealed && !right && !wrong ? 'opacity-50' : ''}`}
             >
-              <span className={`grid h-[3.4cqw] w-[3.4cqw] shrink-0 place-items-center rounded-full text-[1.8cqw] font-black ${right ? 'bg-emerald-300 text-[#03210f]' : wrong ? 'bg-rose-300 text-[#2a0410]' : 'bg-white/15'}`}>{right ? '✓' : wrong ? '✗' : L[i]}</span>
+              <span className={`grid h-[3.4cqw] w-[3.4cqw] shrink-0 place-items-center rounded-full text-[1.8cqw] font-black ${right ? 'bg-emerald-300 text-[#03210f]' : wrong ? 'bg-rose-300 text-[#2a0410]' : 'bg-white/15'}`}>{right ? '✓' : wrong ? '✗' : L[pos]}</span>
               {o}
             </button>
           );

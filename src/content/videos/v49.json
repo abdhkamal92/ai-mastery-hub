@@ -451,10 +451,10 @@
      "predict": true,
      "question": "A colleague puts an API key in an environment variable of a shared cloud environment. What is the risk?",
      "options": [
-      "The key becomes slower",
+      "The key becomes slower to use from the cloud",
       "Everyone who uses the environment can read it",
-      "The model stops working",
-      "There is no risk"
+      "The model stops working with the key in there",
+      "There is no risk, since the variable is hidden"
      ],
      "answer": 1,
      "why": "Variables are for normal settings. A network secret keeps the key outside the machine.",
@@ -606,9 +606,9 @@
    {
     "q": "Where is \"bypass permissions\" acceptable?",
     "options": [
-     "On your main computer",
-     "In production",
-     "In a shared class account",
+     "On your main computer, as long as you watch it very closely",
+     "In production, so that nothing ever blocks the urgent fixes",
+     "In a shared class account that every student signs into",
      "In a container or virtual machine that you can afford to lose"
     ],
     "answer": 3,
@@ -628,10 +628,10 @@
    {
     "q": "What is the first step in the safe order for a new project?",
     "options": [
-     "Bypass permissions",
-     "Write ten hooks",
+     "Turn on bypass permissions for speed",
+     "Write ten hooks before anything else",
      "Put the project under version control",
-     "Give it full network access"
+     "Give it full network access to start"
     ],
     "answer": 2,
     "why": "Then every change can be seen and undone."

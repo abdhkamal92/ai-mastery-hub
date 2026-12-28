@@ -195,10 +195,10 @@
      "kind": "checkpoint",
      "question": "Your project has an old spec and the current spec in its files. What happens?",
      "options": [
-      "Claude always picks the newest one",
+      "Claude always picks the newest file automatically",
       "Answers can mix the two; keep files current and few",
-      "Nothing, files are ignored",
-      "The project refuses to answer"
+      "Nothing, since project files are ignored in chat",
+      "The project refuses to answer until you choose"
      ],
      "answer": 1,
      "why": "The model can't tell which version you meant. Stale or contradictory files hurt more than they help.",
@@ -366,10 +366,10 @@
      "predict": true,
      "question": "A research report cites five sources. What is your next step?",
      "options": [
-      "Paste it into your report",
+      "Paste it straight into your own report",
       "Open the two sources your key claims rely on",
-      "Ask the model if it is sure",
-      "Run it again for a second opinion"
+      "Ask the model whether it is sure of each one",
+      "Run it again to get a second opinion on it"
      ],
      "answer": 1,
      "why": "Citations make checking possible, not unnecessary. Verify the sources behind your load-bearing claims.",
@@ -540,10 +540,10 @@
    {
     "q": "You re-explain your role and standards in every chat. Best fix?",
     "options": [
-     "Longer prompts",
+     "Write longer prompts with more detail every time",
      "A project with custom instructions and knowledge files",
-     "A different model",
-     "Higher temperature"
+     "Switch to a different, more capable model for this",
+     "Use a higher temperature so it adapts to each chat"
     ],
     "answer": 1,
     "why": "Projects carry standing context into every chat inside them."
@@ -551,10 +551,10 @@
    {
     "q": "What is the main advantage of iterating on an artifact?",
     "options": [
-     "It is free",
+     "It is free and doesn't count toward limits",
      "Targeted edits keep what was already right",
-     "It uses no tokens",
-     "It cannot contain errors"
+     "It uses no tokens, unlike a new answer",
+     "An artifact cannot contain any errors"
     ],
     "answer": 1,
     "why": "Pointing at the part to change avoids regenerating everything and breaking good parts."
@@ -562,10 +562,10 @@
    {
     "q": "When should you start a connector read-only?",
     "options": [
-     "Never, it limits usefulness",
+     "Never, because read-only limits what it can do for you",
      "When you first set up a workflow and don't yet trust it",
-     "Only for email",
-     "Only on mobile"
+     "Only for email, never for calendars or shared files",
+     "Only on mobile, where mistakes are harder to spot"
     ],
     "answer": 1,
     "why": "A connector acts with your access. Widen permissions only once the workflow has earned trust."
@@ -573,10 +573,10 @@
    {
     "q": "Which question most needs research mode with citations?",
     "options": [
-     "Explain what a DFE does",
-     "Rewrite this paragraph more clearly",
+     "Explain what a decision-feedback equaliser does",
+     "Rewrite this paragraph so it reads more clearly",
      "What changed in a provider's pricing this month?",
-     "Summarise this attached PDF"
+     "Summarise this attached PDF in five bullet points"
     ],
     "answer": 2,
     "why": "Anything that changes over time needs current, cited sources."
@@ -584,10 +584,10 @@
    {
     "q": "A report cites sources for your key claim. What should you do?",
     "options": [
-     "Trust it, it has citations",
+     "Trust it, since every claim already has a citation",
      "Open the cited source and check it says what's claimed",
-     "Ask the model to double-check itself",
-     "Delete the citations"
+     "Ask the model to double-check its own claims once more",
+     "Delete the citations so the report stays short and clean"
     ],
     "answer": 1,
     "why": "Citations make checking possible, not unnecessary."

@@ -206,10 +206,10 @@
      "predict": true,
      "question": "Your skill never triggers, even for the right tasks. What is the most likely cause?",
      "options": [
-      "The instructions are too long",
+      "The instructions are far too long to load",
       "The description doesn't say when to use it",
-      "The model is too small",
-      "Skills only work on weekends"
+      "The model is too small to understand skills",
+      "Skills only trigger after you restart the app"
      ],
      "answer": 1,
      "why": "The description is what the model sees before deciding to load the skill. Say plainly what it does and when to use it.",
@@ -449,10 +449,10 @@
      "kind": "checkpoint",
      "question": "The agent asks to run a command you don't recognise. What do you do?",
      "options": [
-      "Approve, it knows best",
+      "Approve it straight away, since the agent knows best",
       "Ask it to explain the command and its effect first",
-      "Approve all future commands too",
-      "Close the terminal"
+      "Approve all future commands too, to save time later",
+      "Close the terminal and start a fresh session instead"
      ],
      "answer": 1,
      "why": "Approval prompts only protect you if you read them. Ask what it does, and why it is needed.",
@@ -569,10 +569,10 @@
    {
     "q": "Which part of a skill is always in the context?",
     "options": [
-     "The full instructions",
+     "The full instructions and all examples",
      "Only the name and description",
-     "All scripts",
-     "Nothing until you type its name"
+     "All of its scripts and reference files",
+     "Nothing, until you type its name"
     ],
     "answer": 1,
     "why": "Progressive loading: the description is always visible; instructions and files load when needed."
@@ -580,10 +580,10 @@
    {
     "q": "When should you move from chat to Claude Code?",
     "options": [
-     "For any question",
+     "For any question at all, however small or simple it is",
      "When the work involves editing and running files or code",
-     "Only for Python",
-     "Never for non-programmers"
+     "Only for Python projects, not for other languages",
+     "Never, unless you work as a professional programmer"
     ],
     "answer": 1,
     "why": "Claude Code reads, edits and runs things in your files directly."
@@ -591,10 +591,10 @@
    {
     "q": "What is CLAUDE.md for?",
     "options": [
-     "Billing settings",
+     "Billing settings, usage limits and plan details for the account",
      "Project notes the agent reads every session: commands, style, rules",
-     "A list of past chats",
-     "Model weights"
+     "A list of past chats so the agent can continue any of them later",
+     "Model weights tuned to your project's code style and naming"
     ],
     "answer": 1,
     "why": "It is the project memory file, shared with the team through the repository."
@@ -602,10 +602,10 @@
    {
     "q": "Which action should usually be denied outright for a coding agent?",
     "options": [
-     "Running tests",
-     "Reading files",
+     "Running the project's test suite",
+     "Reading files inside the repository",
      "Force-pushing over shared history",
-     "Searching the codebase"
+     "Searching the codebase for a symbol"
     ],
     "answer": 2,
     "why": "Irreversible, shared-impact actions belong on the deny list."
