@@ -195,7 +195,7 @@
      "kind": "checkpoint",
      "question": "Your project has an old spec and the current spec in its files. What happens?",
      "options": [
-      "Claude always picks the newest file automatically",
+      "Claude always picks the newest file automatically for you",
       "Answers can mix the two; keep files current and few",
       "Nothing, since project files are ignored in chat",
       "The project refuses to answer until you choose"

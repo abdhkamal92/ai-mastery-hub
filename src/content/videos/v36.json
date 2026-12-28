@@ -501,7 +501,7 @@
      "kind": "checkpoint",
      "question": "Three months in, usage is high but nobody can name a task that improved. What does that suggest?",
      "options": [
-      "Success: high usage means that the rollout has worked well",
+      "Success: high usage alone means that the rollout has worked well",
       "Activity without value: revisit use cases and measure outcomes",
       "Buy more licences so that more people can use it every day",
       "Ban AI, since it clearly isn't helping anyone in the team"
