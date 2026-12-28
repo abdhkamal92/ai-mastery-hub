@@ -24,6 +24,8 @@ A private website for one person. Supabase handles sign-in and stores progress a
 | `OWNER_EMAIL` | the email of the Supabase user |
 
 3. Deploy. After changing a variable, redeploy: the `VITE_` ones are built into the pages.
+4. Settings → Deployment Protection: turn on **Vercel Authentication** for all deployments, so preview addresses also need a Vercel sign-in. The site's own sign-in still protects production.
+5. Daily news: Settings → Git → Deploy Hooks → create a hook for the `main` branch and copy its URL. In GitHub: Settings → Secrets and variables → Actions → New repository secret named `VERCEL_DEPLOY_HOOK` with that URL. The `Daily news` workflow then asks for one build a day, and every build fetches the 8 news sources (`npm run build:vercel`). Without the hook the news updates only when you push.
 
 Deploy through GitHub, not the Vercel CLI: the free plan limits CLI uploads to 100 MB of source, and the audio alone is about 180 MB. The documentation states that limit only for the CLI. If a GitHub deployment is ever refused for size, move `public/lessons/` to a private Supabase Storage bucket (1 GB on the free plan) and have `src/lib/videos.ts` use signed URLs.
 
@@ -40,4 +42,4 @@ Deploy through GitHub, not the Vercel CLI: the free plan limits CLI uploads to 1
 - **Two devices offline at once:** both sets of changes are kept. If the same note was edited on both, the result holds both texts.
 - **Free Supabase projects pause after a week without use.** The site then cannot sign anyone in. Open the Supabase dashboard and press Restore; the data is kept.
 - **Phone or tablet:** open the site in the browser and choose Add to Home Screen. The audio is Ogg Opus, so iPhone and iPad need iOS 18.4 or later.
-- **News** comes from the daily feed that the older public repository `abdhkamal92/ai-mastery-hub` publishes on GitHub Pages. If that is switched off, the site shows the copy in `public/news.json`.
+- **News** is fetched from the 8 sources when Vercel builds the site. A source that fails keeps its stories from the last copy in `public/news.json`. GitHub Pages is no longer used.

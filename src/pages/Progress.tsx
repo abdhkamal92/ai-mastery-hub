@@ -10,6 +10,7 @@ import { useLabs, useReading } from '../lib/progress';
 import { useMastery } from '../lib/useLearning';
 import { useWatched } from '../components/VideoLesson';
 import { overallMastery } from '../lib/learning';
+import Dashboard from '../components/Dashboard';
 
 const STAGE_BAR: Record<number, string> = { 1: 'bg-sky-500/60', 2: 'bg-brand-500/60', 3: 'bg-violet-500/60', 4: 'bg-cyan-500/60' };
 
@@ -45,6 +46,8 @@ export default function Progress() {
         <div className="card !p-3"><div className="text-xs text-slate-500">Mastery</div><div className="text-2xl font-extrabold">{overallMastery(list)}%</div><div className="text-[11px] text-slate-500">quizzes, reading, labs, cards</div></div>
         <div className="card !p-3"><div className="text-xs text-slate-500">Certificates</div><div className="text-2xl font-extrabold">{stages.filter((x) => x.passed).length}/{stages.length}</div></div>
       </div>
+
+      <Dashboard />
 
       {stages.map((st) => {
         const ex = exams[st.stage.id];

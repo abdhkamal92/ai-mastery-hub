@@ -73,7 +73,7 @@ export default function ModuleVideos({ moduleId, onAllWatched }: { moduleId: str
   );
 }
 
-function Practice({ id, title, acts }: { id: string; title: string; acts: VideoActivities }) {
+export function Practice({ id, title, acts }: { id: string; title: string; acts: VideoActivities }) {
   const [tab, setTab] = useState<'quiz' | 'cards' | 'try' | 'sim'>('quiz');
   const sim = acts.interactive && acts.interactive in INTERACTIVES ? (acts.interactive as InteractiveId) : null;
   const tabs: [typeof tab, string][] = [['quiz', `Quiz (${acts.quiz.length})`], ['cards', `Key terms (${acts.cards.length})`], ['try', 'Try it'], ...(sim ? ([['sim', 'Simulation']] as [typeof tab, string][]) : [])];

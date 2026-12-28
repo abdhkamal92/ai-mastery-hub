@@ -24,7 +24,7 @@ const arScripts = import.meta.glob<MgVideo>('../content/ar/videos/*.json', { imp
 /** The language a video can really be shown in: Arabic only once its voice is recorded. */
 export const videoLang = (id: string, lang: LessonLang): LessonLang => (lang === 'ar' && AR_MANIFEST[id] && arScripts[`../content/ar/videos/${id}.json`] ? 'ar' : 'en');
 
-const scripts = import.meta.glob<MgVideo>(['../content/videos/*.json', '!../content/videos/manifest.json', '!../content/videos/practice.json'], { import: 'default' });
+const scripts = import.meta.glob<MgVideo>(['../content/videos/*.json', '!../content/videos/manifest.json', '!../content/videos/practice.json', '!../content/videos/cases.json'], { import: 'default' });
 
 /** The recorded videos of a module, in course order. */
 export function videosForModule(moduleId: string, lang: LessonLang = 'en'): (VideoMeta & { id: string })[] {

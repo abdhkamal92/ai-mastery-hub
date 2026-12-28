@@ -96,6 +96,9 @@ describe('cloud sync', () => {
 });
 
 describe('merge3', () => {
+  it('keeps both versions of a slide note written on two devices', () => {
+    expect(merge3({ 'a1:en:3': 'x' }, { 'a1:en:3': 'x phone' }, { 'a1:en:3': 'x laptop' }, ['slide-notes'])).toEqual({ 'a1:en:3': 'x phone\n\nx laptop' });
+  });
   it('keeps both versions of a note edited on two devices', () => {
     expect(merge3({ x: { notes: 'a' } }, { x: { notes: 'a phone' } }, { x: { notes: 'a laptop' } }, ['labs'])).toEqual({ x: { notes: 'a phone\n\na laptop' } });
   });

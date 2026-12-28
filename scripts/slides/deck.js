@@ -3,6 +3,9 @@
   const body = document.body;
   const decks = { en: document.getElementById('en'), ar: document.getElementById('ar') };
   const inApp = window.parent !== window;
+  // Embedded: the app draws the toolbar, contents, notes and Previous/Next around the deck and drives it by messages.
+  const embed = inApp && q.get('embed') === '1';
+  body.classList.toggle('embed', embed);
   const tell = (m) => inApp && window.parent.postMessage({ source: 'hub-slides', id: body.dataset.id, ...m }, '*');
   let lang = q.get('lang') === 'ar' ? 'ar' : 'en';
   let at = Math.max(0, (Number(location.hash.slice(1)) || Number(q.get('n')) || 1) - 1);
@@ -11,7 +14,7 @@
   const pdf = document.getElementById('pdf');
 
   function fit() {
-    const w = innerWidth, h = innerHeight - 52;
+    const w = innerWidth, h = innerHeight - (embed ? 0 : 52);
     const narrow = w < 700 || (w < 900 && h > w);
     body.classList.toggle('narrow', narrow);
     const k = Math.min(w / 1280, h / 720);
@@ -27,6 +30,11 @@
     over.classList.remove('on');
     history.replaceState(null, '', `#${at + 1}`);
     tell({ type: 'at', n: at + 1, total: s.length, lang });
+  }
+  /** The slide titles and the section each one belongs to, for the app's contents list. */
+  function outline() {
+    const txt = (el) => (el ? el.textContent.trim().replace(/\s+/g, ' ') : '');
+    return slides().map((x) => ({ title: txt(x.querySelector('h1,h2')) || txt(x), part: txt(x.querySelector('.top span:first-child')) }));
   }
   function setLang(l) {
     lang = l;
@@ -47,6 +55,7 @@
     }));
     fit();
     show(at);
+    tell({ type: 'outline', lang, slides: outline() });
   }
   const step = (d) => show(at + d);
   document.getElementById('prev').onclick = () => step(-1);
@@ -83,5 +92,11 @@
     if (Math.abs(dx) > 55 && Math.abs(dx) > 1.8 * Math.abs(dy)) step((dx < 0) === (lang === 'en') ? 1 : -1);
   }, { passive: true });
   addEventListener('resize', fit);
+  addEventListener('message', (e) => {
+    if (e.source !== window.parent || !e.data || e.data.source !== 'hub-slides-app') return;
+    const m = e.data;
+    if (m.type === 'go' && Number.isInteger(m.n)) show(m.n - 1);
+    else if (m.type === 'lang' && (m.lang === 'en' || m.lang === 'ar') && m.lang !== lang) setLang(m.lang);
+  });
   setLang(lang);
 })();

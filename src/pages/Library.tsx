@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { openFile } from '../lib/saveFile';
 import { lib, type LibDoc } from '../lib/idb';
 import { addPdf, addText, indexDoc, MIN_CHARS } from '../lib/library';
@@ -14,7 +15,13 @@ export default function Library() {
   const [docs, setDocs] = useState<LibDoc[]>([]);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [q, setQ] = useState('');
-  const [cat, setCat] = useState('Paper');
+  const [params] = useSearchParams();
+  // Home's "Add paper" and "Add book" open the Library with the category already chosen.
+  const [cat, setCat] = useState(() => CATEGORIES.find((c) => c === params.get('add')) ?? 'Paper');
+  const addRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (params.get('add')) addRef.current?.scrollIntoView({ block: 'start' });
+  }, [params]);
   const [tags, setTags] = useState('');
   // Separate states: a running job, the last error (with what to retry), and a short info line.
   const [job, setJob] = useState<Job | null>(null);
@@ -92,7 +99,7 @@ export default function Library() {
         <h1 className="text-2xl font-bold">Library</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Papers, articles, theses and standards, stored privately on this device. Every document is searchable in Document chat by keywords; index it to add meaning-based search.</p>
       </div>
-      <section className="card space-y-3">
+      <section ref={addRef} className="card scroll-mt-20 space-y-3">
         <h2 className="font-semibold">Add</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div><label className="label" htmlFor="cat">Category</label><select id="cat" className="input" value={cat} onChange={(e) => setCat(e.target.value)}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></div>

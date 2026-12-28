@@ -1,0 +1,22 @@
+name: Daily news
+
+# Vercel fetches the news from the 8 sources at every build (npm run build:vercel).
+# This job asks Vercel for one fresh build a day, through a deploy hook kept in the
+# repository secret VERCEL_DEPLOY_HOOK (Vercel: Settings > Git > Deploy Hooks).
+on:
+  schedule:
+    - cron: '17 5 * * *' # daily, 05:17 UTC (07:17 Cairo time in winter)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Vercel for a fresh build
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK is not set; nothing to do."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Build requested."

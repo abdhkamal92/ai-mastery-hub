@@ -23,6 +23,8 @@ export function same(a: unknown, b: unknown): boolean {
 const GROWS = new Set(['max', 'best', 'attempts', 'right', 'wrong', 'tries']);
 /** Free text a person typed: when both sides changed it, keep both. */
 const PROSE = new Set(['note', 'notes']);
+/** Top-level keys whose values are free text keyed by place (the reader's notes per slide). */
+const PROSE_MAPS = new Set(['slide-notes']);
 /** Top-level keys that are plain lists of unique strings. */
 const STRING_SETS = new Set(['activity', 'news-saved']);
 
@@ -81,7 +83,7 @@ export function merge3(base: unknown, local: unknown, remote: unknown, path: str
     return local;
   }
   if (typeof local === 'number' && typeof remote === 'number' && (GROWS.has(field) || path[0] === 'activity-log')) return Math.max(local, remote);
-  if (typeof local === 'string' && typeof remote === 'string' && PROSE.has(field)) {
+  if (typeof local === 'string' && typeof remote === 'string' && (PROSE.has(field) || (path.length === 2 && PROSE_MAPS.has(path[0])))) {
     if (local.includes(remote)) return local;
     if (remote.includes(local)) return remote;
     return `${local}\n\n${remote}`;

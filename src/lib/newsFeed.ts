@@ -11,8 +11,6 @@ export interface Feed {
   items: NewsItem[];
 }
 
-/** The daily snapshot on GitHub Pages (served with CORS open). */
-const LIVE = 'https://abdhkamal92.github.io/ai-mastery-hub/news.json';
 /** Re-check the feed when the app comes back to the foreground after this long. */
 const STALE_MS = 30 * 60 * 1000;
 const CACHE_KEY = 'news-cache';
@@ -39,16 +37,8 @@ async function loadDirect(prev: NewsItem[]): Promise<Feed> {
   return { updatedAt: new Date().toISOString(), sources, items };
 }
 
+/** The site's own copy, fetched fresh from the 8 sources at every deploy (a daily deploy keeps it current). */
 async function loadSnapshot(): Promise<Feed> {
-  // Outside GitHub Pages the bundled copy is as old as the build, so try the live snapshot first.
-  if (location.hostname !== 'abdhkamal92.github.io') {
-    try {
-      const r = await fetch(`${LIVE}?t=${Date.now()}`, { signal: AbortSignal.timeout(6000), cache: 'no-store' });
-      if (r.ok) return onlyOurSources((await r.json()) as Feed);
-    } catch {
-      /* offline or blocked: fall back to the bundled copy */
-    }
-  }
   const r = await fetch(`./news.json?t=${Date.now()}`, { cache: 'no-store' });
   if (!r.ok) throw new Error(`News feed: HTTP ${r.status}`);
   return onlyOurSources((await r.json()) as Feed);

@@ -150,6 +150,22 @@ body.narrow{background:#fff;overflow:hidden}
 
 .nb{white-space:nowrap}[lang=ar] :is(.xl,.yl,.el,.lg li,.heat th,.scatter em){direction:rtl;unicode-bidi:isolate}.narrow .dense .node{max-width:31%;min-width:56px;font-size:12.5px;padding:.3em .4em}
 .narrow .scatter span{max-width:42%;white-space:normal;line-height:1.3}
+
+/* Embedded in the app: the app draws the toolbar and the Previous/Next bar, so the deck fills its frame. */
+.embed .nav,.embed .over{display:none!important}
+.embed.narrow .slide{bottom:0}
+@media (min-width:700px){.embed.narrow .slide{bottom:0}}
+body.embed:not(.narrow){background:transparent}
+/* Each slide's content arrives in a short, gentle sequence. */
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
+@keyframes grow{from{scale:0 1}to{scale:1 1}}
+.slide.on>h2,.slide.on .lead,.slide.on .intro{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .main>*>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.12s + var(--i,0)*.07s)}
+.slide.on .main>*>:nth-child(2){--i:1}.slide.on .main>*>:nth-child(3){--i:2}.slide.on .main>*>:nth-child(4){--i:3}.slide.on .main>*>:nth-child(5){--i:4}.slide.on .main>*>:nth-child(6){--i:5}.slide.on .main>*>:nth-child(7){--i:6}.slide.on .main>*>:nth-child(n+8){--i:7}
+.slide.on .bf{animation:grow .8s .3s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}
+.slide.on.cover .in>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.slide.on.cover .in>:nth-child(2){animation-delay:.1s}.slide.on.cover .in>:nth-child(3){animation-delay:.2s}.slide.on.cover .in>:nth-child(4){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.slide.on *{animation:none!important}}
+@media print{.slide *{animation:none!important}}
 </style></head>
 <body data-id="a8" data-stage="A">
 <main class="deck" id="en" lang="en" dir="ltr"><section class="slide cover"><div class="in"><div class="m">Module 13</div><h1>Evals: measuring AI systems</h1><p>Test sets, graders, LLM-as-judge and statistics: the skill that separates builders from tinkerers.</p><div class="s">Applied Systems · AI Mastery Hub · December 2026</div></div></section>
@@ -313,6 +329,9 @@ A true claim without support is still FAIL.
   const body = document.body;
   const decks = { en: document.getElementById('en'), ar: document.getElementById('ar') };
   const inApp = window.parent !== window;
+  // Embedded: the app draws the toolbar, contents, notes and Previous/Next around the deck and drives it by messages.
+  const embed = inApp && q.get('embed') === '1';
+  body.classList.toggle('embed', embed);
   const tell = (m) => inApp && window.parent.postMessage({ source: 'hub-slides', id: body.dataset.id, ...m }, '*');
   let lang = q.get('lang') === 'ar' ? 'ar' : 'en';
   let at = Math.max(0, (Number(location.hash.slice(1)) || Number(q.get('n')) || 1) - 1);
@@ -321,7 +340,7 @@ A true claim without support is still FAIL.
   const pdf = document.getElementById('pdf');
 
   function fit() {
-    const w = innerWidth, h = innerHeight - 52;
+    const w = innerWidth, h = innerHeight - (embed ? 0 : 52);
     const narrow = w < 700 || (w < 900 && h > w);
     body.classList.toggle('narrow', narrow);
     const k = Math.min(w / 1280, h / 720);
@@ -337,6 +356,11 @@ A true claim without support is still FAIL.
     over.classList.remove('on');
     history.replaceState(null, '', `#${at + 1}`);
     tell({ type: 'at', n: at + 1, total: s.length, lang });
+  }
+  /** The slide titles and the section each one belongs to, for the app's contents list. */
+  function outline() {
+    const txt = (el) => (el ? el.textContent.trim().replace(/\s+/g, ' ') : '');
+    return slides().map((x) => ({ title: txt(x.querySelector('h1,h2')) || txt(x), part: txt(x.querySelector('.top span:first-child')) }));
   }
   function setLang(l) {
     lang = l;
@@ -357,6 +381,7 @@ A true claim without support is still FAIL.
     }));
     fit();
     show(at);
+    tell({ type: 'outline', lang, slides: outline() });
   }
   const step = (d) => show(at + d);
   document.getElementById('prev').onclick = () => step(-1);
@@ -393,6 +418,12 @@ A true claim without support is still FAIL.
     if (Math.abs(dx) > 55 && Math.abs(dx) > 1.8 * Math.abs(dy)) step((dx < 0) === (lang === 'en') ? 1 : -1);
   }, { passive: true });
   addEventListener('resize', fit);
+  addEventListener('message', (e) => {
+    if (e.source !== window.parent || !e.data || e.data.source !== 'hub-slides-app') return;
+    const m = e.data;
+    if (m.type === 'go' && Number.isInteger(m.n)) show(m.n - 1);
+    else if (m.type === 'lang' && (m.lang === 'en' || m.lang === 'ar') && m.lang !== lang) setLang(m.lang);
+  });
   setLang(lang);
 })();
 </script></body></html>

@@ -6,19 +6,17 @@ import { MODULE_ORDER, moduleNo, RULES, STAGES } from '../content/academy';
 import { CRASH_MAP } from '../content/topics';
 import { moduleComplete } from '../lib/academy';
 import { useAcademy } from '../lib/useAcademy';
-import { useLabs, useReading } from '../lib/progress';
+import { useLabs, useQuiz } from '../lib/progress';
 import { useProgress } from '../lib/usePlan';
 import { ChapterGlyph, PathArt, TrackArt } from '../components/Illustrations';
-import { Stagger, item } from '../components/Fx';
 import LearningModeSwitch from '../components/LearningMode';
-import { videoMinutes } from '../lib/videos';
+import { LESSONS, lessonsOf, casesOf, useLessonProgress } from '../lib/useLessons';
+import type { Lesson } from '../lib/lessons';
 
 const pctOf = (n: number, d: number) => Math.round((n / Math.max(1, d)) * 100);
 
 export default function Learn() {
-  const { stages, current, next, certs, quiz } = useAcademy();
-  const [labs] = useLabs();
-  const [reading] = useReading();
+  const { stages, current, next, certs } = useAcademy();
   const { overall: pct } = useProgress();
   const [showMap, setShowMap] = useState(false);
   const nx = next ? chapterById(next) : undefined;
@@ -36,11 +34,7 @@ export default function Learn() {
               <div><div className="text-3xl font-extrabold">{pct}%</div><div className="text-xs text-blue-200">of the path done</div></div>
               <div><div className="text-3xl font-extrabold">{passed}/{stages.length}</div><div className="text-xs text-blue-200">certificates</div></div>
             </div>
-            {nx && (
-              <Link to={`/learn/${nx.id}`} className="btn shine mt-4 bg-white font-semibold text-brand-700 hover:bg-blue-50">
-                Continue: M{moduleNo(nx.id)} {nx.title} →
-              </Link>
-            )}
+            <WatchNext />
             {!nx && !current.passed && <Link to={`/exam/${current.stage.id}`} className="btn shine mt-4 bg-white font-semibold text-brand-700 hover:bg-blue-50">Take the {current.stage.name} exam →</Link>}
             <div className="mt-4"><div className="mb-1 text-xs text-blue-200">How I want to learn</div><LearningModeSwitch dark /></div>
           </div>
@@ -72,36 +66,9 @@ export default function Learn() {
               </div>
             </motion.div>
 
-            <Stagger className="mt-3 grid gap-3 sm:grid-cols-2">
-              {s.modules.map((id) => {
-                const c = chapterById(id)!;
-                const q = quiz[id];
-                const ok = moduleComplete(q);
-                const started = ok || (reading[id]?.max ?? 0) > 0.05 || !!q;
-                const n = c.blocks.filter((b) => b.type === 'interactive').length;
-                return (
-                  <motion.div key={id} variants={item}>
-                    <Link to={`/learn/${id}`} className="card card-hover shine group flex h-full gap-3 !p-4">
-                      <ChapterGlyph id={id} title={c.title} />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-brand-600 dark:text-sky-300">Module {moduleNo(id)} · {c.minutes} min · ▶ {videoMinutes(id) ? `${videoMinutes(id)} min video` : 'video'} · {n} interactive{n === 1 ? '' : 's'}</span>
-                          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${ok ? 'bg-emerald-500 shadow-[0_0_8px_#10b981]' : started ? 'bg-amber-400 shadow-[0_0_8px_#f59e0b]' : 'bg-slate-300 dark:bg-slate-600'}`} aria-label={ok ? 'complete' : started ? 'in progress' : 'not started'} />
-                        </div>
-                        <h3 className="mt-0.5 font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-sky-200">{c.title}</h3>
-                        <p className="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{c.summary}</p>
-                        {(q || labs[id]?.done) && (
-                          <div className="mt-2 flex flex-wrap gap-1">
-                            {q && <span className={`chip !text-[10px] ${ok ? '!bg-emerald-100 !text-emerald-800 dark:!bg-emerald-500/20 dark:!text-emerald-200' : '!bg-amber-100 !text-amber-900 dark:!bg-amber-500/20 dark:!text-amber-200'}`}>Quiz {q.best}/{q.total}{ok ? '' : ` · need ${Math.ceil(RULES.moduleQuizPass * q.total)}`}</span>}
-                            {labs[id]?.done && <span className="chip !bg-emerald-100 !text-[10px] !text-emerald-800 dark:!bg-emerald-500/20 dark:!text-emerald-200">Lab done</span>}
-                          </div>
-                        )}
-                      </div>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </Stagger>
+            <div className="mt-3 grid gap-3 lg:grid-cols-2">
+              {s.modules.map((id) => <ModuleCard key={id} id={id} />)}
+            </div>
 
             {/* Stage exam */}
             <div className={`mt-3 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center ${st.passed ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10' : st.unlocked ? 'border-brand-300 bg-brand-50 dark:border-sky-500/30 dark:bg-sky-500/10' : 'border-slate-200 bg-white/60 dark:border-white/10 dark:bg-white/[.03]'}`}>
@@ -157,3 +124,72 @@ export default function Learn() {
   );
 }
 
+
+/** The next two lessons, as on the Home page. */
+function WatchNext() {
+  const p = useLessonProgress();
+  const i = LESSONS.findIndex((l) => l.id === p.next.id);
+  const two = LESSONS.slice(i, i + 2);
+  return (
+    <div className="mt-4">
+      <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-sky-300">Watch next</div>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {two.map((l) => (
+          <Link key={l.id} to={`/lesson/${l.id}`} className="flex items-center gap-3 rounded-xl bg-white/10 p-2.5 ring-1 ring-white/15 transition hover:bg-white/20">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-sm text-brand-700">▶</span>
+            <span className="min-w-0"><span className="block truncate text-sm font-semibold">{l.title}</span><span className="block text-xs text-blue-200">M{moduleNo(l.module)} · {l.minutes} min</span></span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** One module: its slides, its lessons in order, its reading and its review. */
+function ModuleCard({ id }: { id: string }) {
+  const c = chapterById(id)!;
+  const p = useLessonProgress();
+  const [quiz] = useQuiz();
+  const [labs] = useLabs();
+  const ls = lessonsOf(id);
+  const done = ls.filter(p.done).length;
+  const q = quiz[id];
+  const ok = moduleComplete(q);
+  const row = 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition hover:bg-brand-50 dark:hover:bg-white/5';
+  return (
+    <section id={`m-${id}`} className="card flex scroll-mt-20 flex-col !p-4" aria-labelledby={`mh-${id}`}>
+      <header className="mb-2 flex gap-3">
+        <ChapterGlyph id={id} title={c.title} />
+        <div className="min-w-0 flex-1">
+          <h3 id={`mh-${id}`} className="font-bold leading-snug"><span className="text-brand-600 dark:text-sky-300">{moduleNo(id)}.</span> {c.title}</h3>
+          <p className="mt-0.5 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{c.summary}</p>
+          <div className="mt-1 text-xs text-slate-500">{done} of {ls.length} lesson{ls.length === 1 ? '' : 's'} finished{ok ? ' · module complete' : ''}</div>
+        </div>
+      </header>
+      <div className="flex flex-1 flex-col gap-1.5">
+        <Link to={`/slides/${id}`} className={`${row} border-2 border-brand-400/70 dark:border-sky-400/50`}>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700 dark:bg-white/10 dark:text-sky-300" aria-hidden>▦</span>
+          <span className="min-w-0 flex-1"><b className="block">Module slides</b><span className="text-xs text-slate-500">interactive slides, English and عربي</span></span>
+        </Link>
+        {ls.map((l) => <LessonRow key={l.id} l={l} done={p.done(l)} started={p.started(l)} />)}
+        <Link to={`/learn/${id}`} className={row}>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 dark:bg-white/10" aria-hidden>📖</span>
+          <span className="min-w-0 flex-1"><b className="block">Read the module</b><span className="text-xs text-slate-500">{c.minutes} min · reading, interactives and the lab{labs[id]?.done ? ' · lab done' : ''}</span></span>
+        </Link>
+        <Link to={`/learn/${id}/review`} className={row}>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 dark:bg-white/10" aria-hidden>☷</span>
+          <span className="min-w-0 flex-1"><b className="block">Module review</b><span className="text-xs text-slate-500">{casesOf(id).length} problems with solutions, and {c.quiz.length} questions{q ? ` · best ${q.best}/${q.total}${ok ? '' : `, need ${Math.ceil(RULES.moduleQuizPass * q.total)}`}` : ''}</span></span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function LessonRow({ l, done, started }: { l: Lesson; done: boolean; started: boolean }) {
+  return (
+    <Link to={`/lesson/${l.id}`} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-sm transition hover:bg-brand-50 dark:bg-white/[.04] dark:hover:bg-white/10">
+      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs text-white ${done ? 'bg-emerald-500' : 'bg-gradient-to-br from-brand-600 to-sky-400'}`}>{done ? '✓' : '▶'}</span>
+      <span className="min-w-0 flex-1"><b className="block leading-snug">{l.title}</b><span className="text-xs text-slate-500">{l.minutes} min{started && !done ? ' · in progress' : ''}</span></span>
+    </Link>
+  );
+}

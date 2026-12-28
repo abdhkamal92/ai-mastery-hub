@@ -2,7 +2,7 @@
 
 An interactive learning hub for mastering **AI system architecture** (RAG, agents, tool use, MCP, evals, cost and latency) and **expert use of AI platforms** (Claude, ChatGPT, Gemini / Gemini Notebook, Microsoft 365 Copilot, coding agents). One codebase runs on the web and as an Android app.
 
-**Live site (after first deploy):** `https://abdhkamal92.github.io/ai-mastery-hub/`
+**Website:** a private Vercel deployment with Supabase sign-in and sync (setup in `docs/web-deploy.md`). GitHub Pages is no longer used.
 
 ## What's inside
 

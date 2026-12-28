@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../src/content';
-import { readSlideMessage, resumeSlide, slidesPdfUrl, slidesUrl } from '../src/lib/slides';
+import { deckCommand, groupOutline, readSlideMessage, resumeSlide, slidesPdfUrl, slidesUrl } from '../src/lib/slides';
 
 const sources = import.meta.glob('../src/content/slides/*.deck', { query: '?raw' });
 const decks = import.meta.glob<string>('../public/slides/*.html', { query: '?raw', import: 'default', eager: true });
@@ -41,5 +41,22 @@ describe('deck messages', () => {
   it('builds relative addresses, so they work in the app and on any host', () => {
     expect(slidesUrl('a1', 'ar', 4)).toBe('./slides/a1.html?lang=ar#4');
     expect(slidesPdfUrl('a1', 'en')).toBe('./slides/a1-en.pdf');
+    expect(slidesUrl('a1', 'en', 2, true)).toBe('./slides/a1.html?lang=en&embed=1#2');
+  });
+  it('reads the outline and groups it by section', () => {
+    const slides = [{ title: 'Cover', part: '' }, { title: 'A', part: 'One' }, { title: 'B', part: 'One' }, { title: 'C', part: 'Two' }, { title: 'Sources', part: '' }, { bad: 1 }];
+    const m = readSlideMessage({ ...at, type: 'outline', slides }, 'a1');
+    expect(m).toEqual({ type: 'outline', lang: 'ar', slides: slides.slice(0, 5) });
+    expect(groupOutline(slides.slice(0, 5) as { title: string; part: string }[]).map((g) => [g.part, g.items.map((i) => i.n)])).toEqual([['', [1]], ['One', [2, 3]], ['Two', [4]], ['', [5]]]);
+  });
+  it('labels its own commands so a deck can tell them apart', () => {
+    expect(deckCommand({ type: 'go', n: 3 })).toEqual({ source: 'hub-slides-app', type: 'go', n: 3 });
+  });
+  it('every built deck understands the app and animates its slides', () => {
+    for (const html of Object.values(decks)) {
+      expect(html).toContain("q.get('embed') === '1'");
+      expect(html).toContain('hub-slides-app');
+      expect(html).toContain('@keyframes rise');
+    }
   });
 });

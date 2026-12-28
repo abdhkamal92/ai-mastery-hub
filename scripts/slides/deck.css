@@ -149,3 +149,19 @@ body.narrow{background:#fff;overflow:hidden}
 
 .nb{white-space:nowrap}[lang=ar] :is(.xl,.yl,.el,.lg li,.heat th,.scatter em){direction:rtl;unicode-bidi:isolate}.narrow .dense .node{max-width:31%;min-width:56px;font-size:12.5px;padding:.3em .4em}
 .narrow .scatter span{max-width:42%;white-space:normal;line-height:1.3}
+
+/* Embedded in the app: the app draws the toolbar and the Previous/Next bar, so the deck fills its frame. */
+.embed .nav,.embed .over{display:none!important}
+.embed.narrow .slide{bottom:0}
+@media (min-width:700px){.embed.narrow .slide{bottom:0}}
+body.embed:not(.narrow){background:transparent}
+/* Each slide's content arrives in a short, gentle sequence. */
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
+@keyframes grow{from{scale:0 1}to{scale:1 1}}
+.slide.on>h2,.slide.on .lead,.slide.on .intro{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .main>*>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.12s + var(--i,0)*.07s)}
+.slide.on .main>*>:nth-child(2){--i:1}.slide.on .main>*>:nth-child(3){--i:2}.slide.on .main>*>:nth-child(4){--i:3}.slide.on .main>*>:nth-child(5){--i:4}.slide.on .main>*>:nth-child(6){--i:5}.slide.on .main>*>:nth-child(7){--i:6}.slide.on .main>*>:nth-child(n+8){--i:7}
+.slide.on .bf{animation:grow .8s .3s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}
+.slide.on.cover .in>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.slide.on.cover .in>:nth-child(2){animation-delay:.1s}.slide.on.cover .in>:nth-child(3){animation-delay:.2s}.slide.on.cover .in>:nth-child(4){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.slide.on *{animation:none!important}}
+@media print{.slide *{animation:none!important}}

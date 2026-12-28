@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit",
     "news": "node scripts/fetch-news.mjs",
-    "build:web": "tsc -b && vite build && vite build --config login/vite.config.ts"
+    "build:web": "tsc -b && vite build && vite build --config login/vite.config.ts",
+    "build:vercel": "node scripts/fetch-news.mjs; npm run build:web"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^9.0.0",
