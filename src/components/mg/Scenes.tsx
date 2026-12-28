@@ -1,4 +1,5 @@
 import katex from 'katex';
+import { shuffleSeeded } from '../../lib/lessons';
 import 'katex/dist/katex.min.css';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -12,7 +13,20 @@ import Icon from './Icon';
  * Motion-graphics scenes. Every frame is a pure function of the scene clock, so seeking, pausing and
  * frame-by-frame rendering are exact. Sizes use container units (cqw) so the stage scales to any width.
  */
-export interface SceneProps { scene: MgScene; t: number; dur: number; beat: number; beatStarts: number[]; clock: number; chosen?: number | null; onChoose?: (i: number) => void }
+export interface SceneProps { scene: MgScene; t: number; dur: number; beat: number; beatStarts: number[]; rtl?: boolean; clock: number; chosen?: number | null; onChoose?: (i: number) => void }
+
+/** Words that enter one by one. Runs of Latin words stay together, or a right-to-left row would reverse them. */
+export function splitWords(text: string, rtl?: boolean): string[] {
+  const words = text.split(' ');
+  if (!rtl) return words;
+  const latin = (w: string) => /[A-Za-z0-9]/.test(w) && !/[\u0620-\u064A]/.test(w);
+  return words.reduce<string[]>((out, w) => {
+    const last = out[out.length - 1];
+    if (last && latin(last) && latin(w)) out[out.length - 1] = `${last} ${w}`;
+    else out.push(w);
+    return out;
+  }, []);
+}
 
 const rise = (v: number, d = 3): React.CSSProperties => ({
   opacity: clamp01(v * 1.4),
@@ -82,8 +96,8 @@ export function SceneArt(p: SceneProps) {
 
 type K<T extends MgScene['kind']> = SceneProps & { s: Extract<MgScene, { kind: T }> };
 
-function Opener({ s, t, beatStarts, clock }: K<'opener'>) {
-  const words = s.title.split(' ');
+function Opener({ s, t, beatStarts, rtl, clock }: K<'opener'>) {
+  const words = splitWords(s.title, rtl);
   return (
     <div className="relative m-auto flex w-full flex-col items-center text-center">
       <Orbits clock={clock} v={enter(t, 0, 1.2)} />
@@ -107,7 +121,7 @@ function PromptLine({ t, at, clock }: { t: number; at: number; clock: number }) 
   const steps = ['Text in', 'Model', 'Text out'];
   const x = (clock * 0.45) % 1;
   return (
-    <div className="relative mt-[3cqw] flex items-center gap-[1.4cqw]" style={{ opacity: v }}>
+    <div dir="ltr" className="relative mt-[3cqw] flex items-center gap-[1.4cqw]" style={{ opacity: v }}>
       {steps.map((st, i) => (
         <div key={st} className="flex items-center gap-[1.4cqw]">
           <span style={pop(enter(t, at + i * 0.25, 0.6))} className={`rounded-[1cqw] px-[1.8cqw] py-[0.8cqw] text-[1.9cqw] font-bold ring-1 ${i === 1 ? 'bg-gradient-to-br from-sky-400 to-blue-600 ring-white/60' : 'bg-white/10 ring-white/20'}`}>{st}</span>
@@ -136,7 +150,7 @@ function Orbits({ clock, v }: { clock: number; v: number }) {
   );
 }
 
-function ChapterCard({ s, t, dur }: K<'chapter'>) {
+function ChapterCard({ s, t, dur, rtl }: K<'chapter'>) {
   const n = String(s.n).padStart(2, '0');
   const wipe = easeInOut(enter(t, 0, 0.9));
   return (
@@ -144,7 +158,7 @@ function ChapterCard({ s, t, dur }: K<'chapter'>) {
       <div className="pointer-events-none absolute -inset-[20cqw] bg-gradient-to-r from-transparent via-sky-400/25 to-transparent" style={{ transform: `translateX(${(wipe * 2 - 1) * 120}%) skewX(-20deg)` }} />
       <div className="relative text-[17cqw] font-black leading-none text-transparent" style={{ WebkitTextStroke: '0.25cqw rgba(125,211,252,.85)', ...pop(enter(t, 0.05, 0.8)), transform: `scale(${0.7 + easeBack(enter(t, 0.05, 0.8)) * 0.3 + (t / Math.max(1, dur)) * 0.05})` }}>{n}</div>
       <div className="relative max-w-[55cqw]">
-        <div style={rise(enter(t, 0.25, 0.6))} className="text-[1.8cqw] font-bold uppercase tracking-[0.3em] text-cyan-300">Chapter {s.n}</div>
+        <div style={rise(enter(t, 0.25, 0.6))} className="text-[1.8cqw] font-bold uppercase tracking-[0.3em] text-cyan-300">{rtl ? 'الجزء' : 'Chapter'} {s.n}</div>
         <div className="overflow-hidden"><div className="text-[5.2cqw] font-black leading-[1.05] tracking-tight" style={{ transform: `translateY(${(1 - easeOut(enter(t, 0.4, 0.7))) * 110}%)` }}>{s.title}</div></div>
         {s.sub && <div style={rise(enter(t, 0.8, 0.6))} className="mt-[1cqw] text-[2.2cqw] text-blue-100/85">{s.sub}</div>}
       </div>
@@ -232,7 +246,7 @@ function Cards({ s, t, beat, beatStarts, clock }: K<'cards'>) {
   );
 }
 
-function Flow({ s, t, beat, beatStarts, clock }: K<'flow' | 'cycle'>) {
+function Flow({ s, t, beat, beatStarts, rtl, clock }: K<'flow' | 'cycle'>) {
   const lead = s.lead ?? 1;
   const steps = s.steps;
   const n = steps.length;
@@ -247,7 +261,7 @@ function Flow({ s, t, beat, beatStarts, clock }: K<'flow' | 'cycle'>) {
     const per = Math.ceil(n / 2);
     if (i < per) return { x: ((i + 0.5) / per) * 100, y: 25 };
     return { x: ((per - 1 - (i - per) + 0.5) / per) * 100, y: 75 };
-  });
+  }).map((p) => (rtl ? { x: 100 - p.x, y: p.y } : p)); // Arabic reads the flow from the right
   const times = steps.map((_, i) => revealTime(i, n, beatStarts, lead, s.at));
   const wide = !loop && n <= 4;
   return (
@@ -288,7 +302,7 @@ function Flow({ s, t, beat, beatStarts, clock }: K<'flow' | 'cycle'>) {
   );
 }
 
-function Compare({ s, t, beatStarts }: K<'compare'>) {
+function Compare({ s, t, beatStarts, rtl }: K<'compare'>) {
   const B = beatStarts.length;
   const at = (b: number) => beatStarts[Math.min(B - 1, b)];
   const lAt = at(B > 2 ? 1 : 0), rAt = at(B > 2 ? 2 : 1);
@@ -298,7 +312,7 @@ function Compare({ s, t, beatStarts }: K<'compare'>) {
     const v = enter(t, start, 0.7);
     const L = side === 'left';
     return (
-      <div className={`rounded-[1.8cqw] p-[2cqw] ring-1 ${L ? 'bg-white/[.07] ring-white/15' : 'bg-gradient-to-br from-sky-500/35 to-blue-700/35 ring-cyan-200/50'}`} style={{ opacity: clamp01(v * 1.5), transform: `translateX(${(1 - easeOut(v)) * (L ? -8 : 8)}cqw)` }}>
+      <div className={`rounded-[1.8cqw] p-[2cqw] ring-1 ${L ? 'bg-white/[.07] ring-white/15' : 'bg-gradient-to-br from-sky-500/35 to-blue-700/35 ring-cyan-200/50'}`} style={{ opacity: clamp01(v * 1.5), transform: `translateX(${(1 - easeOut(v)) * (L === !rtl ? -8 : 8)}cqw)` }}>
         <div className="mb-[1.4cqw] flex items-center gap-[1.2cqw]">
           <Badge icon={c.icon} v={v} active={!L} size={4.4} />
           <div className={`text-[2.5cqw] font-extrabold ${L ? 'text-slate-100' : 'text-cyan-100'}`}>{c.h}</div>
@@ -343,7 +357,7 @@ function Stat({ s, t, beatStarts }: K<'stat'>) {
           <circle cx={50} cy={50} r={44} fill="none" stroke="url(#mgStatG)" strokeWidth={5} strokeLinecap="round" strokeDasharray={276.5} strokeDashoffset={276.5 * (1 - v)} />
           <defs><linearGradient id="mgStatG"><stop offset="0" stopColor="#67e8f9" /><stop offset="1" stopColor="#3b82f6" /></linearGradient></defs>
         </svg>
-        <div className="text-[7cqw] font-black tabular-nums" style={{ textShadow: '0 0 3cqw rgba(56,189,248,.6)' }}>{s.prefix}{val}{s.suffix}</div>
+        <div dir="ltr" className="text-[7cqw] font-black tabular-nums" style={{ textShadow: '0 0 3cqw rgba(56,189,248,.6)' }}>{s.prefix}{val}{s.suffix}</div>
       </div>
       <div style={rise(enter(t, beatStarts[1] ?? 1.5, 0.6))} className="max-w-[70cqw] text-[2.4cqw] text-blue-100">{s.caption}</div>
     </div>
@@ -382,7 +396,7 @@ function Chat({ s, t, beatStarts, clock }: K<'chat'>) {
 
 const TOKEN_HUES = ['bg-sky-400/30 ring-sky-300/60', 'bg-violet-400/25 ring-violet-300/60', 'bg-emerald-400/25 ring-emerald-300/60', 'bg-amber-300/25 ring-amber-200/60', 'bg-rose-400/25 ring-rose-300/60'];
 
-function Tokens({ s, t, beatStarts }: K<'tokens'>) {
+function Tokens({ s, t, beatStarts, rtl }: K<'tokens'>) {
   const toks = useMemo(() => roughTokens(s.text), [s.text]);
   const splitAt = beatStarts[1] ?? 2;
   const sp = easeInOut(enter(t, splitAt - 0.4, 1.2));
@@ -392,9 +406,9 @@ function Tokens({ s, t, beatStarts }: K<'tokens'>) {
       <Heading text={s.title} t={t} />
       <div className="m-auto flex w-full flex-col items-center">
         {sp <= 0 ? (
-          <div className="rounded-[1.4cqw] bg-white/10 px-[2.4cqw] py-[1.6cqw] font-mono text-[3cqw] ring-1 ring-white/20">{s.text.slice(0, shown)}<span className="opacity-60">▍</span></div>
+          <div className="rounded-[1.4cqw] bg-white/10 px-[2.4cqw] py-[1.6cqw] font-mono text-[3cqw] ring-1 ring-white/20" dir="ltr">{s.text.slice(0, shown)}<span className="opacity-60">▍</span></div>
         ) : (
-          <div className="flex flex-wrap justify-center font-mono text-[3cqw]" style={{ gap: `${sp * 0.9}cqw` }}>
+          <div className="flex flex-wrap justify-center font-mono text-[3cqw]" dir="ltr" style={{ gap: `${sp * 0.9}cqw` }}>
             {toks.map((tk, i) => {
               const v = enter(t, splitAt - 0.4 + i * 0.07, 0.4);
               return <span key={i} className={`whitespace-pre rounded-[0.8cqw] px-[0.5cqw] py-[0.4cqw] ring-1 ${TOKEN_HUES[i % TOKEN_HUES.length]}`} style={{ transform: `translateY(${(1 - easeBack(v)) * -1.5}cqw)`, opacity: 0.4 + 0.6 * v }}>{tk.replace(/^ /, '·')}</span>;
@@ -403,7 +417,7 @@ function Tokens({ s, t, beatStarts }: K<'tokens'>) {
         )}
         <div className="mt-[3cqw] flex items-baseline gap-[1cqw]" style={rise(enter(t, splitAt, 0.6))}>
           <span className="text-[6cqw] font-black tabular-nums text-cyan-200">{Math.round(easeOut(enter(t, splitAt, 1.2)) * toks.length)}</span>
-          <span className="text-[2.4cqw] text-blue-100">tokens · {s.text.length} characters · illustrative split</span>
+          <span className="text-[2.4cqw] text-blue-100">{rtl ? `tokens · ${s.text.length} حرف · تقسيم توضيحي` : `tokens · ${s.text.length} characters · illustrative split`}</span>
         </div>
         {s.note && <div className="mt-[1.6cqw] rounded-full bg-white/10 px-[2cqw] py-[0.8cqw] text-[1.9cqw] text-blue-100 ring-1 ring-white/15" style={rise(enter(t, beatStarts[Math.min(2, beatStarts.length - 1)] ?? 4, 0.6))}>{s.note}</div>}
       </div>
@@ -420,11 +434,11 @@ function Code({ s, t, beatStarts, clock }: K<'code'>) {
   const shake = err > 0 && err < 1 ? Math.sin(clock * 60) * (1 - err) * 0.6 : 0;
   // Shrink long lines to fit the 80cqw window (monospace ≈ 0.6em per character); wrap anything still too long.
   const longest = Math.max(...s.lines.map((l) => l.length), 1);
-  const fontCqw = Math.max(1.35, Math.min(2.1, 116 / longest));
+  const fontCqw = Math.max(1.35, Math.min(2.1, 116 / longest, 17 / s.lines.length)); // nine lines still fit the frame
   return (
     <div className="flex h-full w-full flex-col">
       <Heading text={s.title} t={t} />
-      <div className="mx-auto mt-[2.2cqw] w-[80cqw] overflow-hidden rounded-[1.6cqw] bg-[#020617]/90 ring-1 ring-white/15 shadow-[0_2cqw_5cqw_-2cqw_rgba(0,0,0,.8)]" style={{ ...rise(enter(t, 0, 0.6)), marginLeft: `calc(50% - 40cqw + ${shake}cqw)` }}>
+      <div dir="ltr" className="mx-auto mt-[2.2cqw] w-[80cqw] overflow-hidden rounded-[1.6cqw] bg-[#020617]/90 ring-1 ring-white/15 shadow-[0_2cqw_5cqw_-2cqw_rgba(0,0,0,.8)]" style={{ ...rise(enter(t, 0, 0.6)), marginLeft: `calc(50% - 40cqw + ${shake}cqw)` }}>
         <div className="flex items-center gap-[0.8cqw] bg-white/[.06] px-[1.6cqw] py-[0.9cqw]">
           {['bg-rose-400', 'bg-amber-300', 'bg-emerald-400'].map((c) => <span key={c} className={`h-[1.1cqw] w-[1.1cqw] rounded-full ${c}`} />)}
           <span className="ml-[1cqw] text-[1.6cqw] text-slate-400">{s.file ?? `response.${s.lang ?? 'txt'}`}</span>
@@ -483,7 +497,7 @@ function Bars({ s, t, beatStarts }: K<'bars'>) {
           const last = i === n - 1;
           return (
             <div key={i} style={{ opacity: clamp01(enter(t, at, 0.3) * 2) }}>
-              <div className="flex justify-between" style={{ fontSize: `${2.1 * Math.max(0.78, k)}cqw`, marginBottom: `${0.6 * k}cqw` }}><span className={last ? 'font-bold text-cyan-100' : 'text-blue-100'}>{b.label}</span><span className="font-bold tabular-nums">{s.unit ? barValue(b.value, v, s.unit) : ''}</span></div>
+              <div className="flex justify-between" style={{ fontSize: `${2.1 * Math.max(0.78, k)}cqw`, marginBottom: `${0.6 * k}cqw` }}><span className={last ? 'font-bold text-cyan-100' : 'text-blue-100'}>{b.label}</span><span className="font-bold tabular-nums" dir="ltr">{s.unit ? barValue(b.value, v, s.unit) : ''}</span></div>
               <div className="overflow-hidden rounded-full bg-white/10" style={{ height: `${3.2 * k}cqw` }}>
                 <div className={`h-full rounded-full ${last ? 'bg-gradient-to-r from-cyan-300 to-sky-500 shadow-[0_0_2cqw_rgba(34,211,238,.6)]' : 'bg-gradient-to-r from-blue-500 to-sky-400'}`} style={{ width: `${(b.value / max) * 100 * v}%` }} />
               </div>
@@ -561,11 +575,11 @@ function Equation({ s, t, beatStarts }: K<'equation'>) {
     <div className="flex h-full w-full flex-col">
       <Heading text={s.title} t={t} />
       <div className="m-auto flex flex-col items-center">
-        <div ref={boxRef} className="rounded-[2cqw] bg-white/[.06] px-[4cqw] py-[1.6cqw] ring-1 ring-cyan-200/30 [&_.katex-display]:m-0" style={{ fontSize: `${3.6 * fit}cqw`, clipPath: `inset(0 ${(1 - easeInOut(v)) * 100}% 0 0)`, textShadow: '0 0 2cqw rgba(56,189,248,.45)' }} dangerouslySetInnerHTML={{ __html: html }} />
+        <div ref={boxRef} dir="ltr" className="rounded-[2cqw] bg-white/[.06] px-[4cqw] py-[1.6cqw] ring-1 ring-cyan-200/30 [&_.katex-display]:m-0" style={{ fontSize: `${3.6 * fit}cqw`, clipPath: `inset(0 ${(1 - easeInOut(v)) * 100}% 0 0)`, textShadow: '0 0 2cqw rgba(56,189,248,.45)' }} dangerouslySetInnerHTML={{ __html: html }} />
         <div className="mt-[2.4cqw] flex flex-wrap justify-center gap-[1.4cqw]">
           {parts.map((pt, i) => (
-            <div key={i} className="flex items-center gap-[1cqw] rounded-full bg-white/10 py-[0.6cqw] pl-[0.6cqw] pr-[1.8cqw] ring-1 ring-white/20" style={pop(enter(t, (beatStarts[1] ?? 2) * 0.35 + 1 + i * 0.5, 0.6))}>
-              <span className="grid min-w-[4cqw] place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-sky-500 px-[1cqw] py-[0.3cqw] text-[1.8cqw] font-black text-[#03102e]">{pt.label}</span>
+            <div key={i} className="flex items-center gap-[1cqw] rounded-full bg-white/10 py-[0.6cqw] ps-[0.6cqw] pe-[1.8cqw] ring-1 ring-white/20" style={pop(enter(t, (beatStarts[1] ?? 2) * 0.35 + 1 + i * 0.5, 0.6))}>
+              <span className="grid min-w-[4cqw] place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-sky-500 px-[1cqw] py-[0.3cqw] text-[1.8cqw] font-black text-[#03102e]" dir="auto">{pt.label}</span>
               <span className="text-[1.9cqw] text-blue-50">{pt.text}</span>
             </div>
           ))}
@@ -590,8 +604,8 @@ function Dist({ s, t, beat, beatStarts }: K<'dist'>) {
   return (
     <div className="flex h-full w-full flex-col">
       <Heading text={s.title} t={t} />
-      {s.prompt && <div className="mt-[1.6cqw] font-mono text-[2.3cqw] text-blue-100" style={rise(enter(t, 0.2, 0.6))}>{s.prompt}</div>}
-      <div className="mt-[1.6cqw] flex flex-1 gap-[3cqw]">
+      {s.prompt && <div dir="ltr" className="mt-[1.6cqw] font-mono text-[2.3cqw] text-blue-100" style={rise(enter(t, 0.2, 0.6))}>{s.prompt}</div>}
+      <div dir="ltr" className="mt-[1.6cqw] flex flex-1 gap-[3cqw]">
         <div className="flex flex-1 items-end gap-[2cqw] border-b border-white/25 pb-[0.4cqw]">
           {s.tokens.map((tk, i) => {
             const h = probs[i] * grow;
@@ -619,8 +633,8 @@ function Dist({ s, t, beat, beatStarts }: K<'dist'>) {
   );
 }
 
-function Callout({ s, t, beatStarts }: K<'callout'>) {
-  const words = s.text.split(' ');
+function Callout({ s, t, beatStarts, rtl }: K<'callout'>) {
+  const words = splitWords(s.text, rtl);
   const tone = s.tone === 'warn' ? { icon: 'warn' as const, c: 'text-amber-300', bar: 'from-amber-300 to-rose-400' } : s.tone === 'tip' ? { icon: 'bolt' as const, c: 'text-emerald-300', bar: 'from-emerald-300 to-cyan-400' } : { icon: 'spark' as const, c: 'text-cyan-300', bar: 'from-cyan-300 to-blue-500' };
   return (
     <div className="m-auto flex max-w-[78cqw] flex-col items-center text-center">
@@ -693,7 +707,7 @@ function Sketch({ s, t, beat, beatStarts, clock }: K<'sketch'>) {
   return <div className="grid h-full w-full grid-cols-[1.1fr_1fr] items-center gap-[3cqw]">{right ? <>{text}{art}</> : <>{art}{text}</>}</div>;
 }
 
-function Checkpoint({ s, t, beat, beatStarts, chosen, onChoose }: K<'checkpoint'>) {
+function Checkpoint({ s, t, beat, beatStarts, rtl, chosen, onChoose }: K<'checkpoint'>) {
   const revealAt = beatStarts[1] ?? Infinity;
   const revealed = beat >= 1;
   const rv = enter(t, revealAt, 0.6);
@@ -701,13 +715,13 @@ function Checkpoint({ s, t, beat, beatStarts, chosen, onChoose }: K<'checkpoint'
   return (
     <div className="flex h-full w-full flex-col">
       <div className="flex items-center gap-[1.2cqw]" style={rise(enter(t, 0, 0.5))}>
-        <span className="rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-[1.6cqw] py-[0.5cqw] text-[1.7cqw] font-black uppercase tracking-widest text-[#1a0f00]">{s.predict ? 'Predict' : 'Checkpoint'}</span>
-        <span className="text-[1.8cqw] text-blue-100/80">{revealed ? 'Here is the answer' : onChoose ? 'Tap your answer' : 'Pause and think'}</span>
+        <span className="rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-[1.6cqw] py-[0.5cqw] text-[1.7cqw] font-black uppercase tracking-widest text-[#1a0f00]">{rtl ? (s.predict ? 'توقّع' : 'سؤال') : s.predict ? 'Predict' : 'Checkpoint'}</span>
+        <span className="text-[1.8cqw] text-blue-100/80">{rtl ? (revealed ? 'الإجابة أهي' : onChoose ? 'دوس على إجابتك' : 'وقّف وفكّر') : revealed ? 'Here is the answer' : onChoose ? 'Tap your answer' : 'Pause and think'}</span>
       </div>
       <h3 className="mt-[1.4cqw] text-[3.2cqw] font-extrabold leading-tight" style={rise(enter(t, 0.15, 0.6))}>{s.question}</h3>
       <div className="mt-[2cqw] grid grid-cols-2 gap-[1.4cqw]">
-        {s.options.map((o, i) => {
-          const v = enter(t, 0.5 + i * 0.15, 0.5);
+        {shuffleSeeded(s.options.map((o, i) => ({ o, i })), s.question).map(({ o, i }, pos) => {
+          const v = enter(t, 0.5 + pos * 0.15, 0.5);
           const right = revealed && i === s.answer;
           const wrong = revealed && chosen === i && i !== s.answer;
           const picked = !revealed && chosen === i;
@@ -718,9 +732,9 @@ function Checkpoint({ s, t, beat, beatStarts, chosen, onChoose }: K<'checkpoint'
               disabled={!onChoose || revealed}
               onClick={(e) => { e.stopPropagation(); onChoose?.(i); }}
               style={{ ...rise(v, 1.5), transform: `${rise(v, 1.5).transform} scale(${right ? 1 + rv * 0.03 : 1})` }}
-              className={`flex items-center gap-[1.2cqw] rounded-[1.4cqw] p-[1.4cqw] text-left text-[2.1cqw] leading-snug ring-1 transition-colors ${right ? 'bg-emerald-400/25 ring-emerald-300' : wrong ? 'bg-rose-500/25 ring-rose-300' : picked ? 'bg-sky-500/35 ring-cyan-200' : 'bg-white/[.07] ring-white/20'} ${onChoose && !revealed ? 'cursor-pointer hover:bg-white/15' : 'cursor-default'} ${revealed && !right && !wrong ? 'opacity-50' : ''}`}
+              className={`flex items-center gap-[1.2cqw] rounded-[1.4cqw] p-[1.4cqw] text-start text-[2.1cqw] leading-snug ring-1 transition-colors ${right ? 'bg-emerald-400/25 ring-emerald-300' : wrong ? 'bg-rose-500/25 ring-rose-300' : picked ? 'bg-sky-500/35 ring-cyan-200' : 'bg-white/[.07] ring-white/20'} ${onChoose && !revealed ? 'cursor-pointer hover:bg-white/15' : 'cursor-default'} ${revealed && !right && !wrong ? 'opacity-50' : ''}`}
             >
-              <span className={`grid h-[3.4cqw] w-[3.4cqw] shrink-0 place-items-center rounded-full text-[1.8cqw] font-black ${right ? 'bg-emerald-300 text-[#03210f]' : wrong ? 'bg-rose-300 text-[#2a0410]' : 'bg-white/15'}`}>{right ? '✓' : wrong ? '✗' : L[i]}</span>
+              <span className={`grid h-[3.4cqw] w-[3.4cqw] shrink-0 place-items-center rounded-full text-[1.8cqw] font-black ${right ? 'bg-emerald-300 text-[#03210f]' : wrong ? 'bg-rose-300 text-[#2a0410]' : 'bg-white/15'}`}>{right ? '✓' : wrong ? '✗' : L[pos]}</span>
               {o}
             </button>
           );

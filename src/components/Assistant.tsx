@@ -1,3 +1,4 @@
+import { useBackClose } from '../lib/useBackClose';
 import { AnimatePresence, motion } from 'framer-motion';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -9,6 +10,7 @@ const AssistantPanel = lazy(() => import('./AssistantPanel'));
 /** Floating launcher on the right. The panel code loads only when first opened. */
 export default function Assistant() {
   const [open, setOpen] = useState(false);
+  useBackClose(open, () => setOpen(false));
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const loc = useLocation();
   const chapterId = /^\/learn\/([a-z]\d+)/.exec(loc.pathname)?.[1];

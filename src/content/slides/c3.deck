@@ -1,0 +1,110 @@
+# What are you selling? || إنت بتبيع إيه؟
+== cols : Everyone rents the same engine || الكل مأجر نفس المحرك
+> The model is available to your competitors on the same day and at the same price. So the model cannot be the advantage. || الـ model متاح لمنافسينك في نفس اليوم وبنفس السعر. يعني الـ model ماينفعش يبقى الميزة.
+*- Easy to copy || سهل يتنسخ
+- A chat window with a good prompt || شاشة chat و prompt حلو
+- "Now with AI" || "Now with AI"
+- One feature that the platforms add next month || feature واحدة المنصات هتضيفها الشهر الجاي
+*+ Hard to copy || صعب يتنسخ
+- Data that only you have || data عندك إنت بس
+- A place inside the customer's daily work || مكان جوه شغل العميل اليومي
+- Proof of quality in a narrow field || إثبات جودة في مجال ضيق
+!like Every restaurant can buy the same oven. Guests come back for the recipe, the location and the trust. || كل مطعم يقدر يشتري نفس الفرن. الناس بترجع للوصفة والمكان والثقة.
+== layers : Five sources of a moat || خمس مصادر للـ moat
+> A **moat** is a reason why a competitor with more money still cannot take your customers. || الـ **moat** هو سبب إن منافس عنده فلوس أكتر برضه مايقدرش ياخد عملاءك.
+- Own data | Labelled examples from real use that grow each week. | Ten thousand checked layout reviews || data خاصة | أمثلة متصنّفة من استخدام حقيقي بتكبر كل أسبوع. | عشر آلاف مراجعة layout متراجعة
+- Workflow | It sits where the work happens, and leaving hurts. | Inside the review tool || Workflow | قاعد مكان الشغل، والخروج منه بيوجع. | جوه أداة الـ review
+- Distribution | You reach customers more cheaply than others. | A course with 2,000 engineers || Distribution | بتوصل للعملاء أرخص من غيرك. | كورس فيه 2,000 مهندس
+- Trust | Certificates, references, a name in the field. | A customer who signs as a reference || الثقة | شهادات ومراجع واسم في المجال. | عميل موافق يبقى reference
+- Proven quality | An eval set no one else has. | "94% on 800 real cases" || جودة مثبتة | eval set محدش عنده زيه. | "94% on 800 real cases"
+
+# Build or buy || تبني ولا تشتري
+== decide : Build, buy or wait? || تبني ولا تشتري ولا تستنى؟
+- Is it what customers pay you for? | Build it. || ده اللي العملاء بيدفعولك عشانه؟ | ابنيه.
+- Does a product do 80% of it already? | Buy it. || فيه منتج بيعمل 80% منه؟ | اشتريه.
+- Will the platforms probably include it within a year? | Rent it for now, build nothing deep. || المنصات غالبًا هتضيفه خلال سنة؟ | أجّره دلوقتي وماتبنيش حاجة عميقة.
+- Has nobody asked for it? | Do not do it. || محدش طلبه؟ | ماتعملوش.
+* Make a two-day prototype and show it to five customers. || اعمل prototype في يومين ووريه لخمس عملاء.
+== quad : Where should your few engineers work? || مهندسينك القليلين يشتغلوا فين؟
+y: Does it make you different? | Yes | No || بيخليك مختلف؟ | أيوه | لأ
+x: How hard is it? | Easy | Hard || صعب قد إيه؟ | سهل | صعب
+- Do it this week | Your prompts, your examples, your eval set. || اعمله الأسبوع ده | الـ prompts والأمثلة والـ eval set.
+- Your main investment | Data collection, integration into the tool. || استثمارك الأساسي | تجميع data ودمج جوه الأداة.
+- Use a ready service | Login, payments, mail. || استخدم خدمة جاهزة | login ودفع و mail.
+- Stay away | Training your own large model. || ابعد عنه | تدريب model كبير خاص بيك.
+
+# Unit economics || الـ unit economics
+== formula : Does each customer earn money? || كل عميل بيكسّبك؟
+f: margin = \frac{price − cost to serve}{price}
+- price | What one customer pays per month || price | اللي العميل بيدفعه في الشهر
+- cost to serve | Model, hosting, payment fees, support || cost to serve | الـ model والـ hosting ورسوم الدفع والـ support
+- Classic software | Often 75 to 85% || Software تقليدي | غالبًا 75 لـ 85%
+- AI products | Often lower, because each click costs tokens || منتجات AI | غالبًا أقل، لأن كل click بـ tokens
+!fact In classic software an extra click is almost free. In an AI product each click has a price. || في الـ software التقليدي الـ click الزيادة تقريبًا ببلاش. في منتج AI كل click ليه سعر.
+== table : Three customers, one price || تلات عملاء وسعر واحد
+> A subscription of $20. One request costs $0.012. Other costs are $3 per customer. Example numbers. || اشتراك بـ $20. الـ request بـ $0.012. تكاليف تانية $3 لكل عميل. أرقام مثال.
+- Customer | Requests a month | Model cost | Left over | Margin || العميل | requests في الشهر | تكلفة الـ model | الباقي | الـ margin
+- Light | 100 | $1.20 | $15.80 | 79% || خفيف | 100 | $1.20 | $15.80 | 79%
+- Normal | 400 | $4.80 | $12.20 | 61% || عادي | 400 | $4.80 | $12.20 | 61%
+- Heavy | 3,000 | $36.00 | **−$19.00** | **−95%** || تقيل | 3,000 | $36.00 | **−$19.00** | **−95%**
+!warn Your happiest customer can be the one who loses you money. || أسعد عميل عندك ممكن يبقى هو اللي بيخسّرك.
+== steps : What do 100 customers look like? || 100 عميل شكلهم إيه؟
+- 50 light × $15.80 | $790 || 50 خفيف × $15.80 | $790
+- 42 normal × $12.20 | $512 || 42 عادي × $12.20 | $512
+- 8 heavy × −$19.00 | −$152 || 8 تقيل × −$19.00 | −$152
+- Together, from $2,000 income | $1,150, a margin of 58% || المجموع من $2,000 دخل | $1,150، يعني margin 58%
+- If heavy users become 20 of 100, and normal ones 30 | $776, or 39% || لو التقيل بقوا 20 من 100 والعادي 30 | $776، يعني 39%
+!tip Calculate with your heaviest users and with next year's mix, not with the average of today. || احسب بأتقل مستخدمين وبتوزيع السنة الجاية، مش بمتوسط النهارده.
+== cards : Six ways to protect the margin || ست طرق تحمي الـ margin
+- Fair limits | 500 requests included, then a higher plan. || حدود عادلة | 500 request جوه الاشتراك وبعدها plan أعلى.
+- Routing | Easy requests to a small model. || Routing | الـ requests السهلة لـ model صغير.
+- Caching | The same guide is not paid for each time. || Caching | ماتدفعش تمن نفس الدليل كل مرة.
+- Price by result | "Per checked report", not "per month". || السعر بالنتيجة | "لكل report متراجع" مش "بالشهر".
+- Batch | Work that may wait until night. || Batch | الشغل اللي يستنى لبالليل.
+- Bring your own key | Large customers pay the model themselves. || Bring your own key | العملاء الكبار يدفعوا الـ model بنفسهم.
+
+# Risks || المخاطر
+== table : Four risks and what to prepare || أربع مخاطر وتجهّز إيه
+- Risk | How it looks | Prepare || الخطر | شكله إيه | جهّز
+- Provider | Model retired in 60 days, or price up | One place in the code, plus your eval set || الشركة | الـ model هيتلغي بعد 60 يوم أو السعر زاد | مكان واحد في الكود، و eval set
+- Wrong output | A customer acts on a false answer | Sources, clear limits, terms, insurance || output غلط | عميل اتصرف على إجابة غلط | مصادر وحدود واضحة وشروط وتأمين
+- Data | A customer asks where the data goes | One honest page, a contract, a region || الـ data | عميل بيسأل الـ data بتروح فين | صفحة أمينة وعقد و region
+- Law | You sell to Europe | Know your class under the EU AI Act || القانون | بتبيع لأوروبا | اعرف تصنيفك في الـ EU AI Act
+== layers : The EU AI Act sorts by use, not by technology || الـ EU AI Act بيصنّف بالاستخدام مش بالتكنولوجيا
+> It can apply to you when your product is used in the EU, even if your company sits in Egypt. This is an overview, not legal advice. || ممكن ينطبق عليك لو منتجك بيتستخدم في أوروبا، حتى لو شركتك في مصر. ده ملخص مش استشارة قانونية.
+- Prohibited | Social scoring, manipulation that causes harm. | Do not build it || ممنوع | social scoring وتلاعب بيسبب ضرر. | ماتعملوش
+- High risk | Hiring, education marks, credit, safety parts. | Documents, tests, human control || High risk | توظيف ودرجات تعليم وائتمان وأجزاء safety. | مستندات واختبارات وإشراف بشري
+- Transparency | Chatbots, generated images and voices. | Say that it is AI || شفافية | chatbots وصور وأصوات متولّدة. | قول إنه AI
+- Minimal | Most tools, such as spam filters and layout helpers. | No special duties || Minimal | معظم الأدوات زي spam filters ومساعد layout. | مفيش التزامات خاصة
+== time : When the rules start || القواعد بتبدأ إمتى
+> Dates after the changes that were agreed in 2026. Confirm them in the official text before you decide. || التواريخ بعد التعديلات اللي اتفقوا عليها في 2026. اتأكد من النص الرسمي قبل ما تقرر.
+- Feb 2025 | Prohibited uses, AI knowledge duty. || فبراير 2025 | الاستخدامات الممنوعة والتزام المعرفة بالـ AI.
+- Aug 2025 | Providers of general models. || أغسطس 2025 | شركات الـ general models.
+- Aug 2026 | General rules and most transparency duties. || أغسطس 2026 | القواعد العامة ومعظم التزامات الشفافية.
+* Dec 2027 | High-risk uses, such as hiring and education. || ديسمبر 2027 | استخدامات high-risk زي التوظيف والتعليم.
+- Aug 2028 | High-risk AI inside regulated products. || أغسطس 2028 | high-risk AI جوه منتجات عليها تنظيم.
+
+# First 90 days || أول 90 يوم
+== flow : Prove one thing at a time || أثبت حاجة واحدة كل مرة
+- Days 1 to 15 | Ten talks with customers. No code. || يوم 1 لـ 15 | عشر مكالمات مع عملاء. من غير كود.
+- Days 16 to 30 | Do the work by hand, with AI helping you. || يوم 16 لـ 30 | اعمل الشغل بإيدك والـ AI بيساعدك.
+- Days 31 to 60 | A small tool for three paying users. || يوم 31 لـ 60 | أداة صغيرة لتلات عملاء بيدفعوا.
+- Days 61 to 90 | Measure use, cost and quality. || يوم 61 لـ 90 | قيس الاستخدام والتكلفة والجودة.
+!tip Doing it by hand first gives you the test set for later, and shows what the work is really worth. || لما تعمله بإيدك الأول بتطلع بالـ test set، وبتعرف الشغل يستاهل كام بجد.
+== myth : Common mistakes || أخطاء مشهورة
+- Our prompt is our secret. | A prompt can be extracted or rebuilt in a week. || الـ prompt بتاعنا سرنا. | ممكن يتسحب أو يتعمل زيه في أسبوع.
+- Tokens get cheaper, so cost will solve itself. | People also use more tokens each year. || الـ tokens بترخص فالتكلفة هتتحل. | الناس كمان بتستخدم tokens أكتر كل سنة.
+- We need our own model. | You need your own data and evals. || محتاجين model خاص بينا. | محتاجين data و evals خاصة بيكم.
+- A free pilot proves demand. | A small payment does. || pilot ببلاش بيثبت الطلب. | مبلغ صغير هو اللي بيثبت.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- A platform adds your main feature next month. What is left? | If the answer is "nothing", work on data and workflow now. || منصة هتضيف الـ feature الأساسية بتاعتك الشهر الجاي. فاضلك إيه؟ | لو "ولا حاجة"، اشتغل على data و workflow من دلوقتي.
+- Price $20, 1,500 requests at $0.012, other costs $3. Profit? | $20 − $18 − $3 = −$1. || السعر $20، و 1,500 request بـ $0.012، وتكاليف $3. المكسب؟ | $20 − $18 − $3 = −$1.
+- Who should be in your calculation first? | The heaviest users. || مين يدخل في الحسبة الأول؟ | أتقل مستخدمين.
+- Your tool ranks job applicants for a German firm. Which class? | Likely high risk. Ask a lawyer early. || أداتك بترتب متقدمين لوظايف في شركة ألمانية. أنهي تصنيف؟ | غالبًا high risk. اسأل محامي بدري.
+== recap : What to remember || اللي تفتكره
+- The model is rented. Your advantage must be elsewhere. || الـ model متأجر. ميزتك لازم تبقى في حتة تانية.
+- Build what makes you different. Buy the rest. || ابني اللي بيخليك مختلف واشتري الباقي.
+- Every click costs. Calculate the heavy user. || كل click بفلوس. احسب المستخدم التقيل.
+- Keep the provider replaceable. || خلي الشركة سهل تتبدل.
+- Know your class under the law before you sell. || اعرف تصنيفك القانوني قبل ما تبيع.
+- Ask for money early. || اطلب فلوس بدري.

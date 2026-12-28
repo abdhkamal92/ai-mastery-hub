@@ -1,0 +1,665 @@
+{
+ "id": "v46",
+ "module": "d6",
+ "n": 46,
+ "title": "Agent frameworks and A2A",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 46 · Module 28 · Specialist Topics",
+     "title": "Agent frameworks and A2A",
+     "sub": "LangChain, LangGraph and agents that work together",
+     "say": [
+      "An agent is a model in a loop with tools. You can write that loop in about fifty lines of code.",
+      "A framework gives you what comes after those fifty lines: saved state, retries, approvals, streaming, and connections to many models. It also adds a layer that you must learn, update and debug."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "scale",
+       "text": "Do you need one?",
+       "sub": "Three situations"
+      },
+      {
+       "icon": "layers",
+       "text": "The LangChain family",
+       "sub": "Four names, four jobs"
+      },
+      {
+       "icon": "shield",
+       "text": "Rules and saved state",
+       "sub": "Approval, limits, recovery"
+      },
+      {
+       "icon": "team",
+       "text": "Other frameworks and A2A",
+       "sub": "Agents with different owners"
+      }
+     ],
+     "say": [
+      "Here is what we will cover.",
+      "First, how to decide whether you need a framework at all.",
+      "Then the LangChain family, and who does what.",
+      "Then the rules around the loop, and the state it saves.",
+      "And last, the other frameworks, and A two A, for agents from different owners."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do you need a framework?",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Do you need a framework?",
+     "sub": "Start from the task",
+     "say": [
+      "Chapter one. Do you need a framework?"
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "More complex work, more help",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "bolt",
+       "text": "One call or a fixed chain",
+       "sub": "Use the provider's SDK"
+      },
+      {
+       "icon": "loop",
+       "text": "One agent, a few tools",
+       "sub": "Small loop or light framework"
+      },
+      {
+       "icon": "clock",
+       "text": "Long runs with waits",
+       "sub": "A framework saves real work"
+      }
+     ],
+     "say": [
+      "Look at the task first, and start from the bottom.",
+      "One model call, or a fixed chain of calls, needs only the provider's own SDK. No framework.",
+      "One agent with a few tools can use your own small loop, or a light framework.",
+      "A long run must survive a restart, wait for an approval, or follow a complex path. Here a framework saves real work."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "What you gain and what you pay",
+     "left": {
+      "h": "You pay",
+      "icon": "coin",
+      "items": [
+       "A new layer to learn",
+       "Updates to follow",
+       "One more place to debug"
+      ]
+     },
+     "right": {
+      "h": "You gain",
+      "icon": "check",
+      "items": [
+       "Saved state and retries",
+       "Approvals and streaming",
+       "Connections to many models"
+      ]
+     },
+     "verdict": "Pay for it only when you need what it gives.",
+     "say": [
+      "A framework is a trade.",
+      "You pay with a new layer to learn, updates to follow, and one more place where bugs can hide.",
+      "You gain saved state, retries, approvals, and ready connections to many models.",
+      "If your task needs none of these gains, you only pay."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Write the simple loop once by hand first.",
+     "source": "Then you know what the framework does for you",
+     "say": [
+      "Before you install anything, write the simple loop once, by hand.",
+      "After that, you know what the framework is doing for you, and you will be able to debug it."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "An agent with two read-only tools answers in seconds. Nothing is saved. What fits?",
+     "options": [
+      "A small loop or a light framework",
+      "A graph with checkpoints at every step",
+      "Several agents that talk over A2A",
+      "A new model fine-tuned for the task"
+     ],
+     "answer": 0,
+     "why": "There is no waiting, no restart and no complex path, so there is little for a heavy framework to do.",
+     "say": [
+      "Predict. Your agent has two read-only tools and answers in a few seconds. Nothing needs to be saved. What fits best?",
+      "A small loop, or a light framework. The run does not wait for anyone, and does not need to survive a restart."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The LangChain family",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "The LangChain family",
+     "sub": "Four names, four jobs",
+     "say": [
+      "Chapter two. The LangChain family."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Who does what",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "tool",
+       "text": "LangChain",
+       "sub": "Connections and a standard loop"
+      },
+      {
+       "icon": "pipeline",
+       "text": "LangGraph",
+       "sub": "The runtime: a graph with saved steps"
+      },
+      {
+       "icon": "robot",
+       "text": "Deep Agents",
+       "sub": "A complete harness for long tasks"
+      },
+      {
+       "icon": "eye",
+       "text": "LangSmith",
+       "sub": "Tracing, evaluation, deployment"
+      }
+     ],
+     "say": [
+      "Four names are easy to confuse, so let us separate them.",
+      "LangChain gives you ready connections to models and tools, and a standard agent loop. Choose it when that normal loop fits.",
+      "LangGraph is the runtime underneath. You draw the work as a graph of steps, and it saves the state after each one. Choose it when you need full control of the path.",
+      "Deep Agents is a complete harness on top of LangChain, with planning, a file system, subagents, skills and memory. It is for long, open tasks, and LangChain now recommends that most builders start here.",
+      "LangSmith is the commercial platform, for tracing, evaluation and deployment. The libraries work without it."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "An agent in LangChain",
+     "lang": "python",
+     "file": "stock_agent.py",
+     "highlight": [
+      1,
+      2
+     ],
+     "lines": [
+      "@tool",
+      "def get_stock(part_number: str) -> str:",
+      "    \"\"\"Stock level for one exact part number.\"\"\"",
+      "    return lookup(part_number)",
+      "",
+      "agent = create_agent(",
+      "    model=\"<provider>:<model>\",",
+      "    tools=[get_stock],",
+      "    system_prompt=\"If a part is unknown, say so.\")"
+     ],
+     "say": [
+      "Here is a small agent that answers questions about stock. Its one tool is a normal Python function.",
+      "Look at the marked lines. The function name, the types, and the short description under them are what the model sees.",
+      "Then one call joins a model, a list of tools, and a system prompt. The loop itself is ready.",
+      "So everything you learned about writing tools in module seven still applies."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A tool works, but the model calls it at the wrong moments. What do you check first?",
+     "options": [
+      "The LangSmith plan that you are on",
+      "The colour scheme of the interface",
+      "The tool's name, types and description",
+      "The number of nodes in the graph"
+     ],
+     "answer": 2,
+     "why": "The model chooses a tool from its name, types and description. It never sees the code inside.",
+     "say": [
+      "Checkpoint. Your tool works, but the model calls it at the wrong moments. What do you check first?",
+      "The tool's name, its types and its description. That is all the model sees when it chooses."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rules and saved state",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Rules and saved state",
+     "sub": "Control the loop, survive a stop",
+     "say": [
+      "Chapter three. Rules and saved state."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Middleware: code around the loop",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "user",
+       "text": "Human approval",
+       "sub": "Before the tools you choose"
+      },
+      {
+       "icon": "stop",
+       "text": "Limits",
+       "sub": "On model calls and tool calls"
+      },
+      {
+       "icon": "doc",
+       "text": "Summaries",
+       "sub": "Of old messages, near the token limit"
+      },
+      {
+       "icon": "loop",
+       "text": "Retries and a backup model",
+       "sub": "When a tool or model fails"
+      },
+      {
+       "icon": "lock",
+       "text": "Personal data detection",
+       "sub": "Find it before it travels"
+      }
+     ],
+     "say": [
+      "Middleware is code that runs before or after a model call or a tool call. Put the rules that must always hold here.",
+      "Human approval, before the tools you choose.",
+      "Limits, on the number of model calls and tool calls.",
+      "Summaries of old messages, when you come close to the token limit.",
+      "Retries when a tool fails, and a backup model when the main one does.",
+      "And detection of personal data. A prompt can only ask. Code makes it happen."
+     ]
+    },
+    {
+     "kind": "code",
+     "title": "Approval before sending an email",
+     "lang": "python",
+     "file": "email_agent.py",
+     "highlight": [
+      3,
+      6
+     ],
+     "lines": [
+      "agent = create_agent(",
+      "    model=\"<provider>:<model>\",",
+      "    tools=[read_email, send_email],",
+      "    checkpointer=InMemorySaver(),",
+      "    middleware=[HumanInTheLoopMiddleware(",
+      "        interrupt_on={\"read_email\": False,",
+      "            \"send_email\": {\"allowed_decisions\":",
+      "                [\"approve\", \"edit\", \"reject\"]}})])"
+     ],
+     "say": [
+      "This agent can read email and send email. Reading is free. Sending must wait for a person.",
+      "The send tool interrupts the run, and a person approves, edits or rejects. The checkpointer saves the state, so that the run can continue later.",
+      "But this in-memory saver loses everything when the program stops. For real use, store checkpoints in a database."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "A purchase request as a graph",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "brain",
+       "text": "1. Read the email",
+       "sub": "Model: item, quantity, price"
+      },
+      {
+       "icon": "gear",
+       "text": "2. Check the budget",
+       "sub": "Code: no model needed"
+      },
+      {
+       "icon": "user",
+       "text": "3. Ask the manager",
+       "sub": "Only when over budget"
+      },
+      {
+       "icon": "check",
+       "text": "4. Create the order",
+       "sub": "Code: then confirm"
+      }
+     ],
+     "say": [
+      "In LangGraph, the state is the data that travels. Nodes are functions that change it, and edges decide what runs next. Take a purchase request.",
+      "Node one uses a model. It takes the item, the quantity and the price from the email.",
+      "Node two is plain code. It checks the price list and the budget.",
+      "Over the budget, node three pauses and waits for the manager. Within the budget, this step is skipped.",
+      "Node four, code again, creates the order and sends a confirmation. Only one step of the four uses a model."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "pipeline",
+     "title": "Checkpointing",
+     "caption": "The state is saved after every step.",
+     "lead": 1,
+     "labels": [
+      "Survive a crash",
+      "Wait two days for an approval",
+      "Replay from an earlier step"
+     ],
+     "say": [
+      "Saving the state after each step is called checkpointing. It gives you three things.",
+      "A run can survive a crash, and continue from the last saved step.",
+      "It can wait two days for an approval.",
+      "And you can replay it from an earlier step."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "After a crash, a step may run again. Make it safe to repeat.",
+     "source": "Idempotent: twice has the same effect as once",
+     "say": [
+      "But there is a trap. After a crash, a step may run again. Imagine that it sends a payment.",
+      "So any step that sends, pays or writes must be idempotent. Running it twice has the same effect as running it once. Give each request a number, and check it."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "The program crashes just after \"create order\". It resumes and runs that step again. What prevents a second order?",
+     "options": [
+      "A longer prompt that warns about duplicates",
+      "A request number that the code checks first",
+      "A bigger model that remembers what it did",
+      "A faster database so the step finishes first"
+     ],
+     "answer": 1,
+     "why": "The code sees that this request number already has an order, and does not create another one.",
+     "say": [
+      "Predict. The program crashes just after it creates an order. It resumes, and runs that step again. What prevents a second order?",
+      "A request number, which the code checks first. The order for this number already exists, so the step does nothing new."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Other frameworks and A2A",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Other frameworks and A2A",
+     "sub": "Choose, and connect",
+     "say": [
+      "Chapter four. Other frameworks, and A two A."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "The other frameworks",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "cloud",
+       "text": "OpenAI, Claude, Google",
+       "sub": "SDKs from the model providers"
+      },
+      {
+       "icon": "laptop",
+       "text": "Microsoft Agent Framework",
+       "sub": "For .NET and Python"
+      },
+      {
+       "icon": "team",
+       "text": "CrewAI",
+       "sub": "Agents as roles in a team"
+      }
+     ],
+     "say": [
+      "LangChain is not the only choice.",
+      "OpenAI, Anthropic and Google each offer an agent kit. Each is the shortest path to its own platform.",
+      "Microsoft Agent Framework joins Semantic Kernel and AutoGen, so it is the natural choice in a Microsoft environment.",
+      "CrewAI describes agents as roles in a team. It is quick for demonstrations, but check that the roles really help."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Five questions, in this order",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "chip",
+       "text": "Does it support my language?",
+       "sub": "And my models"
+      },
+      {
+       "icon": "eye",
+       "text": "Can I see every prompt?"
+      },
+      {
+       "icon": "db",
+       "text": "Can I save and resume a run?"
+      },
+      {
+       "icon": "warn",
+       "text": "How often do updates break it?"
+      },
+      {
+       "icon": "flag",
+       "text": "Can I leave it later?"
+      }
+     ],
+     "say": [
+      "To choose, ask five questions, in this order.",
+      "Does it support my programming language and my models?",
+      "Can I see every prompt that it sends?",
+      "Can I save a run and resume it?",
+      "How often do its updates break things?",
+      "And can I leave it later? Keep your tools and prompts in your own files, so you do not start again."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "MCP and A2A",
+     "left": {
+      "h": "MCP",
+      "icon": "tool",
+      "items": [
+       "Agent to tools and data",
+       "A search, a file, a database"
+      ]
+     },
+     "right": {
+      "h": "A2A",
+      "icon": "team",
+      "items": [
+       "Agent to another agent",
+       "A whole task, handed over"
+      ]
+     },
+     "verdict": "They work together. One does not replace the other.",
+     "say": [
+      "Now, two protocols that are easy to mix up.",
+      "MCP connects an agent to tools and data.",
+      "A two A, the Agent to Agent protocol, lets one agent hand a task to another agent. That agent may use another framework, in another company.",
+      "An agent can use both."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "One task between two agents",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "doc",
+       "text": "Agent Card",
+       "sub": "Who it is, what it can do"
+      },
+      {
+       "icon": "flag",
+       "text": "Task",
+       "sub": "Submitted, working, completed"
+      },
+      {
+       "icon": "chat",
+       "text": "Messages",
+       "sub": "Talk about the task"
+      },
+      {
+       "icon": "check",
+       "text": "Artifact",
+       "sub": "The result"
+      }
+     ],
+     "say": [
+      "Here is one task, from start to end.",
+      "Your agent reads the other agent's card, a JSON file that says who it is, what it can do, and how to reach it.",
+      "It submits a task, and the task has a state, such as working, input required, completed or failed.",
+      "The two agents exchange messages about it.",
+      "At the end, the result comes back as an artifact. Treat it as untrusted input."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "One call needs an SDK, not a framework",
+      "LangChain: loop. LangGraph: graph. Deep Agents: harness",
+      "Rules that must hold go in middleware",
+      "Steps that pay or send must be safe to repeat",
+      "MCP for tools and data, A2A for other agents"
+     ],
+     "say": [
+      "Let us recap the main points.",
+      "One call or a fixed chain needs the provider's SDK, not a framework.",
+      "LangChain gives you the loop, LangGraph the graph, and Deep Agents the complete harness.",
+      "Rules that must always hold go in middleware, not only in a prompt.",
+      "Steps that pay, send or write must be safe to repeat.",
+      "MCP is for tools and data, and A two A is for other agents."
+     ]
+    },
+    {
+     "kind": "words",
+     "lines": [
+      "If both agents are *yours*,",
+      "a function call is enough."
+     ],
+     "say": [
+      "If both agents are yours, and run in the same program, you do not need A two A. A function call is simpler.",
+      "Next video: how to keep an AI system healthy after launch."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "Which piece saves the state after each step of a graph?",
+    "options": [
+     "LangSmith",
+     "The system prompt",
+     "LangGraph",
+     "An Agent Card"
+    ],
+    "answer": 2,
+    "why": "LangGraph is the runtime. Saving the state after each step is called checkpointing."
+   },
+   {
+    "q": "What happens to checkpoints in InMemorySaver when the program stops?",
+    "options": [
+     "They are lost",
+     "They move to a database",
+     "They are emailed to you",
+     "They become prompts"
+    ],
+    "answer": 0,
+    "why": "It keeps them only in memory. For real use, store checkpoints in a database."
+   },
+   {
+    "q": "In the purchase request graph, how many of the four steps use a model?",
+    "options": [
+     "None",
+     "One",
+     "Three",
+     "All four"
+    ],
+    "answer": 1,
+    "why": "Only reading the email needs a model. The budget check and the order are plain code."
+   },
+   {
+    "q": "Your company works with Microsoft tools and .NET. Which framework is the natural choice?",
+    "options": [
+     "CrewAI with its role-based crews",
+     "LangSmith for tracing and evals",
+     "Google's Agent Development Kit",
+     "Microsoft Agent Framework"
+    ],
+    "answer": 3,
+    "why": "It supports .NET and Python, and joins Semantic Kernel and AutoGen."
+   },
+   {
+    "q": "How should you treat an answer that comes from another company's agent?",
+    "options": [
+     "As your own code",
+     "As untrusted input",
+     "As a system prompt",
+     "As an approval"
+    ],
+    "answer": 1,
+    "why": "You do not control that agent, so check its answer before you act on it."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Middleware",
+    "def": "Code that runs at fixed points of the agent loop, before or after a model call or a tool call."
+   },
+   {
+    "term": "Checkpointing",
+    "def": "Saving the state after each step, so a run can survive a crash, wait or be replayed."
+   },
+   {
+    "term": "Idempotent",
+    "def": "Running a step twice has the same effect as running it once."
+   },
+   {
+    "term": "Deep Agents",
+    "def": "A complete harness on top of LangChain with planning, files, subagents, skills and memory."
+   },
+   {
+    "term": "Agent Card",
+    "def": "A JSON file that says who an A2A agent is, what it can do and how to reach it."
+   }
+  ],
+  "tryIt": {
+   "title": "Choose a framework, or none, for one agent",
+   "prompt": "I am planning this agent:\n<task>\n(what it does, its tools, how long a run takes, who must approve what)\n</task>\n\n1) Tell me whether I need the provider's SDK only, a small loop, or a framework, and why. 2) If a framework helps, compare two that fit my language and models: can I see every prompt, save and resume a run, and leave it later? 3) Draw the work as a graph: state, nodes, edges with conditions. Mark which nodes need a model and which are plain code. 4) List every step that sends, pays or writes, and say how to make it safe to repeat. 5) List the rules that belong in middleware. Tell me which names I should check in the current documentation.",
+   "deliverable": "A decision with reasons, a graph of the steps, and a list of rules and repeat-safe steps."
+  }
+ }
+}

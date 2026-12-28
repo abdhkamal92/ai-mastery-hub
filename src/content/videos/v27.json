@@ -194,10 +194,10 @@
      "predict": true,
      "question": "Which question is most likely to produce a hallucination?",
      "options": [
-      "'Summarise the attached datasheet section'",
+      "'Summarise the attached datasheet section for me'",
       "'What's the max VIN of part X?' with no datasheet attached",
-      "'Rewrite this paragraph more briefly'",
-      "'Format this table as CSV'"
+      "'Rewrite this paragraph more briefly, same meaning'",
+      "'Format this table as CSV with a header row first'"
      ],
      "answer": 1,
      "why": "The answer isn't in context, it's a precise number, and part-specific data is niche.",
@@ -377,10 +377,10 @@
      "kind": "checkpoint",
      "question": "Your RAG bot sometimes answers when the document doesn't contain the answer. Best fix?",
      "options": [
-      "A bigger model",
+      "A bigger model that knows by itself when it lacks the answer",
       "Allow and reward a fixed 'not in sources' reply, and test for it",
-      "Higher temperature",
-      "Remove citations"
+      "Higher temperature, so it explores other passages for an answer",
+      "Remove the citations, so that the wrong ones are not shown"
      ],
      "answer": 1,
      "why": "Make abstaining a valid, tested behaviour; add out-of-scope cases to the eval.",
@@ -486,10 +486,10 @@
      "kind": "checkpoint",
      "question": "The answer cites a paper with a plausible title, but you can't find it. What's most likely?",
      "options": [
-      "The search engine is broken",
+      "The search engine is broken for that title today",
       "The citation may be fabricated: treat it as unverified",
-      "It's a secret paper",
-      "Ask the model again and trust it"
+      "It's a secret paper that you are not able to access",
+      "Ask the model again, and trust what it says next"
      ],
      "answer": 1,
      "why": "Fabricated citations are a classic hallucination; verify at the source.",
@@ -533,10 +533,10 @@
    {
     "q": "Why do language models hallucinate?",
     "options": [
-     "They are lazy",
+     "They are lazy and skip looking things up whenever they can",
      "They generate plausible text with no built-in check against reality",
-     "Only because of bugs",
-     "Only at high temperature"
+     "Only because of bugs that a later version will fix for good",
+     "Only at high temperature; at zero they stick with the facts"
     ],
     "answer": 1,
     "why": "Plausibility and truth are different targets."
@@ -544,10 +544,10 @@
    {
     "q": "Which situation most increases hallucination risk?",
     "options": [
-     "Rewriting supplied text",
+     "Rewriting text that the user supplied in the prompt",
      "Asking for a precise number that isn't in the context",
-     "Formatting a table",
-     "Translating a paragraph"
+     "Formatting a table that is already in the context",
+     "Translating a paragraph from one language to another"
     ],
     "answer": 1,
     "why": "Missing context + precise detail."
@@ -555,10 +555,10 @@
    {
     "q": "Best defence against invented quotes in a RAG system?",
     "options": [
-     "Trust the model",
+     "Trust the model, since it was given the sources",
      "Check in code that each cited quote exists in the source",
-     "Use longer prompts",
-     "Remove sources"
+     "Use longer prompts that forbid any invented quotes",
+     "Remove the sources, so that it can't misquote them"
     ],
     "answer": 1,
     "why": "A cheap automatic check catches many fabrications."
@@ -566,10 +566,10 @@
    {
     "q": "How should a grounded assistant respond when the source lacks the answer?",
     "options": [
-     "Guess",
+     "Guess from what the sources nearly say",
      "A fixed reply like 'NOT IN SOURCES'",
-     "Answer from training data",
-     "Stay silent"
+     "Answer from its training data instead",
+     "Stay silent and return an empty reply"
     ],
     "answer": 1,
     "why": "A fixed phrase is detectable and testable."
@@ -577,10 +577,10 @@
    {
     "q": "A question presumes something false. What's the risk?",
     "options": [
-     "None",
+     "None, since models check every premise they get",
      "The model may accept the premise and invent a reason",
-     "The model always corrects it",
-     "It costs more"
+     "The model always corrects it before it answers",
+     "It costs more tokens, since it has to explain more"
     ],
     "answer": 1,
     "why": "False premises are a known hallucination trigger."

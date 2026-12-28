@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useBackClose } from '../lib/useBackClose';
 import { LESSONS } from '../content/lessons';
 import { fmtTime, locate, reveal, timeline, type Scene } from '../lib/lesson';
 import { useSettings } from '../lib/settings';
@@ -33,6 +34,7 @@ export default function VideoLesson({ id, title, onWatched }: { id: string; titl
   const [rate, setRate] = useState(1);
   const [cc, setCc] = useState(true);
   const [full, setFull] = useState(false);
+  useBackClose(full, () => setFull(false));
   const [watched, setWatched] = useWatched();
   const voice = s.narration && speechAvailable();
   const tRef = useRef(0);

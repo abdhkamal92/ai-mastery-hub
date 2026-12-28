@@ -1,0 +1,169 @@
+# Diagnose first || شخّص الأول
+== decide : Which step failed? || أنهي خطوة فشلت؟
+> Module 8 built the basic pipeline. Here you repair it. Take 20 wrong answers and sort them before you buy anything. || الـ Module 8 بنى الـ pipeline الأساسي. هنا بنصلحه. خد 20 إجابة غلط وصنّفهم قبل ما تشتري أي حاجة.
+- Is the answer in no document? | Add the document, or answer "not found". || الإجابة مش في أي مستند؟ | ضيف المستند أو جاوب "not found".
+- Was the right chunk never found? | Hybrid search, better chunks, rewritten question. || الـ chunk الصح ماتلاقاش؟ | hybrid search و chunks أحسن وإعادة صياغة السؤال.
+- Was it found, but at rank 30? | A reranker. || اتلاقى بس ترتيبه 30؟ | reranker.
+- Was it in the prompt, and the answer still wrong? | Fewer chunks, a clearer prompt, a stronger model. || كان في الـ prompt والإجابة غلط؟ | chunks أقل، prompt أوضح، model أقوى.
+- Does it need facts from many documents? | Agentic RAG or GraphRAG. || محتاج معلومات من مستندات كتير؟ | Agentic RAG أو GraphRAG.
+* The question itself is unclear. Ask back. || السؤال نفسه مش واضح. اسأل المستخدم.
+== bars : Twenty wrong answers, sorted || عشرين إجابة غلط متصنّفة
+> An example count. The longest bar decides what you do this week. || عدّ مثال. أطول عمود بيحدد شغل الأسبوع.
+* Right chunk never found | 9 | 9 || الـ chunk الصح ماتلاقاش | 9 | 9
+- Found, but ranked too low | 5 | 5 || اتلاقى بس ترتيبه واطي | 5 | 5
+- In no document | 3 | 3 || مش في أي مستند | 3 | 3
+- In the prompt, answered wrongly | 2 | 2 || في الـ prompt واتجاوب غلط | 2 | 2
+- Needed several documents | 1 | 1 || محتاج كذا مستند | 1 | 1
+!tip Here a more expensive model would repair 2 of 20. Better search can repair up to 14. || هنا model أغلى هيصلح 2 من 20. الـ search الأحسن ممكن يصلح لحد 14.
+== steps : Do you need retrieval at all? || محتاج retrieval أصلًا؟
+> Anthropic's guidance: below roughly 200,000 tokens you can put everything in the prompt and use caching. || نصيحة Anthropic: تحت حوالي 200,000 token حط كله في الـ prompt واستخدم caching.
+- Your team guide | 120 pages || دليل الفريق | 120 صفحة
+- At about 500 tokens per page | 60,000 tokens || بحوالي 500 token للصفحة | 60,000 token
+- First question, cache written: 60,000 × $2 × 1.25 per million | $0.15 || أول سؤال وكتابة الـ cache: 60,000 × $2 × 1.25 للمليون | $0.15
+- Following questions, read from cache at 0.1× | $0.012 each || الأسئلة اللي بعدها من الـ cache بـ 0.1× | $0.012 للسؤال
+- No chunks, no index, no lost passages | simplest design || من غير chunks ولا index ولا أجزاء ضايعة | أبسط تصميم
+
+# Searching millions || البحث في ملايين
+== cols : Exact search and approximate search || بحث دقيق وبحث تقريبي
+* Exact || دقيق
+- Compare the question with every vector || قارن السؤال بكل vector
+- Never misses || مابيفوّتش
+- Fine up to some tens of thousands || تمام لحد عشرات الآلاف
+* Approximate (ANN) || تقريبي (ANN)
+- Look only in promising places || يبص بس في الأماكن المبشّرة
+- Sometimes misses a true neighbour || ساعات بيفوّت neighbour حقيقي
+- Needed for millions || محتاجه للملايين
+!like Looking for a friend in a stadium. Exact: check every seat. Approximate: go to their usual section and look around. || بتدوّر على صاحبك في استاد. دقيق: كل كرسي. تقريبي: روح للمدرج بتاعه المعتاد وبص حواليك.
+== graph : HNSW: motorways first, then side streets || HNSW: الطريق السريع الأول وبعده الشوارع
+> The index is a graph in layers. The top has few points and long jumps. The bottom has all points and short steps. || الـ index عبارة عن graph في طبقات. فوق نقط قليلة وقفزات طويلة. وتحت كل النقط وخطوات قصيرة.
+h: 370
+nh: 560
+n: q 9 14 4 | Your question || سؤالك
+n: a 34 14 5 | Top layer | 1,000 points || الطبقة العليا | 1,000 نقطة
+n: b 58 14 5 | Best so far | long jumps || أقرب نقطة | قفزات طويلة
+n: c 58 56 1 | Middle layer | 30,000 points || الطبقة الوسطى | 30,000 نقطة
+n: d 34 88 0 | Bottom layer | all 1 million || الطبقة السفلى | المليون كلهم
+n: e 85 88 2 | 10 neighbours | about 1,000 compared || 10 neighbours | قارن حوالي 1,000
+e: q a
+e: a b
+e: b c | down || لتحت
+e: c d | down || لتحت
+e: d e
+!fact About a thousand comparisons instead of a million. The numbers here show the order of size. || حوالي ألف مقارنة بدل مليون. الأرقام هنا للتوضيح.
+== line : You buy speed with recall || بتشتري سرعة بـ recall
+> **Recall at 10**: how many of the 10 true nearest vectors did the fast search return? Example curve for the search width setting. || الـ **recall at 10**: من الـ 10 الأقرب فعلًا، البحث السريع رجّع كام؟ منحنى مثال لإعداد عرض البحث.
+x: Time per search (ms) || وقت البحث (ms)
+y: Recall at 10 (%)
+min: 60
+max: 100
+xt: 1 | 5 | 10 | 20
+yt: 60 | 80 | 90 | 100
+- HNSW index | 1,72 2,84 3,89.5 5,94 8,97 12,98.5 20,99.4
+!tip Measure on 100 of your own questions: run exact search once, and compare. A setting of 95% is a normal target. || قيس على 100 سؤال من عندك: شغّل البحث الدقيق مرة وقارن. 95% هدف معقول.
+== table : Filters often beat a better model || الـ filters كتير أحسن من model أحسن
+> Restrict first, then search. A smaller pile has fewer wrong candidates. || ضيّق الأول وبعدها دوّر. الكومة الأصغر فيها مرشحين غلط أقل.
+- Filter | Example | What it prevents || الـ filter | مثال | بيمنع إيه
+- Revision | only the current one | Old rules with a confident tone || Revision | الحالي بس | قواعد قديمة بثقة
+- Project or product | `project = "RX-112G"` | The right answer for the wrong chip || مشروع أو منتج | `project = "RX-112G"` | إجابة صح لـ chip غلط
+- Rights | groups of this user | Leaks between teams || صلاحيات | groups المستخدم ده | تسريب بين الفرق
+- Date | last 12 months | Outdated facts || تاريخ | آخر 12 شهر | معلومات قديمة
+!warn Rights are filtered before the text reaches the model. Never ask the model to keep quiet about something it has already read. || الصلاحيات بتتفلتر قبل ما النص يوصل للـ model. ماتطلبش من الـ model يسكت عن حاجة قراها.
+== decide : Which database? || أنهي database؟
+- Fewer than about 50,000 chunks? | A file or SQLite is enough. || أقل من حوالي 50,000 chunk؟ | ملف أو SQLite كفاية.
+- Do you already run PostgreSQL? | Add `pgvector`. || عندك PostgreSQL أصلًا؟ | ضيف `pgvector`.
+- Many millions, heavy filters, very low latency? | A dedicated vector database. || ملايين كتير و filters تقيلة و latency قليل جدًا؟ | vector database مخصصة.
+* Start with what your team can operate. || ابدأ باللي فريقك يعرف يشغّله.
+
+# Better candidates || مرشحين أحسن
+== steps : Rank fusion: agreement beats certainty || دمج الترتيب: الاتفاق أقوى من الثقة
+> RRF adds 1 ÷ (60 + rank) over all lists. Two chunks, two searches. || الـ RRF بيجمع 1 ÷ (60 + الترتيب) من كل القوايم. اتنين chunks واتنين searches.
+- Chunk A: first by vector, absent by keyword: 1 ÷ 61 | 0.0164 || Chunk A: الأول في الـ vector ومش موجود في الـ keyword: 1 ÷ 61 | 0.0164
+- Chunk B: fifth by vector: 1 ÷ 65 | 0.0154 || Chunk B: الخامس في الـ vector: 1 ÷ 65 | 0.0154
+- Chunk B: fifth by keyword: 1 ÷ 65 | 0.0154 || Chunk B: الخامس في الـ keyword: 1 ÷ 65 | 0.0154
+- Chunk B together | 0.0308 || Chunk B المجموع | 0.0308
+- Order | B before A || الترتيب | B قبل A
+== cols : A chunk without its context || chunk من غير context
+> **Contextual retrieval**: a cheap model writes one sentence that places the chunk, before it is indexed. || الـ **contextual retrieval**: model رخيص بيكتب جملة بتحط الـ chunk في مكانه، قبل الـ index.
+*- Before || قبل
+- "It was reduced by 3 dB after the change." || "It was reduced by 3 dB after the change."
+- What was reduced? Which change? || إيه اللي اتقلل؟ وأنهي تغيير؟
+*+ After || بعد
+- "From the RX-112G report, section on supply noise at the CTLE after adding decoupling:" || "From the RX-112G report, section on supply noise at the CTLE after adding decoupling:"
+- "It was reduced by 3 dB after the change." || "It was reduced by 3 dB after the change."
+== bars : What the improvements brought in one test || التحسينات عملت إيه في تجربة واحدة
+> Share of questions where the right chunk was not in the top 20. Published by Anthropic. Your documents will differ. || نسبة الأسئلة اللي الـ chunk الصح ماكانش في أول 20. نشرتها Anthropic. مستنداتك هتختلف.
+- Embeddings only | 5.7 | 5.7% || Embeddings بس | 5.7 | 5.7%
+- With context sentences | 3.7 | 3.7% || مع جمل context | 3.7 | 3.7%
+- Plus contextual keyword search | 2.9 | 2.9% || وكمان keyword search بالـ context | 2.9 | 2.9%
+* Plus a reranker | 1.9 | 1.9% || وكمان reranker | 1.9 | 1.9%
+!fact Each step is small. Together, two thirds of the misses are gone. || كل خطوة صغيرة. مع بعض تلتين الأخطاء راحوا.
+== table : Repair the question too || صلّح السؤال كمان
+- Technique | The user writes | The system searches || الطريقة | المستخدم بيكتب | النظام بيدوّر على
+- Rewrite | "And for the second one?" | "Noise of the TX-112G driver, version 2" || Rewrite | "And for the second one?" | "Noise of the TX-112G driver, version 2"
+- Decompose | "Compare A and B on area and power" | Four small searches || Decompose | "Compare A and B on area and power" | أربع searches صغيرين
+- Expand | A question in Arabic | The same question in Arabic and in English || Expand | سؤال بالعربي | نفس السؤال بالعربي والإنجليزي
+!tip Most of your documents are in English. A question in Arabic often finds more after it has also been translated. || معظم مستنداتك بالإنجليزي. السؤال العربي غالبًا بيلاقي أكتر لما يتترجم كمان.
+
+# Questions across documents || أسئلة على كذا مستند
+== cols : Local and global questions || أسئلة local و global
+* Local || Local
+- "Which spacing did we use in project A?" || "Which spacing did we use in project A?"
+- The answer stands in one or two chunks || الإجابة في chunk أو اتنين
+- Normal RAG is right || الـ RAG العادي مناسب
+* Global || Global
+- "What are the main problems in 500 review reports?" || "What are the main problems in 500 review reports?"
+- No single chunk contains the answer || مفيش chunk واحد فيه الإجابة
+- Search finds five examples, not the picture || الـ search بيلاقي خمس أمثلة مش الصورة الكاملة
+== graph : GraphRAG: summarise before you are asked || GraphRAG: لخّص قبل ما حد يسأل
+> A model reads everything, collects things and relations, groups them and writes a summary of each group. || model بيقرا كله ويجمّع الحاجات والعلاقات، ويحطهم في مجموعات، ويكتب ملخص لكل مجموعة.
+h: 340
+nh: 560
+n: d 9 50 0 | 500 reports || 500 report
+n: e 31 50 5 | Model | things and relations || الـ model | حاجات وعلاقات
+n: a 57 14 1 | Group 1 | matching errors || مجموعة 1 | أخطاء matching
+n: b 57 50 2 | Group 2 | late changes || مجموعة 2 | تغييرات متأخرة
+n: c 57 86 3 | Group 3 | missing shields || مجموعة 3 | shields ناقصة
+n: z 87 50 4 | Global answer | from the summaries || إجابة global | من الملخصات
+e: d e
+e: e a
+e: e b
+e: e c
+e: a z
+e: b z
+e: c z
+!warn Reading everything with a model is expensive. LazyGraphRAG postpones that work. Microsoft reported 0.1% of the indexing cost in its own tests. || قراية كله بـ model غالية. الـ LazyGraphRAG بيأجّل الشغل ده. Microsoft قالت 0.1% من تكلفة الـ indexing في تجاربها.
+== cycle : Agentic RAG: search is a tool || الـ agentic RAG: الـ search بقى tool
+> In basic RAG your code searches once. Here the model decides what to search for, and whether it has enough. || في الـ RAG العادي الكود بيدوّر مرة. هنا الـ model بيقرر يدوّر على إيه، واللي عنده كفاية ولا لأ.
+mid: At most 6 searches || 6 searches بالكتير
+- Plan | "I need A's area and B's area." || يخطط | "I need A's area and B's area."
+- Search | One precise question. || يدوّر | سؤال واحد دقيق.
+- Read | Found A. B is missing. || يقرا | لقى A. و B ناقص.
+- Try again | Other words, or open the document. || يحاول تاني | كلام تاني أو يفتح المستند.
+- Answer | With a citation, and what was not found. || يجاوب | بـ citation، وإيه اللي ماتلاقاش.
+== table : What does each upgrade cost? || كل تحسين تمنه إيه؟
+- Upgrade | Repairs | Extra waiting | Effort || التحسين | بيصلّح | انتظار زيادة | المجهود
+- Filters | Wrong project, old version | None | Low || Filters | مشروع غلط ونسخة قديمة | مفيش | قليل
+- Hybrid search | Codes, names | Little | Low || Hybrid search | أكواد وأسماء | قليل | قليل
+- Reranker | Right chunk ranked low | 0.1 to 0.5 s | Low || Reranker | chunk صح ترتيبه واطي | 0.1 لـ 0.5 s | قليل
+- Context sentences | Chunks without a subject | None when asking | Medium || جمل context | chunks من غير موضوع | مفيش وقت السؤال | متوسط
+- Agentic RAG | Questions in several steps | Seconds | Medium || Agentic RAG | أسئلة على خطوات | ثواني | متوسط
+- GraphRAG | Global questions | None when asking | High || GraphRAG | أسئلة global | مفيش وقت السؤال | عالي
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- We need a vector database first. | First you need 50 test questions. || محتاجين vector database الأول. | الأول محتاجين 50 سؤال test.
+- GraphRAG is the modern RAG, so use it. | It is for global questions, and it is costly. || الـ GraphRAG هو الحديث يبقى استخدمه. | ده للأسئلة الـ global، وغالي.
+- Tell the model not to reveal secret chunks. | Do not give it those chunks. || قول للـ model مايكشفش الـ chunks السرية. | ماتدّيهوش الـ chunks دي.
+- Deleting the file is enough. | Its chunks stay in the index until you remove them. || مسح الملف كفاية. | الـ chunks بتاعته بتفضل في الـ index لحد ما تشيلها.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- The right chunk is in the prompt, and the answer is wrong. Does a better index help? | No. Work on the prompt or the model. || الـ chunk الصح في الـ prompt والإجابة غلط. index أحسن يفيد؟ | لأ. اشتغل على الـ prompt أو الـ model.
+- The fast search returned 8 of the true 10. What is the recall? | 0.8. || البحث السريع رجّع 8 من الـ 10 الحقيقيين. الـ recall كام؟ | 0.8.
+- You have 80 pages. Which architecture? | All in the prompt, with caching. || عندك 80 صفحة. أنهي architecture؟ | كله في الـ prompt مع caching.
+- "Which review problems repeat every year?" Which method? | GraphRAG, or summaries for each report. || "Which review problems repeat every year?" أنهي طريقة؟ | GraphRAG أو ملخصات لكل report.
+== recap : What to remember || اللي تفتكره
+- Sort 20 failures before you choose a technique. || صنّف 20 فشل قبل ما تختار طريقة.
+- Filters and hybrid search come first. || الـ filters والـ hybrid search الأول.
+- Approximate search trades recall for speed. Measure it. || البحث التقريبي بيبدّل recall بسرعة. قيسه.
+- Enforce rights before the model reads. || طبّق الصلاحيات قبل ما الـ model يقرا.
+- Global questions need summaries. || الأسئلة الـ global محتاجة ملخصات.
+- Give agentic search a limit. || حط حد للـ agentic search.

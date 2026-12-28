@@ -91,9 +91,9 @@ export const LEARNING: Record<InteractiveId, InteractiveLearning> = {
     ],
   },
   'mcp-handshake': {
-    predict: c('What does an MCP server announce before any tool can be used?', ['Its capabilities: tools, resources and prompts it offers', 'Its model weights', 'A price list', 'Nothing; tools are hard-coded in the host'], 0, 'initialize → capabilities → initialized, then tools/list.'),
+    predict: c('What does an MCP server tell a client that asks what it can do?', ['Its capabilities: tools, resources and prompts it offers', 'Its model weights', 'A price list', 'Nothing; tools are hard-coded in the host'], 0, 'server/discover returns the capabilities; tools/list then returns each tool.'),
     challenges: [
-      { level: 'Easy', task: 'Step to "initialized".', check: c('Why does it carry no id?', ['It is a notification: no response is expected', 'Ids are optional everywhere', 'The server assigns it later', 'It is an error'], 0, 'JSON-RPC notifications have no id and get no reply.') },
+      { level: 'Easy', task: 'Step to "older servers".', check: c('Why does the initialized message carry no id?', ['It is a notification: no response is expected', 'Ids are optional everywhere', 'The server assigns it later', 'It is an error'], 0, 'JSON-RPC notifications have no id and get no reply.') },
       { level: 'Medium', task: 'Step to "tools/list".', check: c('How is an MCP tool described?', ['Name, description and JSON Schema, like API tool use', 'A Python file', 'A natural-language paragraph only', 'A screenshot'], 0, 'The host passes these definitions to the model.') },
       { level: 'Hard', task: 'Step to "tools/call".', check: c('Whose credentials does the server use to act?', ['Its own, scoped to that server', "The model provider's", "The user's browser cookies", 'None'], 0, 'Scope those credentials narrowly: the server can do whatever they allow.') },
     ],

@@ -29,6 +29,11 @@ export default function NeuralField({ className = '' }: { className?: string }) 
     };
 
     const draw = (t: number) => {
+      // The drift is slow: 30 frames a second look the same and cost half the work.
+      if (!reduce && t - last < 30) {
+        if (visible && !document.hidden) raf = requestAnimationFrame(draw);
+        return;
+      }
       const dt = Math.min(48, t - last || 16) / 16;
       last = t;
       ctx.clearRect(0, 0, w, h);

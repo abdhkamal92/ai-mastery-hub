@@ -106,10 +106,10 @@
      "predict": true,
      "question": "Prompts per engineer doubled this quarter. What does that tell you?",
      "options": [
-      "Productivity doubled",
+      "Productivity doubled along with usage",
       "Very little: activity rose; value is unknown",
-      "Quality improved",
-      "AI should be banned"
+      "Quality improved, since more is checked",
+      "AI should be banned until it is measured"
      ],
      "answer": 1,
      "why": "Activity can rise from curiosity, struggle or gaming; it says nothing about outcomes.",
@@ -210,7 +210,7 @@
        "text": "time without AI (baseline)"
       },
       {
-       "label": "T_review, T_fix",
+       "label": "T_prompt, T_review, T_fix",
        "text": "checking and correcting output"
       },
       {
@@ -309,10 +309,10 @@
      "kind": "checkpoint",
      "question": "Review cycle time fell 30%, but post-sign-off issues doubled. What happened?",
      "options": [
-      "A clear win",
+      "A clear win for the team and the tool they chose",
       "Speed came from weaker reviews; the gain is not real",
-      "Random noise only",
-      "Nothing to see"
+      "Random noise only, with nothing that needs to change",
+      "Nothing to see; issue counts always vary a lot"
      ],
      "answer": 1,
      "why": "The counter-metric shows quality was traded for speed.",
@@ -521,10 +521,10 @@
    {
     "q": "What is Goodhart's law?",
     "options": [
-     "Models double yearly",
+     "Model capability roughly doubles every year as compute grows",
      "When a measure becomes a target, it stops being a good measure",
-     "More data is always better",
-     "Latency equals cost"
+     "More data always gives a better measure, whatever is counted",
+     "Latency and cost always move together, so one measure is enough"
     ],
     "answer": 1,
     "why": "People optimise what's counted."
@@ -532,10 +532,10 @@
    {
     "q": "Net time saved must subtract…",
     "options": [
-     "Nothing",
+     "Nothing; the time saved is clear from the start",
      "Prompting, review, fixes and later rework",
-     "Only generation time",
-     "Lunch breaks"
+     "Only the generation time of each answer",
+     "Lunch breaks and meetings during the task"
     ],
     "answer": 1,
     "why": "Count the whole loop."
@@ -543,10 +543,10 @@
    {
     "q": "Cycle time fell 30% but post-sign-off issues doubled. Conclusion?",
     "options": [
-     "Great success",
+     "A great success: the team got 30% faster",
      "Quality was traded for speed; not a real gain",
-     "Noise",
-     "Ignore quality"
+     "Noise: the two changes cancel each other out",
+     "Ignore quality, since speed is what matters"
     ],
     "answer": 1,
     "why": "The counter-metric reveals the trade."
@@ -554,10 +554,10 @@
    {
     "q": "What makes an AI results report trustworthy?",
     "options": [
-     "Big numbers only",
+     "Big numbers only, shown right up front",
      "Method, counter-metrics and stated limits",
-     "Many charts",
-     "No caveats"
+     "Many charts that cover every single metric",
+     "No caveats at all, so the message is clear"
     ],
     "answer": 1,
     "why": "Naming limits builds trust."

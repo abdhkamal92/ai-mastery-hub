@@ -204,10 +204,10 @@
      "predict": true,
      "question": "A legacy parser has no tests and you need to change it. What's the best first agent task?",
      "options": [
-      "Rewrite it from scratch",
+      "Rewrite it from scratch in a modern style",
       "Write tests that capture its current behaviour",
-      "Change it and hope",
-      "Delete it"
+      "Change it carefully and hope nothing breaks",
+      "Delete it and write a new one when needed"
      ],
      "answer": 1,
      "why": "Characterisation tests give the agent (and you) a signal to check later changes against.",
@@ -447,10 +447,10 @@
      "kind": "checkpoint",
      "question": "The agent's change passes all tests but touches 40 files for a small bug. What do you do?",
      "options": [
-      "Merge, tests pass",
+      "Merge it, since all of the tests already pass",
       "Ask for a smaller diff scoped to the bug, then review",
-      "Delete the tests",
-      "Merge and fix later"
+      "Delete the tests that the change happens to touch",
+      "Merge now and clean up the extra files some time later"
      ],
      "answer": 1,
      "why": "Small, scoped diffs are reviewable; large ones hide problems.",
@@ -494,10 +494,10 @@
    {
     "q": "Best first session with a coding agent in an unfamiliar repo?",
     "options": [
-     "Large refactor",
+     "A large refactor to learn the code fast",
      "Read-only exploration and a map",
-     "Delete dead code",
-     "Upgrade every dependency"
+     "Deleting dead code to make room first",
+     "Upgrading every dependency to the latest"
     ],
     "answer": 1,
     "why": "Exploration teaches you what the agent understands and produces context for a rules file."
@@ -505,10 +505,10 @@
    {
     "q": "Before changing an untested legacy parser, ask the agent to…",
     "options": [
-     "Rewrite it",
+     "Rewrite it in a cleaner style from the start",
      "Write characterisation tests of current behaviour",
-     "Remove error handling",
-     "Add comments only"
+     "Remove its error handling to simplify the code",
+     "Add comments only, and leave the code as it is"
     ],
     "answer": 1,
     "why": "Tests give a signal to check later changes against."
@@ -516,10 +516,10 @@
    {
     "q": "Why give each parallel agent its own git worktree?",
     "options": [
-     "It is faster to type",
+     "It is faster to type, since each agent gets a shorter file path",
      "So they can't overwrite each other's files and branches stay separate",
-     "Git requires it",
-     "To save disk"
+     "Git requires one worktree for each process that runs on a repo",
+     "To save disk space, since worktrees share files with the main copy"
     ],
     "answer": 1,
     "why": "Separate working folders on separate branches."
@@ -527,10 +527,10 @@
    {
     "q": "What must be decided up front for a background agent?",
     "options": [
-     "Nothing",
+     "Nothing; the agent asks for what it needs",
      "Permissions, network access and acceptance tests",
-     "The font",
-     "Only the model"
+     "The font and colours of its progress reports",
+     "Only the model, and the rest can be left open"
     ],
     "answer": 1,
     "why": "Nobody is watching it work."
@@ -538,10 +538,10 @@
    {
     "q": "When measuring time saved, you must include…",
     "options": [
-     "Only generation time",
+     "Only the time it takes the agent to generate code",
      "Review, fixes and later rework",
-     "Nothing; it's obviously faster",
-     "Only prompt length"
+     "Nothing; with an agent it's obviously faster",
+     "Only how long it took to write the prompt"
     ],
     "answer": 1,
     "why": "Review and rework are where hidden costs live."

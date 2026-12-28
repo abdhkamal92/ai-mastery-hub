@@ -34,6 +34,23 @@ export const TOPICS: { topic: string; chapters: string[] }[] = [
   { topic: 'AI for a team', chapters: ['c1'] },
   { topic: 'Teaching with AI', chapters: ['c2'] },
   { topic: 'AI in a startup', chapters: ['c3'] },
+  { topic: 'Transformers and attention', chapters: ['d1'] },
+  { topic: 'Mixture of experts (MoE)', chapters: ['d1'] },
+  { topic: 'Reasoning models', chapters: ['d2'] },
+  { topic: 'Images, video and voice', chapters: ['d3'] },
+  { topic: 'Voice agents', chapters: ['d3'] },
+  { topic: 'Local models, Ollama, vLLM', chapters: ['d4'] },
+  { topic: 'Quantization', chapters: ['d4', 'a11'] },
+  { topic: 'Vector databases', chapters: ['d5', 'a4'] },
+  { topic: 'GraphRAG and agentic RAG', chapters: ['d5'] },
+  { topic: 'LangChain and LangGraph', chapters: ['d6'] },
+  { topic: 'Agent frameworks', chapters: ['d6'] },
+  { topic: 'A2A (agent to agent)', chapters: ['d6'] },
+  { topic: 'LLMOps, tracing, deployment', chapters: ['d7'] },
+  { topic: 'Responsible AI and governance', chapters: ['d8'] },
+  { topic: 'Red teaming', chapters: ['d8', 'a9'] },
+  { topic: 'Controlling an AI tool', chapters: ['d9'] },
+  { topic: 'Permissions and environments', chapters: ['d9'] },
 ];
 
 /** Your crash-course PDF, module by module, mapped onto the hub's chapters. */

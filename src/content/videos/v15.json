@@ -262,10 +262,10 @@
      "predict": true,
      "question": "70% of your support questions are simple lookups. What does routing buy you?",
      "options": [
-      "Nothing",
+      "Nothing much: every question still has to reach the strongest model",
       "A small, cheap model handles the easy 70%; the big one only the hard 30%",
-      "Slower answers for everyone",
-      "It removes the need for testing"
+      "Slower answers for everyone, since each question is classified first",
+      "It removes the need for testing, because the router checks the answers"
      ],
      "answer": 1,
      "why": "Routing matches cost to difficulty. Check the router's accuracy, because misroutes are the new failure mode.",
@@ -476,10 +476,10 @@
      "kind": "checkpoint",
      "question": "Weekly status report: same sources, same sections, every week. Agent or workflow?",
      "options": [
-      "Agent, it's more advanced",
+      "Agent, since it's more advanced and can adapt to each week's data",
       "Workflow: the path is known, so chain the steps with checks",
-      "Neither, do it by hand",
-      "Two agents debating"
+      "Neither: a report like this is quicker to do by hand every week",
+      "Two agents debating the sections until they agree on the report"
      ],
      "answer": 1,
      "why": "The steps never change. A chained workflow is cheaper, faster and easier to debug.",
@@ -533,10 +533,10 @@
    {
     "q": "What distinguishes an agent from a workflow?",
     "options": [
-     "Agents use bigger models",
+     "Agents run on bigger, more capable models than workflows do",
      "In an agent, the model chooses each next step in a loop",
-     "Workflows can't use tools",
-     "Agents are always cheaper"
+     "Workflows can't call tools; only agents are allowed to call them",
+     "Agents are always cheaper because they skip unnecessary steps"
     ],
     "answer": 1,
     "why": "Workflows follow a path you wrote; agents decide their path from observations."
@@ -566,10 +566,10 @@
    {
     "q": "Why bound an evaluator-optimiser loop?",
     "options": [
-     "Models get tired",
+     "Models get tired and lose quality after many rounds",
      "Otherwise it can loop and cost money indefinitely",
-     "Bounds improve creativity",
-     "It's required by APIs"
+     "Bounds make the optimiser more creative on each round",
+     "It's required by most APIs, which cap repeated calls"
     ],
     "answer": 1,
     "why": "Stop on criteria met or after a fixed number of rounds."
@@ -577,10 +577,10 @@
    {
     "q": "When is orchestrator-workers a good fit?",
     "options": [
-     "When subtasks are known in advance",
+     "When the subtasks are fixed and known well in advance of the run",
      "When the subtasks depend on the input and are decided at run time",
-     "For a single lookup",
-     "Never"
+     "For a single lookup that needs one quick answer from one source",
+     "Never, because a single agent always does the same job for less"
     ],
     "answer": 1,
     "why": "The orchestrator plans the split dynamically."

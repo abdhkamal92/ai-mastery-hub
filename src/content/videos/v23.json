@@ -146,10 +146,10 @@
      "predict": true,
      "question": "Every new support email must be classified, routed, and logged. Workflow or agent?",
      "options": [
-      "An autonomous agent",
+      "An autonomous agent that decides each step",
       "A workflow with one classification call",
-      "Two debating agents",
-      "No AI at all, ever"
+      "Two agents that debate the right category",
+      "No AI at all, ever, for any part of it"
      ],
      "answer": 1,
      "why": "The order is fixed: classify, route, log. Only classification needs a model.",
@@ -322,10 +322,10 @@
      "kind": "checkpoint",
      "question": "A design tool has a documented scripting interface and a GUI. How should an agent drive it?",
      "options": [
-      "Computer use on the GUI",
+      "Computer use on the GUI, with screenshots and clicks",
       "The scripting interface, wrapped as narrow tools",
-      "Browser use",
-      "Copy-paste by a person"
+      "Browser use through the tool's web version",
+      "Copy and paste between the tool and the chat"
      ],
      "answer": 1,
      "why": "The scripting interface is higher on the ladder: faster, precise, and it doesn't break when the layout changes.",
@@ -515,10 +515,10 @@
    {
     "q": "When should you prefer a workflow over an agent?",
     "options": [
-     "Never",
+     "Never, since agents can follow a fixed order too",
      "When the order of steps is known in advance",
-     "When you want more tokens",
-     "Only for coding"
+     "When you want the model to use more tokens",
+     "Only for coding tasks that run in a repository"
     ],
     "answer": 1,
     "why": "Workflows are cheaper, testable and auditable when the path is known."
@@ -526,9 +526,9 @@
    {
     "q": "Which integration path is the last resort?",
     "options": [
-     "API",
-     "CLI",
-     "MCP server",
+     "A documented API with official client libraries",
+     "A command-line tool that the agent can call",
+     "An MCP server that wraps the application",
      "Computer use (screenshots and clicks)"
     ],
     "answer": 3,
@@ -537,10 +537,10 @@
    {
     "q": "In 'automation plus one model call', what does the automation handle?",
     "options": [
-     "Judgement on messy text",
+     "Judgement on messy text that no rule can capture",
      "Triggers, schedules, moving data, retries",
-     "Writing the summary",
-     "Nothing"
+     "Writing the summary from the collected records",
+     "Nothing; the model handles every part of the job"
     ],
     "answer": 1,
     "why": "Deterministic plumbing belongs to automation; reading and judging to the model."
@@ -548,10 +548,10 @@
    {
     "q": "A design tool offers a scripting interface. How should an agent use it?",
     "options": [
-     "Click through the GUI",
+     "Click through the GUI with screenshots and clicks",
      "Wrap the scripting interface as narrow tools",
-     "Ignore it",
-     "Use OCR"
+     "Ignore it and export files for the model to read",
+     "Read the screen with OCR and type in the values"
     ],
     "answer": 1,
     "why": "Higher on the ladder: faster, precise, robust to layout changes."

@@ -1,0 +1,115 @@
+# What has changed || إيه اللي اتغيّر
+== cols : What does a good answer prove now? || الإجابة الحلوة بتثبت إيه دلوقتي؟
+> For a long time a correct homework answer was evidence of understanding. Today it may be evidence of access to a chatbot. || زمان إجابة الواجب الصح كانت دليل على الفهم. النهارده ممكن تكون دليل إن الطالب عنده chatbot.
+*- Now a weak signal || بقت إشارة ضعيفة
+- A clean report written at home || report نضيف مكتوب في البيت
+- Definitions and standard calculations || تعريفات وحسابات معتادة
+- A finished script || script خلصان
+*+ Still a strong signal || لسه إشارة قوية
+- Explaining a decision aloud || يشرح قرار بصوته
+- Finding the error in a wrong design || يلاقي الغلط في تصميم غلط
+- Changing the design when you change one condition || يغيّر التصميم لما تغيّر شرط
+!like The calculator did not end mathematics. It moved the exam from arithmetic to reasoning. || الآلة الحاسبة ماقفلتش الرياضيات. نقلت الامتحان من الحساب للتفكير.
+== steps : Why detectors are not evidence || ليه الـ detectors مش دليل
+> Suppose a detector finds 80% of AI texts and wrongly accuses 5% of honest students. In your class of 60, 20 students used AI in a forbidden way. || افترض detector بيمسك 80% من نصوص الـ AI، وبيتهم 5% من الطلبة الأمناء غلط. في فصل 60 طالب، 20 استخدموا AI بشكل ممنوع.
+- Caught correctly: 20 × 80% | 16 || اتمسكوا صح: 20 × 80% | 16
+- Never found | 4 || عمرهم ما اتلقوا | 4
+- Honest students accused: 40 × 5% | 2 || طلبة أمناء اتهموا: 40 × 5% | 2
+- Accusations in total | 18 || مجموع الاتهامات | 18
+- Wrong accusations: 2 ÷ 18 | 1 in 9 || اتهامات غلط: 2 ÷ 18 | 1 من كل 9
+!warn And 5% is optimistic. Text by people writing in a second language is flagged more often. || والـ 5% دي متفائلة. نص الناس اللي بتكتب بلغة تانية بيتعلّم عليه أكتر.
+
+# Designing the task || تصميم المهمة
+== layers : Three rules, one for each assignment || تلات قواعد، واحدة لكل واجب
+> Write one of these at the top of the page. Students cannot follow a rule they have to guess. || اكتب واحدة منهم في أول الصفحة. الطلبة ماتعرفش تمشي على قاعدة بتخمّنها.
+- Not allowed | You practise a basic skill. | "By hand: draw the common-centroid pattern for A and B" || Not allowed | بتتمرن على مهارة أساسية. | "By hand: draw the common-centroid pattern for A and B"
+- Allowed with disclosure | You may use help, and you say how. | "Add: tool, prompt, what you changed" || Allowed with disclosure | ممكن تستخدم مساعدة وتقول إزاي. | "Add: tool, prompt, what you changed"
+- Required | Working with AI is the skill itself. | "Let an AI propose a floorplan. Find its three worst decisions" || Required | الشغل مع الـ AI هو المهارة نفسها. | "Let an AI propose a floorplan. Find its three worst decisions"
+== flow : Turn an old assignment into a new one || حوّل واجب قديم لجديد
+- Old | "Write a report about matching techniques." || القديم | "Write a report about matching techniques."
+- Ask | What should the student be able to **do**? || اسأل | الطالب المفروض يعرف **يعمل** إيه؟
+- Add a choice | "Choose a pattern for this mirror and defend it." || ضيف اختيار | "Choose a pattern for this mirror and defend it."
+- Add a trace | The log: what they tried, and rejected. || ضيف أثر | الـ log: جرّب إيه ورفض إيه.
+- Add a voice | Three minutes of questions. || ضيف صوت | تلات دقايق أسئلة.
+!tip The three minutes are enough. Someone who did the work can answer "why not the other way?" || التلات دقايق كفاية. اللي عمل الشغل بنفسه بيعرف يجاوب "ليه مش الطريقة التانية؟"
+== table : Where the marks go || الدرجات بتروح فين
+> An example for a layout project of 100 marks. || مثال لمشروع layout من 100 درجة.
+- Part | Marks | Can AI do it alone? || الجزء | الدرجات | الـ AI يعمله لوحده؟
+- Final layout | 30 | Hardly || الـ layout النهائي | 30 | صعب
+- Design log with rejected ideas | 25 | It can write one, but not answer questions about it || design log ومعاه الأفكار المرفوضة | 25 | يكتبه، بس مايجاوبش عنه
+- Oral defence | 25 | No || مناقشة شفوية | 25 | لأ
+- Review of another student's work | 15 | Partly || مراجعة شغل طالب تاني | 15 | جزئيًا
+- Statement of AI use | 5 | It takes two minutes || إقرار استخدام الـ AI | 5 | بياخد دقيقتين
+== code : An AI-visible exercise, complete || تمرين كامل الـ AI فيه ظاهر
+<<<
+EXERCISE 6            AI use: REQUIRED
+
+1. Ask any AI tool:
+   "Propose a floorplan for a PLL with a charge pump,
+    a loop filter, an LC VCO and digital dividers."
+
+2. Mark its three worst decisions on the drawing.
+   For each one: what goes wrong on silicon?
+
+3. Draw your own floorplan.
+
+4. In class, 3 minutes: I change one condition,
+   and you say what moves.
+
+Hand in: the AI answer, your marks, your drawing.
+>>>
+- The AI's answer is only raw material. || إجابة الـ AI مجرد مادة خام.
+- Judging a bad answer needs real knowledge. || الحكم على إجابة وحشة محتاج معرفة حقيقية.
+- Step 4 cannot be prepared by a chatbot. || خطوة 4 مايقدرش chatbot يحضّرها.
+- Different students receive different answers, so copying is harder. || كل طالب بيطلعله إجابة مختلفة فالنقل أصعب.
+
+# AI as your assistant || الـ AI كمساعد ليك
+== flow : From notes to a checked question set || من ملاحظات لأسئلة متراجعة
+- Give your notes | One lecture, not the whole course. || ادّيله ملاحظاتك | محاضرة واحدة مش الكورس كله.
+- Ask for the mistake | "What do students usually get wrong here?" || اسأل عن الغلط | "What do students usually get wrong here?"
+- Generate | Wrong options built from those mistakes. || ولّد | اختيارات غلط مبنية على الأخطاء دي.
+- Solve them yourself | Without looking at its answers. || حلّهم بنفسك | من غير ما تبص على إجاباته.
+- Remove | Any question where you disagree or hesitate. || شيل | أي سؤال اختلفت معاه أو اترددت.
+!warn Confident errors cluster exactly in our field: matching, LDE, EM and rule values. || الأخطاء الواثقة بتكتر في مجالنا بالظبط: matching و LDE و EM وقيم الـ rules.
+== cols : A tutor that asks, not a machine that answers || tutor بيسأل، مش مكنة بتجاوب
+*- Answer machine || مكنة إجابات
+- "The mirror ratio is 4, because…" || "The mirror ratio is 4, because…"
+- The student reads and nods || الطالب بيقرا ويهز راسه
+- Nothing stays || مفيش حاجة بتثبت
+*+ Tutor || Tutor
+- "Which device sets the current here?" || "Which device sets the current here?"
+- "What happens if the left one is hotter?" || "What happens if the left one is hotter?"
+- The student has to produce the answer || الطالب هو اللي لازم يطلّع الإجابة
+!tip A line for the instructions: "Never give the full solution. Ask one question at a time. Give a hint after two wrong attempts." || سطر للتعليمات: "Never give the full solution. Ask one question at a time. Give a hint after two wrong attempts."
+== table : Good helpers in course preparation || مساعدة كويسة في تحضير الكورس
+- Task | Give it | Your check || المهمة | ادّيله | مراجعتك
+- Explanation at three levels | One concept | Is the simple version still true? || شرح بتلات مستويات | مفهوم واحد | النسخة البسيطة لسه صح؟
+- Analogies | The concept and the audience | Where does the picture break? || تشبيهات | المفهوم والجمهور | التشبيه بيقع فين؟
+- Exam variants | One question you wrote | Is the difficulty equal? || نسخ امتحان | سؤال إنت كاتبه | الصعوبة متساوية؟
+- Marking help | Rubric and an anonymous answer | You decide the mark || مساعدة تصحيح | rubric وإجابة من غير اسم | إنت بتحدد الدرجة
+- Slides from notes | Your own notes | Every number, every figure || slides من الملاحظات | ملاحظاتك | كل رقم وكل رسمة
+!fact Remove names before you paste student work, and do not let a model decide a mark alone. || شيل الأسماء قبل ما تلزق شغل طلبة، وماتخليش model يحدد درجة لوحده.
+== decide : A student probably used AI against the rule || طالب غالبًا استخدم AI ضد القاعدة
+- Was the rule missing from the assignment page? | Improve the page. No accusation. || القاعدة ماكانتش مكتوبة على الواجب؟ | صلّح الورقة. من غير اتهام.
+- Can the student explain the work in a talk? | Accept it, and remind them about disclosure. || الطالب يعرف يشرح الشغل في كلام؟ | اقبله وفكّره بالإفصاح.
+- Can the student not explain it? | Mark what was shown: the talk counts. || مايعرفش يشرحه؟ | قيّم اللي ظهر: المناقشة هي اللي بتتحسب.
+* Never decide from a detector score. || ماتقررش أبدًا من نتيجة detector.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Forbid AI, and the problem is gone. | It becomes invisible, not smaller. || امنع الـ AI والمشكلة تروح. | هتبقى مش باينة، مش أصغر.
+- With AI, basics are not needed. | You need them to see that the answer is wrong. || مع الـ AI الـ basics مش مهمة. | محتاجها عشان تشوف إن الإجابة غلط.
+- AI makes exam questions in a minute. | And you need an hour to check them. Plan for it. || الـ AI بيعمل أسئلة امتحان في دقيقة. | وإنت محتاج ساعة تراجعهم. احسبها.
+- Oral exams take too long. | Three minutes for each of 60 students is three hours. || الشفوي بياخد وقت كتير. | تلات دقايق لـ 60 طالب يبقى تلات ساعات.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- "Write 1,000 words about EM." How do you improve it? | Give a real wire, ask for a decision, add a short defence. || "Write 1,000 words about EM." تحسّنها إزاي؟ | ادّي wire حقيقي، واطلب قرار، وضيف مناقشة قصيرة.
+- A detector says 92% AI. What does this prove? | Nothing on its own. Talk with the student. || detector بيقول 92% AI. ده بيثبت إيه؟ | ولا حاجة لوحده. اتكلم مع الطالب.
+- For which task is AI "required"? | When criticising its answer is the learning goal. || أنهي مهمة الـ AI فيها "required"؟ | لما نقد إجابته هو هدف التعلّم.
+- AI wrote ten matching questions. What do you do first? | Solve all ten yourself. || الـ AI كتب عشر أسئلة matching. تعمل إيه الأول؟ | حل العشرة بنفسك.
+== recap : What to remember || اللي تفتكره
+- Design the task differently. Do not hunt for cheaters. || صمّم المهمة بشكل تاني. ماتطاردش الغشاشين.
+- One written AI rule on each assignment. || قاعدة AI مكتوبة على كل واجب.
+- Give marks for the way, not only the result. || ادّي درجات على الطريق مش النتيجة بس.
+- Three minutes of talking show real understanding. || تلات دقايق كلام بيوروا الفهم الحقيقي.
+- Solve every generated question yourself. || حل كل سؤال متولّد بنفسك.
+- A good tutor asks. It does not answer. || الـ tutor الحلو بيسأل، مش بيجاوب.

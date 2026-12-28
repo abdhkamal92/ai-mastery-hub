@@ -166,10 +166,10 @@
      "predict": true,
      "question": "A user asks “What does error E-4471 mean?”. Which retriever finds the right page?",
      "options": [
-      "Vector search alone",
+      "Vector search alone, since it captures meaning",
       "Keyword search, which hybrid includes",
-      "Neither",
-      "Only a bigger model"
+      "Neither of them: codes can't be searched for",
+      "Only a bigger model with a longer context window"
      ],
      "answer": 1,
      "why": "Exact codes are keyword territory. Hybrid search keeps that strength while adding semantic matching.",
@@ -482,10 +482,10 @@
      "kind": "checkpoint",
      "question": "Answers quote last year's spec revision. What is the real fix?",
      "options": [
-      "A better prompt",
+      "A better prompt that tells the model to prefer newer revisions",
       "Remove superseded versions from the index and re-index changes",
-      "A larger model",
-      "More chunks per question"
+      "A larger model that can tell old and new revisions apart itself",
+      "More chunks per question so that the newest version gets in too"
      ],
      "answer": 1,
      "why": "If old versions are retrievable, they will be retrieved. Index hygiene beats prompt tricks.",
@@ -529,10 +529,10 @@
    {
     "q": "Why combine keyword search with vector search?",
     "options": [
-     "It's cheaper",
+     "It's cheaper, since keyword indexes need far less storage",
      "Embeddings blur exact strings like part numbers and codes",
-     "Vector search is obsolete",
-     "Keyword search understands paraphrases"
+     "Vector search is obsolete for any modern document set",
+     "Keyword search understands paraphrases better than vectors"
     ],
     "answer": 1,
     "why": "Hybrid search keeps exact-match strength while adding semantic matching."
@@ -540,10 +540,10 @@
    {
     "q": "What does a reranker do?",
     "options": [
-     "Embeds documents",
+     "Embeds every document again with a stronger, newer embedding model",
      "Re-scores a shortlist by reading each candidate with the question",
-     "Writes the answer",
-     "Splits PDFs"
+     "Writes the final answer from the top chunks it has been given",
+     "Splits long PDFs into smaller chunks that fit the window"
     ],
     "answer": 1,
     "why": "It adds careful relevance scoring to the top candidates."
@@ -562,10 +562,10 @@
    {
     "q": "Why does prompt caching help less in RAG?",
     "options": [
-     "RAG can't be cached by law",
+     "RAG answers can't be cached under data protection law",
      "Retrieved chunks change with each question",
-     "Embeddings disable caching",
-     "Caching only works on images"
+     "Embeddings switch off prompt caching on most providers",
+     "Caching works only on images, never on retrieved text"
     ],
     "answer": 1,
     "why": "Caching rewards identical prefixes; retrieved context varies."
@@ -573,10 +573,10 @@
    {
     "q": "Answers quote an outdated revision. Best fix?",
     "options": [
-     "Raise temperature",
+     "Raise the temperature so the model explores other versions",
      "Remove old versions from the index and re-index",
-     "Add more chunks",
-     "Ask users to double-check"
+     "Add more chunks so the newer revision also gets retrieved",
+     "Ask users to double-check every answer against the spec"
     ],
     "answer": 1,
     "why": "If it's retrievable, it will be retrieved."

@@ -175,10 +175,10 @@
      "predict": true,
      "question": "An assistant gives outdated values from last year's spec revision. Which lever?",
      "options": [
-      "Fine-tune on the new spec",
+      "Fine-tune the model on the new spec revision as soon as it ships",
       "Retrieval over the current spec, with revision-aware citations",
-      "Higher temperature",
-      "A longer system prompt"
+      "Higher temperature, so that it tries out other values for each field",
+      "A longer system prompt that lists all of the new values by hand"
      ],
      "answer": 1,
      "why": "Missing or changing facts call for retrieval; fine-tuning is unreliable for facts and goes stale.",
@@ -427,10 +427,10 @@
      "kind": "checkpoint",
      "question": "Your assistant answers well but in the wrong tone and format for your team. Cheapest fix to try first?",
      "options": [
-      "Fine-tune a model",
+      "Fine-tune a model on your team's documents",
       "A clearer prompt with examples of the desired format",
-      "Build RAG",
-      "Train from scratch"
+      "Build a RAG system over the team's past reports",
+      "Train a model from scratch on your team's style"
      ],
      "answer": 1,
      "why": "Format and tone are prompt problems first; try the cheapest lever.",
@@ -485,10 +485,10 @@
    {
     "q": "An assistant gives facts from an outdated document revision. Best lever?",
     "options": [
-     "Fine-tune",
+     "Fine-tune the model on the current document revision",
      "Retrieval over the current revision with citations",
-     "Higher temperature",
-     "A bigger font"
+     "Higher temperature, so that it tries out other values",
+     "A bigger font and clearer headings in the documents"
     ],
     "answer": 1,
     "why": "Facts belong in retrieval; fine-tuning goes stale."
@@ -518,10 +518,10 @@
    {
     "q": "Which is a good reason to fine-tune?",
     "options": [
-     "To teach the model your latest price list",
+     "To teach the model your latest price list and keep it up to date as prices change",
      "Strict consistent format at high volume, or a cheaper small model on a narrow task",
-     "Because it sounds advanced",
-     "To avoid writing evals"
+     "Because it sounds advanced and impresses the people who fund the project",
+     "To avoid writing evals, since a fine-tuned model is right by design on its task"
     ],
     "answer": 1,
     "why": "Fine-tuning shapes behaviour."
@@ -529,10 +529,10 @@
    {
     "q": "What makes a decision record useful later?",
     "options": [
-     "Its length",
+     "Its length, so every detail is written down",
      "A clear 'revisit when' condition",
-     "Fancy formatting",
-     "Leaving out costs"
+     "Fancy formatting that is easy to skim later",
+     "Leaving out costs, which change too often"
     ],
     "answer": 1,
     "why": "It lets the team update the decision calmly."

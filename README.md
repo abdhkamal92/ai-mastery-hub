@@ -2,15 +2,16 @@
 
 An interactive learning hub for mastering **AI system architecture** (RAG, agents, tool use, MCP, evals, cost and latency) and **expert use of AI platforms** (Claude, ChatGPT, Gemini / Gemini Notebook, Microsoft 365 Copilot, coding agents). One codebase runs on the web and as an Android app.
 
-**Live site (after first deploy):** `https://abdhkamal92.github.io/ai-mastery-hub/`
+**Website:** a private Vercel deployment with Supabase sign-in and sync (setup in `docs/web-deploy.md`). GitHub Pages is no longer used.
 
 ## What's inside
 
 | Module | Status | Notes |
 | --- | --- | --- |
-| Self-paced AI Academy: 22 modules in 3 stages | Done | Foundations (M1–7), Applied Systems (M8–15), Architecture & Leadership (M16–22), ordered by prerequisites. Equations, worked examples, sources and a lab per module |
+| Self-paced AI Academy: 31 modules in 4 stages | Done | Foundations (M1–7), Applied Systems (M8–15), Architecture & Leadership (M16–22), Specialist Topics (M23–31), ordered by prerequisites. Equations, worked examples, sources and a lab per module |
 | Stage exams + certificates | Done | Exam unlocks when every module quiz in the stage is ≥70%; 2 random questions per module, pass ≥80%, unlimited retakes. Certificate of completion (name, score, checksum ID, verify page); not an accredited qualification |
-| 22 video lessons | Done | Animated lessons drawn in the app from scripts (`src/content/lessons.ts`): work offline, seek, speed, captions, full screen, narration with the device voice. Learning mode Text / Video / Both |
+| 31 short video lessons | Done | Animated lessons drawn in the app from scripts (`src/content/lessons.ts`): work offline, seek, speed, captions, full screen, narration with the device voice. Learning mode Text / Video / Both |
+| 31 module slide decks | Done | One deck per module in English and Egyptian Arabic, with diagrams and worked examples, each with a PDF (`src/content/slides`, `scripts/slides/README.md`). Work offline and remember the last slide |
 | 34 interactives covering all 10 types | Done | Animated scenarios, parameter sims, calculators, 3D models, attack sim, walkthroughs, drag-and-drop builders, data playground, prompt sandbox, decision matrices |
 | Quizzes | Done | Per module (4–8 questions), options shuffled each attempt, best score tracked |
 | Flashcards + glossary | Done | 103 terms, SM-2 spaced repetition |
@@ -19,7 +20,7 @@ An interactive learning hub for mastering **AI system architecture** (RAG, agent
 | Document library | Done (local) | PDFs, links and text in IndexedDB on the device; categories, tags, reading status, notes |
 | Global search | Done | One box (Ctrl K, or the search icon on mobile) over chapters, sections, interactives and glossary terms |
 | AI tutor side panel | Done | Floating button on every page; Gemini answers with the open chapter as context. Without a key: hand-off to your subscriptions |
-| Knowledge map | Done | Prerequisite graph of the 22 modules, coloured by mastery, filterable by stage |
+| Knowledge map | Done | Prerequisite graph of the 31 modules, coloured by mastery, filterable by stage |
 | AI chat over documents | Done | Client-side RAG: pdf.js text → chunks → Gemini embeddings → hybrid cosine + keyword retrieval → cited answer. Without a key: keyword search + hand-off to your subscriptions |
 | News feed | Done | 8 RSS/Atom sources (`src/content/newsSources.json`). The Android app reads them directly with native HTTP; the website uses a daily snapshot written by a GitHub Action. Last update cached for offline; on/off switch in Settings |
 | About + privacy policy | Done | `/about` and `/privacy`; erase-all-data in Settings |
@@ -46,18 +47,18 @@ In-app AI (tutor panel, document chat, indexing, sandbox "Run") uses a **free Ge
 
 | Item | Cost |
 | --- | --- |
-| Hosting (GitHub Pages, public repo) | $0 |
-| CI, news cron, APK builds (GitHub Actions, public repo) | $0 |
+| Hosting (Vercel and Supabase free plans) | $0 |
+| CI and APK builds (GitHub Actions) | $0 within the free monthly minutes of a private repo |
 | Gemini API free tier | $0, with per-minute and per-day limits shown in Google AI Studio |
 | Optional custom domain | about $10-15 / year |
 | Optional Google Play listing | one-time developer fee |
 
 ## Setup
 
-1. **Enable Pages:** repo Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-2. Merge to `main`. CI runs tests, then deploys the site.
-3. **News:** runs daily at 05:17 UTC; trigger it now from Actions → News feed → Run workflow.
-4. **Android:** open https://github.com/abdhkamal92/ai-mastery-hub/releases/latest/download/ai-mastery-hub.apk on your phone and install it (allow installs from unknown sources). Every push to `main` rebuilds that release. Push a tag like `v0.1.0` to publish a versioned release too.
+1. **Website:** private, on Vercel with Supabase. Follow [docs/web-deploy.md](docs/web-deploy.md). Keep this repository private.
+2. **CI** runs typecheck, tests and the build on every push to `main`. Vercel deploys from GitHub.
+3. **News** is read from the daily feed of the older public repository. Refresh the bundled copy with `npm run news`.
+4. **Android:** run the "Android APK" workflow by hand, or push a tag like `v1.1.0`.
 5. **Gemini key (optional):** create one at Google AI Studio, paste it into Settings in the app. It is stored only on that device.
 
 ## Develop

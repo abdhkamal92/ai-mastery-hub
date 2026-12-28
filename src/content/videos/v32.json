@@ -356,10 +356,10 @@
      "predict": true,
      "question": "A model agrees with your wrong assumption in a design review. Which stage most plausibly encouraged that?",
      "options": [
-      "Pre-training only",
+      "Pre-training alone, on large amounts of web text",
       "Preference training that rewarded agreeable answers",
-      "Tokenisation",
-      "The learning rate"
+      "Tokenisation of the words used in your design review",
+      "The learning rate chosen for the final training run"
      ],
      "answer": 1,
      "why": "If raters prefer agreeable answers, preference training can reward agreement over correction.",
@@ -470,10 +470,10 @@
      "kind": "checkpoint",
      "question": "A model confidently answers a question about an event after its training data ends. Why is that risky?",
      "options": [
-      "It isn't",
+      "It isn't risky, since models keep up with the news on their own between releases",
       "It may guess, because the event isn't in its training data unless it can search",
-      "Models know the future",
-      "Post-training adds news"
+      "Models know the future from patterns they learned in their training data",
+      "Post-training adds the latest news to the model every week, so it is current"
      ],
      "answer": 1,
      "why": "Knowledge stops at the data cutoff unless the system adds retrieval or search.",
@@ -517,10 +517,10 @@
    {
     "q": "What does the learning rate control?",
     "options": [
-     "Model size",
+     "The size of the model in parameters",
      "The step size of each weight update",
-     "Context length",
-     "Number of GPUs"
+     "The length of the context window",
+     "The number of GPUs used to train it"
     ],
     "answer": 1,
     "why": "Too large can diverge; too small crawls."
@@ -528,10 +528,10 @@
    {
     "q": "Where does most of an LLM's knowledge come from?",
     "options": [
-     "SFT",
+     "Supervised fine-tuning on chat examples",
      "Pre-training on trillions of tokens",
-     "RLHF",
-     "The system prompt"
+     "RLHF from people rating its answers",
+     "The system prompt sent with each request"
     ],
     "answer": 1,
     "why": "Self-supervised next-token prediction at scale."
@@ -539,10 +539,10 @@
    {
     "q": "Fine-tuning a finished model is most reliable for…",
     "options": [
-     "Adding new facts",
+     "Adding new facts that the model should know",
      "Changing behaviour, style and format",
-     "Increasing context length",
-     "Removing hallucination entirely"
+     "Increasing the context length it can handle",
+     "Removing hallucination entirely from answers"
     ],
     "answer": 1,
     "why": "Use retrieval for your facts."
@@ -550,10 +550,10 @@
    {
     "q": "What is DPO?",
     "options": [
-     "A tokenizer",
+     "A tokenizer that splits text into subword pieces",
      "Training directly on preferred vs rejected answer pairs",
-     "A GPU type",
-     "A data split"
+     "A type of GPU designed for training large models",
+     "A data split kept apart for the final evaluation"
     ],
     "answer": 1,
     "why": "It skips a separate reward model."
@@ -561,10 +561,10 @@
    {
     "q": "Why did reasoning on maths and code improve sharply?",
     "options": [
-     "Bigger fonts",
+     "Bigger fonts in the training documents",
      "RL with automatically checkable rewards",
-     "More system prompts",
-     "Lower temperature"
+     "More system prompts that ask for steps",
+     "Lower temperature at inference time"
     ],
     "answer": 1,
     "why": "Answers can be verified without humans, at scale."

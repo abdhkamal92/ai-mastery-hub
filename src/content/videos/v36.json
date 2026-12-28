@@ -203,10 +203,10 @@
      "predict": true,
      "question": "Engineers avoid AI because they're unsure what data is allowed. What fixes this fastest?",
      "options": [
-      "A usage target",
+      "A usage target for every engineer on the team",
       "A clear one-page data rule with approved tools",
-      "A longer training course",
-      "Banning AI"
+      "A longer, more detailed training course for all",
+      "Banning AI until every rule is fully settled"
      ],
      "answer": 1,
      "why": "Fear comes from ambiguity; a clear rule removes it.",
@@ -501,10 +501,10 @@
      "kind": "checkpoint",
      "question": "Three months in, usage is high but nobody can name a task that improved. What does that suggest?",
      "options": [
-      "Success",
+      "Success: high usage means that the rollout has worked well",
       "Activity without value: revisit use cases and measure outcomes",
-      "Buy more licences",
-      "Ban AI"
+      "Buy more licences so that more people can use it every day",
+      "Ban AI, since it clearly isn't helping anyone in the team"
      ],
      "answer": 1,
      "why": "Usage is an input; improved outcomes are the goal.",
@@ -559,10 +559,10 @@
    {
     "q": "What should a team playbook's quality rule say?",
     "options": [
-     "AI output is final",
+     "AI output is final once it has been generated",
      "AI output is a draft; the submitter owns it",
-     "Never check AI output",
-     "Only seniors may use AI"
+     "Never check AI output; it slows the team down",
+     "Only senior engineers may use AI at work"
     ],
     "answer": 1,
     "why": "Ownership doesn't change with the tool."
@@ -570,10 +570,10 @@
    {
     "q": "How should a pilot be run?",
     "options": [
-     "Roll out to everyone at once",
+     "Roll it out to everyone at once and see what happens over the month",
      "Baseline, change one thing, same metric for weeks, honest report",
-     "Count prompts",
-     "Skip measurement"
+     "Count prompts per person each week as the main measure of success",
+     "Skip measurement, since the benefit will be obvious to the whole team"
     ],
     "answer": 1,
     "why": "Like an experiment."
@@ -581,10 +581,10 @@
    {
     "q": "8 reviews before vs 8 after show a gain. How to report it?",
     "options": [
-     "Proven",
+     "Proven: the gain is real and can be rolled out",
      "Promising, not yet proven; extend the pilot",
-     "Failed",
-     "Hide it"
+     "Failed, since eight reviews are too few to count",
+     "Hide it until the numbers are large enough"
     ],
     "answer": 1,
     "why": "Small samples carry wide uncertainty."
@@ -592,10 +592,10 @@
    {
     "q": "Best way to protect junior engineers' skill growth?",
     "options": [
-     "Ban AI for juniors",
+     "Ban AI for juniors until they reach a senior level on the team",
      "Tasks where they reason first, then use AI to check or extend",
-     "Let AI do everything",
-     "No onboarding"
+     "Let AI do everything, so juniors learn by reading what it produces",
+     "No onboarding at all; they will pick it up on their own over time"
     ],
     "answer": 1,
     "why": "Build fundamentals, then amplify."

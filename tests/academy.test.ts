@@ -5,16 +5,17 @@ import { PREREQS } from '../src/content/prereqs';
 import { currentStage, stageState } from '../src/lib/academy';
 
 describe('AI Academy split', () => {
-  it('has 22 modules in 3 stages, each chapter exactly once', () => {
-    expect(STAGES.map((s) => s.name)).toEqual(['Foundations', 'Applied Systems', 'Architecture & Leadership']);
-    expect(MODULE_ORDER).toHaveLength(22);
-    expect(new Set(MODULE_ORDER).size).toBe(22);
+  it('has 31 modules in 4 stages, each chapter exactly once', () => {
+    expect(STAGES.map((s) => s.name)).toEqual(['Foundations', 'Applied Systems', 'Architecture & Leadership', 'Specialist Topics']);
+    expect(MODULE_ORDER).toHaveLength(31);
+    expect(new Set(MODULE_ORDER).size).toBe(31);
     expect([...MODULE_ORDER].sort()).toEqual(CHAPTERS.map((c) => c.id).sort());
   });
   it('orders chapters by module number', () => {
     expect(CHAPTERS.map((c) => c.id)).toEqual(MODULE_ORDER);
     expect(moduleNo('a1')).toBe(1);
-    expect(moduleNo('c4')).toBe(22);
+    expect(moduleNo('c4')).toBe(22); // spoken aloud in the recorded videos
+    expect(moduleNo('d9')).toBe(31);
     expect(stageOf('b5')?.id).toBe('applied');
   });
   it('never teaches a module before its prerequisites', () => {

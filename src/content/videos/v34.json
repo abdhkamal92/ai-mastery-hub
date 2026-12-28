@@ -201,13 +201,13 @@
        "value": 80
       }
      ],
-     "note": "Illustrative; 95% ranges roughly ±5–7 points at n = 140",
+     "note": "Illustrative; most 95% ranges are roughly ±5–7 points at n = 140",
      "say": [
       "Here is an example summary over a hundred and forty cases.",
       "Retrieval finds the right passage in its top five, ninety-two percent of the time.",
       "Answers are fully faithful to their sources eighty-seven percent of the time.",
       "Format is valid ninety-nine percent of the time.",
-      "And the system correctly says not in sources for eighty percent of out-of-scope questions. With a hundred and forty cases, each of these numbers carries a range of roughly five to seven points. The weakest line, abstention, is where the review should push."
+      "And the system correctly says not in sources for eighty percent of out-of-scope questions. With a hundred and forty cases, most of these numbers carry a range of roughly five to seven points. The weakest line, abstention, is where the review should push."
      ]
     }
    ]
@@ -249,10 +249,10 @@
      "predict": true,
      "question": "Why show cost at 10× the expected load?",
      "options": [
-      "To look impressive",
+      "To look impressive in the review meeting and win the budget for it",
       "Successful tools spread; you need to know if cost still makes sense",
-      "Providers require it",
-      "It doesn't matter"
+      "Providers require it before they agree to raise your rate limits",
+      "It doesn't matter much; cost always scales well with more users"
      ],
      "answer": 1,
      "why": "If the tool succeeds, usage grows fast; the 10× line shows whether the design still scales economically.",
@@ -507,10 +507,10 @@
    {
     "q": "Which three artefacts does an AI architecture review need?",
     "options": [
-     "Logo, slogan, roadmap",
+     "A logo, a slogan and a product roadmap slide",
      "Architecture diagram, eval report, cost sheet",
-     "Prompt, model, temperature",
-     "Only a demo"
+     "A prompt, a model and a temperature setting",
+     "Only a live demo of the main happy-path features"
     ],
     "answer": 1,
     "why": "Design, evidence, and economics."
@@ -518,10 +518,10 @@
    {
     "q": "What must the diagram mark explicitly?",
     "options": [
-     "Fonts",
+     "Fonts and colours used for each box",
      "Trust boundaries and human approvals",
-     "Team birthdays",
-     "GPU brand"
+     "Team names and the owners of boxes",
+     "The GPU brand of each model server"
     ],
     "answer": 1,
     "why": "Where untrusted data enters and where people decide."
@@ -529,10 +529,10 @@
    {
     "q": "Why show cost at 10× expected load?",
     "options": [
-     "Tradition",
+     "Tradition: architecture reviews have always used a 10× load figure",
      "Successful tools spread; check the design still makes economic sense",
-     "To inflate budgets",
-     "It's required by providers"
+     "To inflate budgets, so there is room for surprises later in the year",
+     "It's required by providers before they will raise your rate limits"
     ],
     "answer": 1,
     "why": "Plan for success."
@@ -540,10 +540,10 @@
    {
     "q": "A good eval report includes…",
     "options": [
-     "Only the best number",
+     "Only the best number from all the runs, highlighted",
      "Per-component metrics with ranges and known failures",
-     "No test set details",
-     "Screenshots only"
+     "No test set details, to keep the report short and clear",
+     "Screenshots only, showing a few of the best answers"
     ],
     "answer": 1,
     "why": "Evidence with honest uncertainty."
@@ -551,10 +551,10 @@
    {
     "q": "Which is a core reviewer question?",
     "options": [
-     "What's your favourite model?",
+     "What's your favourite model for this kind of task, and why is that?",
      "What is the worst action this system can take, and what stops it?",
-     "How many slides?",
-     "Which font?"
+     "How many slides does the review deck need, and who will present it?",
+     "Which font and colours does the user interface use on each screen?"
     ],
     "answer": 1,
     "why": "Risk first."

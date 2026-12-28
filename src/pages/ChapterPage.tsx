@@ -12,6 +12,11 @@ import type { ItemStatus } from '../lib/plan';
 import { useLogActivity } from '../lib/useLogActivity';
 import { askTutor } from '../lib/tutorBus';
 import { useSettings } from '../lib/settings';
+import { useArabicChapter } from '../lib/arabic';
+import { Inline } from '../lib/inline';
+import ModuleSlides from '../components/ModuleSlides';
+import LessonLanguageSwitch from '../components/LessonLanguage';
+import { slugify } from '../lib/search';
 import { hasMotionVideo } from '../lib/videos';
 
 const VideoLesson = lazy(() => import('../components/VideoLesson'));
@@ -48,6 +53,7 @@ export default function ChapterPage() {
   const [showResume, setShowResume] = useState(resumeAt > 600);
   const body = useRef<HTMLDivElement>(null);
   const [settings] = useSettings();
+  const arText = useArabicChapter(id, settings.lessonLang === 'ar');
   const [showText, setShowText] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
 
@@ -142,6 +148,9 @@ export default function ChapterPage() {
   };
   const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
   const lab = labs[ch.id] ?? { done: false, notes: '' };
+  const text = arText ?? ch;
+  const rtl = arText ? 'rtl' : undefined;
+  const sectionIds = ch.blocks.map((b) => (b.type === 'h' ? `s-${slugify(b.text)}` : ''));
   const marks = hls.filter((h) => h.chapter === ch.id);
   const addHighlight = (note: string) => {
     if (!sel) return;
@@ -156,31 +165,32 @@ export default function ChapterPage() {
       <header className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#1035b8_60%,#2f8cff_100%)] p-6 text-white shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)]">
         <div className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 animate-drift rounded-full bg-[radial-gradient(circle,rgba(125,211,252,.45),transparent_68%)]" />
         <div className="relative mb-2 flex flex-wrap items-center gap-2 [&_.chip]:!bg-white/15 [&_.chip]:!text-white [&_.chip]:!ring-white/25">
-          <span className="chip">Module {mod} of 22</span>
+          <span className="chip">Module {mod} of {CHAPTERS.length}</span>
           <span className="chip">Stage {stage?.n} · {stage?.name}</span>
           <span className="chip">~{ch.minutes} min</span>
           {ch.asOf && <span className="chip !bg-sky-100 !text-sky-800 dark:!bg-sky-500/20 dark:!text-sky-200">Snapshot {ch.asOf}</span>}
         </div>
-        <h1 className="relative text-2xl font-extrabold tracking-tight sm:text-3xl">{ch.title}</h1>
-        <p className="relative mt-2 text-blue-100">{ch.summary}</p>
-        <div className="relative mt-3 flex items-center gap-2">
+        <h1 className="relative text-2xl font-extrabold tracking-tight sm:text-3xl" dir={rtl}>{text.title}</h1>
+        <p className="relative mt-2 text-blue-100" dir={rtl}>{text.summary}</p>
+        <div className="relative mt-3 flex flex-wrap items-center gap-2">
           <label htmlFor="ch-status" className="text-xs font-medium">Status</label>
           <select id="ch-status" className="input !w-40 !border-white/30 !bg-white/15 !py-1 !text-white [&>option]:text-slate-900" value={status[ch.id] ?? 'not-started'} onChange={(e) => setStatus({ ...status, [ch.id]: e.target.value as ItemStatus })}>
             <option value="not-started">Not started</option>
             <option value="in-progress">In progress</option>
             <option value="done">Done</option>
           </select>
+          <LessonLanguageSwitch />
         </div>
       </header>
 
       <section className="card mb-6">
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">You will be able to</h2>
-        <ul className="list-disc space-y-1 pl-5 text-sm">{ch.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
+        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500" dir={rtl}>{arText ? 'بعد الـ module ده هتقدر' : 'You will be able to'}</h2>
+        <ul className="list-disc space-y-1 ps-5 text-sm" dir={rtl}>{text.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
         <p className="mt-3 text-xs text-slate-500">Tip: select any text to highlight it or attach a note. Highlights appear in Notes.</p>
       </section>
 
       <ReadingBar target={body} />
-      <ChapterToolbar ch={ch} />
+      <ChapterToolbar ch={ch} blocks={text.blocks} />
       {showResume && (
         <div className="fixed inset-x-3 bottom-[calc(var(--sab)+5.5rem)] z-30 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-[#071027] p-2 pl-4 text-sm text-white shadow-xl lg:bottom-6">
           <span className="flex-1">Continue where you stopped?</span>
@@ -198,13 +208,14 @@ export default function ChapterPage() {
           <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Watch the video lesson</span><span className="block text-xs text-slate-500">A short animated summary with narration and captions. Works offline.</span></span>
         </button>
       )}
+      <ModuleSlides id={ch.id} />
       {mode === 'video' && !showText ? (
         <div className="card mb-6 text-center">
           <p className="text-sm text-slate-600 dark:text-slate-400">Video mode: the full reading and the interactives are folded away. The quiz and the lab are below.</p>
           <button className="btn-primary mt-3" onClick={() => setShowText(true)}>Read the full lesson</button>
         </div>
       ) : (
-        <div ref={body}><ChapterBlocks blocks={ch.blocks} marks={marks} /></div>
+        <div ref={body}><ChapterBlocks key={arText ? 'ar' : 'en'} blocks={text.blocks} marks={marks} ar={!!arText} sectionIds={sectionIds} /></div>
       )}
 
       {sel && (
@@ -228,13 +239,13 @@ export default function ChapterPage() {
           <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Lab on your own work</div>
           <h2 id="lab-h" className="text-lg font-semibold">{ch.lab.title}</h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{ch.lab.goal}</p>
-          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{ch.lab.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{ch.lab.steps.map((s) => <li key={s}><Inline text={s} /></li>)}</ol>
           <div className="mt-4">
             <div className="label">Starter prompt</div>
             <pre className="whitespace-pre-wrap rounded-xl bg-slate-100 p-3 text-xs dark:bg-slate-800">{ch.lab.prompt}</pre>
             <div className="mt-2"><OpenIn prompt={ch.lab.prompt} /></div>
           </div>
-          <p className="mt-2 text-sm"><strong>Deliverable:</strong> {ch.lab.deliverable}</p>
+          <p className="mt-2 text-sm"><strong>Deliverable:</strong> <Inline text={ch.lab.deliverable} /></p>
           <label className="label mt-4" htmlFor="lab-notes">Your lab notes</label>
           <DebouncedTextarea key={ch.id} id="lab-notes" className="input h-28" value={lab.notes} onSave={(v) => setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), notes: v } }))} placeholder="Results, numbers, what surprised you…" />
           <label className="mt-2 flex items-center gap-2 text-sm">

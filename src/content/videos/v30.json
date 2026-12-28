@@ -155,7 +155,7 @@
       "Every request goes to the small model first.",
       "If the output passes the schema check and reports enough confidence, it is returned immediately.",
       "Otherwise the escalation is logged, which tells you which kinds of request the small model struggles with,",
-      "and the large model answers. Watch the escalation rate. If it climbs above a third or so, routing those requests straight to the large model is probably cheaper."
+      "and the large model answers. Watch the escalation rate. Every escalated request costs two calls and makes the user wait twice. If one kind of request keeps failing, send that kind straight to the large model."
      ]
     },
     {
@@ -442,10 +442,10 @@
      "kind": "checkpoint",
      "question": "Users complain a report assistant 'feels slow'; answers take 20 s and are 900 tokens. First fix?",
      "options": [
-      "Buy a faster GPU",
+      "Buy a faster GPU for the server it runs on",
       "Stream the output and ask for a shorter format",
-      "Add more agents",
-      "Raise temperature"
+      "Add more agents, so the work runs in parallel",
+      "Raise the temperature, so tokens come out faster"
      ],
      "answer": 1,
      "why": "Streaming cuts perceived wait; a shorter format cuts real generation time.",
@@ -553,10 +553,10 @@
    {
     "q": "Why run evals per slice before routing?",
     "options": [
-     "It's faster",
+     "It's faster, since each slice runs on fewer cases",
      "An average can hide a slice where the small model fails",
-     "Providers require it",
-     "To use more tokens"
+     "Providers require it before a routing rule goes live",
+     "To use more tokens, which makes the router more accurate"
     ],
     "answer": 1,
     "why": "Quality must hold on each routed slice."
@@ -564,10 +564,10 @@
    {
     "q": "What does streaming improve?",
     "options": [
-     "Total cost",
+     "Total cost, since streamed tokens are billed at a lower rate",
      "Perceived latency: users see the first tokens quickly",
-     "Accuracy",
-     "Context length"
+     "Accuracy, since the model can correct itself as it writes",
+     "Context length, since streamed answers use less window space"
     ],
     "answer": 1,
     "why": "The wait becomes time-to-first-token."
@@ -575,10 +575,10 @@
    {
     "q": "Which part of response time is often largest for long answers?",
     "options": [
-     "DNS lookup",
+     "The DNS lookup",
      "Output generation",
-     "TLS handshake",
-     "Logging"
+     "The TLS handshake",
+     "Writing the logs"
     ],
     "answer": 1,
     "why": "Tokens are generated one at a time."
@@ -586,10 +586,10 @@
    {
     "q": "When is escalation routing (try small, then large) a good fit?",
     "options": [
-     "When most first attempts fail",
+     "When most first attempts fail the cheap check",
      "When most first attempts pass a cheap check",
-     "Always",
-     "Never"
+     "Always, since a small model is cheaper anyway",
+     "Never, since two calls cost more than one call"
     ],
     "answer": 1,
     "why": "You pay twice for escalated cases."

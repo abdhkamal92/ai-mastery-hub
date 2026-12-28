@@ -445,10 +445,10 @@
      "predict": true,
      "question": "Your team wants one shared server for the bug tracker, with per-user sign-in. Which transport?",
      "options": [
-      "stdio on each laptop",
+      "stdio on each laptop, one copy per person",
       "Streamable HTTP with OAuth",
-      "Email",
-      "No server; paste issues into chat"
+      "Email, with one message per request",
+      "No server; paste the issues into the chat"
      ],
      "answer": 1,
      "why": "A remote server with OAuth gives one deployment, central updates, and each user's own permissions.",
@@ -478,7 +478,7 @@
      "lead": 1,
      "points": [
       "MCP turns N × M integrations into N + M",
-      "Host runs the app; one client per server; a server exposes one system",
+      "The host is the app; one client per server; a server exposes one system",
       "Tools: model calls. Resources: app attaches. Prompts: user picks",
       "Every message is JSON-RPC 2.0; it starts with initialize",
       "Tool descriptions are prompts; schemas are contracts",
@@ -513,10 +513,10 @@
    {
     "q": "What message format does MCP use?",
     "options": [
-     "GraphQL",
+     "GraphQL over HTTPS",
      "JSON-RPC 2.0",
-     "SOAP",
-     "Protobuf only"
+     "SOAP with XML schemas",
+     "Protocol Buffers only"
     ],
     "answer": 1,
     "why": "All MCP messages are JSON-RPC 2.0 requests, responses and notifications."
@@ -524,10 +524,10 @@
    {
     "q": "How many clients does a host create?",
     "options": [
-     "One for all servers",
+     "One shared client for all servers",
      "One per connected server",
-     "None",
-     "One per tool"
+     "None; the model talks to servers itself",
+     "One per tool that a server offers"
     ],
     "answer": 1,
     "why": "Each client manages exactly one server connection."
@@ -535,10 +535,10 @@
    {
     "q": "A local stdio server runs with…",
     "options": [
-     "No permissions",
+     "No permissions at all, as a sandboxed process",
      "The permissions of the user who launched it",
-     "The provider's cloud permissions",
-     "Read-only access always"
+     "The provider's cloud permissions for the account",
+     "Read-only access always, whatever the user can do"
     ],
     "answer": 1,
     "why": "It is a local process running as you."
@@ -546,10 +546,10 @@
    {
     "q": "Why does a tool's description matter so much?",
     "options": [
-     "It sets the price",
+     "It sets the price that the provider charges you for each tool call",
      "It goes into the model's context and guides when to call the tool",
-     "It encrypts the call",
-     "It is ignored"
+     "It encrypts every call that passes between the client and the server",
+     "It is ignored by the model and shown only to the people using it"
     ],
     "answer": 1,
     "why": "The description is effectively part of the prompt."

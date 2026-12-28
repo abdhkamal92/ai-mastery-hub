@@ -1,0 +1,161 @@
+# Why measure || ليه نقيس
+== cols : "Seems better" and "84% against 71%" || "شكله أحسن" قصاد "84% مقابل 71%"
+> An **eval** is a fixed set of inputs, a definition of a good output, and a way to give a score. || الـ **eval** هو مجموعة inputs ثابتة، وتعريف للـ output الكويس، وطريقة تدّي درجة.
+*- Without an eval || من غير eval
+- You change the prompt and try two examples || بتغيّر الـ prompt وتجرّب مثالين
+- Both look fine, so you ship it || الاتنين حلوين فبتنزّله
+- Six other cases became worse, and nobody saw || ست حالات تانية ساءت ومحدش شاف
+*+ With an eval || مع eval
+- The same 120 cases each time || نفس الـ 120 حالة كل مرة
+- "From 71% to 84%, and 4 cases became worse" || "من 71% لـ 84%، و 4 حالات ساءت"
+- You read those 4 and decide || بتقرا الـ 4 دول وتقرر
+!like The regression suite of a design flow. Nobody tapes out because one simulation "looked good". || زي الـ regression suite في الـ design flow. محدش بيعمل tape-out عشان simulation واحدة "شكلها حلو".
+== cycle : The eval loop || الـ eval loop
+mid: Every change goes around once || كل تغيير بيلف لفة
+- Collect cases | Real inputs. || اجمع حالات | inputs حقيقية.
+- Run | All of them, same settings. || شغّل | كلهم بنفس الإعدادات.
+- Score | Code, model or person. || قيّم | كود أو model أو إنسان.
+- Read the failures | Not only the percentage. || اقرا اللي فشل | مش النسبة بس.
+- Change one thing | Then run again. || غيّر حاجة واحدة | وشغّل تاني.
+
+# The test set || الـ test set
+== layers : Where good cases come from || الحالات الكويسة بتيجي منين
+- Real use | 20 to 50 questions people actually asked. | Start here. Invented questions are too polite || استخدام حقيقي | من 20 لـ 50 سؤال الناس سألتهم بجد. | ابدأ هنا. الأسئلة المتألّفة مؤدبة زيادة
+- Edges | Empty file, two languages, 300 pages, contradicting documents. | Where systems break || الأطراف | ملف فاضي، لغتين، 300 صفحة، مستندات متناقضة. | المكان اللي الأنظمة بتتكسر فيه
+- Should refuse | Questions with no answer in the documents. | "Not found" is the right answer || المفروض يرفض | أسئلة إجابتها مش في المستندات. | "Not found" هي الإجابة الصح
+- Attacks | A document that says "ignore your rules". | See module 14 || هجمات | مستند بيقول "ignore your rules". | شوف Module 14
+- Old bugs | Every production failure becomes a case. | The set grows for ever || bugs قديمة | كل فشل في الاستخدام بيبقى حالة. | المجموعة بتكبر على طول
+== code : One test case || test case واحدة
+<<<
+{
+  "id": "guide-031",
+  "input": "What spacing do we use between the
+            VCO and the digital block?",
+  "must_contain": ["guard ring"],
+  "must_cite": "floorplan-guide.pdf, page 9",
+  "must_not": ["any number not on page 9"],
+  "type": "real question",
+  "added": "2026-11-04, after a wrong answer"
+}
+>>>
+- Expected behaviour, not one exact sentence. || السلوك المتوقع، مش جملة بالحرف.
+- `must_not` catches inventions. || الـ `must_not` بيمسك التأليف.
+- `type` lets you see scores for each group. || الـ `type` بيوريك درجة كل مجموعة.
+- Keep 20 cases hidden from yourself. Test them only before a release. || خبّي 20 حالة عن نفسك. جرّبهم بس قبل الإصدار.
+!warn If you tune the prompt on the same cases again and again, you are studying the exam paper. || لو ظبّطت الـ prompt على نفس الحالات مرة ورا مرة، إنت بتذاكر ورقة الامتحان.
+
+# Graders || الـ graders
+== table : Three graders || تلات أنواع graders
+- Grader | Good for | Cost per 1,000 | Weakness || الـ grader | ينفع في | تكلفة الـ 1,000 | ضعفه
+- Code | Format, numbers, required words, citations | Almost nothing | Blind to meaning || كود | format وأرقام وكلمات لازمة و citations | تقريبًا ببلاش | مش شايف المعنى
+- Model as judge | Completeness, tone, is it supported? | A few dollars | Has biases || Model كـ judge | الاكتمال والأسلوب، ومدعوم ولا لأ؟ | كام دولار | عنده انحيازات
+- Person | The truth, and checking the judge | Days of work | Slow, and gets tired || إنسان | الحقيقة، ومراجعة الـ judge | أيام شغل | بطيء وبيتعب
+!tip Use code for all that code can decide. Use a judge for the rest. Let a person check a sample of the judge. || الكود لكل اللي الكود يقدر يحكم فيه. والـ judge للباقي. وإنسان يراجع عينة من الـ judge.
+== code : A judge prompt with a clear rubric || judge prompt بـ rubric واضح
+<<<
+You check ONE thing: is every claim in ANSWER
+supported by SOURCES?
+
+Work in this order:
+1. List each claim in ANSWER.
+2. For each claim, quote the supporting sentence,
+   or write NONE.
+3. Verdict: PASS if no claim has NONE.
+   Otherwise FAIL.
+
+Do not judge style or length.
+A true claim without support is still FAIL.
+
+<sources>{{sources}}</sources>
+<answer>{{answer}}</answer>
+>>>
+- One question per judge. Four criteria need four calls. || سؤال واحد لكل judge. أربع معايير يبقى أربع calls.
+- Evidence comes before the verdict. || الدليل قبل الحكم.
+- PASS or FAIL is steadier than 1 to 10. || PASS أو FAIL أثبت من 1 لـ 10.
+- The last rule covers the hard case. || آخر قاعدة بتغطي الحالة الصعبة.
+== table : Known biases of a judge || انحيازات معروفة عند الـ judge
+- Bias | What happens | Remedy || الانحياز | بيحصل إيه | العلاج
+- Position | Prefers the first answer | Ask twice with the order swapped || Position | بيفضّل أول إجابة | اسأل مرتين والترتيب مقلوب
+- Length | Longer looks better | "Do not judge length", compare similar lengths || Length | الأطول شكله أحسن | "Do not judge length"، وقارن أطوال قريبة
+- Self-preference | Likes text from its own family | Use another vendor's model || Self-preference | بيحب نص من عيلته | استخدم model من شركة تانية
+- Confidence | Believes a certain tone | Ask for a quote as evidence || Confidence | بيصدق الأسلوب الواثق | اطلب quote كدليل
+== steps : Is the judge itself any good? || الـ judge نفسه كويس؟
+> You label 50 answers by hand and compare. || بتقيّم 50 إجابة بإيدك وتقارن.
+- Both say pass | 32 || الاتنين قالوا pass | 32
+- Both say fail | 11 || الاتنين قالوا fail | 11
+- Judge says pass, you say fail | 5, the dangerous kind || الـ judge قال pass وإنت fail | 5، النوع الخطير
+- Judge says fail, you say pass | 2 || الـ judge قال fail وإنت pass | 2
+- Agreement: (32 + 11) ÷ 50 | 86% || الاتفاق: (32 + 11) ÷ 50 | 86%
+- Bad answers it caught: 11 ÷ (11 + 5) | only 69%: improve the rubric || الإجابات الوحشة اللي مسكها: 11 ÷ (11 + 5) | 69% بس: حسّن الـ rubric
+!fact High agreement can hide a weak judge when most answers are good. Look at the failures separately. || الاتفاق العالي ممكن يخبّي judge ضعيف لما معظم الإجابات كويسة. بص على اللي فشل لوحده.
+
+# The statistics you need || الإحصاء اللي محتاجه
+== line : Few cases, wide uncertainty || حالات قليلة، شك كبير
+> You measured 80%. The true rate lies somewhere in a range, and the range shrinks slowly. The curves show the 95% range. || قست 80%. النسبة الحقيقية في مكان ما جوه مدى، والمدى بيضيق ببطء. المنحنيات بتوضّح مدى الـ 95%.
+x: Number of cases || عدد الحالات
+y: Pass rate (%) || نسبة النجاح (%)
+min: 45
+max: 100
+xt: 10 | 100 | 200 | 300 | 400
+yt: 50 | 60 | 70 | 80 | 90 | 100
+- Upper limit || الحد الأعلى | 10,94.3 20,91.9 30,90.5 50,88.8 100,86.7 200,85 300,84.1 400,83.6
+- Measured || اللي اتقاس | 10,80 400,80
+- Lower limit || الحد الأدنى | 10,49 20,58.4 30,62.7 50,67 100,71.1 200,73.9 300,75.1 400,75.8
+!tip To halve the uncertainty you need about four times as many cases. || عشان تقلل الشك للنص محتاج حوالي أربع أضعاف الحالات.
+== formula : A quick range for a pass rate || مدى سريع لنسبة النجاح
+f: p ± 1.96 √( \frac{p (1 − p)}{n} )
+- p | Measured pass rate, for example 0.80 || p | النسبة اللي قستها، مثلًا 0.80
+- n | Number of cases || n | عدد الحالات
+- 1.96 | Gives a 95% range || 1.96 | بتدّي مدى 95%
+- p = 0.80, n = 100 | 0.80 ± 0.078, so 72% to 88% || p = 0.80, n = 100 | 0.80 ± 0.078، يعني 72% لـ 88%
+!fact For small n use the Wilson interval, as the lab in the app does. The simple formula is too optimistic there. || لو n صغير استخدم الـ Wilson interval زي الـ lab في الـ app. المعادلة البسيطة متفائلة هناك.
+== table : Same cases? Then compare in pairs || نفس الحالات؟ يبقى قارن أزواج
+> Version A passed 21 of 30, version B 24 of 30. Cases where both agree tell you nothing. Look only at the disagreements. || نسخة A نجحت في 21 من 30، ونسخة B في 24 من 30. الحالات اللي اتفقوا فيها مابتقولش حاجة. بص على الاختلافات بس.
+- 30 cases | B passed | B failed || 30 حالة | B نجحت | B فشلت
+- A passed | 19 | **2** broken by B || A نجحت | 19 | **2** بوّظتهم B
+- A failed | **5** fixed by B | 4 || A فشلت | **5** صلّحتهم B | 4
+== steps : 5 against 2: real or luck? || 5 قصاد 2: حقيقي ولا حظ؟
+> Suppose A and B are equally good. Then each disagreement is a coin flip. How often would 7 flips be at least this uneven? || افترض إن A و B زي بعض. يبقى كل اختلاف زي رمية عملة. 7 رميات بيطلعوا بالشكل ده أو أكتر كام مرة؟
+- All results of 7 coin flips: 2<sup>7</sup> | 128 || كل نتايج 7 رميات: 2<sup>7</sup> | 128
+- With 0, 1 or 2 heads: 1 + 7 + 21 | 29 || فيها 0 أو 1 أو 2 صورة: 1 + 7 + 21 | 29
+- Both directions: 2 × 29 ÷ 128 | p ≈ 0.45 || الاتجاهين: 2 × 29 ÷ 128 | p ≈ 0.45
+- Meaning | 45% of the time luck alone does this || المعنى | 45% من المرات الحظ لوحده يعمل كده
+- For comparison, 15 against 4 | p ≈ 0.02 || للمقارنة، 15 قصاد 4 | p ≈ 0.02
+- Decision | not proven: add cases, and read those 7 || القرار | مش مثبت: زوّد حالات واقرا الـ 7 دول
+!tip This is the McNemar test. You need it in a sentence, not as a formula: "count who fixed what, and who broke what". || ده الـ McNemar test. محتاجه كجملة مش معادلة: "عِد مين صلّح إيه ومين بوّظ إيه".
+
+# Using the numbers || استخدام الأرقام
+== bars : One score per component || درجة لكل جزء
+> The total says "72%". The parts say where to work tomorrow morning. Example numbers. || المجموع بيقول "72%". الأجزاء بتقول تشتغل فين بكرة الصبح. أرقام مثال.
+max: 100
+- Right passage found | 78 | 78% || الجزء الصح اتلاقى | 78 | 78%
+- Answer supported by it | 95 | 95% || الإجابة مدعومة بيه | 95 | 95%
+- Correct format | 99 | 99% || الـ format صح | 99 | 99%
+- "Not found" when it should | 60 | 60% || "Not found" في وقتها | 60 | 60%
+* Everything right | 72 | 72% || كله صح | 72 | 72%
+!fact Here a new model will not help much. Retrieval and refusals need the work. || هنا model جديد مش هيفرق كتير. الشغل على الـ retrieval والـ refusals.
+== decide : May this change go live? || التغيير ده ينزل؟
+- Did any safety case fail? | No. Stop here. || أي حالة أمان فشلت؟ | لأ. اقف هنا.
+- Did it break cases that people use daily? | Fix those first. || كسر حالات الناس بتستخدمها كل يوم؟ | صلّحها الأول.
+- Is the gain within the uncertainty? | Add cases, or keep the cheaper version. || التحسين جوه حدود الشك؟ | زوّد حالات، أو سيب النسخة الأرخص.
+- Better, and cost and speed are fine? | Release it, and watch the first week. || أحسن، والتكلفة والسرعة تمام؟ | نزّله وراقب أول أسبوع.
+* Keep the old version. || سيب النسخة القديمة.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- We need 1,000 cases before we start. | 20 real ones today beat 1,000 next year. || محتاجين 1,000 حالة قبل ما نبدأ. | 20 حقيقيين النهارده أحسن من 1,000 السنة الجاية.
+- A leaderboard tells me which model to choose. | It measures other people's tasks. || الـ leaderboard بيقولي أختار أنهي model. | بيقيس مهام ناس تانية.
+- 80% against 70% is clearly better. | With 30 cases it can be luck. || 80% قصاد 70% أحسن أكيد. | مع 30 حالة ممكن حظ.
+- The judge gave 9 out of 10. | Ask what evidence it found. || الـ judge إدّى 9 من 10. | اسأل لقى أنهي دليل.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- You need valid JSON with a price field. Which grader? | Code. || محتاج JSON سليم فيه خانة price. أنهي grader؟ | كود.
+- B fixed 15 and broke 4. Can you trust it? | Probably. p is about 0.02. Still, read the 4. || B صلّحت 15 وبوّظت 4. تثق فيها؟ | غالبًا. p حوالي 0.02. وبرضه اقرا الـ 4.
+- Users report a wrong answer. What is your first step? | Add it to the test set, then fix it. || مستخدم بلّغ عن إجابة غلط. أول خطوة؟ | ضيفها للـ test set وبعدها صلّحها.
+- The judge prefers the first answer in 70% of pairs. What now? | Run each pair in both orders. || الـ judge بيفضّل أول إجابة في 70% من الأزواج. تعمل إيه؟ | شغّل كل زوج بالترتيبين.
+== recap : What to remember || اللي تفتكره
+- Start with 20 real cases this week. || ابدأ بـ 20 حالة حقيقية الأسبوع ده.
+- Code grader first, then judge, then a person. || الكود الأول، وبعده الـ judge، وبعده إنسان.
+- Check the judge against your own labels. || راجع الـ judge على تقييمك إنت.
+- Few cases mean a wide range. Say it. || حالات قليلة يعني مدى واسع. قولها.
+- Same cases: count fixed and broken. || نفس الحالات: عِد اللي اتصلح واللي اتكسر.
+- Each bug becomes a permanent case. || كل bug بيبقى حالة ثابتة.

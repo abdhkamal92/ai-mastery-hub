@@ -17,7 +17,7 @@ export function weekStart(iso: string): string {
   return addDays(iso, -dow);
 }
 
-/** Lab, quiz and review time per chapter on top of its reading minutes (calibrated so 5 h/week is about 12 weeks). */
+/** Lab, quiz and review time per chapter on top of its reading minutes (calibrated so 5 h/week is about 17 weeks for all 31 modules). */
 export const EXTRA_MINUTES = 70;
 
 /**

@@ -1,43 +1,22 @@
-name: News feed
+name: Daily news
 
+# Vercel fetches the news from the 8 sources at every build (npm run build:vercel).
+# This job asks Vercel for one fresh build a day, through a deploy hook kept in the
+# repository secret VERCEL_DEPLOY_HOOK (Vercel: Settings > Git > Deploy Hooks).
 on:
   schedule:
     - cron: '17 5 * * *' # daily, 05:17 UTC (07:17 Cairo time in winter)
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
-concurrency:
-  group: news
-  cancel-in-progress: true
+permissions: {}
 
 jobs:
-  fetch:
+  redeploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run news
-      - name: Commit updated feed
+      - name: Ask Vercel for a fresh build
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          git config user.name "news-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/news.json
-          git diff --cached --quiet && echo "No changes" || (git commit -m "chore(news): daily feed update" && git push)
-
-  deploy:
-    needs: fetch
-    uses: ./.github/workflows/deploy.yml
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK is not set; nothing to do."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Build requested."

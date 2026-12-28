@@ -1,0 +1,208 @@
+# Three questions || تلات أسئلة
+== layers : Every control question is one of three || أي سؤال عن التحكم واحد من تلاتة
+> The tool arrives with general knowledge and knows nothing about you. This module uses Claude Code. The questions fit every tool. || الأداة بتوصل بمعرفة عامة ومش عارفة حاجة عنك. الـ module ده بيستخدم Claude Code. والأسئلة تنفع لأي أداة.
+- What should it **know**? | Text, loaded in the right place at the right time. | Instructions, skills, connectors || يعرف **إيه**؟ | نص بيتحمّل في المكان والوقت الصح. | تعليمات و skills و connectors
+- What **may** it do? | Limits that the program enforces, not the model. | Permissions, hooks || **مسموحله** إيه؟ | حدود البرنامج بيفرضها مش الـ model. | permissions و hooks
+- Where does it **run**? | The place decides what it can reach at all. | App, your machine, cloud, API || شغال **فين**؟ | المكان بيحدد يقدر يوصل لإيه أصلًا. | app أو جهازك أو cloud أو API
+!like A new employee: the handbook, the access card, and the building they work in. || موظف جديد: الدليل، وكارت الدخول، والمبنى اللي شغال فيه.
+
+# What should it know? || يعرف إيه؟
+== decide : Where does this sentence belong? || الجملة دي مكانها فين؟
+- Needed only now? | In the message. || محتاجها دلوقتي بس؟ | في الرسالة.
+- True for one topic in the Claude app? | A Project. || صح لموضوع واحد في الـ Claude app؟ | Project.
+- True for a whole repository? | `CLAUDE.md`, under about 200 lines. || صح لـ repository كاملة؟ | `CLAUDE.md`، أقل من حوالي 200 سطر.
+- A procedure for some tasks? | A skill. || طريقة شغل لبعض المهام؟ | skill.
+- Live data somewhere else? | A connector or MCP server. || data حية في مكان تاني؟ | connector أو MCP server.
+- Must it happen every single time? | A hook. Not text. || لازم يحصل كل مرة؟ | hook. مش نص.
+* Leave it out. || سيبها بره.
+== flow : Add things only when you feel the need || ضيف بس لما تحس بالحاجة
+- Same mistake twice | One line in `CLAUDE.md`. || نفس الغلطة مرتين | سطر في `CLAUDE.md`.
+- Same procedure pasted three times | A skill. || نفس الخطوات اتلزقت تلات مرات | skill.
+- Copying from another window | A connector. || بتنسخ من window تانية | connector.
+- The chat fills with output | A subagent. || الـ chat بيتملي output | subagent.
+- Second project, same setup | A plugin. || مشروع تاني بنفس التجهيز | plugin.
+== code : A CLAUDE.md for layout scripts || CLAUDE.md لـ scripts الـ layout
+<<<
+# Layout utilities
+
+## Commands
+- One test:   pytest tests/test_drc.py -q
+- Before you say "done":  ruff check . && pytest -q
+
+## Conventions
+- Lengths are in micrometres. Names end in _um.
+- User messages in Arabic, code in English.
+
+## Careful
+- lib/pdk_map.py is used by three teams.
+  Propose a plan before you edit it.
+- Reports can have 2 million lines. Never read one
+  completely, use grep or the parser.
+>>>
+- Write what a new colleague could not guess. || اكتب اللي زميل جديد مايقدرش يخمّنه.
+- Leave out what the code already shows. || سيب بره اللي الكود بيوضّحه.
+- "2 million lines" is the reason. It helps in cases you did not foresee. || "2 million lines" هو السبب. وده بيساعد في حالات ماتوقعتهاش.
+- Units prevent the most expensive mistakes. || الوحدات بتمنع أغلى الأخطاء.
+
+# What may it do? || مسموحله إيه؟
+== cols : A wish and a fact || أمنية وحقيقة
+* An instruction || تعليمات
+- "Never edit the pdk folder." || "Never edit the pdk folder."
+- The model reads it, and nearly always follows || الـ model بيقراها وغالبًا بيلتزم
+- It can be lost, or outweighed || ممكن تضيع أو حاجة تانية تغلبها
+*+ A rule or a hook || rule أو hook
+- `deny: Edit(/pdk/**)` || `deny: Edit(/pdk/**)`
+- The program refuses || البرنامج بيرفض
+- The model cannot vote on it || الـ model مالوش رأي فيها
+== graph : The order: deny, ask, allow || الترتيب: deny ثم ask ثم allow
+> The first match wins. So an allow rule can never open a hole in a deny rule. || أول تطابق بيكسب. يعني allow rule عمرها ما تفتح ثغرة في deny rule.
+h: 370
+nh: 640
+n: a 9 28 5 | Wanted action || Action مطلوب
+n: d 32 28 4 | deny? || deny؟
+n: k 55 28 2 | ask? || ask؟
+n: l 78 28 1 | allow? || allow؟
+n: x 32 86 4 | Blocked || اتمنع
+n: h 55 86 2 | You decide || إنت بتقرر
+n: r 78 86 1 | Runs || بيشتغل
+n: m 95 58 3 | Mode decides || الـ mode يقرر
+e: a d
+e: d k | no || لأ
+e: k l | no || لأ
+e: d x | yes || أيوه
+e: k h | yes || أيوه
+e: l r | yes || أيوه
+e: l m | no || لأ
+== code : Rules in settings.json || rules في settings.json
+<<<
+{
+  "permissions": {
+    "allow": [
+      "Bash(ruff check *)",
+      "Bash(pytest *)"
+    ],
+    "ask": [
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./secrets/**)",
+      "Edit(/pdk/**)"
+    ]
+  }
+}
+>>>
+- Allow: harmless, and you approved it many times. || allow: مأمون ووافقت عليه كتير.
+- Ask: it leaves your machine. || ask: بيخرج من جهازك.
+- Deny: secrets, and files that belong to others. || deny: أسرار وملفات بتاعة غيرك.
+- `/permissions` shows each rule and where it comes from. || `/permissions` بيوري كل rule وجاية منين.
+== table : Permission modes || الـ permission modes
+> The mode decides what happens to everything that no rule covers. Snapshot of December 2026. || الـ mode بيقرر في كل اللي مفيش rule بتغطيه. الوضع في ديسمبر 2026.
+- Mode | Behaviour | Use it for || الـ mode | بيعمل إيه | استخدمه في
+- Manual | Asks before edits, commands, network | The first days || Manual | بيسأل قبل التعديل والأوامر والـ network | أول أيام
+- Accept edits | Edits freely, asks for most commands | Work in git that you review || Accept edits | بيعدّل براحته ويسأل على معظم الأوامر | شغل في git وبتراجعه
+- Plan | Reads and proposes, edits nothing | Before large changes || Plan | بيقرا ويقترح ومابيعدّلش | قبل التغييرات الكبيرة
+- Auto | A classifier checks actions instead of asking you | Longer tasks || Auto | classifier بيراجع الـ actions بدل ما يسألك | مهام أطول
+- Don't ask | Refuses whatever was not approved before | Automatic runs || Don't ask | بيرفض أي حاجة مش متوافق عليها قبل كده | runs أوتوماتيك
+- Bypass | No questions at all | Only in a machine you can lose || Bypass | من غير أسئلة خالص | بس في جهاز ممكن تخسره
+== cols : A rule matches text, not intentions || الـ rule بتطابق نص مش نية
+> `deny: Bash(curl *)` looks like "no downloads". It is not. || `deny: Bash(curl *)` شكلها "ممنوع التحميل". وهي مش كده.
+*- Still possible || لسه ممكن
+- `/usr/bin/curl …` || `/usr/bin/curl …`
+- `python get.py`, which downloads the same file || `python get.py` بينزّل نفس الملف
+- `wget`, `git clone`, `pip install` || `wget` و `git clone` و `pip install`
+*+ A real barrier || حاجز حقيقي
+- A container without network || container من غير network
+- Credentials that can only read || credentials للقراية بس
+- A virtual machine that you can delete || virtual machine تقدر تمسحها
+!fact The sandbox adds limits from the operating system and catches many accidents. Its own documentation says that it is not a security boundary. || الـ sandbox بيضيف حدود من الـ operating system وبيمسك حوادث كتير. والـ documentation بتاعته بتقول إنه مش security boundary.
+== code : A hook that blocks an action || hook بيمنع action
+<<<
+#!/bin/bash
+# .claude/hooks/protect.sh   (PreToolUse, Edit|Write)
+file=$(jq -r '.tool_input.file_path')
+
+if [[ "$file" == *"/signed_off/"* ]]; then
+  echo "This block is signed off. Make a copy." >&2
+  exit 2        # 2 = block the action
+fi
+exit 0
+
+# settings.json
+"hooks": { "PreToolUse": [ {
+  "matcher": "Edit|Write",
+  "hooks": [ { "type": "command",
+     "command": ".claude/hooks/protect.sh" } ] } ] }
+>>>
+- It runs before every edit, whatever the model thinks. || بيشتغل قبل كل تعديل، مهما الـ model افتكر.
+- Exit code 2 blocks, and the message goes back to the model. || الـ exit code 2 بيمنع والرسالة بترجع للـ model.
+- "Make a copy" shows a way forward. || "Make a copy" بتوريه طريق يكمّل منه.
+- Test it: ask for such an edit once. || جرّبه: اطلب تعديل زي ده مرة.
+@src Claude Code: Hooks reference https://code.claude.com/docs/en/hooks
+== layers : Whose settings win? || settings مين اللي بتكسب؟
+> For a single value the higher level wins. Permission lists are combined, and a deny at any level wins. || للقيمة الواحدة المستوى الأعلى بيكسب. قوايم الـ permissions بتتجمع، و deny في أي مستوى بيكسب.
+- Organisation | Managed settings. | Nobody can override them || الشركة | managed settings. | محدش يقدر يتخطاها
+- Command line | For this session. | `claude --model …` || Command line | للـ session دي. | `claude --model …`
+- You, in this project | `.claude/settings.local.json` | Not shared || إنت في المشروع ده | `.claude/settings.local.json` | مش متشاركة
+- The team | `.claude/settings.json` | In git, the same for all || الفريق | `.claude/settings.json` | في git ونفسها للكل
+- You, everywhere | `~/.claude/settings.json` | Your habits || إنت في كل حتة | `~/.claude/settings.json` | عاداتك
+
+# Where does it run? || شغال فين؟
+== table : Five environments || خمس بيئات
+- Environment | Can reach | Your main worry || البيئة | يوصل لإيه | قلقك الأساسي
+- Claude app, web or phone | The chat, project files, connectors you enabled | What do you paste? || Claude app على الويب أو الموبايل | الـ chat وملفات الـ project والـ connectors اللي فتحتها | بتلزق إيه؟
+- Claude Desktop | Also folders and apps you allow | Which folder? || Claude Desktop | كمان folders و apps تسمح بيها | أنهي folder؟
+- Claude Code on your machine | Real files, tools, signed-in accounts | It can act as you || Claude Code على جهازك | ملفات حقيقية وأدوات وحسابات مفتوحة | يقدر يتصرف باسمك
+- Claude Code in the cloud | A fresh copy of the repository | Network and secrets || Claude Code في الـ cloud | نسخة جديدة من الـ repository | الـ network والأسرار
+- API or Agent SDK | What you build | Everything is your job || API أو Agent SDK | اللي إنت بتبنيه | كله عليك
+== cols : What does not travel to the cloud || إيه اللي مش بيسافر للـ cloud
+> A cloud session starts from the repository, not from your laptop. || الـ cloud session بتبدأ من الـ repository مش من اللابتوب.
+*+ Comes along || بيروح معاه
+- `CLAUDE.md` in the repository || `CLAUDE.md` اللي في الـ repository
+- `.claude/` with skills, hooks and team settings || `.claude/` بالـ skills والـ hooks و settings الفريق
+- What the setup script installs || اللي الـ setup script بينزّله
+*- Stays at home || بيفضل عندك
+- `~/.claude/CLAUDE.md` || `~/.claude/CLAUDE.md`
+- Personal skills and settings || skills و settings شخصية
+- EDA tools and licence servers || EDA tools و licence servers
+!tip "It forgot my rules" in the cloud usually means that the rules live only on your laptop. || "نسي قواعدي" في الـ cloud غالبًا معناها إن القواعد على اللابتوب بس.
+== cards : Setting up a cloud environment || تجهيز cloud environment
+- Network | None, Limited or Full. Begin with Limited. || Network | None أو Limited أو Full. ابدأ بـ Limited.
+- Variables | For normal settings. Everyone who uses the environment can read them. || Variables | للإعدادات العادية. كل اللي بيستخدم الـ environment يقدر يقراها.
+- Network secrets | For API keys. The key is added outside the machine, so the session never sees it. || Network secrets | للـ API keys. الـ key بيتضاف بره الجهاز فالـ session مش بتشوفه.
+- Setup script | Installs what is missing, before the start. || Setup script | بينزّل الناقص قبل البداية.
+!warn Full network plus untrusted web pages plus private code: that is the trifecta of module 14. || Full network ومعاه صفحات مش موثوقة وكود خاص: دي الـ trifecta بتاعة Module 14.
+
+# From zero to controlled || من الصفر للتحكم
+== time : A safe order for a new project || ترتيب آمن لمشروع جديد
+- Day 1 | Put it in git. Work in Plan or Manual mode. || يوم 1 | حطه في git. واشتغل بـ Plan أو Manual.
+- Week 1 | A short `CLAUDE.md`, from mistakes you saw. || أسبوع 1 | `CLAUDE.md` قصير من أخطاء شفتها.
+- Week 2 | Allow harmless commands. Deny secrets. || أسبوع 2 | allow للأوامر المأمونة. deny للأسرار.
+- Week 3 | Turn one or two hard rules into hooks. || أسبوع 3 | حوّل قاعدة أو اتنين لـ hooks.
+* Later | More freedom, in a container or the cloud. || بعدين | حرية أكتر في container أو cloud.
+== table : Teaching it to others in five lessons || تعلّمها لغيرك في خمس حصص
+- Lesson | What people do | What they understand || الحصة | الناس بتعمل إيه | بيفهموا إيه
+- 1 One good request | Bring a real task, write goal and check | Clear input, better output || 1 طلب كويس | يجيبوا مهمة حقيقية ويكتبوا الهدف والمراجعة | input واضح و output أحسن
+- 2 Checking | Find the error in an AI answer | Trust must be earned || 2 المراجعة | يلاقوا الغلط في إجابة AI | الثقة بتتكسب
+- 3 Teaching the tool | Write ten lines of `CLAUDE.md`, compare | Context changes results || 3 تعليم الأداة | يكتبوا عشر سطور `CLAUDE.md` ويقارنوا | الـ context بيغيّر النتيجة
+- 4 Control | See one action refused, and one only discouraged | Wish and fact || 4 التحكم | يشوفوا action اترفض و action اتنصح بس ضده | أمنية وحقيقة
+- 5 Environments | The same task locally and in the cloud | Reach decides risk || 5 البيئات | نفس المهمة local و cloud | اللي يوصله بيحدد الخطر
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- It is in CLAUDE.md, so it is guaranteed. | It is likely. A hook is guaranteed. || مكتوب في CLAUDE.md يبقى مضمون. | غالبًا. الـ hook هو المضمون.
+- An allow rule makes an exception to a deny rule. | Deny is checked first and wins. || allow rule بتعمل استثناء من deny. | الـ deny بيتراجع الأول وبيكسب.
+- A longer CLAUDE.md is a better one. | Each extra line weakens the others. || CLAUDE.md أطول يبقى أحسن. | كل سطر زيادة بيضعّف الباقي.
+- The cloud is more dangerous than my laptop. | Often safer: it is a copy without your accounts. || الـ cloud أخطر من اللابتوب. | غالبًا أأمن: نسخة من غير حساباتك.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- The linter must run after every edit. Where? | In a PostToolUse hook. || الـ linter لازم يشتغل بعد كل تعديل. فين؟ | في PostToolUse hook.
+- allow `Bash(aws s3 ls)`, deny `Bash(aws *)`. What happens with `aws s3 ls`? | Blocked. || allow `Bash(aws s3 ls)` و deny `Bash(aws *)`. إيه اللي يحصل مع `aws s3 ls`؟ | بيتمنع.
+- You want to understand a large change before anything is touched. Which mode? | Plan. || عايز تفهم تغيير كبير قبل ما حاجة تتلمس. أنهي mode؟ | Plan.
+- Where does an API key go in a cloud environment? | In a network secret, when it is supported. || الـ API key مكانه فين في cloud environment؟ | في network secret لو مدعوم.
+== recap : What to remember || اللي تفتكره
+- Know, may, where: ask these three each time. || يعرف، مسموح، فين: اسأل التلاتة كل مرة.
+- Text guides. Rules and hooks enforce. || النص بيوجّه. والـ rules والـ hooks بتفرض.
+- Deny, ask, allow. The first match wins. || deny ثم ask ثم allow. أول تطابق بيكسب.
+- Rules match text. Isolation is the barrier. || الـ rules بتطابق نص. والعزل هو الحاجز.
+- Shared rules live in the repository. || القواعد المشتركة في الـ repository.
+- Give freedom slowly, and where mistakes are cheap. || ادّي الحرية بالراحة، وفي مكان الغلط فيه رخيص.

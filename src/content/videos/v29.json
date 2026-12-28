@@ -206,8 +206,8 @@
      "options": [
       "Nothing",
       "The prefix changes every request, so almost nothing is cached",
-      "It caches better",
-      "Only output is affected"
+      "It caches better, since the timestamp marks clearly where each new request begins",
+      "Only the output is affected; the input prefix is still cached just the same as before"
      ],
      "answer": 1,
      "why": "Anything that changes near the start breaks the identical prefix the cache needs.",
@@ -506,10 +506,10 @@
    {
     "q": "What makes prompt caching work?",
     "options": [
-     "Random prompt order",
+     "Random prompt order, so each request looks new",
      "Many requests sharing a long identical prefix",
-     "Short prompts",
-     "High temperature"
+     "Short prompts that fit in a single cache block",
+     "High temperature, so outputs can be reused"
     ],
     "answer": 1,
     "why": "The cache reuses processed prefixes that match exactly."
@@ -517,10 +517,10 @@
    {
     "q": "Where should a timestamp go in a cached prompt?",
     "options": [
-     "At the very start",
+     "At the very start, so the model sees it first",
      "At the end, with other variable content",
-     "In every tool description",
-     "Nowhere ever"
+     "In every tool description, so tools know it",
+     "Nowhere ever; the model can't use the time"
     ],
     "answer": 1,
     "why": "Changes near the start break the identical prefix."
@@ -528,10 +528,10 @@
    {
     "q": "When is a batch API the right choice?",
     "options": [
-     "Live chat",
+     "Live chat, where many users write at once",
      "When nobody is waiting for the result",
-     "Voice assistants",
-     "Never"
+     "Voice assistants that need a quick reply",
+     "Never; batching only adds a long delay"
     ],
     "answer": 1,
     "why": "Results within hours in exchange for a large discount."
@@ -550,10 +550,10 @@
    {
     "q": "What should you do before optimising cost?",
     "options": [
-     "Switch models immediately",
+     "Switch to the cheapest model immediately",
      "Log usage fields per call and feature",
-     "Delete the system prompt",
-     "Buy credits"
+     "Delete the system prompt to save tokens",
+     "Buy credits in bulk while they are discounted"
     ],
     "answer": 1,
     "why": "Measure where tokens actually go."

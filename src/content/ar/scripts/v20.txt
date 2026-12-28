@@ -1,0 +1,189 @@
+الـ Skills والـ plugins والـ rules files
+مقدمة
+فيديو 20 · Module 10 · Applied Systems
+الـ Skills والـ plugins والـ rules files
+تظبيط الـ agent بملفات
+معظم الفرق بين agent عام و agent شغال كويس على الـ project بتاعك، بييجي من كام ملف.
+rules file بيشرح الـ project ماشي إزاي. و skills بتعلّم خطوات بتتكرر. و hooks بتجبر على اللي ممنوع يحصل أبدًا. و subagents للشغل اللي بيتوزّع. و plugins بتجمع كل ده، عشان الفريق يقدر يشاركه.
+المصطلحات بتلخبط، عشان كل شركة بتستخدم أسامي مختلفة لأفكار شبه بعض. في آخر الفيديو ده هيبقى عندك خريطة واحدة واضحة، وهتعرف تستخدم أنهي حتة إمتى.
+في الفيديو ده
+الـ Rules files
+CLAUDE.md و AGENTS.md
+الـ Skills
+خبرة بتتحمّل وقت اللزوم
+الـ Hooks
+قواعد الـ model مايقدرش يتخطاها
+الـ Subagents
+شغل متوزّع، و context منفصل
+الـ Plugins والخريطة
+كله راكب على بعضه إزاي
+تعالى نشوف الخطة.
+الأول، الـ rules files، التعليمات الدايمة اللي الـ agent بيحمّلها في كل session.
+بعدها الـ skills، اللي بتتحمّل بس لما المهمة تحتاجها.
+وبعدين الـ hooks، القواعد الثابتة.
+وبعدها الـ subagents.
+وفي الآخر الـ plugins، والـ connectors، والـ extensions، ومعاهم جملة واحدة بتربطهم كلهم.
+الـ Rules files
+الـ Rules files
+تعليمات دايمة، ليها versions زي الكود
+الجزء الأول. الـ rules files.
+rules file كويس لـ project
+الـ coding agents بتقرا rules file في أول كل session. Claude Code بيستخدم CLAUDE dot M D. و Codex وأدوات تانية كتير بيستخدموا AGENTS dot M D، اللي بقى دلوقتي open format تحت الـ Agentic A I Foundation، جنب MCP.
+الـ rules file الكويس قصير ومحدد. فيه أوامر الـ build والـ test بالظبط.
+وبيقول إيه اللي ممنوع يتعدّل، وليه.
+وبيثبّت الـ conventions، زي الـ units، اللي الـ agent كان هيخمّنها من غيره.
+وبيقول إيه اللي محتاج إنسان. وعشان موجود في الـ repository، بيتراجع وبيبقى ليه versions زي الكود.
+إيه اللي مكانه مش في الـ rules file
+شروحات طويلة
+انقلها لـ skills
+الـ Secrets
+أبدًا، في أي ملف الـ agent بيقراه
+قواعد أمان صارمة لوحدها
+اسندها بـ hooks
+تلات حاجات مكانهم مش في الـ rules file.
+الشروحات والخطوات الطويلة. بتكلفك tokens في كل session. انقلها لـ skills، اللي بتتحمّل وقت اللزوم بس.
+والـ secrets، أبدًا. أي حاجة الـ agent بيقراها ممكن تظهر في log أو في output.
+وقواعد الأمان الصارمة لوحدها. الـ rules file نصيحة الـ model غالبًا بيمشي عليها. لو فيه حاجة ممنوع تحصل أبدًا، اسندها بـ hook.
+الـ Skills
+الـ Skills
+خبرة بتتحمّل وقت اللزوم
+الجزء التاني. الـ skills.
+الـ Progressive disclosure
+الـ Name والـ description
+دايمًا في الـ context: كام عشرة tokens
+محتوى SKILL.md
+بيتحمّل لما مهمة تطابق
+الـ Scripts والـ references
+بتتفتح بس لو الخطوات محتاجاها
+الـ skill هي folder فيه ملف اسمه SKILL dot M D، جواه اسم، و description، وتعليمات، وممكن معاه scripts وملفات reference. وهي open specification بيستخدمها Claude Code، و Codex، وغيرهم.
+الجزء الذكي هو الـ progressive disclosure. الاسم والـ description القصيرين بس هما اللي بيفضلوا في الـ context طول الوقت، وكل واحدة بتكلف كام عشرة tokens.
+ولما مهمة تطابق الـ description، التعليمات كاملة بتتحمّل.
+والـ scripts أو ملفات الـ reference بتتفتح بس لو الخطوات محتاجاها. يعني عشرين skill ممكن يكلفوا كام مية token، لحد ما واحدة فيهم تتستخدم فعلًا.
+الـ folder بتاع skill
+دي skill لفريق analog layout.
+الـ name بيعرّفها.
+والـ description هي اللي الـ agent بيقارنها بالمهام، فبتقول الـ skill بتعمل إيه، وتستخدمها إمتى.
+والمحتوى خطوات مترقّمة، ومنها helper script موجود جوه الـ folder.
+وفي الآخر حد واضح: طلّع fix list، وماتعدّلش الـ layout أبدًا. وأي حد يقدر يشغّلها على طول كـ slash command، وهنا هي slash L V S triage.
+عندك خطوات من 3 صفحات الـ agent محتاجها مرة في الأسبوع. rules file ولا skill؟
+rules file: لازم تبقى دايمًا في الـ context
+skill: بتتحمّل بس لما المهمة تطابق
+ولا واحدة: الزقها كل مرة
+hook
+خطوات أسبوعية في الـ rules file بتضيّع tokens كل session؛ والـ skill بتتحمّل وقت اللزوم.
+توقّع معايا. عندك خطوات من تلات صفحات، الـ agent محتاجها حوالي مرة في الأسبوع. تتحط في الـ rules file ولا في skill؟
+skill. في الـ rules file كانت هتكلفك tokens في كل session. كـ skill، بتكلفك description قصيرة لحد ما المهمة الأسبوعية تيجي.
+الـ Hooks والـ subagents
+الـ Hooks والـ subagents
+إجبار وتوزيع
+الجزء التالت. الـ hooks والـ subagents.
+الـ PreToolUse hook
+الـ model بيقترح
+write gen/netlist.sp
+الـ Hook بيراجع
+الـ path جوه gen/ ؟
+اتمنع
+السبب رجع للـ model
+الـ model بيتأقلم
+بيعدّل الـ generator بداله
+الـ hook هو كود ثابت الـ harness بيشغّله عند lifecycle event، مثلًا قبل الـ tool call على طول.
+الـ model بيقترح يكتب في generated netlist على طول.
+والـ pre tool use hook بيشوف الـ call المقترح، وبيراجع الـ path.
+وبيمنع الـ call، وبيرجّع السبب للـ model.
+والـ model بيتأقلم وبيعدّل الـ generator بداله. القاعدة اتنفذت، مهما كانت نية الـ model. وهو ده الفرق بين النصيحة والإجبار.
+الـ Subagents
+context لوحده
+يقرا 50 ملف؛ ويرجّع صفحة واحدة
+tools لوحده
+reviewer بصلاحية قراية بس
+تعليمات لوحده
+دور ضيق ومتخصص
+الـ subagent هو مساعد متخصص، الـ agent الأساسي بيوزّع عليه شغل.
+ليه context window لوحده. يقدر يقرا خمسين ملف ويرجّع ملخص في صفحة واحدة، فالـ context الأساسي يفضل نضيف.
+وممكن يبقى ليه tools لوحده، مثلًا reviewer مسموحله يقرا بس.
+وتعليمات لوحده، لدور ضيق. استخدم الـ subagents في البحث الواسع والمراجعات المستقلة، و module اتناشر بيغطي إمتى تقسيم الشغل على agents بيستاهل فعلًا.
+يعرف ≠ مسموحله ≠ يقدر.
+الـ Skills والـ rules = يعرف · الـ permissions والـ hooks = مسموحله · الـ tools و MCP = يقدر
+ده الفرق اللي الناس بتلخبط فيه أكتر حاجة.
+اللي الـ agent يعرف يعمله بييجي من الـ training، والـ rules، والـ skills. واللي مسموحله يعمله بييجي من الـ permissions، والـ hooks، والموافقات. واللي يقدر يعمله بييجي من الـ tools، والـ MCP servers، والـ sandbox.
+skill بتشرح إزاي تشغّل sign-off check مابتدّيش إذن تشغّله. والـ permission مالهاش لازمة من غير tool. والـ tool خطيرة من غير permission.
+الـ Plugins والخريطة
+الـ Plugins والخريطة
+Bundles و connectors و extensions
+الجزء الرابع. الـ plugins والخريطة.
+تلات كلمات من عالم الـ products
+الـ Plugin
+bundle بيتسطّب: skills و agents و hooks و MCP
+الـ Connector / app
+service متوصّلة، غالبًا MCP server
+الـ Extension
+الـ agent جوه تطبيق تاني
+تلات كلمات من عالم الـ products بيعملوا معظم اللخبطة.
+الـ plugin هو bundle بيتسطّب. الـ Claude Code plugin مثلًا folder فيه skills، و subagents، و hooks، و MCP definitions، ومعاهم manifest، وبيتسطّب من marketplace. ولما بيتفعّل بيشغّل الـ hooks والـ servers بصلاحياتك إنت، فراجعه زي أي third-party code.
+الـ connector، أو الـ app، هو service متوصّلة بتعمل لها sign in. في تطبيقات Claude، الـ connectors هي MCP servers، وفي ChatGPT اسمهم apps، ومبنيين على MCP برضه.
+والـ extension بتاخد الـ agent جوه تطبيق تاني، زي IDE extension أو browser extension.
+الـ Tools *بتعمل*. و MCP *بيوصّل*.
+الـ Skills *بتعلّم*. والـ Hooks *بتجبر*.
+والـ Plugins *بتوزّع* كله.
+دي الجملة الواحدة اللي تفتكرها، على تلات سطور.
+الـ tools هي اللي ممكن يتعمل، و MCP هو الطريق اللي بتوصل بيه للـ tools.
+والـ skills بتقول المهمة تتعمل إزاي، والـ hooks بتجبر على قواعد الـ model مايقدرش يتخطاها.
+والـ plugins بتوزّع كل دول مع بعض، فالفريق يسطّب حاجة واحدة وياخد نفس الـ setup.
+فيه rule بتقول 'never push to main'. والـ agent عمل push برضه. إيه اللي كان ناقص؟
+rules file أطول
+hook أو deny permission
+skill جديدة
+context window أكبر
+الـ rules files نصيحة؛ والـ hook أو الـ deny rule بيخلّي الخطوة مستحيلة.
+سؤال سريع. الـ rules file بيقول ممنوع push على main أبدًا. والـ agent عمل push برضه. إيه اللي كان ناقص؟
+hook أو deny permission. الـ rules file كان نصيحة. الإجبار الثابت بس هو اللي بيخلّي الخطوة مستحيلة.
+كله مع بعض
+كله مع بعض
+الـ setup بتاع فريق واحد
+الجزء الخامس. كله مع بعض.
+skill وهي شغالة
+ده الـ LVS log بتاع الليلة للـ bandgap. إيه الغلط؟
+فيه skill مطابقة: lvs-triage (الـ description مناسبة). بحمّل SKILL.md.
+parse_lvs.py → 3 groups: 2 opens, 1 property mismatch (W=1.2u vs 1.0u)
+Fix list: وصّل الـ VBG net تاني عند M3 via؛ راجع الـ device W في Q4. مفيش أي تعديل في الـ layout.
+ده الـ setup وهو شغال على طلب حقيقي.
+مهندس بيلزق الـ L V S log بتاع الليلة، وبيسأل إيه الغلط.
+والـ agent بيقارن الطلب بالـ descriptions بتاعة الـ skills، وبيحمّل الـ L V S triage skill.
+وبيشغّل الـ parsing script اللي جاي مع الـ skill، وبيجمّع المشاكل في مجموعات.
+وبيرجّع fix list، وبيحترم الحد اللي في الـ skill: مفيش تعديل في الـ layout. ومحدش احتاج يفتكر الخطوات أو يلزقها.
+setup معقول لفريق
+الـ Rules file
+أوامر و conventions ومناطق ممنوعة
+3 لـ 5 skills
+الخطوات اللي بتكررها كل أسبوع
+2 لـ 3 hooks
+paths محمية، من غير force-push
+1 لـ 2 MCP servers
+الـ tracker والـ docs؛ قراية بس في الأول
+team plugin واحد
+الكل بيسطّب نفس الحاجة
+الـ setup المعقول اللي فريق يبدأ بيه صغير.
+rules file واحد فيه الأوامر، والـ conventions، والمناطق الممنوعة.
+من تلاتة لخمسة skills للخطوات اللي بتكررها كل أسبوع.
+اتنين أو تلاتة hooks للقواعد اللي ممنوع تتكسر أبدًا، زي الـ paths المحمية ومنع الـ force push.
+واحد أو اتنين MCP servers، قراية بس في الأول.
+ولما كله يشتغل، اجمعه في team plugin واحد، فالمهندس الجديد يسطّب حاجة واحدة في أول يوم، وياخد نفس الـ agent اللي مع الكل.
+خلّي الـ rules files قصيرة ومحددة؛ وانقل الخطوات الطويلة لـ skills.
+كل سطر في الـ rules file بيتحمّل في الـ context مع كل مهمة
+نصيحة أخيرة. خلّي الـ rules files قصيرة ومحددة، عشان كل سطر بيتحمّل في الـ context مع كل مهمة.
+وانقل الخطوات الطويلة لـ skills، اللي بتتحمّل وقت اللزوم بس.
+الخلاصة
+افتكر
+الـ Rules files: قصيرة، ومحددة، وليها versions؛ من غير secrets
+الـ Skills بتتحمّل وقت اللزوم: progressive disclosure
+الـ Hooks بتجبر؛ والـ rules files بتنصح بس
+الـ Subagents بتخلّي الـ context الأساسي نضيف
+يعرف ≠ مسموحله ≠ يقدر
+الـ Plugins بتجمع كله؛ راجعها زي third-party code
+تعالى نلخّص.
+الـ rules files لازم تبقى قصيرة، ومحددة، وليها versions، ومن غير secrets.
+الـ skills بتتحمّل وقت اللزوم، بفضل الـ progressive disclosure.
+الـ hooks بتجبر، والـ rules files بتنصح بس.
+الـ subagents بتخلّي الـ context الأساسي نضيف.
+إنه يعرف، وإنه مسموحله، وإنه يقدر، دول تلات حاجات مختلفة.
+والـ plugins بتجمع كله، فراجعها زي أي third-party code. الـ module الجاي: الـ coding agents على شغل حقيقي.

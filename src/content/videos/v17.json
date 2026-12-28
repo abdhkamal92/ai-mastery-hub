@@ -153,10 +153,10 @@
      "predict": true,
      "question": "An agent forgets a rule after 3 hours. Which harness job failed?",
      "options": [
-      "Execution",
+      "Execution: the tool that enforces the rule failed to run",
       "Context: the rule was lost in compaction and not reloaded",
-      "Environment",
-      "Observability"
+      "Environment: the machine it runs on was reset overnight",
+      "Observability: nobody was watching the logs at that hour"
      ],
      "answer": 1,
      "why": "Rules must be reloaded from files every session or protected from compaction; that's the context job.",
@@ -376,10 +376,10 @@
      "kind": "checkpoint",
      "question": "A nightly job should check 200 log files and file a summary. Which mode fits?",
      "options": [
-      "Interactive",
+      "Interactive, so that you can approve each file as it is read",
       "Headless, with fixed permissions and structured output",
-      "Background in a public cloud with full network",
-      "None, do it by hand"
+      "Background in a public cloud with full network access",
+      "None of them; a job like this is safer done by hand"
      ],
      "answer": 1,
      "why": "No one is watching at night, so permissions and output format must be fixed; it runs where the logs live.",
@@ -495,10 +495,10 @@
    {
     "q": "Which is NOT one of the harness's six jobs?",
     "options": [
-     "Execution",
-     "Observability",
+     "Execution of the tool calls the model asks for",
+     "Observability: traces, logs and costs of each run",
      "Training the model's weights",
-     "Control"
+     "Control: permissions, budgets and stop conditions"
     ],
     "answer": 2,
     "why": "Harnesses run and govern the loop; training is the provider's job."
@@ -506,10 +506,10 @@
    {
     "q": "Who should decide whether a task is accepted as done?",
     "options": [
-     "The model",
+     "The model, since it knows best whether it has finished",
      "Deterministic acceptance checks in code",
-     "Whoever reads the chat first",
-     "The provider"
+     "Whoever happens to read the chat first after the run",
+     "The provider, which checks the output before returning it"
     ],
     "answer": 1,
     "why": "Done means verified by fresh evidence, not claimed."
@@ -517,10 +517,10 @@
    {
     "q": "What is the right order of harness work?",
     "options": [
-     "Build, extend, configure, use",
+     "Build, then extend, then configure, then use it",
      "Use, configure, extend, build",
-     "Extend first, always",
-     "Build only"
+     "Extend first, always, before trying the defaults",
+     "Build your own harness first, and skip the rest"
     ],
     "answer": 1,
     "why": "Most value comes from configuration; build only when you hit a wall."
@@ -528,10 +528,10 @@
    {
     "q": "What must be fixed in advance for headless runs?",
     "options": [
-     "Nothing",
+     "Nothing, the agent can ask for what it needs as it goes",
      "Permissions and output format",
-     "The model's temperature only",
-     "The user's screen size"
+     "Only the model's temperature, which must stay low",
+     "The user's screen size, so the output fits on it"
     ],
     "answer": 1,
     "why": "Nobody is there to approve, so everything is decided up front."
@@ -540,9 +540,9 @@
     "q": "An agent reports success but a step had failed silently. Likely harness issue?",
     "options": [
      "A tool that hides its errors",
-     "Too many tools",
-     "Low temperature",
-     "A long prompt"
+     "Too many tools for the model to choose between",
+     "A temperature set too low for the type of task",
+     "A long system prompt that pushed other text out"
     ],
     "answer": 0,
     "why": "Tools must surface errors so the agent and harness can react."

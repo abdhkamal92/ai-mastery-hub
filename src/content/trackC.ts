@@ -30,10 +30,10 @@ export const trackC: Chapter[] = [
       { type: 'callout', kind: 'tip', text: 'Run pilots like experiments: pick a baseline period, change one thing, measure the same metric, and share the result honestly, including when the gain is small.' },
     ],
     quiz: [
-      { q: 'Best KPI for an AI onboarding pilot?', options: ['Prompts sent per week', 'Time to first useful contribution for new hires', 'Licences activated', 'Number of chats'], answer: 1, why: 'Measure the outcome you want, not activity.' },
-      { q: 'The most common blocker to safe team adoption is…', options: ['Model quality', 'Unclear data rules', 'Price', 'Internet speed'], answer: 1, why: 'People avoid tools, or misuse them, when they do not know what data is allowed.' },
-      { q: "Why is \"prompts per week\" a poor KPI for team AI adoption?", options: ["It measures activity, not value, and rewards the wrong behaviour", "It is hard to count", "It is too private", "It always goes down"], answer: 0, why: "Measure outcomes such as review cycle time or onboarding time, not activity." },
-      { q: "An engineer submits an AI-drafted spec section with a wrong number. Under a good playbook, who owns the error?", options: ["The engineer who submitted it: AI output is a draft", "The AI vendor", "The team lead only", "Nobody: AI errors are expected"], answer: 0, why: "Quality rules make ownership explicit, which keeps review discipline intact." },
+      { q: 'Best KPI for an AI onboarding pilot?', options: ["Prompts sent per week across the team", "Time to first useful contribution", "Number of licences activated", "Total chats started per month"], answer: 1, why: 'Measure the outcome you want, not activity.' },
+      { q: 'The most common blocker to safe team adoption is…', options: ["Model quality on team tasks", "Unclear data rules", "Licence prices per seat", "Slow office internet"], answer: 1, why: 'People avoid tools, or misuse them, when they do not know what data is allowed.' },
+      { q: "Why is \"prompts per week\" a poor KPI for team AI adoption?", options: ["It measures activity, not value", "It is too hard to count reliably", "It intrudes too much on privacy", "It always drops after the first month"], answer: 0, why: "Measure outcomes such as review cycle time or onboarding time, not activity." },
+      { q: "An engineer submits an AI-drafted spec section with a wrong number. Under a good playbook, who owns the error?", options: ["The engineer: AI output is a draft", "The AI vendor whose model wrote it", "The team lead alone, who approved it", "Nobody, since AI errors are expected"], answer: 0, why: "Quality rules make ownership explicit, which keeps review discipline intact." },
     ],
     lab: {
       title: 'AI playbook draft for the SerDes team',
@@ -73,10 +73,10 @@ export const trackC: Chapter[] = [
       { type: 'callout', kind: 'warn', text: 'Verify every AI-generated question, figure and worked example before it reaches students. Analog layout details (matching, LDE, EM rules) are exactly where models confidently go wrong.' },
     ],
     quiz: [
-      { q: 'Why not rely on AI-text detectors for grading?', options: ['They are expensive', 'They are unreliable and can falsely accuse students', 'They are illegal', 'They are slow'], answer: 1, why: 'False positives are well documented; design assessments instead.' },
-      { q: 'An assessment that resists unseen AI completion…', options: ['Bans phones', 'Grades the process, iterations and an oral defence', 'Uses longer essays', 'Has stricter deadlines'], answer: 1, why: 'Process and live explanation show understanding that AI output alone cannot.' },
-      { q: "An assignment policy that is clear to students says, for each task, that AI is…", options: ["Not allowed, allowed with disclosure, or required", "Allowed only on weekends", "Detected automatically", "Never mentioned"], answer: 0, why: "A per-assignment policy removes ambiguity and lets you design the task around it." },
-      { q: "You generate exam questions on analog layout matching with AI. Before use you should…", options: ["Verify every question and worked answer yourself", "Use them as they are: models know layout", "Ask the model if it is sure", "Only check the first one"], answer: 0, why: "Matching, LDE and EM rules are exactly where models confidently go wrong." },
+      { q: 'Why not rely on AI-text detectors for grading?', options: ["They cost too much per student to run", "They are unreliable and can falsely accuse", "They are illegal to use in universities", "They are too slow for a large class"], answer: 1, why: 'False positives are well documented; design assessments instead.' },
+      { q: 'An assessment that resists unseen AI completion…', options: ["Bans phones and laptops in every exam", "Grades process, iterations and an oral defence", "Uses much longer essays as the main task", "Sets stricter and shorter deadlines for work"], answer: 1, why: 'Process and live explanation show understanding that AI output alone cannot.' },
+      { q: "An assignment policy that is clear to students says, for each task, that AI is…", options: ["Not allowed, allowed if disclosed, or required", "Allowed only on weekends and public holidays", "Always detected automatically by software", "Never mentioned, to avoid giving ideas"], answer: 0, why: "A per-assignment policy removes ambiguity and lets you design the task around it." },
+      { q: "You generate exam questions on analog layout matching with AI. Before use you should…", options: ["Verify every question and answer yourself", "Use them as they are, since models know layout", "Ask the model whether it is sure of each one", "Spot-check only the first question in the set"], answer: 0, why: "Matching, LDE and EM rules are exactly where models confidently go wrong." },
     ],
     lab: {
       title: 'One lecture plus one AI-aware assignment',
@@ -117,10 +117,10 @@ export const trackC: Chapter[] = [
       { type: 'interactive', id: 'injection-sim' },
     ],
     quiz: [
-      { q: 'Which is most likely a durable moat?', options: ['Using the newest model', 'Proprietary data and deep workflow integration', 'A clever prompt', 'A nice logo'], answer: 1, why: 'Competitors can rent the same model and copy prompts; data and integration are harder to copy.' },
-      { q: 'Why model unit economics at your heaviest users?', options: ['They pay more', 'They can make the feature unprofitable', 'Regulation requires it', 'It is simpler'], answer: 1, why: 'Usage-driven AI costs skew to power users; flat pricing can lose money on them.' },
-      { q: "Your product depends on one model provider. Which mitigation fits?", options: ["A provider abstraction plus your own evals, so you can switch with evidence", "Sign a long contract and hope", "Avoid tests to move faster", "Use the cheapest model everywhere"], answer: 0, why: "Abstraction makes switching possible; evals tell you whether the new model is good enough." },
-      { q: "\"A thin wrapper around a chat API\" is risky because…", options: ["Competitors rent the same models, so it is a feature, not a moat", "APIs are illegal to wrap", "It is too expensive to build", "Users dislike chat"], answer: 0, why: "Durable advantage comes from data, distribution, workflow integration and trust." },
+      { q: 'Which is most likely a durable moat?', options: ["Always using the newest frontier model", "Proprietary data and workflow integration", "A clever prompt that competitors can't see", "A memorable logo and a strong brand name"], answer: 1, why: 'Competitors can rent the same model and copy prompts; data and integration are harder to copy.' },
+      { q: 'Why model unit economics at your heaviest users?', options: ["They pay more, so they matter more", "They can make the feature unprofitable", "Regulators require it for AI products", "It is simpler than modelling everyone"], answer: 1, why: 'Usage-driven AI costs skew to power users; flat pricing can lose money on them.' },
+      { q: "Your product depends on one model provider. Which mitigation fits?", options: ["A provider abstraction plus your own evals", "Sign a long contract and hope it holds", "Skip tests so that you can move faster", "Use the cheapest model for every task"], answer: 0, why: "Abstraction makes switching possible; evals tell you whether the new model is good enough." },
+      { q: "\"A thin wrapper around a chat API\" is risky because…", options: ["Rivals rent the same models, so it is no moat", "Wrapping an API breaks most providers' licences", "It is too expensive to build and maintain", "Users dislike chat as an interface for work"], answer: 0, why: "Durable advantage comes from data, distribution, workflow integration and trust." },
     ],
     lab: {
       title: 'Unit-economics sheet for one AI feature',
@@ -158,10 +158,10 @@ export const trackC: Chapter[] = [
       { type: 'interactive', id: 'subscription-value' },
     ],
     quiz: [
-      { q: 'Most sustainable way to stay current?', options: ['Read everything daily', 'A light weekly scan plus quarterly re-tests with your own evals', 'Wait for courses', 'Follow one influencer'], answer: 1, why: 'A small, regular system beats bursts of reading.' },
-      { q: "What should you do monthly in a sustainable AI practice?", options: ["One small build or automation, and re-run one eval on a new model", "Read every paper released", "Switch all tools", "Nothing: quarterly is enough"], answer: 0, why: "Small regular builds and re-tests keep skills and evidence current." },
-      { q: "Why keep an eval set for every important prompt?", options: ["So you can re-test quickly when a new model or tool appears", "Because providers require it", "To make prompts longer", "To avoid using AI"], answer: 0, why: "An eval set turns \"is the new model better for me?\" into a 10-minute check." },
-      { q: "What is the point of logging one real task done with AI each week?", options: ["It builds evidence of what actually saves you time", "It is required for the certificate", "It trains the model", "It replaces the quizzes"], answer: 0, why: "Your own log beats impressions when you decide what to keep or drop." },
+      { q: 'Most sustainable way to stay current?', options: ["Read everything that comes out daily", "A weekly scan plus quarterly re-tests", "Wait until courses cover new tools", "Follow one trusted influencer closely"], answer: 1, why: 'A small, regular system beats bursts of reading.' },
+      { q: "What should you do monthly in a sustainable AI practice?", options: ["One small build, and re-run one eval", "Read every paper released that month", "Switch all tools to the newest ones", "Nothing; quarterly reviews are enough"], answer: 0, why: "Small regular builds and re-tests keep skills and evidence current." },
+      { q: "Why keep an eval set for every important prompt?", options: ["To re-test fast when a new model appears", "Because model providers require one", "To make each prompt longer and clearer", "To avoid using AI where it is not needed"], answer: 0, why: "An eval set turns \"is the new model better for me?\" into a 10-minute check." },
+      { q: "What is the point of logging one real task done with AI each week?", options: ["It builds evidence of what saves you time", "It is required to earn the certificate", "It trains the model on your own tasks", "It replaces the quizzes in each module"], answer: 0, why: "Your own log beats impressions when you decide what to keep or drop." },
     ],
     lab: {
       title: '90-day practice plan',

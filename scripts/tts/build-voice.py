@@ -49,7 +49,7 @@ def main():
     a = ap.parse_args()
     from kokoro_onnx import Kokoro
     k = Kokoro(a.model, a.voices)
-    ids = a.ids or sorted(f[:-5] for f in os.listdir(VID) if f.endswith('.json') and f not in ('manifest.json', 'practice.json'))
+    ids = a.ids or sorted(f[:-5] for f in os.listdir(VID) if f.endswith('.json') and f not in ('manifest.json', 'practice.json', 'cases.json'))
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(os.path.join(CACHE, a.voice), exist_ok=True)
     man_path = os.path.join(VID, 'manifest.json')

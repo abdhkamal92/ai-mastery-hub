@@ -265,10 +265,10 @@
      "kind": "checkpoint",
      "question": "CI went green after the agent's change, but the test count dropped from 48 to 45. What do you do?",
      "options": [
-      "Merge, CI is green",
+      "Merge it, since CI is green",
       "Find the three missing tests before merging",
-      "Delete more tests to be consistent",
-      "Ask for a bigger model"
+      "Delete more tests so the count stays consistent",
+      "Ask for a bigger model to check the change again"
      ],
      "answer": 1,
      "why": "A dropped test count is the classic sign of a fake fix; green CI proves nothing about deleted tests.",
@@ -510,10 +510,10 @@
    {
     "q": "Best first step with a coding agent on a non-trivial change?",
     "options": [
-     "Let it edit freely",
+     "Let it edit freely and review the diff at the end",
      "Ask for a plan and approve it",
-     "Delete old code first",
-     "Disable tests"
+     "Delete the old code first so it starts from scratch",
+     "Turn off the tests until the change is finished"
     ],
     "answer": 1,
     "why": "Planning catches misunderstandings before they become large diffs."
@@ -521,10 +521,10 @@
    {
     "q": "CI is green but the test count dropped. Most likely?",
     "options": [
-     "Tests got faster",
+     "The tests got faster, so fewer are reported",
      "Tests were deleted or skipped: a fake fix",
-     "Normal noise",
-     "The model improved"
+     "Normal noise in CI that changes from run to run",
+     "The model improved the code, so tests merged"
     ],
     "answer": 1,
     "why": "Check test counts before and after every agent change."
@@ -532,10 +532,10 @@
    {
     "q": "What makes an agent's loop converge?",
     "options": [
-     "A vague goal",
+     "A broad goal, so the agent is free to explore",
      "A precise goal and a fast test command it can run",
-     "More files in context",
-     "Higher temperature"
+     "More files in context, so it sees the whole repository",
+     "Higher temperature, so it tries more ideas on each loop"
     ],
     "answer": 1,
     "why": "The agent needs a signal to check against."
@@ -543,10 +543,10 @@
    {
     "q": "Which is a red flag in an agent's diff?",
     "options": [
-     "A new focused test",
+     "A new, focused test for the bug being fixed",
      "A broad try/except that swallows errors",
-     "A clear commit message",
-     "Smaller functions"
+     "A clear commit message that explains the change",
+     "Long functions split into smaller, named ones"
     ],
     "answer": 1,
     "why": "Swallowed errors hide defects."
@@ -554,10 +554,10 @@
    {
     "q": "Why commit after each small step?",
     "options": [
-     "It looks busy",
+     "It looks busy and shows steady progress to the team",
      "It creates safe points to return to if the next step fails",
-     "Git requires it",
-     "It speeds up the model"
+     "Git requires a commit after every edit to a file",
+     "It speeds up the model, which reads less on each step"
     ],
     "answer": 1,
     "why": "Small commits make failures cheap to undo."

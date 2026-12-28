@@ -1,0 +1,153 @@
+# One tool among several || أداة من وسط كذا أداة
+== cols : Learn the parts, not the brand || اتعلّم الأجزاء، مش الاسم
+> ChatGPT and Claude are built from the same kinds of parts. If you understand the part, a new name on a button will not confuse you. || ChatGPT و Claude معمولين من نفس أنواع الأجزاء. لو فاهم الجزء بيعمل إيه، اسم جديد على زرار مش هيلخبطك.
+* Collecting features || تجميع features
+- "Which app has the most buttons?" || "أنهي app فيه زراير أكتر؟"
+- The knowledge is old in three months || المعلومة بتقدم في تلات شهور
+- You stay with one tool out of habit || بتفضل على أداة واحدة بالعادة
+*+ Understanding parts || فهم الأجزاء
+- "Where does it keep context? What can it change?" || "الـ context بيتحفظ فين؟ ويقدر يغيّر إيه؟"
+- The knowledge moves with you to any tool || المعلومة بتنفعك مع أي أداة
+- You choose per job, with your own tests || بتختار لكل شغلانة، بتجربتك إنت
+!like Schematic editors from different vendors. The menus differ, but nets, symbols and hierarchy are the same ideas. || زي الـ schematic editors من شركات مختلفة. الـ menus مختلفة، بس الـ nets والـ symbols والـ hierarchy نفس الأفكار.
+== table : The same idea under different names || نفس الفكرة بأسماء مختلفة
+> Snapshot of December 2026. Names and plans change often, so confirm in the official help pages. || الوضع في ديسمبر 2026. الأسماء والـ plans بتتغيّر كتير، فاتأكد من صفحات الـ help الرسمية.
+- The idea | ChatGPT | Claude | Gemini || الفكرة | ChatGPT | Claude | Gemini
+- A shared workspace | Projects | Projects | Gemini Notebook || مكان شغل مشترك | Projects | Projects | Gemini Notebook
+- A saved procedure | Skills | Skills | Skills || طريقة شغل محفوظة | Skills | Skills | Skills
+- Links to other systems | Apps, inside plugins | Connectors | Workspace apps || ربط بأنظمة تانية | Apps جوه plugins | Connectors | Workspace apps
+- Long multi-step work | ChatGPT Work | Cowork | Gemini agent || شغل طويل على خطوات | ChatGPT Work | Cowork | Gemini agent
+- Coding | Codex | Claude Code | Google's coding tools || برمجة | Codex | Claude Code | أدوات Google للكود
+
+# Setting it up || التجهيز
+== graph : What ChatGPT puts in front of your question || ChatGPT بيحط إيه قدام سؤالك
+> Your message is only one part of the input. Three quieter parts arrive with it, and each can improve or spoil the answer. || رسالتك جزء واحد من الـ input. وفيه تلات أجزاء ساكتة بتوصل معاها، وكل واحد ممكن يحسّن الإجابة أو يبوّظها.
+h: 370
+nh: 500
+n: c 15 14 0 | Custom instructions | in every chat || Custom instructions | في كل chat
+n: m 15 42 3 | Memory | facts it saved about you || Memory | حاجات محفوظة عنك
+n: p 15 70 1 | Project | instructions and files || Project | تعليمات وملفات
+n: q 15 95 2 | Your message | now || رسالتك | دلوقتي
+n: w 52 52 5 | Context window | all of it together || الـ context window | كله مع بعض
+n: a 86 52 4 | Answer | shaped by all four || الإجابة | متأثرة بالأربعة
+e: c w
+e: m w
+e: p w
+e: q w
+e: w a
+!tip Answers feel strange? Try the same question in a temporary chat, where memory is not used. If it improves, clean the memory. || الإجابات غريبة؟ جرّب نفس السؤال في temporary chat من غير memory. لو اتحسنت، نضّف الـ memory.
+== table : Which container should hold it? || المعلومة تتحط في أنهي مكان؟
+- Place | Scope | Good example | Bad example || المكان | بيأثر على إيه | مثال كويس | مثال وحش
+- Custom instructions | Every chat | "Be direct. Show units." | "Use the N3 review template" || Custom instructions | كل الـ chats | "Be direct. Show units." | "Use the N3 review template"
+- Project instructions | One project | "Readers are design managers" | Your life story || Project instructions | project واحد | "Readers are design managers" | قصة حياتك
+- Memory | Every chat, saved over time | "Teaches a layout course" | An old job title || Memory | كل الـ chats، بتتجمع مع الوقت | "Teaches a layout course" | وظيفة قديمة
+- Skill | When the task fits | Steps for the weekly report | One single fact || Skill | لما المهمة تناسب | خطوات تقرير الأسبوع | معلومة واحدة
+!tip Rule of thumb: the wider the scope, the shorter the text. || القاعدة: كل ما المكان يأثر على حاجات أكتر، النص يبقى أقصر.
+== flow : A project that stays useful || project يفضل مفيد
+- One purpose | "PhD writing", not "everything about work". || هدف واحد | "PhD writing"، مش "كل حاجة عن الشغل".
+- Instructions | Reader, style, limits. About 10 lines. || تعليمات | القارئ والأسلوب والحدود. حوالي 10 سطور.
+- Few files | The current version, with a date in the name. || ملفات قليلة | النسخة الحالية، والتاريخ في الاسم.
+- Test question | One whose answer you already know. || سؤال تجربة | إجابته إنت عارفها.
+- Monthly clean-up | Remove old files and old rules. || تنضيف كل شهر | شيل الملفات والقواعد القديمة.
+== cards : Memory: useful, and quietly dangerous || الـ memory مفيدة، وخطرها ساكت
+- Saved memories | Short facts you can read, edit and delete in settings. || Saved memories | معلومات قصيرة تقدر تقراها وتعدّلها وتمسحها من الـ settings.
+- Past chats | The app can also use older conversations as background. || الـ chats القديمة | التطبيق ممكن كمان يستخدم محادثات قديمة كخلفية.
+- It goes stale | "Works on 7 nm" may have been true last year. || بتقدم | "Works on 7 nm" ممكن كانت صح السنة اللي فاتت.
+- It leaks between roles | A startup fact can appear in a work answer. || بتتسرب بين الأدوار | معلومة عن الـ startup ممكن تطلع في إجابة للشغل.
+- Ask it | "What do you remember about me? List it." || اسأله | "What do you remember about me? List it."
+- Turn it off | For a sensitive topic, use a temporary chat. || اقفلها | في موضوع حساس استخدم temporary chat.
+
+# Choosing the right mode || اختيار الـ mode المناسب
+== decide : Which part of ChatGPT for this job? || أنهي جزء في ChatGPT للشغلانة دي؟
+- Do I just need an answer or a draft? | Normal chat. || محتاج إجابة أو draft بس؟ | chat عادي.
+- Does it need one fact from today? | Chat with web search. || محتاج معلومة واحدة من النهارده؟ | chat مع web search.
+- Must it compare many sources? | Deep research. || لازم يقارن مصادر كتير؟ | Deep research.
+- Must it click through sites or finish a long job? | ChatGPT Work. || لازم يدوس في مواقع أو يخلّص شغل طويل؟ | ChatGPT Work.
+- Must it change code in a repository? | Codex. || لازم يعدّل كود في repository؟ | Codex.
+- Is it a table or a file to calculate from? | Data analysis: it writes and runs code. || جدول أو ملف محتاج حسابات؟ | Data analysis: بيكتب كود ويشغّله.
+* Stay with normal chat. || خليك في الـ chat العادي.
+== cycle : Inside deep research || deep research من جوه
+> It is an agent with one goal: a report with sources. It reads far more pages than you would, but it reads them quickly. || ده agent ليه هدف واحد: تقرير بمصادر. بيقرا صفحات أكتر منك بكتير، بس بيقراها بسرعة.
+mid: Minutes, not seconds || دقايق مش ثواني
+- Plan | Splits the question into parts. || يخطط | يقسم السؤال لأجزاء.
+- Search | Several queries for each part. || يدوّر | كذا بحث لكل جزء.
+- Read | Opens pages and takes notes. || يقرا | يفتح الصفحات وياخد ملاحظات.
+- Find gaps | Decides what is still missing. || يشوف الناقص | يقرر لسه ناقص إيه.
+- Write | A report with a link for each claim. || يكتب | تقرير فيه لينك لكل معلومة.
+!warn Open the links for the three claims you will use. A link proves the page exists, not that the page says this. || افتح لينكات أهم تلات معلومات هتستخدمها. اللينك بيثبت إن الصفحة موجودة، مش إنها بتقول الكلام ده.
+== code : A research brief that saves an hour || طلب research بيوفّر ساعة
+<<<
+Question: Which SRAM PUF error-correction schemes
+were published for 7 nm and below since 2022?
+
+Decision: I am choosing two baselines for my thesis.
+
+Include: IEEE and ACM papers, vendor white papers.
+Exclude: blogs, marketing pages, patents.
+
+For each scheme: node, native bit error rate,
+corrected error rate, area overhead, source link.
+
+Write "not reported" when a number is missing.
+Finish with what you could not find.
+>>>
+- Say which decision depends on it. That shapes the depth. || قول أنهي قرار معتمد عليه. ده بيحدد العمق.
+- Name good and bad sources. || حدد المصادر الكويسة والوحشة.
+- Ask for the same fields for every item, so you can compare. || اطلب نفس الخانات لكل عنصر عشان تعرف تقارن.
+- "Not reported" stops invented numbers. || كلمة "Not reported" بتمنع الأرقام المتألّفة.
+== layers : ChatGPT Work: let it act, step by step || ChatGPT Work: خليه يتصرف، خطوة خطوة
+> It uses a browser, files and connected apps to finish longer jobs. Give it more freedom only after it earned it. || بيستخدم browser وملفات و apps متوصلة عشان يخلّص شغل أطول. ادّيله حرية أكتر بس بعد ما يثبت نفسه.
+- 1. Read | Collect information and return a table. | Nothing changes. Start here. || 1. قراية | يجمع معلومات ويرجّع جدول. | مفيش حاجة بتتغيّر. ابدأ هنا.
+- 2. Prepare | Fill a form or a draft, and stop before sending. | You press the button. || 2. تحضير | يملا form أو draft ويقف قبل الإرسال. | إنت اللي بتدوس.
+- 3. Act with a check | It asks before sending, buying or deleting. | Read what it is about to do. || 3. تنفيذ بموافقة | بيسأل قبل ما يبعت أو يشتري أو يمسح. | اقرا هو ناوي يعمل إيه.
+- 4. Never | Bank transfers, passwords, confidential design data. | Keep these for yourself. || 4. أبدًا | تحويلات بنكية و passwords و data سرية للتصميم. | خليها عليك إنت.
+!warn Every web page it reads is written by a stranger. A page can contain text that tries to give it orders. || كل صفحة بيقراها كاتبها حد غريب. الصفحة ممكن يبقى فيها كلام بيحاول يدّيله أوامر.
+== time : What changed in 2026 || إيه اللي اتغيّر في 2026
+> Older videos and articles, including the video in this module, still show the earlier names. || الفيديوهات والمقالات القديمة، ومنها فيديو الـ module ده، لسه بالأسماء القديمة.
+- Before | You built a "custom GPT" with instructions and files. || قبل كده | كنت بتعمل "custom GPT" بتعليمات وملفات.
+- Now | A **skill** holds the procedure, and a **plugin** packs skills with apps. || دلوقتي | الـ **skill** فيها طريقة الشغل، والـ **plugin** بيجمّع skills مع apps.
+* 11 December 2026 | Custom GPTs were retired for most accounts. || 11 ديسمبر 2026 | الـ custom GPTs اتقفلت لمعظم الحسابات.
+- Agent mode | Its job moved into ChatGPT Work. || Agent mode | شغله اتنقل لـ ChatGPT Work.
+
+# A fair comparison || مقارنة عادلة
+== flow : Compare two tools like an engineer || قارن أداتين كمهندس
+> One impressive answer proves nothing. Set up a small, fair measurement. || إجابة واحدة مبهرة مابتثبتش حاجة. اعمل قياس صغير وعادل.
+- Choose 5 to 10 real tasks | From your last month of work. || اختار 5 لـ 10 مهام حقيقية | من شغل آخر شهر.
+- Write the rubric first | Before you see any answer. || اكتب الـ rubric الأول | قبل ما تشوف أي إجابة.
+- Same input | Same prompt, same files, new chat, same day. || نفس الـ input | نفس الـ prompt والملفات و chat جديد ونفس اليوم.
+- Hide the names | Call them A and B. || خبّي الأسماء | سمّيهم A و B.
+- Score and read | The reasons matter more than the total. || قيّم واقرا | الأسباب أهم من المجموع.
+== table : An example scorecard || مثال لجدول تقييم
+> Invented numbers, to show the method. Score from 1 to 5, and multiply by the weight. || أرقام متألّفة عشان توضّح الطريقة. قيّم من 1 لـ 5 واضرب في الوزن.
+- Criterion | Weight | Tool A | Tool B || المعيار | الوزن | أداة A | أداة B
+- Facts are right | 5 | 4 → 20 | 3 → 15 || المعلومات صح | 5 | 4 → 20 | 3 → 15
+- Follows the format | 2 | 3 → 6 | 5 → 10 || ماشي على الـ format | 2 | 3 → 6 | 5 → 10
+- Editing time I need | 3 | 4 → 12 | 4 → 12 || وقت التعديل عليّ | 3 | 4 → 12 | 4 → 12
+- **Total** | 10 | **38** | **37** || **المجموع** | 10 | **38** | **37**
+!fact 38 against 37 is a tie. Change one weight and the winner changes. In that case, choose by price, privacy or habit. || 38 قدام 37 تعادل. غيّر وزن واحد والفايز يتغيّر. ساعتها اختار بالسعر أو الخصوصية أو العادة.
+== quad : Where to send the task || تبعت المهمة فين
+y: How sensitive is the data? | Sensitive | Public || الـ data حساسة قد إيه؟ | حساسة | عامة
+x: How often do you do it? | Once | Every week || بتعملها كل قد إيه؟ | مرة | كل أسبوع
+- Approved tool only | Whatever your employer allows, even if it is weaker. || الأداة المعتمدة بس | اللي شركتك سامحة بيه حتى لو أضعف.
+- Approved tool plus a skill | Worth the effort to set up properly. || أداة معتمدة + skill | تستاهل إنك تجهّزها صح.
+- Any tool | Use what is open in front of you. || أي أداة | استخدم اللي مفتوح قدامك.
+- Compare, then standardise | Test two tools once, pick one, write a skill. || قارن وبعدها ثبّت | جرّب أداتين مرة، واختار واحدة، واكتب skill.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- One great answer means it is the better tool. | Try at least five tasks, same files, same day. || إجابة واحدة حلوة يعني الأداة أحسن. | جرّب خمس مهام على الأقل، نفس الملفات ونفس اليوم.
+- Memory always helps. | Old facts quietly bend new answers. || الـ memory دايمًا بتفيد. | المعلومات القديمة بتأثر على الإجابات الجديدة في صمت.
+- Deep research has checked its sources. | It has read them. Checking is your part. || الـ deep research راجع مصادره. | هو قراها. المراجعة عليك إنت.
+- An agent is just a faster chat. | It can act in your accounts, so mistakes have effects. || الـ agent مجرد chat أسرع. | ده بيتصرف في حساباتك، فالغلطة ليها أثر.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- Answers keep mentioning a project you left last year. Where do you look? | Memory first, then custom instructions. || الإجابات بتذكر مشروع سبته من سنة. تبص فين؟ | الـ memory الأول، وبعدها الـ custom instructions.
+- You need the price of one part today. Deep research or search? | Search. Deep research is for questions with many sources. || محتاج سعر قطعة واحدة النهارده. Deep research ولا search؟ | Search. الـ deep research للأسئلة اللي مصادرها كتير.
+- Tool A wins 3 tasks to 2. Do you switch the whole team? | No. Five tasks with one point between them is a tie. || أداة A كسبت 3 مهام مقابل 2. تنقل الفريق كله؟ | لأ. خمس مهام والفرق واحدة يبقى تعادل.
+- A judge model always prefers the first answer. What do you do? | Swap the order, run again and compare. || الـ judge model دايمًا بيفضّل أول إجابة. تعمل إيه؟ | بدّل الترتيب وشغّل تاني وقارن.
+== recap : What to remember || اللي تفتكره
+- Learn the parts. The names will change again. || اتعلّم الأجزاء. الأسماء هتتغيّر تاني.
+- Wide scope needs short text. || المكان اللي بيأثر على كل حاجة نصه يبقى قصير.
+- Clean the memory every month. || نضّف الـ memory كل شهر.
+- Pick the lightest mode that does the job. || اختار أخف mode يعمل الشغل.
+- Let it read first, then prepare, then act. || خليه يقرا الأول، وبعدها يحضّر، وبعدها يتصرف.
+- Compare on your tasks, with a rubric, without names. || قارن على مهامك، بـ rubric، ومن غير أسماء.

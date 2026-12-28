@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Assistant from './Assistant';
 import { useSettings } from '../lib/settings';
 import { useStored } from '../lib/store';
+import { useBackClose } from '../lib/useBackClose';
 import { useOnline } from '../lib/useOnline';
 
 const SearchDialog = lazy(() => import('./SearchDialog'));
@@ -41,6 +42,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  useBackClose(searchOpen, () => setSearchOpen(false));
+  useBackClose(menuOpen, () => setMenuOpen(false));
   const [settings] = useSettings();
   const [focus, setFocus] = useStored<boolean>('focus-mode', false);
   const online = useOnline();

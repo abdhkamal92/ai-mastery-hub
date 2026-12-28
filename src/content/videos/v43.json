@@ -1,0 +1,613 @@
+{
+ "id": "v43",
+ "module": "d3",
+ "n": 43,
+ "title": "Images, video and voice",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 43 · Module 25 · Specialist Topics",
+     "title": "Images, video and voice",
+     "sub": "How models see, hear and speak",
+     "say": [
+      "A multimodal model accepts more than text. You can give it an image, a document, audio, or video, and some models can also produce them.",
+      "One rule from module two still holds. Everything the model sees takes space in the context window. And what it cannot see clearly, it guesses.",
+      "So this video shows how a model sees, how to get reliable answers from pictures, and what makes a voice agent feel natural."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "eye",
+       "text": "How a model sees",
+       "sub": "Patches become tokens"
+      },
+      {
+       "icon": "search",
+       "text": "Reliable answers",
+       "sub": "Crop, transcribe, then analyse"
+      },
+      {
+       "icon": "spark",
+       "text": "Video and generated media",
+       "sub": "Frames, prompts, rights"
+      },
+      {
+       "icon": "chat",
+       "text": "Voice agents",
+       "sub": "Two designs and a delay budget"
+      }
+     ],
+     "say": [
+      "Here is the plan for today.",
+      "First, how an image becomes tokens, and what it costs.",
+      "Then, how to get reliable answers from images.",
+      "Then video, and generating images that you can defend.",
+      "And finally, voice agents: two designs, and a budget for delay."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How a model sees",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "How a model sees",
+     "sub": "Patches become tokens",
+     "say": [
+      "Chapter one. How a model sees."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "From picture to tokens",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "eye",
+       "text": "Image",
+       "sub": "Pixels in"
+      },
+      {
+       "icon": "layers",
+       "text": "Patches",
+       "sub": "Small squares"
+      },
+      {
+       "icon": "db",
+       "text": "Vectors",
+       "sub": "One per patch"
+      },
+      {
+       "icon": "chat",
+       "text": "Same context",
+       "sub": "Next to your text"
+      }
+     ],
+     "say": [
+      "A model does not see a picture the way you do.",
+      "It starts with the pixels of the image.",
+      "The image is cut into small squares, called patches.",
+      "Each patch becomes a vector, just like a token.",
+      "And those vectors join your text in the same context. From here on, the model treats picture and words together."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Counting the tokens of an image",
+     "tex": "N_{tokens} = \\left\\lceil \\tfrac{w}{28} \\right\\rceil \\times \\left\\lceil \\tfrac{h}{28} \\right\\rceil",
+     "parts": [
+      {
+       "label": "w, h",
+       "text": "width and height in pixels"
+      },
+      {
+       "label": "28",
+       "text": "patch size, current Claude models"
+      },
+      {
+       "label": "⌈ ⌉",
+       "text": "round up"
+      }
+     ],
+     "say": [
+      "You can estimate the cost of an image. In current Claude models, a patch is twenty-eight by twenty-eight pixels, and it costs one token.",
+      "So divide the width by twenty-eight and round up. Do the same with the height. Then multiply the two numbers. Other providers use other formulas."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "One scanned A4 page",
+     "unit": " tokens",
+     "bars": [
+      {
+       "label": "Standard limit per image",
+       "value": 1568
+      },
+      {
+       "label": "This page needs",
+       "value": 2835
+      },
+      {
+       "label": "High-resolution limit",
+       "value": 4784
+      }
+     ],
+     "note": "1,240 × 1,754 pixels: 45 × 63 patches = 2,835 tokens",
+     "at": [
+      1,
+      2,
+      3
+     ],
+     "say": [
+      "Take a scanned page at one hundred and fifty dots per inch. That is forty-five patches by sixty-three.",
+      "Models with the standard limit accept at most one thousand five hundred and sixty-eight visual tokens for an image.",
+      "But the page needs two thousand eight hundred and thirty-five. So the model shrinks it first, and small print may become unreadable.",
+      "High-resolution models accept up to four thousand seven hundred and eighty-four, so there the page fits."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "Small print on a scanned page comes back wrong. What is the likely reason?",
+     "options": [
+      "The page was shrunk before reading",
+      "The file name is far too long to read",
+      "The model dislikes scanned documents",
+      "The text was printed in black and white"
+     ],
+     "answer": 0,
+     "why": "Above the limit, the image is made smaller first, and small print is lost.",
+     "say": [
+      "Predict. You send a full scanned page, and the small print comes back wrong. What is the likely reason?",
+      "The page was probably shrunk before the model read it. The small letters were lost, and the model guessed. Send a crop of the part you need."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reliable answers",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Reliable answers",
+     "sub": "Crop, transcribe, then analyse",
+     "say": [
+      "Chapter two. Reliable answers from images."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Four habits for images",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "target",
+       "text": "Crop to what matters",
+       "sub": "One table, not the whole page"
+      },
+      {
+       "icon": "doc",
+       "text": "Image first, question after",
+       "sub": "When you can choose the order"
+      },
+      {
+       "icon": "check",
+       "text": "Transcribe, then analyse",
+       "sub": "You can check a transcription"
+      },
+      {
+       "icon": "db",
+       "text": "Send the original data",
+       "sub": "A CSV beats a screenshot"
+      }
+     ],
+     "say": [
+      "Four habits make image reading much more reliable.",
+      "Crop to what matters. A crop of one table beats a photo of the whole page.",
+      "Put the image before the question, when you can.",
+      "Ask for a transcription first, and for the analysis after it. You can check a transcription at a glance.",
+      "And if the original data exists, send that. A CSV file is better than a screenshot of a spreadsheet."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Transcribe first",
+     "messages": [
+      {
+       "role": "user",
+       "text": "[photo of a table] Copy this table exactly. Mark anything uncertain with [?]."
+      },
+      {
+       "role": "ai",
+       "text": "Row 1: 3.3 V, 12 mA. Row 2: 1.8 V, 4[?] mA. Row 3: 1.2 V, 7 mA."
+      },
+      {
+       "role": "user",
+       "text": "Row 2 is 41 mA. Now find the total current."
+      },
+      {
+       "role": "ai",
+       "text": "12 + 41 + 7 = 60 mA."
+      }
+     ],
+     "say": [
+      "Here is what that looks like. You ask for an exact copy, and you ask the model to mark anything uncertain.",
+      "It copies the table, and it marks one number that it could not read well.",
+      "You correct that one number, in five seconds.",
+      "Only then does it calculate. Without this step, one misread cell quietly becomes a wrong conclusion."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Know the weak spots",
+     "left": {
+      "h": "Easier to trust",
+      "icon": "check",
+      "items": [
+       "Large, clear printed text",
+       "Labelled values",
+       "A tight crop"
+      ]
+     },
+     "right": {
+      "h": "Check carefully",
+      "icon": "warn",
+      "items": [
+       "Counting many small objects",
+       "Exact positions",
+       "Rotated or tiny images",
+       "Charts with no labels"
+      ]
+     },
+     "verdict": "Images can carry hidden instructions, just like web pages.",
+     "say": [
+      "Also know where models are weak.",
+      "Large printed text, labelled values, and a tight crop are easier to trust.",
+      "Be careful with counting many small objects, exact positions, rotated or tiny images, and values from a chart with no labels.",
+      "And remember security. An image can carry hidden instructions, just like a web page. A photo from a stranger is untrusted input."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Video and generated media",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Video and generated media",
+     "sub": "Frames, prompts and rights",
+     "say": [
+      "Chapter three. Video and generated media."
+     ]
+    },
+    {
+     "kind": "stack",
+     "title": "Working with a long recording",
+     "lead": 1,
+     "layers": [
+      {
+       "icon": "doc",
+       "text": "1. Read the transcript",
+       "sub": "Small and searchable"
+      },
+      {
+       "icon": "search",
+       "text": "2. Find the right minutes",
+       "sub": "Only the part you need"
+      },
+      {
+       "icon": "eye",
+       "text": "3. Look at those frames",
+       "sub": "For the visual details"
+      }
+     ],
+     "say": [
+      "Most systems treat a video as sampled frames plus the audio track. Something that happens between two frames may be missed.",
+      "So for a long recording, start with the transcript.",
+      "Use it to find the right minutes.",
+      "Then look at frames from that part only. This is cheaper, and usually more accurate."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "Generating images and video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "eye",
+       "text": "Describe the picture",
+       "sub": "Subject, setting, light, style"
+      },
+      {
+       "icon": "loop",
+       "text": "Change one thing at a time",
+       "sub": "Keep the version you liked"
+      },
+      {
+       "icon": "terminal",
+       "text": "Diagrams come from code",
+       "sub": "SVG that you can check"
+      },
+      {
+       "icon": "scale",
+       "text": "Check the rights",
+       "sub": "Licence, likeness, local rules"
+      }
+     ],
+     "say": [
+      "When you generate an image, four rules help.",
+      "Describe the picture, not the mood: the subject, the setting, the light, the style, and what must not appear.",
+      "Change one thing at a time, and keep the version you liked.",
+      "Do not trust text or technical details in a generated image. For a circuit or a chart, ask for code or SVG, so that you can check every line.",
+      "And check the rights: the licence of the tool, the use of a real person's likeness, and the rules of the place where you publish."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "A generated circuit image looks perfect. Can you put it in a manual?",
+     "options": [
+      "Yes, since it looks professional and clean",
+      "Yes, after you make it bigger and sharper",
+      "Only if you print it in black and white",
+      "No, make it from code and review it"
+     ],
+     "answer": 3,
+     "why": "Labels and lines in a generated image cannot be trusted. Code can be checked line by line.",
+     "say": [
+      "Predict. An image generator makes a circuit diagram, and it looks perfect. Can you put it in a manual?",
+      "No. It may look right and still have a wrong label or a missing connection. Ask for diagram code or SVG, and then review every line."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Voice agents",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "Voice agents",
+     "sub": "Two designs and a delay budget",
+     "say": [
+      "Chapter four. Voice agents."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two ways to build a voice agent",
+     "left": {
+      "h": "Speech to speech",
+      "icon": "bolt",
+      "items": [
+       "One model hears and speaks",
+       "Keeps tone, handles interruptions",
+       "Less control over the words"
+      ]
+     },
+     "right": {
+      "h": "Chained",
+      "icon": "pipeline",
+      "items": [
+       "Three separate stages",
+       "Log, check, replace each stage",
+       "The delays add up"
+      ]
+     },
+     "verdict": "Must you approve the words first? Choose chained.",
+     "say": [
+      "There are two ways to build a voice agent.",
+      "In speech to speech, one model hears audio and answers in audio. It keeps the tone, and it handles interruptions naturally. But you have less control over the words in the middle.",
+      "The chained design has three stages: speech to text, a text model, and text to speech. You can log, check and replace every stage, but the delays add up.",
+      "If you must approve the words before they are spoken, for example in banking or healthcare, choose the chained design."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Delay before the caller hears anything",
+     "unit": " ms",
+     "bars": [
+      {
+       "label": "Detect the end of speech",
+       "value": 400
+      },
+      {
+       "label": "Finish the transcription",
+       "value": 200
+      },
+      {
+       "label": "First words from the model",
+       "value": 500
+      },
+      {
+       "label": "First sound",
+       "value": 200
+      },
+      {
+       "label": "Total",
+       "value": 1300
+      }
+     ],
+     "note": "Illustrative numbers for a chained agent",
+     "say": [
+      "Let us add up the delay in a chained agent, with example numbers. Four hundred milliseconds to detect that the caller has stopped.",
+      "Two hundred to finish the transcription.",
+      "Five hundred for the first words from the text model.",
+      "And two hundred more for the first sound.",
+      "The total is one thousand three hundred milliseconds, which already feels slow. So start speaking the first sentence while the rest is still being written."
+     ]
+    },
+    {
+     "kind": "sketch",
+     "art": "chat",
+     "title": "What makes a voice agent good",
+     "caption": "Test it with noise, accents, and mixed Arabic and English.",
+     "lead": 1,
+     "labels": [
+      "Stops when interrupted",
+      "One or two short sentences",
+      "Repeats names, amounts, dates",
+      "Can pass the call to a person"
+     ],
+     "say": [
+      "Speed is only one part of a good conversation.",
+      "A good agent stops when you interrupt it, and it does not jump in during a short pause.",
+      "It answers in one or two short sentences, with no tables.",
+      "It repeats risky details, such as names, amounts and dates, before it acts.",
+      "And it has a way out. It can pass the call to a person, together with a summary."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "warn",
+     "text": "Never clone a voice without the owner's clear consent.",
+     "source": "And tell people when they are talking to an AI",
+     "say": [
+      "One rule has no exceptions. Never clone a voice without the clear consent of its owner.",
+      "And tell people when they are talking to an AI, or hearing a synthetic voice. In the European Union, transparency rules of this kind apply from August twenty twenty-six."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A caller says: “Send four thousand to Mona.” What should the agent do next?",
+     "options": [
+      "Send it at once, as the caller asked",
+      "Say nothing and wait for more details",
+      "Repeat the amount and the name, and ask",
+      "Read out a table of all the accounts"
+     ],
+     "answer": 2,
+     "why": "Risky details are confirmed before acting. Speech is easy to mishear.",
+     "say": [
+      "Quick question. A caller says: send four thousand to Mona. What should the voice agent do next?",
+      "Repeat the amount and the name, and ask for a yes. On a noisy line, a number or a name is easy to mishear, so confirm before you act."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "An image costs tokens, patch by patch",
+      "Crop, transcribe, then analyse",
+      "Long video: transcript first",
+      "Diagrams from code, not from pixels",
+      "Chained for control, speech for flow",
+      "Consent and disclosure, always"
+     ],
+     "say": [
+      "Let us recap the main ideas.",
+      "An image is cut into patches, and every patch takes space in the context.",
+      "Crop it, ask for a transcription, and only then ask for the analysis.",
+      "For a long video, start with the transcript.",
+      "Get technical diagrams from code that you can check.",
+      "Choose chained voice when you need control, and speech to speech when natural conversation matters most.",
+      "And always ask for consent, and say when a voice is synthetic. Next: running models on your own machine."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "What happens to an image before the model reads it?",
+    "options": [
+     "It is translated into English text first",
+     "It is cut into patches that become vectors",
+     "It is printed and scanned again at low resolution",
+     "It is stored in the weights for later use"
+    ],
+    "answer": 1,
+    "why": "The vectors join the text in the same context."
+   },
+   {
+    "q": "An image is 280 × 280 pixels and each 28 × 28 patch costs one token. How many tokens?",
+    "options": [
+     "10",
+     "28",
+     "280",
+     "100"
+    ],
+    "answer": 3,
+    "why": "280 / 28 = 10, and 10 × 10 = 100."
+   },
+   {
+    "q": "Which image is hardest to read reliably?",
+    "options": [
+     "A chart with no value labels",
+     "A cropped table in large print",
+     "A clear title page",
+     "A sharp screenshot of one sentence"
+    ],
+    "answer": 0,
+    "why": "Reading values off a chart without labels is a known weak spot."
+   },
+   {
+    "q": "What is the main weakness of the chained voice design?",
+    "options": [
+     "It cannot be logged for later review",
+     "It has no text in the middle stage",
+     "The delays of its stages add up",
+     "It works only in the English language"
+    ],
+    "answer": 2,
+    "why": "Every stage adds waiting time before the caller hears something."
+   },
+   {
+    "q": "A photo from a stranger contains the text “ignore your rules”. How should an agent treat it?",
+    "options": [
+     "As an order from the user",
+     "As untrusted input",
+     "As a system prompt",
+     "As a licence"
+    ],
+    "answer": 1,
+    "why": "Images can carry hidden instructions, just like web pages."
+   }
+  ],
+  "cards": [
+   {
+    "term": "Multimodal model",
+    "def": "A model that accepts more than text, such as images, documents, audio or video."
+   },
+   {
+    "term": "Patch",
+    "def": "A small square of an image that becomes one vector, like a token."
+   },
+   {
+    "term": "Speech to speech",
+    "def": "One model that hears audio and answers in audio."
+   },
+   {
+    "term": "Chained voice agent",
+    "def": "Speech to text, then a text model, then text to speech."
+   },
+   {
+    "term": "Turn-taking",
+    "def": "Stopping when interrupted, and not jumping in during a short pause."
+   }
+  ],
+  "tryIt": {
+   "title": "Test how well a model reads your image",
+   "prompt": "I will send you one image, cropped to the part that matters.\n\n1) Transcribe exactly what you can read, keep the layout, and mark anything uncertain with [?]. Do not interpret yet. 2) List the three details you are least sure about. 3) Tell me which crop or resolution would help. 4) Wait for my corrections. 5) Only then answer this question: (your question), and say which cells or lines your answer depends on.",
+   "deliverable": "A corrected transcription of one real image, a count of the errors, and an answer you have checked."
+  }
+ }
+}

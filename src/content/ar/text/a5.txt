@@ -1,0 +1,53 @@
+الـ Agents والـ harness engineering
+الـ agent هو model جوه loop؛ والـ harness هو كل حاجة بتخلّي الـ loop دي آمنة، وفاكرة، ويمكن التأكد منها. الـ workflows الأول، والـ agents لما الطريق يبقى مش معروف.
+تقول الـ agent harness بيعمل إيه: execution و context و state و environment و control و observability
+تحدد فين الكود لازم يقرر مش الـ model: permissions، ميزانيات، صحة النتايج، القبول
+تختار التشغيل المناسب لكل مهمة: interactive أو headless أو background
+تعرّف الـ agent بدقة: LLM بيختار actions جوه loop
+تقرر workflow ولا agent لأي process معينة
+تصمم stop conditions وميزانيات و human checkpoints
+تشرح الفرق بين تصميم الـ short-term memory والـ long-term memory
+الـ **agent** هو model بيستخدم tools جوه loop، وبيقرر خطوته الجاية من اللي بيشوفه، لحد ما يوصل لـ stop condition. والـ **workflow** هو خطوات من LLM calls وكود، إنت محدد طريقها من الأول. نصيحة Anthropic المشهورة صريحة: ابدأ بأبسط حاجة، واستخدم agents بس لما الطريق فعلًا ماينفعش يتكتب مقدمًا.
+أنماط الـ workflow قبل الـ agents
+**الـ Prompt chaining**: الـ output بتاع خطوة 1 بيدخل على خطوة 2، وبينهم checks.
+**الـ Routing**: classifier رخيص بيبعت كل input لـ prompt أو model متخصص.
+**الـ Parallelisation**: تقسم الشغل لأجزاء مستقلة، أو تشغّل كذا محاولة وتاخد الأغلبية.
+**الـ Orchestrator-workers**: الـ model بيقسم المهمة لـ subtasks على workers (أقرب للـ agent).
+**الـ Evaluator-optimiser**: call بيكتب مسودة، و call تاني بينقدها حسب معايير، والـ loop ليها عدد مرات محدد.
+التحكم في الـ agent
+**الـ Stop conditions**: الهدف اتحقق، أو ميزانية خطوات، أو ميزانية tokens أو فلوس، أو حد للوقت.
+**الـ Checkpoints**: موافقة إنسان قبل أي خطوة مالهاش رجوع أو طالعة بره النظام، مش في كل خطوة.
+**الـ Observability**: سجّل كل تفكير و tool call و argument ونتيجة. هتحتاجهم.
+**الـ tools المحدودة**: agent معاه `run_shell` tool يقدر يعمل أي حاجة، ومنها الغلط.
+الأخطاء بتتراكم: 10 خطوات كل واحدة نجاحها 95% بينجحوا كلهم حوالي 60% من المرات بس
+التراكم ده هو سبب إن السلاسل الطويلة اللي شغالة لوحدها بتفشل، وسبب إن الـ checks بين الخطوات مهمة أوي. لو رفعت نجاح الخطوة الواحدة من 95% لـ 99%، نجاح العشر خطوات بيطلع من حوالي 60% لحوالي 90%.
+الـ Memory
+**الـ Short-term memory** هي الـ context window: الـ transcript اللي شغال، واللي في الآخر لازم يتلخص أو يتقص. **الـ Long-term memory** بره الـ model: ملاحظات أو ملفات أو database، الـ agent بيقراها ويكتب فيها عن طريق tools، وبتتجاب وقت اللزوم. منتجات زي Claude و ChatGPT و Gemini فيها memory features، بس تحت الغطا هي برضه retrieval جوه الـ context.
+اسأل عن أي agent حد بيقترحه: إيه أسوأ حاجة يقدر يعملها، وإيه اللي هيمنعه؟ لو الإجابة "الـ prompt"، صمّمه من جديد.
+الـ Model والـ assistant والـ agent والـ agentic application
+**الـ Model**: بيطلّع tokens من context. لا أهداف، ولا actions، ولا memory بين الـ calls.
+**الـ Assistant**: تطبيق بيتكلم مع إنسان؛ ممكن يستخدم tools، بس المستخدم هو اللي بيحرك كل خطوة.
+**الـ Agent**: model جوه loop بيسعى لهدف: يقرر action، و tool تنفّذه، ويشوف النتيجة، ويقرر تاني، لحد ما يوصل لشرط التوقف.
+**الـ Agentic application**: product مبني حوالين agents، وفيه interface و permissions و state و monitoring.
+الاستقلالية مفتاح بيتدرّج، مش زرار on/off: من "اقترح بس"، لـ "اشتغل جوه allow-list"، لحد "اتصرف بحرية"، ومعاها موافقات من إنسان في نقط إنت بتختارها.
+يعني إيه agent harness
+الـ **harness** هو البنية بتاعة التنفيذ والتحكم والربط والإدارة اللي بتخلّي الـ model يشتغل كـ agent جوه بيئة متحكم فيها. Claude Code و Codex هما harnesses؛ وكمان الـ runtime اللي ممكن تبنيه بنفسك. المصطلح جديد، وكل شركة بترسم حدوده بشكل مختلف، فاستخدم القايمة دي كـ checklist:
+**الـ Execution**: بيشغّل الـ loop، ويسجّل الـ tools ويناديها، ويتعامل مع النتايج وإعادة المحاولة وحدود الوقت وشروط التوقف.
+**الـ Context**: بيحمّل التعليمات والقواعد، ويكتشف الـ skills، ويختار الـ context ويعمله compaction (Chapter A2).
+**الـ State**: الـ session state والـ memory وملفات التقدم والـ checkpoints، عشان الشغل يكمّل لو وقف في النص.
+**الـ Environment**: file system و terminal جوه sandbox، ومعاهم credentials محدودة.
+**الـ Control**: الـ permissions وموافقة الإنسان والـ hooks والـ validators والميزانيات.
+**الـ Observability**: logs و traces لكل model call و tool call، وبتغذّي الـ evals ومراجعة الحوادث.
+صلّح الـ harness قبل ما تغيّر الـ model. كتير من فشل الـ agents هو فشل harness: tool ناقصة، أو tool بتخبّي أخطاءها، أو قواعد ضاعت في الـ compaction، أو مفيش feedback بعد الـ action، أو مفيش طريقة تفرّق بين "خلص" و "بيقول إنه خلص". model أقوى ممكن يلف حوالين بعض المشاكل دي؛ بس إصلاح الـ harness بيشيل النوع كله.
+فين الكود لازم يقرر
+الـ model هو أحسن جزء يختار تجرب إيه بعد كده. بس هو الجزء الغلط عشان يقرر إن الـ action **مسموح**، أو إنه **نجح**. الـ permissions والموافقات، والميزانيات وحدود الوقت، وصحة النتايج، وقبول المهمة، وأي حاجة بتمسح أو تدمّر، مكانها deterministic code. الـ loop المتحكم فيها شكلها كده:
+أربع مستويات للشغل على الـ harness
+**استخدام**: تشغّل harness جاهز زي ما هو.
+**ضبط**: الـ project instructions والـ permissions (allow / ask / deny) والـ MCP servers والـ sandbox.
+**توسيع**: custom tools و skills و hooks و validators و subagents (Chapter A6).
+**بناء**: runtime بتاعك حوالين model API، لما الـ harnesses الجاهزة ماتقدرش تلتزم بقواعد الـ data أو الربط عندك.
+Interactive و headless و background
+**الـ Interactive**: إنسان بيتابع ويوافق ويوجّه (Claude Code أو Codex في terminal أو IDE). محتاج رسايل موافقة واضحة.
+**الـ Headless**: بيبدأه script أو CI job، ويرجّع output ويقفل (`claude -p` و `codex exec`). محتاج permissions ثابتة و structured output.
+**الـ Background (cloud)**: بيشتغل من غير متابعة في environment خاصة بيه، ويرجّع pull request أو diff. كل حاجة لازم تتقرر من الأول: permissions و network وميزانية و acceptance tests.
+الـ background agent هو نفس الـ loop، بس في مكان محدش بيبص عليه. الـ EDA tools والـ licence servers والـ NDA data موجودين on-premises: الـ cloud sandboxes ماتقدرش توصلهم (وماينفعش توصلهم). استخدم الـ background agents للـ scripts والـ parsers في repository؛ وشغّل الـ verification بـ headless agents جوه الـ environment بتاعتك.

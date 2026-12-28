@@ -194,10 +194,10 @@
      "kind": "checkpoint",
      "question": "An agent deleted test data last month. What should your system capture?",
      "options": [
-      "Nothing, it was fixed",
+      "Nothing, since it was fixed the same day and no harm was done",
       "A failure-log entry plus the guard you added (hook, permission, eval case)",
-      "A complaint to the vendor",
-      "Stop using agents"
+      "A complaint to the vendor, since the model should have refused it",
+      "Stop using agents for any task that touches data, as a safe rule"
      ],
      "answer": 1,
      "why": "Each failure should leave behind a written lesson and a permanent guard.",
@@ -305,10 +305,10 @@
      "predict": true,
      "question": "A new model is announced with impressive benchmarks. What's the expert move?",
      "options": [
-      "Switch everything today",
+      "Switch everything to the new model today, while it's fresh",
       "Re-run your own evals on it at the monthly slot, then decide",
-      "Ignore all new models",
-      "Ask on social media"
+      "Ignore all new models until the current one stops working",
+      "Ask on social media and go with what most people say"
      ],
      "answer": 1,
      "why": "Your eval sets turn hype into a quick, evidence-based decision.",
@@ -521,10 +521,10 @@
    {
     "q": "What is the most valuable outcome of the course?",
     "options": [
-     "One clever prompt",
+     "One clever prompt you can reuse for everything",
      "A personal system of assets and habits",
-     "A certificate only",
-     "Knowing every model name"
+     "A certificate only, to show to employers",
+     "Knowing the name of every model on the market"
     ],
     "answer": 1,
     "why": "The system compounds; single answers don't."
@@ -532,10 +532,10 @@
    {
     "q": "A new model is announced. Expert response?",
     "options": [
-     "Switch immediately",
+     "Switch to it immediately for every task",
      "Re-run your evals on it, then decide",
-     "Ignore forever",
-     "Follow social media"
+     "Ignore it until everyone else has moved",
+     "Follow social media for others' verdicts"
     ],
     "answer": 1,
     "why": "Evidence over hype."
@@ -543,10 +543,10 @@
    {
     "q": "Which asset lets you adopt a new model in an afternoon?",
     "options": [
-     "A logo",
+     "A logo and a shared style guide for prompts",
      "Eval sets for your important prompts and systems",
-     "More subscriptions",
-     "A bigger monitor"
+     "More subscriptions, so you can try each new model at once",
+     "A bigger monitor to compare two models side by side"
     ],
     "answer": 1,
     "why": "Evals make switching a measured decision."
@@ -554,10 +554,10 @@
    {
     "q": "How should you filter AI news?",
     "options": [
-     "Read everything",
+     "Read everything, so that you never miss an important release",
      "Ask whether it touches a job on your routing card, then test",
-     "Only headlines",
-     "Never read news"
+     "Only read the headlines, since the details change so quickly",
+     "Never read the news; wait until your tools change by themselves"
     ],
     "answer": 1,
     "why": "Most news won't matter to your work."
@@ -568,7 +568,7 @@
      "Speed, volume, novelty",
      "Verify, measure, design",
      "Prompt, paste, publish",
-     "Buy, try, forget"
+     "Buy, try and then forget"
     ],
     "answer": 1,
     "why": "They're independent of any tool."

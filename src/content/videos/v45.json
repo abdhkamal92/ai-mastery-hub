@@ -1,0 +1,623 @@
+{
+ "id": "v45",
+ "module": "d5",
+ "n": 45,
+ "title": "Advanced RAG",
+ "chapters": [
+  {
+   "title": "Introduction",
+   "scenes": [
+    {
+     "kind": "opener",
+     "module": "Video 45 · Module 27 · Specialist Topics",
+     "title": "Advanced RAG",
+     "sub": "Vector databases, GraphRAG, agentic RAG",
+     "say": [
+      "In module eight, you built the basic pipeline: chunk, embed, retrieve, rerank, and answer. This video is about the days when it fails.",
+      "There are many advanced techniques, and each one costs time or money. So none of them is a default.",
+      "The rule is simple. Find out which step failed, and then fix that step."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "In this video",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "search",
+       "text": "Find the failure",
+       "sub": "Which step went wrong?"
+      },
+      {
+       "icon": "db",
+       "text": "Vector databases",
+       "sub": "Speed, recall and filters"
+      },
+      {
+       "icon": "funnel",
+       "text": "Better retrieval",
+       "sub": "Rankings, chunks, questions"
+      },
+      {
+       "icon": "team",
+       "text": "GraphRAG and agentic RAG",
+       "sub": "For bigger questions"
+      }
+     ],
+     "say": [
+      "Here is the plan for today.",
+      "First, how to find the step that failed.",
+      "Then, what a vector database gives you, and what it trades away.",
+      "Then, three cheaper ways to improve retrieval.",
+      "And finally, GraphRAG and agentic RAG, and when they are worth the cost."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Find the failure",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "Find the failure",
+     "sub": "Fix the step that broke",
+     "say": [
+      "Chapter one. Find the failure."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "What went wrong, and what to fix",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "doc",
+       "text": "No document has the answer",
+       "sub": "Fix the content"
+      },
+      {
+       "icon": "search",
+       "text": "Right chunk, never found",
+       "sub": "Chunks, hybrid search, query"
+      },
+      {
+       "icon": "funnel",
+       "text": "Found, but ranked too low",
+       "sub": "Add a reranker"
+      },
+      {
+       "icon": "brain",
+       "text": "In the prompt, still wrong",
+       "sub": "Prompt, fewer chunks, model"
+      },
+      {
+       "icon": "team",
+       "text": "Needs many documents",
+       "sub": "Agentic RAG or GraphRAG"
+      }
+     ],
+     "say": [
+      "Take one wrong answer, and ask where it broke. There are five common cases.",
+      "The answer is not in any document. This is a content problem, and no technique will help.",
+      "The right chunk exists, but it was not retrieved. Improve the chunks, add hybrid search, or rewrite the query.",
+      "It was retrieved, but ranked too low. Add a reranker.",
+      "It was in the prompt, and the answer is still wrong. Improve the prompt, send fewer chunks, or use a stronger model.",
+      "Or the question needs facts from many documents. Then consider agentic RAG or GraphRAG."
+     ]
+    },
+    {
+     "kind": "callout",
+     "tone": "tip",
+     "text": "Do you need RAG at all?",
+     "source": "Below about 200,000 tokens, try the whole text plus caching",
+     "say": [
+      "Before you add anything, ask if you need RAG at all.",
+      "Anthropic's advice is this. Below roughly two hundred thousand tokens, about five hundred pages, you can put the whole knowledge base in the prompt, and use prompt caching."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "predict": true,
+     "question": "The search returns 50 chunks. The right one is at 40, but you send the top 10. What do you add?",
+     "options": [
+      "A bigger embedding model",
+      "A new document",
+      "A reranker",
+      "A higher temperature"
+     ],
+     "answer": 2,
+     "why": "The chunk was found but ranked too low. A reranker moves it up.",
+     "say": [
+      "Predict. The search returns fifty chunks. The right one is at position forty, but only the top ten go to the model. What do you add?",
+      "A reranker. The search did find the chunk, so retrieval is not the problem. The order is. A reranker can move it up into the top ten."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vector databases",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "Vector databases",
+     "sub": "Speed, recall and filters",
+     "say": [
+      "Chapter two. Vector databases."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Two ways to search vectors",
+     "left": {
+      "h": "Exact search",
+      "icon": "check",
+      "items": [
+       "Compares every vector",
+       "Never misses a neighbour",
+       "Fine for tens of thousands"
+      ]
+     },
+     "right": {
+      "h": "Approximate search",
+      "icon": "bolt",
+      "items": [
+       "Walks a graph of neighbours",
+       "Far faster, for millions",
+       "Sometimes misses one"
+      ]
+     },
+     "verdict": "You trade a little recall for a lot of speed.",
+     "say": [
+      "What does a vector database do? It makes search fast when you have a lot of chunks.",
+      "Comparing a query with every vector is exact, and it is fast enough for tens of thousands of chunks.",
+      "For millions, the database uses an approximate index. It builds a graph of neighbours, and the search walks through that graph instead of checking every point.",
+      "It is far faster, but sometimes it misses a true neighbour. So you should measure how often."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Measure the recall",
+     "tex": "\\mathrm{recall@}k = \\frac{|\\,\\text{approximate top-}k \\,\\cap\\, \\text{exact top-}k\\,|}{k}",
+     "parts": [
+      {
+       "label": "k",
+       "text": "how many results you ask for"
+      },
+      {
+       "label": "9 of 10",
+       "text": "recall@10 = 0.9"
+      }
+     ],
+     "say": [
+      "The measure is called recall at K.",
+      "Run the exact search once, and compare. If the approximate search returns nine of the ten exact results, the recall is zero point nine."
+     ]
+    },
+    {
+     "kind": "cards",
+     "title": "What matters in daily use",
+     "lead": 1,
+     "items": [
+      {
+       "icon": "funnel",
+       "text": "Metadata filters",
+       "sub": "Year, product or team"
+      },
+      {
+       "icon": "lock",
+       "text": "Access control",
+       "sub": "Before the model reads the text"
+      },
+      {
+       "icon": "loop",
+       "text": "Updates and deletion",
+       "sub": "Old chunks must go"
+      },
+      {
+       "icon": "db",
+       "text": "Which product?",
+       "sub": "PostgreSQL user? Try pgvector"
+      }
+     ],
+     "say": [
+      "In daily work, four other things matter too.",
+      "Metadata filters. Search only this year, this product, or this team. That often improves quality more than a new embedding model.",
+      "Access control. Filter by the permissions of the user before the text reaches the model. Never ask the model to hide what it has already read.",
+      "Updates. When a document changes, its old chunks must go.",
+      "And the product. If you already use Postgres, start with its vector extension. Choose a dedicated database when size, filtering, or speed really requires it."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "A policy changed last month. The assistant still quotes the old rule, with confidence. Why?",
+     "options": [
+      "Old chunks are still in the index",
+      "The model is too small to know",
+      "The question was much too short",
+      "The recall of the search is too high"
+     ],
+     "answer": 0,
+     "why": "Stale chunks produce confident, outdated answers. Delete them when the document changes.",
+     "say": [
+      "Quick question. A policy changed last month, but the assistant still quotes the old rule, with full confidence. What is the likely reason?",
+      "The old chunks are still in the index. The model answers from the text it receives. Delete the old chunks whenever a document changes."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Better retrieval",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "Better retrieval",
+     "sub": "Rankings, chunks, questions",
+     "say": [
+      "Chapter three. Better retrieval."
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Reciprocal rank fusion",
+     "tex": "\\mathrm{RRF}(d) = \\sum_{r} \\frac{1}{k + \\mathrm{rank}_r(d)}",
+     "parts": [
+      {
+       "label": "r",
+       "text": "each result list"
+      },
+      {
+       "label": "rank",
+       "text": "position in that list"
+      },
+      {
+       "label": "k",
+       "text": "a constant, often 60"
+      }
+     ],
+     "say": [
+      "Hybrid search gives you two lists: one from vectors, and one from keywords. Their scores have different scales, so adding them makes no sense.",
+      "Reciprocal rank fusion uses only the positions. For each list, take the rank, add sixty, and divide one by that number. Then add up the results."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Which chunk wins?",
+     "unit": " score",
+     "bars": [
+      {
+       "label": "Chunk A: first in one list",
+       "value": 0.0164
+      },
+      {
+       "label": "Chunk B: fifth in both lists",
+       "value": 0.0308
+      }
+     ],
+     "note": "A: 1/61 = 0.0164. B: 1/65 + 1/65 = 0.0308.",
+     "at": [
+      0,
+      1
+     ],
+     "say": [
+      "Here is an example. Chunk A is first in the vector list, and missing from the keyword list.",
+      "Chunk B is only fifth, but it is fifth in both lists. Chunk B wins, with almost twice the score.",
+      "Two methods that agree are stronger evidence than one method that is very sure."
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Failed retrievals in the top 20",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Basic chunks",
+       "value": 5.7
+      },
+      {
+       "label": "Contextual retrieval",
+       "value": 3.7
+      },
+      {
+       "label": "+ contextual keyword search",
+       "value": 2.9
+      },
+      {
+       "label": "+ reranker",
+       "value": 1.9
+      }
+     ],
+     "note": "Anthropic's own tests",
+     "say": [
+      "Now better chunks. A chunk that says revenue grew by three percent is useless without the company and the quarter. In Anthropic's tests, such basic chunks failed five point seven percent of the time.",
+      "Contextual retrieval asks a cheap model to write one or two sentences of context for each chunk. Failures fell to three point seven.",
+      "With contextual keyword search, two point nine.",
+      "And with a reranker, one point nine."
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Better questions",
+     "messages": [
+      {
+       "role": "user",
+       "text": "And what about the second one?"
+      },
+      {
+       "role": "sys",
+       "text": "Rewrite: What is the power use of amplifier B?"
+      },
+      {
+       "role": "user",
+       "text": "Compare A and B on cost and power."
+      },
+      {
+       "role": "sys",
+       "text": "Split: cost of A, cost of B, power of A, power of B"
+      }
+     ],
+     "say": [
+      "You can also improve the question. A follow-up like this one is a terrible search query.",
+      "So rewrite it into a complete question, using the conversation.",
+      "A comparison hides several questions in one.",
+      "So split it into separate searches. You can also search with several wordings, for example in Arabic and in English, and fuse the results."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GraphRAG and agentic RAG",
+   "scenes": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "GraphRAG and agentic RAG",
+     "sub": "For bigger questions",
+     "say": [
+      "Chapter four. GraphRAG and agentic RAG."
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Local or global question?",
+     "left": {
+      "h": "Local question",
+      "icon": "search",
+      "items": [
+       "The answer is in a few passages",
+       "“What is the limit in section 4?”",
+       "Ordinary RAG works well"
+      ]
+     },
+     "right": {
+      "h": "Global question",
+      "icon": "team",
+      "items": [
+       "The answer is spread everywhere",
+       "“Main themes in 500 reports?”",
+       "No single chunk contains it"
+      ]
+     },
+     "verdict": "Global questions need summaries, not passages.",
+     "say": [
+      "Some questions are too big for a list of chunks.",
+      "A local question has its answer in a few passages. Ordinary RAG handles that well.",
+      "A global question is different. What are the main themes in these five hundred reports? No single chunk contains the answer.",
+      "For that, you need summaries of the whole collection. This is the idea behind GraphRAG."
+     ]
+    },
+    {
+     "kind": "flow",
+     "title": "How GraphRAG works",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "search",
+       "text": "Extract",
+       "sub": "Entities and relations"
+      },
+      {
+       "icon": "team",
+       "text": "Group",
+       "sub": "Into communities"
+      },
+      {
+       "icon": "doc",
+       "text": "Summarise",
+       "sub": "Each community"
+      },
+      {
+       "icon": "chat",
+       "text": "Answer",
+       "sub": "From the summaries"
+      }
+     ],
+     "say": [
+      "GraphRAG does most of its work before any question arrives.",
+      "A model reads everything, and extracts the entities and their relations.",
+      "It groups them into communities.",
+      "It writes a summary of each community.",
+      "And global questions are answered from those summaries."
+     ]
+    },
+    {
+     "kind": "stat",
+     "title": "LazyGraphRAG: indexing cost",
+     "value": 0.1,
+     "decimals": 1,
+     "suffix": "%",
+     "caption": "of full GraphRAG, reported by Microsoft in its own tests",
+     "say": [
+      "That is expensive, because a model must read and summarise the whole collection during indexing.",
+      "Microsoft later presented Lazy GraphRAG, which delays this work until a question is asked. In its own tests, indexing cost only zero point one percent of the full version. So try the cheaper form first."
+     ]
+    },
+    {
+     "kind": "cycle",
+     "title": "Agentic RAG: search inside a loop",
+     "lead": 1,
+     "steps": [
+      {
+       "icon": "brain",
+       "text": "Decide what to look for",
+       "sub": "The model chooses"
+      },
+      {
+       "icon": "search",
+       "text": "Search",
+       "sub": "Meaning, keywords, or one file"
+      },
+      {
+       "icon": "doc",
+       "text": "Read the results",
+       "sub": "Is something missing?"
+      },
+      {
+       "icon": "loop",
+       "text": "Search again, or answer",
+       "sub": "With a limit on searches"
+      }
+     ],
+     "say": [
+      "In basic RAG, the code searches once. In agentic RAG, search is a tool, and the model uses it in a loop.",
+      "It decides what to look for.",
+      "It searches, by meaning, by keyword, or by opening one document.",
+      "It reads the results, and checks if something is missing.",
+      "Then it searches again, or it answers. Set a limit on the searches, ask for a citation for each claim, and check in code that the cited passage exists."
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "question": "Users mostly ask: “What is the warranty period?” Should every question go to agentic RAG?",
+     "options": [
+      "Yes, since more steps always give better answers",
+      "No, send simple questions down the simple path",
+      "Yes, but leave out the citations to save time",
+      "No; use GraphRAG for every one of the questions"
+     ],
+     "answer": 1,
+     "why": "Agentic RAG costs more tokens and more waiting. Keep it for questions with several steps.",
+     "say": [
+      "Quick question. Most of your users ask simple things, like the warranty period. Should every question go through agentic RAG?",
+      "No. Send simple questions down the simple path. Agentic RAG means more tokens and more waiting, so keep it for questions with several steps."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "kind": "takeaway",
+     "title": "Remember",
+     "lead": 1,
+     "points": [
+      "Find the failed step, then fix it",
+      "Small knowledge base? Skip RAG",
+      "Filter permissions before the model",
+      "Fuse by rank, add context to chunks",
+      "GraphRAG for global questions",
+      "Agentic RAG for several steps"
+     ],
+     "say": [
+      "Let us recap the main ideas.",
+      "Find the step that failed, and fix only that step.",
+      "If the knowledge base is small, you may not need RAG at all.",
+      "Filter by permissions before the text reaches the model.",
+      "Combine rankings by position, and give every chunk its context.",
+      "Use GraphRAG for questions about the whole collection.",
+      "And use agentic RAG for questions with several steps, with a limit on searches. Next: agent frameworks."
+     ]
+    }
+   ]
+  }
+ ],
+ "activities": {
+  "quiz": [
+   {
+    "q": "The answer is not in any of your documents. Which technique helps?",
+    "options": [
+     "A reranker on the top results",
+     "GraphRAG over all the documents",
+     "None: this is a content problem",
+     "A larger top-k for every search"
+    ],
+    "answer": 2,
+    "why": "Retrieval cannot find text that does not exist."
+   },
+   {
+    "q": "What does an approximate nearest neighbour index give up for speed?",
+    "options": [
+     "A little recall",
+     "All metadata",
+     "The original text",
+     "The ability to update"
+    ],
+    "answer": 0,
+    "why": "It sometimes misses a true neighbour, so measure recall."
+   },
+   {
+    "q": "Why does reciprocal rank fusion ignore the raw scores?",
+    "options": [
+     "They are kept secret by the search engine",
+     "Vector and keyword scores have different scales",
+     "They are always zero for most of the documents",
+     "It needs less memory than storing every score"
+    ],
+    "answer": 1,
+    "why": "Positions can be compared across lists. Raw scores cannot."
+   },
+   {
+    "q": "What does contextual retrieval add to each chunk before indexing?",
+    "options": [
+     "A longer, more descriptive file name",
+     "A picture of the page it came from",
+     "The user's name and their access level",
+     "One or two sentences of context"
+    ],
+    "answer": 3,
+    "why": "The added context says which company, product or period the chunk is about."
+   },
+   {
+    "q": "In agentic RAG, how do you control citations?",
+    "options": [
+     "Trust the model, since it was given the passages",
+     "Check in code that the cited passage exists",
+     "Remove the citations, so wrong ones can't appear",
+     "Ask the user to guess which passage was meant"
+    ],
+    "answer": 1,
+    "why": "A citation that code can check is stronger than one that only looks right."
+   }
+  ],
+  "cards": [
+   {
+    "term": "HNSW",
+    "def": "A graph index for approximate nearest neighbour search; very fast, may miss a neighbour."
+   },
+   {
+    "term": "Recall@k",
+    "def": "The share of the exact top-k results that the approximate search also returns."
+   },
+   {
+    "term": "Reciprocal rank fusion",
+    "def": "Combining result lists by position: add 1 / (k + rank) over the lists."
+   },
+   {
+    "term": "GraphRAG",
+    "def": "Answers global questions from summaries of groups of related entities."
+   },
+   {
+    "term": "Agentic RAG",
+    "def": "Search is a tool in a loop: the model decides what to look for and can search again."
+   }
+  ],
+  "tryIt": {
+   "title": "Sort your RAG failures by step",
+   "prompt": "I have a RAG system over (type of documents). Here are the questions it got wrong:\n<failures>\n(for each: the question, the chunks retrieved with their rank, the answer, and what was wrong)\n</failures>\n\n1) For each failure, name the step that broke: missing content, retrieval, ranking, generation, or several documents needed. Give your evidence. 2) Count the failures per step. 3) Propose the single cheapest change for the largest group. 4) Say how to measure it on the same questions, and which result would make me reject it.",
+   "deliverable": "A table of failures per step, one proposed change, and the result that would make you reject it."
+  }
+ }
+}

@@ -410,10 +410,10 @@
      "kind": "checkpoint",
      "question": "You set temperature to zero for a spec lookup. What do you get?",
      "options": [
-      "The correct value, guaranteed",
+      "The correct value, guaranteed every time",
       "The same answer each time, right or wrong",
-      "A refusal",
-      "A shorter answer"
+      "A refusal to answer without more context",
+      "A shorter answer with fewer details in it"
      ],
      "answer": 1,
      "why": "Temperature zero makes output repeatable, not correct. For facts, retrieve from the controlled source and cite it.",
@@ -596,10 +596,10 @@
    {
     "q": "Your JSON parser fails with 'Unexpected end of input'. What do you check first?",
     "options": [
-     "The temperature",
+     "The temperature setting on the request",
      "The stop reason, for a max_tokens cut-off",
-     "The model's training date",
-     "The tool definitions"
+     "The model's training date and cut-off",
+     "The tool definitions sent with the call"
     ],
     "answer": 1,
     "why": "A max_tokens stop truncates the answer mid-object. Check the stop reason and raise the limit or shorten the output."
@@ -607,10 +607,10 @@
    {
     "q": "You need ten name ideas for a tool. What is the best approach?",
     "options": [
-     "Temperature 0, ask ten times",
+     "Temperature 0, then ask the same question ten times",
      "A higher temperature, ask for ten in one call",
-     "Temperature 0, ask once",
-     "Top-k = 1"
+     "Temperature 0, ask once and keep the first",
+     "Top-k = 1, so only the best name comes out"
     ],
     "answer": 1,
     "why": "Variety benefits from a higher temperature, and asking for several in one call is cheaper and avoids repeats."
@@ -618,10 +618,10 @@
    {
     "q": "A value matches the rule deck it was checked against, but it was the old revision. Which kind of right is it?",
     "options": [
-     "Correct",
+     "Correct, because it matched the deck",
      "Externally verified, but not correct",
-     "Only generated",
-     "None of these"
+     "Only generated, never checked at all",
+     "None of these kinds of right apply"
     ],
     "answer": 1,
     "why": "It was verified against a source, but that source does not apply to this case, so it is not correct."

@@ -1,0 +1,210 @@
+# What an agent is || الـ agent يعني إيه
+== layers : Four words people mix up || أربع كلمات الناس بتخلطهم
+- Model | Turns a context into the next tokens. No goals, no actions, no memory. | A function call || Model | بيحوّل context للـ tokens اللي بعدها. من غير هدف ولا أفعال ولا ذاكرة. | نداء function
+- Assistant | An app that talks with you. It may use tools, but you drive each step. | A chat window || Assistant | app بيتكلم معاك. ممكن يستخدم tools، بس إنت اللي بتسوق كل خطوة. | شاشة chat
+- Agent | A model in a loop with a goal. It chooses its own next step. | "Find why this test fails" || Agent | model في loop وليه هدف. بيختار خطوته الجاية بنفسه. | "Find why this test fails"
+- Agentic application | A product around agents: screens, permissions, state, monitoring. | Claude Code, Codex || Agentic application | منتج حوالين agents: شاشات وصلاحيات و state ومراقبة. | Claude Code و Codex
+== cycle : The loop that makes an agent || الـ loop اللي بتعمل agent
+> This is the whole idea. Everything else in this module makes this loop safe and dependable. || دي الفكرة كلها. باقي الـ module بيخلي الـ loop دي آمنة ويتعمد عليها.
+mid: Until a stop condition || لحد شرط توقّف
+- Think | What do I know, what is missing? || يفكر | عارف إيه، وناقصني إيه؟
+- Choose an action | One tool call with arguments. || يختار action | tool call واحد بـ arguments.
+- Your code runs it | Or refuses it. || الكود بينفّذ | أو يرفض.
+- Observe | Read the result, then think again. || يلاحظ | يقرا النتيجة ويفكر تاني.
+== cols : Workflow or agent? || workflow ولا agent؟
+> The question is simple: **who decides the next step?** || السؤال بسيط: **مين بيقرر الخطوة الجاية؟**
+* Workflow || Workflow
+- You wrote the path in code || إنت كاتب الطريق في الكود
+- Predictable cost, easy to test || تكلفة متوقعة وسهل تختبره
+- Example: the monthly report, always five steps || مثال: التقرير الشهري، دايمًا خمس خطوات
+* Agent || Agent
+- The model chooses the path || الـ model بيختار الطريق
+- Cost and time vary, harder to test || التكلفة والوقت بيتغيّروا، واختباره أصعب
+- Example: find why LVS fails after a change || مثال: ليه الـ LVS بيقع بعد تعديل
+!like A recipe compared with a cook. If the recipe never changes, you do not need to pay a cook to think. || وصفة قصاد طباخ. لو الوصفة ثابتة، مش محتاج تدفع لطباخ عشان يفكر.
+== quad : Autonomy is a dial, not a switch || الحرية درجات مش زرار
+y: Damage if it is wrong | High | Low || الضرر لو غلط | كبير | صغير
+x: How easily can you check it? | Hard | Easy || مراجعته سهلة قد إيه؟ | صعبة | سهلة
+- Propose only | It suggests, you do the work. || يقترح بس | هو بيقترح وإنت بتنفّذ.
+- Act after approval | It prepares, you press yes. || ينفّذ بعد موافقة | هو بيحضّر وإنت بتدوس أيوه.
+- Small batches | Let it act, and read samples. || دفعات صغيرة | سيبه ينفّذ واقرا عينات.
+- Act freely in a sandbox | Tests catch the errors. || حر جوه sandbox | الـ tests بتمسك الغلط.
+
+# Patterns before agents || patterns قبل الـ agents
+== flow : Prompt chaining: small steps with a check between || الـ prompt chaining: خطوات صغيرة وبينهم مراجعة
+> The simplest pattern, and often enough. Each step is easy to test alone. || أبسط pattern، وكتير بيكفي. كل خطوة سهل تختبرها لوحدها.
+- Extract | Read 30 DRC messages into a table. || استخراج | يحوّل 30 رسالة DRC لجدول.
+- Check | Code: are there exactly 30 rows? || مراجعة | كود: فيه 30 صف بالظبط؟
+- Group | Put related errors together. || تجميع | يحط الأخطاء القريبة مع بعض.
+- Check | Code: is every error in one group? || مراجعة | كود: كل error في مجموعة واحدة؟
+- Write | A summary for the block owner. || كتابة | ملخص لصاحب الـ block.
+== graph : Routing: send each input to the right place || الـ routing: كل input يروح مكانه
+> A small, cheap call decides the category. Then each category gets its own prompt, model or person. || call صغير ورخيص بيحدد النوع. وبعدها كل نوع ليه prompt أو model أو إنسان خاص بيه.
+h: 360
+nh: 520
+n: i 12 50 0 | Question from the team || سؤال من الفريق
+n: r 40 50 5 | Router | small, fast model || Router | model صغير وسريع
+n: a 80 12 1 | Tool usage | answer from the guide || استخدام الأدوات | إجابة من الدليل
+n: b 80 50 2 | Failing run | read logs first || run وقع | يقرا الـ logs الأول
+n: c 80 88 4 | Anything about people | goes to you || أي حاجة عن الناس | بتروحلك إنت
+e: i r
+e: r a
+e: r b
+e: r c
+== cols : Parallel work: split it, or vote on it || شغل متوازي: قسّمه أو خد أصوات
+* Sectioning || Sectioning
+- Independent parts at the same time || أجزاء مستقلة في نفس الوقت
+- Review matching, EM and naming separately || راجع matching و EM والأسماء كل واحد لوحده
+- Each prompt stays short and focused || كل prompt قصير ومركز
+* Voting || Voting
+- The same job several times || نفس الشغلانة كذا مرة
+- Three reviews: keep what at least two found || تلات مراجعات: سيب اللي اتنين على الأقل لقوه
+- Fewer random misses, three times the cost || غلطات عشوائية أقل، وتكلفة تلات أضعاف
+== graph : Evaluator and optimiser: write, criticise, improve || evaluator و optimiser: اكتب وانقد وحسّن
+> Works when the criteria are clear. Always limit the number of rounds, or the two will polish forever. || بينفع لما المعايير واضحة. دايمًا حدد عدد اللفات، وإلا الاتنين هيفضلوا يلمّعوا للأبد.
+h: 330
+nh: 480
+n: t 10 30 0 | Task || المهمة
+n: w 38 30 1 | Writer | makes a draft || الكاتب | بيعمل draft
+n: e 72 30 3 | Evaluator | checks 5 criteria || الـ evaluator | بيراجع 5 معايير
+n: o 92 80 5 | Accepted || اتقبل
+n: x 50 84 4 | After 3 rounds | ask a person || بعد 3 لفات | اسأل إنسان
+e: t w
+e: w e b | draft · reasons || draft · أسباب
+e: e o
+e: e x
+!tip Give the evaluator the criteria only, not the writer's explanation. Otherwise it is easily convinced. || ادّي الـ evaluator المعايير بس، مش شرح الكاتب. وإلا هيقتنع بسهولة.
+
+# Why long chains fail || ليه السلاسل الطويلة بتفشل
+== line : Small errors multiply || الأخطاء الصغيرة بتتضرب في بعض
+> If each step succeeds with chance p, then n steps in a row succeed with chance p<sup>n</sup>. || لو كل خطوة بتنجح باحتمال p، يبقى n خطوات ورا بعض بينجحوا باحتمال p<sup>n</sup>.
+x: Number of steps || عدد الخطوات
+y: Chance that all steps are right (%) || فرصة إن كل الخطوات صح (%)
+max: 100
+xt: 1 | 10 | 20 | 30
+yt: 0 | 25 | 50 | 75 | 100
+- 99% per step || 99% لكل خطوة | 1,99 5,95.1 10,90.4 15,86 20,81.8 25,77.8 30,74
+- 95% per step || 95% لكل خطوة | 1,95 5,77.4 10,59.9 15,46.3 20,35.8 25,27.7 30,21.5
+- 90% per step || 90% لكل خطوة | 1,90 5,59 10,34.9 15,20.6 20,12.2 25,7.2 30,4.2
+!fact This assumes no recovery. A check that catches a bad step and repeats it breaks the multiplication. That is why harnesses matter. || ده بافتراض إن مفيش تصليح. الـ check اللي بيمسك الخطوة الغلط ويعيدها بيكسر الضرب ده. عشان كده الـ harness مهم.
+== steps : What one check is worth || الـ check الواحد يستاهل قد إيه
+> Ten steps at 95%. Now add a check that catches 80% of the errors, and allows one retry. || عشر خطوات بـ 95%. ضيف check بيمسك 80% من الأخطاء ويسمح بمحاولة تانية.
+- Without a check: 0.95<sup>10</sup> | 60% || من غير check: 0.95<sup>10</sup> | 60%
+- Error in one step | 5% || الغلط في خطوة | 5%
+- Caught by the check: 5% × 0.80 | 4% || الـ check بيمسك: 5% × 0.80 | 4%
+- The retry works 95% of the time: 4% × 0.95 | 3.8% saved || المحاولة التانية بتنجح 95%: 4% × 0.95 | 3.8% اتصلحت
+- New success per step: 95% + 3.8% | 98.8% || النجاح الجديد لكل خطوة: 95% + 3.8% | 98.8%
+- Ten steps: 0.988<sup>10</sup> | about 89% || عشر خطوات: 0.988<sup>10</sup> | حوالي 89%
+
+# The harness || الـ harness
+== graph : Everything around the model || كل اللي حوالين الـ model
+> The **harness** is the software that lets a model work as an agent: it runs the loop, keeps the state and enforces the limits. || الـ **harness** هو الـ software اللي بيخلي الـ model يشتغل كـ agent: بيشغّل الـ loop ويحفظ الـ state ويفرض الحدود.
+h: 400
+nh: 560
+n: m 50 50 5 | Model | proposes the next step || الـ model | بيقترح الخطوة الجاية
+n: a 16 14 0 | Context | rules, skills, summary || Context | قواعد و skills وملخص
+n: b 50 10 1 | Execution | tools, retries, timeouts || Execution | tools و retries و timeouts
+n: c 84 14 2 | Control | permissions, budgets || Control | صلاحيات وميزانيات
+n: d 16 86 3 | State | progress, checkpoints || State | تقدّم و checkpoints
+n: e 50 90 1 | Environment | sandbox, files || Environment | sandbox وملفات
+n: f 84 86 4 | Observability | logs and traces || Observability | logs و traces
+e: a m
+e: b m b
+e: c m
+e: d m b
+e: e m b
+e: m f
+!like The model is the engine. The harness is the brakes, the steering, the fuel gauge and the black box. || الـ model هو المحرك. والـ harness هو الفرامل والدركسيون وعداد البنزين والصندوق الأسود.
+== cols : Who should decide what? || مين يقرر إيه؟
+*+ The model decides || الـ model يقرر
+- What to try next || يجرّب إيه بعد كده
+- Which file looks relevant || أنهي ملف شكله مهم
+- How to explain a result || يشرح النتيجة إزاي
+*+ Code decides || الكود يقرر
+- Is this action **allowed**? || الـ action ده **مسموح**؟
+- Did it really **work**? || **اشتغل** بجد؟
+- Are we over budget? || عدّينا الميزانية؟
+- Is the task **finished**? || المهمة **خلصت**؟
+!warn "LVS clean" written by a model is a sentence. Exit code 0 and a fresh report are evidence. || جملة "LVS clean" من الـ model مجرد كلام. الـ exit code 0 و report جديد هم الدليل.
+== code : A controlled loop in 15 lines || loop متحكم فيها في 15 سطر
+<<<
+while True:
+    if state.exceeds(budget):
+        return ask_human("budget used up")
+
+    step = model.next_action(goal, state.summary())
+
+    if step.is_finish:
+        if validator.accepts(state): return report()
+        state.note("not finished yet: evidence missing")
+        continue
+
+    if not permissions.allow(step):
+        state.note("refused"); continue
+
+    result = run(step, sandbox=True, timeout=1800)
+    state.add(step, check(result))
+    state.save()
+>>>
+- Line 2: a budget of steps, time and money. || سطر 2: ميزانية خطوات ووقت وفلوس.
+- `accepts` looks at evidence, not at the model's words. || الـ `accepts` بيبص على الدليل مش كلام الـ model.
+- A refusal is noted, so the model can choose another way. || الرفض بيتسجل عشان الـ model يختار طريق تاني.
+- `state.save()` means a crash costs one step, not the night. || `state.save()` يعني لو وقع تخسر خطوة مش الليلة كلها.
+== table : Stop conditions: write all of them || شروط التوقّف: اكتبهم كلهم
+- Condition | Example | Without it || الشرط | مثال | من غيره
+- Goal reached | All 42 tests pass, checked by code | It stops when it feels done || الهدف اتحقق | الـ 42 test نجحوا، والكود راجع | بيقف لما يحس إنه خلص
+- Step limit | 60 tool calls | It walks in circles all night || حد خطوات | 60 tool calls | بيلف طول الليل
+- Cost limit | $5 per task | A surprise at the end of the month || حد تكلفة | $5 للمهمة | مفاجأة آخر الشهر
+- No progress | The same action twice, same result | It repeats a failing command || مفيش تقدّم | نفس الـ action مرتين ونفس النتيجة | بيكرر أمر بيفشل
+- Needs a person | Any action that cannot be undone | You learn about it later || محتاج إنسان | أي action مايترجعش | بتعرف بعدها
+== cards : Fix the harness before you change the model || صلّح الـ harness قبل ما تغيّر الـ model
+> Many "the model is stupid" stories are one of these. || كتير من "الـ model غبي" بتبقى واحدة من دول.
+- A missing tool | It guesses because it cannot look. || tool ناقصة | بيخمّن عشان مش قادر يبص.
+- Hidden errors | The tool failed but returned "ok". || errors مستخبية | الـ tool فشلت ورجّعت "ok".
+- Lost rules | Compaction removed the constraint. || قواعد ضاعت | الـ compaction شالت الشرط.
+- No feedback | It changed a file and never ran the test. || مفيش feedback | غيّر ملف وماشغّلش الـ test.
+- No definition of done | "Looks good" became the goal. || مفيش تعريف لـ "خلص" | "شكله حلو" بقى الهدف.
+- Too much output | The useful line drowned in 20,000. || output كتير | السطر المهم غرق وسط 20,000.
+
+# Running it || التشغيل
+== table : Three ways to run an agent || تلات طرق تشغّل بيها agent
+- Mode | Who watches | Good for | Must be fixed before the start || الـ mode | مين بيراقب | ينفع في | لازم يتحدد قبلها
+- Interactive | You, step by step | New or risky work | Little, because you steer || Interactive | إنت خطوة بخطوة | شغل جديد أو خطر | قليل، عشان إنت بتوجّه
+- Headless | A script reads the result | Nightly triage, CI | Permissions, output format || Headless | script بيقرا النتيجة | فرز كل ليلة و CI | الصلاحيات وشكل الـ output
+- Background, in the cloud | Nobody, until the pull request | Scripts and parsers in a repository | Everything, including network access || Background في الـ cloud | محدش، لحد الـ pull request | scripts و parsers في repository | كله، حتى الـ network
+!warn EDA tools, licence servers and NDA data stay inside the company. A cloud agent should not reach them. || الـ EDA tools والـ licence servers والـ data اللي تحت NDA بيفضلوا جوه الشركة. الـ cloud agent ماينفعش يوصلهم.
+== cols : Two kinds of memory || نوعين memory
+* Short-term || Short-term
+- The context window of this run || الـ context window بتاعة الـ run ده
+- Fast, but limited and summarised || سريعة بس محدودة وبتتلخص
+- Gone when the run ends || بتروح لما الـ run يخلص
+* Long-term || Long-term
+- Files, notes or a database || ملفات أو notes أو database
+- Read and written through tools || بتتقري وتتكتب بـ tools
+- Survives, and can become wrong || بتفضل موجودة، وممكن تبقى غلط
+!tip The most useful long-term memory is a simple `progress.md`: done, next, decisions, open problems. || أنفع long-term memory ملف `progress.md` بسيط: اللي خلص، واللي جاي، والقرارات، والمشاكل.
+== decide : Should this be an agent? || ده يستاهل agent؟
+- Does one good prompt solve it? | One call. || prompt واحد كويس بيحلها؟ | call واحد.
+- Are the steps always the same? | A workflow in code. || الخطوات دايمًا زي بعض؟ | workflow في كود.
+- Is there no code that can check the result? | Build the check first. || مفيش كود يعرف يراجع النتيجة؟ | اعمل الـ check الأول.
+- Does the path depend on what it finds? | An agent, with limits. || الطريق بيعتمد على اللي هيلاقيه؟ | agent بحدود.
+* Keep it as a workflow. || خليه workflow.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- More autonomy is more advanced. | The best design uses the least freedom that works. || حرية أكتر يعني تقدّم أكتر. | أحسن تصميم فيه أقل حرية تكفي.
+- It said it finished, so it finished. | Accept only fresh evidence from a tool. || قال خلص يبقى خلص. | اقبل بس دليل جديد من tool.
+- A human checks every step. | People stop reading after ten. Ask only at the dangerous ones. || إنسان يراجع كل خطوة. | الناس بتبطّل تقرا بعد عشرة. اسأل بس عند الخطر.
+- A stronger model fixes it. | Check the tools, rules and feedback first. || model أقوى هيحلها. | راجع الـ tools والقواعد والـ feedback الأول.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- 20 steps, each 95% right, without checks. What is the total? | About 36%. || 20 خطوة، كل واحدة 95%، من غير checks. المجموع كام؟ | حوالي 36%.
+- The report has always the same five steps. Agent or workflow? | Workflow, with a check after each step. || التقرير دايمًا خمس خطوات. agent ولا workflow؟ | workflow، و check بعد كل خطوة.
+- The tool returned an empty file and exit code 137. The agent says "clean". What failed? | The validator. 137 means the process was killed. || الـ tool رجّعت ملف فاضي و exit code 137. الـ agent قال "clean". إيه اللي فشل؟ | الـ validator. الـ 137 يعني الـ process اتقتلت.
+- What is the worst thing it can do, and what stops it? | If the answer is "the prompt", design it again. || أسوأ حاجة يقدر يعملها إيه، وإيه اللي بيمنعه؟ | لو الإجابة "الـ prompt" يبقى صمّمه تاني.
+== recap : What to remember || اللي تفتكره
+- Agent: a model choosing its steps in a loop. || Agent: model بيختار خطواته في loop.
+- Workflow first. Agent when the path is unknown. || workflow الأول. و agent لما الطريق مش معروف.
+- Errors multiply, checks break the chain. || الأخطاء بتتضرب، والـ checks بتكسر السلسلة.
+- Code decides what is allowed and what is done. || الكود بيقرر المسموح واللي خلص.
+- Write every stop condition before the first run. || اكتب كل شروط التوقّف قبل أول run.
+- Fix the harness before the model. || صلّح الـ harness قبل الـ model.

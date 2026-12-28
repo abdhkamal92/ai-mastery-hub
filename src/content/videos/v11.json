@@ -230,10 +230,10 @@
      "predict": true,
      "question": "With schema enforcement on, the datasheet doesn't state the package. What comes back if your enum has no null?",
      "options": [
-      "An error",
+      "An error from the API explaining the problem",
       "A guess: one of BGA, QFN or other",
-      "An empty file",
-      "A question to the user"
+      "An empty file with no fields filled in",
+      "A question back to the user about it"
      ],
      "answer": 1,
      "why": "If every allowed value is a real option, the model must pick one. Always allow null or 'not stated' for facts that may be missing.",
@@ -504,10 +504,10 @@
      "kind": "checkpoint",
      "question": "Jitter is right only 58% of the time. What is the best next step?",
      "options": [
-      "Give up on extraction",
+      "Give up on extraction for this whole datasheet family and type it by hand",
       "Improve that field's description and route it to human review until it improves",
-      "Remove validation",
-      "Raise the temperature"
+      "Remove validation for jitter so that the pipeline stops failing on those values",
+      "Raise the temperature so that the model tries other jitter values on each run"
      ],
      "answer": 1,
      "why": "Fix the weakest field's instructions, and keep a human on it until the measured accuracy is good enough.",
@@ -551,10 +551,10 @@
    {
     "q": "What does schema enforcement guarantee?",
     "options": [
-     "Correct values",
+     "Correct values in every field of the record",
      "Output that parses with the required fields",
-     "No hallucinations",
-     "Faster responses"
+     "No hallucinations anywhere in the extracted data",
+     "Faster responses when the documents are long"
     ],
     "answer": 1,
     "why": "It guarantees shape, not truth."
@@ -562,10 +562,10 @@
    {
     "q": "A fact may be missing from the source. How should the schema handle it?",
     "options": [
-     "Make the field required with no null",
+     "Make the field required, with no null allowed",
      "Allow null (or 'not stated')",
-     "Remove the field",
-     "Use a free-text field"
+     "Remove the field from the schema entirely",
+     "Use a free-text field instead of a type"
     ],
     "answer": 1,
     "why": "Without a null option, the model is forced to guess."
@@ -584,10 +584,10 @@
    {
     "q": "You need 40 fields from a datasheet. Best approach?",
     "options": [
-     "One giant schema",
+     "One giant schema with all fields at once",
      "Several small schemas, merged in code",
-     "Free text",
-     "Ask for a summary"
+     "Free text, parsed later with regexes",
+     "Ask for a summary, then extract from it"
     ],
     "answer": 1,
     "why": "Small calls are more reliable, cheaper to retry, and easier to check."
@@ -595,10 +595,10 @@
    {
     "q": "Why measure accuracy per field?",
     "options": [
-     "It looks better",
+     "It looks better in reports that go to managers",
      "Fields differ a lot; it shows which need human review",
-     "It's required by JSON",
-     "It's faster"
+     "It's required by the JSON Schema standard itself",
+     "It's faster than measuring whole-record accuracy"
     ],
     "answer": 1,
     "why": "Per-field numbers tell you what can flow through and what needs checking."

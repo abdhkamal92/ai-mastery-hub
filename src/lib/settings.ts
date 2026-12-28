@@ -5,7 +5,7 @@ export interface Settings {
   geminiKey: string;
   chatModel: string;
   embedModel: string;
-  startDate: string; // ISO date the 12-week plan starts
+  startDate: string; // ISO date the study plan starts
   hoursPerWeek: number;
   fontScale: number; // reading text size multiplier, 0.9..1.4
   lineHeight: number; // reading line height, 1.5..2.1
@@ -15,6 +15,8 @@ export interface Settings {
   learnerName: string;
   /** how lessons are shown: reading, the animated video lesson, or both */
   learningMode: LearningMode;
+  /** language of the module explanations (videos and reading); the rest of the app is English */
+  lessonLang: LessonLang;
   /** narrate video lessons with the device's voice */
   narration: boolean;
   /** the dated weekly schedule is optional; self-paced by default */
@@ -23,6 +25,7 @@ export interface Settings {
   newsEnabled: boolean;
 }
 
+export type LessonLang = 'en' | 'ar';
 export type LearningMode = 'text' | 'video' | 'both';
 
 export type ExampleDomain = 'general' | 'analog-layout' | 'semiconductor' | 'hw-security' | 'management';
@@ -49,6 +52,7 @@ export const DEFAULT_SETTINGS: Settings = {
   exampleDomain: 'general',
   learnerName: '',
   learningMode: 'both',
+  lessonLang: 'en',
   narration: true,
   studyPlan: false,
   newsEnabled: true,

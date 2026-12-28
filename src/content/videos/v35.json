@@ -180,10 +180,10 @@
      "predict": true,
      "question": "Which danger does version 1 contain?",
      "options": [
-      "None",
+      "None; every part of version 1 was safe enough for a first release",
       "Private notes + untrusted web pages + email: all three legs of the trifecta",
-      "Too few tools",
-      "The model is too small"
+      "Too few tools for the agent to finish the job on its own each week",
+      "The model is too small to tell good papers from bad ones reliably"
      ],
      "answer": 1,
      "why": "A malicious page could instruct the agent to email the unpublished notes.",
@@ -403,7 +403,7 @@
        "value": 100
       }
      ],
-     "note": "Illustrative; at n = 60 each figure is roughly ±8–10 points",
+     "note": "Illustrative; at n = 60 a figure of 80–90% is roughly ±8–10 points",
      "say": [
       "Here is the evidence, with illustrative numbers from a sixty-case eval.",
       "Ninety percent of relevant papers are kept by the filter.",
@@ -477,10 +477,10 @@
      "kind": "checkpoint",
      "question": "The reviewed design passes everything except: no plan for what happens when the model provider is down. Verdict?",
      "options": [
-      "Reject entirely",
+      "Reject it entirely until a completely new design has been written and reviewed",
       "Approve with a condition: add a fallback or graceful degradation before launch",
-      "Approve, outages are rare",
-      "Ignore it"
+      "Approve it as it is, since outages at the big providers are rare enough to ignore",
+      "Ignore it; the provider handles its own outages, so the app needs no plan at all"
      ],
      "answer": 1,
      "why": "A specific, fixable gap is a condition, not a rejection.",
@@ -524,10 +524,10 @@
    {
     "q": "What was the biggest risk in version 1?",
     "options": [
-     "Too slow",
+     "It was too slow for the students to run it every single week",
      "Private notes, untrusted web pages and email in one agent",
-     "Too cheap",
-     "Too few chapters"
+     "It was too cheap to run for anyone to take it seriously",
+     "It had too few chapters to cover a real thesis literature review"
     ],
     "answer": 1,
     "why": "All three legs of the trifecta."
@@ -535,10 +535,10 @@
    {
     "q": "Where did the agent end up in version 2?",
     "options": [
-     "Everywhere",
+     "Everywhere, running every step of the pipeline",
      "Only in the step that relates papers to notes",
-     "Only sending email",
-     "Nowhere"
+     "Only in the step that sends the weekly email",
+     "Nowhere; version 2 runs without any agent step"
     ],
     "answer": 1,
     "why": "Only that step needs judgement."
@@ -546,10 +546,10 @@
    {
     "q": "How does version 2 send the digest safely?",
     "options": [
-     "The agent emails anyone",
+     "The agent emails anyone the student has named somewhere in the notes",
      "Plain code sends it to the student's own address after validation",
-     "It posts publicly",
-     "It doesn't send"
+     "It posts the digest publicly on the course page for others to read",
+     "It doesn't send it at all; the student copies it out by hand instead"
     ],
     "answer": 1,
     "why": "No model holds an email tool."
@@ -557,10 +557,10 @@
    {
     "q": "Why did injection cases succeed 0% of the time in version 2?",
     "options": [
-     "A smarter model",
+     "A smarter model that spots every injection",
      "The design gives injected text nowhere to go",
-     "Luck",
-     "Lower temperature"
+     "Luck in which of the test cases were chosen",
+     "Lower temperature on the step with the agent"
     ],
     "answer": 1,
     "why": "Separation and removed capabilities."
@@ -568,10 +568,10 @@
    {
     "q": "What makes the decision record revisitable?",
     "options": [
-     "Its title",
+     "Its clear title and its date",
      "Specific 'revisit when' triggers",
-     "Its length",
-     "Its font"
+     "Its length in pages and words",
+     "Its font and its page layout"
     ],
     "answer": 1,
     "why": "Clear triggers avoid endless re-arguing."

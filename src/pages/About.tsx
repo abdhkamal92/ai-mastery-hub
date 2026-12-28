@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { version } from '../../package.json';
+import { cloudEnabled } from '../lib/cloudConfig';
 import { NEWS_SOURCES } from '../content/newsSources';
 
 const REPO = 'https://github.com/abdhkamal92/ai-mastery-hub';
@@ -22,7 +23,7 @@ export default function About({ privacy = false }: { privacy?: boolean }) {
         <>
           <section className="card space-y-2 text-sm text-slate-700 dark:text-slate-300">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">What this is</h2>
-            <p>A self-paced academy for designing AI-powered systems (context, retrieval, agents, tools, MCP, evals, security, cost) and for using Claude, ChatGPT, Gemini, Microsoft 365 Copilot and coding agents at an expert level. It has 22 modules in three stages, short video lessons, interactive simulations, quizzes, hands-on labs, stage exams and certificates of completion.</p>
+            <p>A self-paced academy for designing AI-powered systems (context, retrieval, agents, tools, MCP, evals, security, cost) and for using Claude, ChatGPT, Gemini, Microsoft 365 Copilot and coding agents at an expert level. It has 31 modules in four stages, short video lessons, interactive simulations, quizzes, hands-on labs, stage exams and certificates of completion.</p>
           </section>
           <section className="card space-y-2 text-sm text-slate-700 dark:text-slate-300">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Accuracy</h2>
@@ -39,7 +40,7 @@ export default function About({ privacy = false }: { privacy?: boolean }) {
       <section className="card space-y-3 text-sm text-slate-700 dark:text-slate-300" id="privacy">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Privacy policy</h2>
         <p className="text-xs text-slate-500">Applies to version {version} of the app and website.</p>
-        <p><strong>No account, no tracking.</strong> The app has no sign-in, no analytics, no advertising and no server of its own. Your progress, notes, quiz and exam results, certificates, flashcards and library documents are stored only on your device.</p>
+        {cloudEnabled ? <p><strong>Private to one account, no tracking.</strong> This website opens only for its owner. Progress, notes, quiz and exam results, certificates, flashcards and most settings are stored in the owner’s own Supabase project so they follow the owner between devices. The Gemini key and library documents stay on the device. There are no analytics and no advertising.</p> : <p><strong>No account, no tracking.</strong> The app has no sign-in, no analytics, no advertising and no server of its own. Your progress, notes, quiz and exam results, certificates, flashcards and library documents are stored only on your device.</p>}
         <p><strong>What leaves your device, and only when you use it:</strong></p>
         <ul className="list-disc space-y-1 pl-5">
           <li><strong>News</strong> (if turned on in Settings): the Android app downloads public RSS and Atom feeds from {NEWS_SOURCES.length} publishers; the website loads a daily snapshot of the same feeds. These requests send nothing about you beyond what any web request does.</li>
@@ -47,7 +48,7 @@ export default function About({ privacy = false }: { privacy?: boolean }) {
           <li><strong>“Open in” buttons</strong> open Claude, ChatGPT, Gemini or Copilot in your browser with the lab prompt, under that service’s own terms.</li>
           <li><strong>Narration</strong> uses your device’s speech engine. Some browser voices are online services run by the browser vendor.</li>
         </ul>
-        <p><strong>Your control.</strong> Turn news off in Settings. Export a backup or erase everything on this device from Settings → Your data.</p>
+        <p><strong>Your control.</strong> Turn news off in Settings. Export a backup or erase everything from Settings.</p>
         <p><strong>Children.</strong> The app is meant for adult professionals and students and does not knowingly collect any data from anyone.</p>
         <p><strong>Contact.</strong> Questions or requests: open an issue on the <a className="text-brand-600 underline dark:text-sky-300" href={`${REPO}/issues`} target="_blank" rel="noopener noreferrer">project repository</a>.</p>
       </section>

@@ -1,0 +1,219 @@
+جوه الـ LLM
+مقدمة
+فيديو 41 · Module 23 · Specialist Topics
+جوه الـ LLM
+الـ transformers والـ attention والـ MoE
+في module واحد، الـ language model كان بالنسبة لنا صندوق. tokens داخلة، واحتمالات طالعة. النهارده هنفتح الصندوق ده.
+إنت مش محتاج ده عشان تكتب prompt كويس. بس محتاجه عشان تفهم ليه الـ context الطويل غالي، وليه الـ output أبطأ من الـ input.
+هنمشي مع token واحد جوه الـ model، ونحل مثال attention صغير، ونحسب الـ memory اللي ورا أي محادثة طويلة.
+في الفيديو ده
+رحلة الـ token
+من token للـ token اللي بعده
+الـ Attention
+الـ tokens بتقرا بعضها إزاي
+السرعة والـ memory
+الـ prefill والـ decode والـ KV cache
+الـ Mixture of experts
+وإزاي تقرا model card
+تعالى نشوف الخطة.
+الأول، رحلة الـ token جوه الـ model.
+بعدها الـ attention، الفكرة اللي بتخلّي الـ tokens تقرا بعضها.
+وبعدين السرعة والـ memory: الوقت والمساحة بيروحوا فين.
+وفي الآخر، الـ mixture of experts، وإزاي تقرا الـ model card.
+رحلة الـ token
+رحلة الـ token
+من token للـ token اللي بعده
+الجزء الأول. رحلة الـ token.
+token واحد، أربع مراحل
+الـ Embedding
+الـ token id بيبقى vector
+الـ Position
+الـ token مكانه فين
+الـ Layers
+عشرات الـ blocks المتشابهة
+الـ Output
+score لكل token ممكن ييجي
+تعالى نمشي مع token واحد جوه الـ model.
+الأول، الـ embedding. الـ model بيدوّر على الـ token id في جدول، فبيتحوّل لـ vector، يعني قايمة فيها كام ألف رقم.
+تاني حاجة، الـ position. الـ attention لوحده مايعرفش ترتيب الكلام، فلازم نضيف المكان. و models كتير دلوقتي بتلف الـ vector بزاوية بتعتمد على مكانه.
+تالت حاجة، الـ layers. الـ vector بيعدّي على عشرات الـ blocks المتشابهة، واحد ورا التاني.
+وآخر حاجة، الـ output. الـ vector الأخير بيدّي score لكل token ممكن ييجي بعد كده.
+جوه layer واحدة
+الـ Attention
+الـ tokens بتتبادل معلومات
+الـ Feed-forward network
+كل token بيتعالج لوحده
+الـ Residual connections
+ضيف النتيجة، ماتستبدلش
+دلوقتي بص جوه block واحد منهم. فيه جزئين شغالين.
+الأول هو الـ attention. هنا الـ tokens بتتبادل المعلومات.
+والتاني هو الـ feed-forward network. هنا كل token بيتعالج لوحده.
+والجزئين بيستخدموا residual connections. كل جزء بيضيف نتيجته على الـ vector بدل ما يستبدله، فالمعلومات بتاعة الـ layers الأولى بتفضل موجودة.
+الـ scores بتتحوّل لاحتمالات
+في الآخر، الـ model عنده score خام، اسمه logit، لكل token في الـ vocabulary بتاعه. ودول أربعة منهم، للتوضيح بس.
+فيه function اسمها softmax، بتحوّل الـ scores دي لاحتمالات مجموعها واحد.
+بيتم اختيار token واحد، وينضم للنص، والـ model يشتغل تاني عشان يطلّع اللي بعده.
+لو شلت معلومة المكان من الـ model، الـ attention يخسر إيه؟
+معنى كل كلمة
+الـ vocabulary
+ترتيب الكلام
+سؤال المستخدم
+الـ attention بيقارن vectors. ومن غير المكان، مايعرفش ترتيب الكلام.
+توقّع معايا. لو شلت معلومة المكان من الـ model، الـ attention هيخسر إيه؟
+هيخسر ترتيب الكلام. الـ attention بيقارن الـ vectors ببعضها وبس. من غير المكان، جملة الكلب عض الراجل، وجملة الراجل عض الكلب، هيبانوا له نفس الحاجة.
+الـ Attention
+الـ Attention
+الـ tokens بتقرا بعضها إزاي
+الجزء التاني. الـ attention.
+كل token بيعمل تلات vectors
+الـ Query
+أنا بدوّر على إيه؟
+الـ Key
+أنا عندي إيه أقدّمه؟
+الـ Value
+المعلومة اللي بسلّمها
+كلمة attention شكلها غامض، بس الفكرة بسيطة. كل token بيطلّع تلات vectors.
+الـ query بيقول الـ token ده بيدوّر على إيه.
+والـ key بيقول الـ token ده عنده إيه يقدّمه.
+والـ value هو المعلومة اللي بيسلّمها لما token تاني يهتم بيه.
+قارن، وزّن، خد المتوسط
+QKᵀ
+قارن الـ queries بالـ keys
+√dₖ
+خلّي الـ scores صغيرة
+V
+خد متوسط الـ values
+دي المعادلة المشهورة، وفيها تلات خطوات بس.
+قارن الـ query بكل key الـ token يقدر يشوفه. وبعدين اقسم على الجذر التربيعي لحجم الـ key، عشان الـ scores ماتكبرش مع حجم الـ vector.
+وبعدها الـ softmax بيحوّل الـ scores لأوزان مجموعها واحد، والـ token بياخد المتوسط الموزون للـ values.
+كلمة “it” هنا قصدها إيه؟
+amplifier (الـ score 2)
+oscillates (الـ score 1)
+because (الـ score 0)
+الـ exponentials: 7.39 و 2.72 و 1.00. ومجموعهم 11.11.
+خد الجملة دي. The amplifier oscillates because it has too little phase margin. الضمير it بيرجع على إيه؟ الـ model بيقارن الـ query بتاعه بالـ keys بتاعة الكلام اللي قبله.
+نفترض إن الـ scores اتنين لكلمة amplifier، وواحد لكلمة oscillates، وصفر لكلمة because. بعد الـ softmax، كلمة amplifier بتاخد وزن حوالي سبعة وستين في المية.
+وكلمة oscillates بتاخد حوالي أربعة وعشرين في المية.
+وكلمة because بتاخد تسعة. يعني الـ vector الجديد بتاع الضمير تقريبًا تلتينه amplifier. وكده الـ model بيربطه بالاسم الصح.
+heads كتير، وبتبص ورا بس
+الـ models الحقيقية بتعمل مقارنات كتير في نفس الوقت.
+heads كتير شغالة بالتوازي
+كل واحد يتابع علاقة مختلفة
+الـ Causal mask: الـ tokens اللي قبل بس
+مقارنة واحدة مش كفاية للغة الحقيقية.
+فالـ model بيعمل مقارنات كتير بالتوازي. وكل واحدة منهم اسمها head.
+والـ heads المختلفة تقدر تتابع علاقات مختلفة بين الكلام.
+والـ model اللي بيكتب نص بيضيف causal mask. يعني الـ token يبص على اللي قبله بس، وعمره ما يبص على اللي بعده.
+الـ attention weights مش تفسير للإجابة.
+بتوري المعلومة مشيت فين، في head واحد من layer واحدة
+تحذير واحد. الـ attention weights مش تفسير للإجابة.
+هي بس بتوري المعلومة مشيت فين، في head واحد من layer واحدة. ماتقدّمهاش على إنها سبب أي قرار.
+السرعة والـ memory
+السرعة والـ memory
+الـ prefill والـ decode والـ KV cache
+الجزء التالت. السرعة والـ memory.
+القراية سريعة، والكتابة بطيئة
+الـ Prefill: القراية
+الـ prompt معروف من الأول
+كل الـ tokens بالتوازي
+الـ input tokens
+الـ Decode: الكتابة
+الإجابة لسه مش معروفة
+token واحد في المرة
+غالبًا سرعة الـ memory هي الحد
+الإجابة الأقصر هي أسهل طريق لإجابة أسرع.
+ليه الـ model بيقرا prompt طويل بسرعة، وبعدها يكتب ببطء؟
+القراية اسمها prefill. الـ prompt كله معروف من الأول، فكل الـ tokens بتاعته ممكن تتعالج بالتوازي.
+والكتابة اسمها decode. كل token معتمد على اللي قبله، فبييجوا واحد واحد. والحد في الغالب هو سرعة قراية الـ weights من الـ memory.
+عشان كده الـ output tokens في العادي أغلى، والإجابة الأقصر هي أسهل طريق لإجابة أسرع.
+الـ KV cache
+2
+الـ keys والـ values
+L
+الـ layers
+n·d
+عدد الـ heads × حجم الـ head
+T
+الـ tokens اللي في الـ context
+b
+كام byte لكل رقم
+وهو بيكتب، الـ model بيحتفظ بالـ keys والـ values بتاعة كل token فات، عشان مايحسبهاش تاني. المخزن ده اسمه الـ KV cache.
+حجمه هو كل دول مضروبين في بعض. layers أكتر، أو heads أكتر، أو context أطول، كل ده بيكبّره.
+الحرف المهم هنا هو T. الـ cache بيكبر مع كل token في الـ context، وكل مستخدم محتاج cache لوحده.
+الـ KV cache لـ model واحد 8B
+8,192 token
+131,072 token
+32 layer و 8 key/value heads حجم الواحد 128، و 2 bytes لكل رقم
+خد model فيه تمانية مليار parameter. عند حوالي تمن آلاف token، الـ cache بياخد واحد جيجا.
+وعند حوالي مية واحد وتلاتين ألف token، بياخد ستاشر. وده أكتر من الـ weights بتاعة الـ model نفسه بـ ستاشر bit.
+ولو عندنا اتنين وتلاتين key value head بدل تمانية، هيبقى أكبر أربع مرات. إن الـ heads دي تتشارك، ده اسمه grouped-query attention، وده السبب في وجوده.
+سؤال قصير جاب إجابة طويلة وبطيئة. إيه أكتر حاجة تساعد؟
+تطلب إجابة أقصر
+تقصّر السؤال
+ترفع ملفات أقل
+تقفل الـ causal mask
+الوقت بيروح في الـ decoding، token ورا token. كل ما الـ output يقل، الانتظار يقل.
+سؤال سريع. prompt قصير جاب إجابة طويلة جدًا، وحاسس إنها بطيئة. إيه أكتر حاجة تساعد؟
+تطلب إجابة أقصر. الـ prompt بيتعالج بالتوازي، فهو مش المشكلة. الوقت بيروح في الكتابة، token ورا التاني.
+الـ Mixture of experts
+الـ Mixture of experts
+الـ parameters الكلية والشغالة
+الجزء الرابع. الـ mixture of experts.
+dense ولا mixture of experts؟
+الـ Dense model
+كل token بيستخدم كل الـ weights
+feed-forward network واحدة لكل layer
+الـ Mixture of experts
+الـ feed-forward متقسّم
+router صغير بيختار كام expert
+حسابات أقل لكل token
+بيوفّر حسابات. مابيوفّرش memory.
+فيه model cards بتكتب رقمين للحجم. تعالى نشوف ليه.
+في الـ dense model، كل token بيستخدم كل الـ weights.
+وفي الـ mixture of experts، جزء الـ feed-forward في كل layer متقسّم لكذا expert، و router صغير بيبعت كل token لكام واحد منهم.
+ده بيوفّر حسابات، بس مابيوفّرش memory. أي expert ممكن نحتاجه للـ token الجاي، فلازم كل الـ weights تبقى موجودة.
+الـ Mixtral 8x7B
+الكلي: بيحدد الـ memory
+الشغال لكل token: بيحدد السرعة
+8 experts في كل layer، و 2 بيشتغلوا لكل token
+الـ Mixtral مثال متوثّق كويس. فيه تمانية experts في كل layer، وفيه حوالي سبعة وأربعين مليار parameter في المجموع.
+بس كل token بيستخدم اتنين experts بس في كل layer، يعني حوالي تلتاشر مليار parameter شغالين. محتاج memory زي model كبير، وبيشتغل تقريبًا بسرعة model أصغر بكتير.
+“الـ model ده جواه expert برمجة و expert طب.” صح؟
+آه، كل expert ليه موضوع
+لأ، الـ routing بيتعلّم لكل token
+آه، وبتختاره من الـ prompt
+لأ، فيه expert واحد بس
+الـ routing بيتعلّم لكل token، ونادرًا ما بيطابق مواضيع البشر.
+توقّع معايا. زميلك بيقول: الـ model ده جواه expert برمجة، و expert طب. الكلام ده صح؟
+لأ. الـ routing بيتعلّم لكل token، ونادرًا ما بيطابق مواضيع البشر. الـ expert جزء من الـ network، مش متخصص في موضوع معيّن.
+إزاي تقرا model card
+الـ parameters الكلية والشغالة
+الـ memory والسرعة
+الـ Context length
+حد أقصى، مش وعد بالجودة
+الـ Base ولا instruct
+بيكمّل نص، ولا بينفّذ طلبات
+الـ Licence
+الـ open weights مش دايمًا استخدام مجاني
+دلوقتي تقدر تقرا model card. راجع أربع حاجات.
+الـ parameters الكلية والشغالة. الكلية بتحدد الـ memory، والشغالة بتحدد السرعة.
+والـ context length. ده أقصى حاجة الـ model بيقبلها. الجودة قرب الحد الأقصى موضوع تاني، فجرّبها بنفسك.
+والـ base ولا instruct. الـ base model بيكمّل النص. والـ instruct model متدرّب ينفّذ الطلبات.
+والـ licence. كلمة open weights مش معناها دايمًا مجاني للاستخدام التجاري، فاقرا الشروط.
+الخلاصة
+افتكر
+الـ layer: الـ attention وبعده feed-forward
+الـ Attention: قارن، وزّن، خد المتوسط
+الـ prefill بالتوازي، والـ decode واحد واحد
+الـ KV cache بيكبر مع كل token
+الـ MoE بيوفّر حسابات، مش memory
+تعالى نلخّص الأفكار المهمة.
+كل layer فيها attention، الـ tokens بتتبادل فيه المعلومات، وفيها feed-forward network، كل token فيها بيشتغل لوحده.
+الـ attention بيقارن الـ queries بالـ keys، ويحوّل الـ scores لأوزان، وياخد متوسط الـ values.
+الـ prompt بيتقري بالتوازي، بس الإجابة بتتكتب token ورا token.
+الـ KV cache بيكبر مع كل token في الـ context.
+والـ mixture of experts بيوفّر حسابات، مش memory.
+دلوقتي الصندوق *اتفتح*.
+الجاي: models *بتفكّر* الأول.
+كده الصندوق اتفتح.
+الفيديو الجاي، هنشوف الـ models اللي بتفكّر قبل ما تجاوب.

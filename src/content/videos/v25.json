@@ -128,10 +128,10 @@
      "predict": true,
      "question": "Your test set is 40 questions you wrote yourself on a quiet afternoon. What's the biggest risk?",
      "options": [
-      "Too many cases",
+      "Too many cases, so the eval takes too long to run",
       "They're cleaner than real use, so scores look too good",
-      "JSON is slow",
-      "None"
+      "JSON output is too slow to grade for 40 questions",
+      "None; 40 questions written with care are plenty"
      ],
      "answer": 1,
      "why": "Invented cases miss the messiness, ambiguity and edge cases of real inputs.",
@@ -348,10 +348,10 @@
      "kind": "checkpoint",
      "question": "Your judge prefers answer A in 70% of comparisons, but only when A is shown first. What's happening?",
      "options": [
-      "A is better",
+      "A really is better, and order doesn't matter much",
       "Position bias: swap the order and average",
-      "Verbosity bias",
-      "The test set is too small"
+      "Verbosity bias: the judge prefers longer answers",
+      "The test set is too small to show anything at all"
      ],
      "answer": 1,
      "why": "A preference that depends on order is position bias; run both orders.",
@@ -519,10 +519,10 @@
    {
     "q": "What are the three parts of an eval?",
     "options": [
-     "Model, GPU, budget",
+     "A model, a GPU and a budget for the runs",
      "Fixed inputs, a definition of good, a grader",
-     "Prompt, temperature, seed",
-     "Users, logs, dashboards"
+     "A prompt, a temperature and a random seed",
+     "Users, logs and dashboards from production"
     ],
     "answer": 1,
     "why": "That's what turns 'seems better' into a number."
@@ -530,10 +530,10 @@
    {
     "q": "Where should test cases come from first?",
     "options": [
-     "Invented examples",
+     "Examples you invent to cover each feature",
      "Real inputs from actual use",
-     "Benchmarks only",
-     "Marketing copy"
+     "Public benchmarks only, for comparability",
+     "Marketing copy and product descriptions"
     ],
     "answer": 1,
     "why": "Real inputs carry the messiness invented ones miss."
@@ -541,10 +541,10 @@
    {
     "q": "Which grader should you use wherever possible?",
     "options": [
-     "Human",
-     "LLM judge",
+     "A human expert who reads every single answer",
+     "An LLM judge with a rubric for each test case",
      "Code (schema, regex, exact match, numeric checks)",
-     "None"
+     "None; read a few outputs and trust your sense"
     ],
     "answer": 2,
     "why": "Cheap, fast and consistent."
@@ -552,10 +552,10 @@
    {
     "q": "How do you counter position bias in pairwise judging?",
     "options": [
-     "Use longer answers",
+     "Use longer answers, so position matters less",
      "Run both orders and count consistent wins",
-     "Use one order only",
-     "Lower temperature"
+     "Use one order only, so the results stay stable",
+     "Lower the judge's temperature to reduce noise"
     ],
     "answer": 1,
     "why": "Order-dependent preferences cancel out."
@@ -563,10 +563,10 @@
    {
     "q": "Why score retrieval, faithfulness and format separately?",
     "options": [
-     "It looks impressive",
+     "It looks impressive in a report to stakeholders",
      "A blended score hides which part broke",
-     "It's cheaper",
-     "Judges require it"
+     "It's cheaper, since each grader runs on less text",
+     "Judges require it, or they refuse to give a score"
     ],
     "answer": 1,
     "why": "Separate metrics point to the failing component."

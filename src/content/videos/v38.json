@@ -274,10 +274,10 @@
      "predict": true,
      "question": "A take-home essay asks students to 'explain the causes of mismatch'. What's the problem?",
      "options": [
-      "Too hard",
+      "It's too hard for students at that level to answer well",
       "An assistant can write it unseen, so it measures access, not skill",
-      "Too short",
-      "Nothing"
+      "It's too short for anyone to show what they understand",
+      "Nothing; it's a fair question that tests real understanding"
      ],
      "answer": 1,
      "why": "Generic explanation tasks are exactly what chatbots do well; redesign toward process, critique or live components.",
@@ -529,10 +529,10 @@
    {
     "q": "Why shouldn't academic integrity rest on AI-text detectors?",
     "options": [
-     "They're expensive",
+     "They're expensive for a whole department to license",
      "They're unreliable, can falsely accuse, and are easy to evade",
-     "They're too accurate",
-     "Students like them"
+     "They're too accurate, so students can't be given any doubt",
+     "Students like them and ask for them on every assignment"
     ],
     "answer": 1,
     "why": "Design is the better tool."
@@ -540,10 +540,10 @@
    {
     "q": "What should every assignment state?",
     "options": [
-     "The lecturer's favourite tool",
+     "The lecturer's favourite AI tool, so students all use the same one",
      "Its AI policy level: not allowed, allowed with disclosure, or required",
-     "Nothing about AI",
-     "A ban on computers"
+     "Nothing about AI, since the rules for it are set by the university",
+     "A ban on computers during the work, so no AI can be used at all"
     ],
     "answer": 1,
     "why": "Ambiguity pushes honest students into grey areas."
@@ -551,10 +551,10 @@
    {
     "q": "Which is an AI-visible task?",
     "options": [
-     "Write an essay at home",
+     "Write an essay at home on a topic chosen from the textbook",
      "Critique and fix an AI-proposed floorplan, with justification",
-     "Copy the textbook",
-     "Multiple choice at home"
+     "Copy a section of the textbook and rephrase it in your words",
+     "A multiple-choice test taken at home with the notes open"
     ],
     "answer": 1,
     "why": "It grades judgement, not access."
@@ -562,10 +562,10 @@
    {
     "q": "Where do models most often go wrong in layout teaching?",
     "options": [
-     "Spelling",
+     "Spelling of the technical terms in the rule descriptions",
      "Niche, process-specific rules like matching, LDE and EM",
-     "Basic arithmetic always",
-     "Formatting"
+     "Basic arithmetic, which goes wrong in almost every answer",
+     "Formatting of the tables and figures in the lab handouts"
     ],
     "answer": 1,
     "why": "Niche and often confidential details."
@@ -573,10 +573,10 @@
    {
     "q": "Best role for AI in course preparation?",
     "options": [
-     "Publishing directly",
+     "Publishing its drafts directly to the course page each week",
      "Drafting material that you verify before students see it",
-     "Grading alone",
-     "Replacing lectures"
+     "Grading the submissions alone, so marking takes less time",
+     "Replacing lectures with generated videos for each topic"
     ],
     "answer": 1,
     "why": "You remain responsible for accuracy."

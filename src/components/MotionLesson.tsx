@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useBackClose } from '../lib/useBackClose';
 import { chapterStarts, flatten, fmtClock, locateAt, scriptHash, type MgVideo, type VideoTiming } from '../lib/mg';
+import type { LessonLang } from '../lib/settings';
 import { useStored } from '../lib/store';
 import { audioUrl, loadVideo } from '../lib/videos';
 import Stage from './mg/Stage';
 import { useWatched } from './VideoLesson';
+
+const LABELS: Record<LessonLang, { resume: string; pick: string; chapters: string; close: string; min: string }> = {
+  en: { resume: 'Resume from', pick: 'Pick an answer, or tap to reveal it', chapters: 'Chapters', close: 'Close', min: 'min' },
+  ar: { resume: 'كمّل من', pick: 'اختار إجابة، أو دوس عشان تشوفها', chapters: 'الأجزاء', close: 'قفل', min: 'دقيقة' },
+};
 
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
 
@@ -12,32 +19,36 @@ const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
  * words, chapters are jump points, and everything works offline because audio and timing ship with
  * the app.
  */
-export default function MotionLesson({ id, title, onWatched }: { id: string; title: string; onWatched?: () => void }) {
+export default function MotionLesson({ id, lang = 'en', title, onWatched }: { id: string; lang?: LessonLang; title: string; onWatched?: () => void }) {
   const [data, setData] = useState<{ video: MgVideo; timing: VideoTiming } | null>(null);
   const [err, setErr] = useState('');
   useEffect(() => {
     let live = true;
-    loadVideo(id).then((d) => { if (live) setData(d); }).catch((e: Error) => { if (live) setErr(e.message); });
+    loadVideo(id, lang).then((d) => { if (live) setData(d); }).catch((e: Error) => { if (live) setErr(e.message); });
     return () => {
       live = false;
     };
-  }, [id]);
+  }, [id, lang]);
   if (err) return <div className="mb-6 rounded-2xl bg-rose-50 p-4 text-sm text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">The video could not be loaded ({err}).</div>;
   if (!data) return <div className="mb-6 aspect-video w-full animate-pulse rounded-2xl bg-[#030a1f]" aria-label="Loading video" />;
-  return <Player id={id} title={title} video={data.video} timing={data.timing} onWatched={onWatched} />;
+  return <Player id={id} lang={lang} title={title} video={data.video} timing={data.timing} onWatched={onWatched} />;
 }
 
-function Player({ id, title, video, timing, onWatched }: { id: string; title: string; video: MgVideo; timing: VideoTiming; onWatched?: () => void }) {
+function Player({ id, lang, title, video, timing, onWatched }: { id: string; lang: LessonLang; title: string; video: MgVideo; timing: VideoTiming; onWatched?: () => void }) {
   const flat = useMemo(() => flatten(video), [video]);
   const starts = useMemo(() => chapterStarts(flat, timing), [flat, timing]);
   const stale = useMemo(() => scriptHash(video) !== timing.hash, [video, timing]);
   const audio = useRef<HTMLAudioElement>(null);
+  const rtl = lang === 'ar';
+  const L = LABELS[lang];
+  const posKey = rtl ? `${id}-ar` : id; // each language keeps its own place
   const [pos, setPos] = useStored<Record<string, number>>('video-pos', {});
-  const [t, setT] = useState(() => Math.min(pos[id] ?? 0, Math.max(0, timing.duration - 3)));
+  const [t, setT] = useState(() => Math.min(pos[posKey] ?? 0, Math.max(0, timing.duration - 3)));
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const [cc, setCc] = useState(true);
   const [full, setFull] = useState(false);
+  useBackClose(full, () => setFull(false));
   const [menu, setMenu] = useState(false);
   const [watched, setWatched] = useWatched();
   const doneRef = useRef(false);
@@ -99,8 +110,8 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
   useEffect(() => {
     if (Math.abs(t - savedRef.current) < 4) return;
     savedRef.current = t;
-    setPos((p) => ({ ...p, [id]: t >= timing.duration - 2 ? 0 : Math.round(t) }));
-  }, [t, id, timing.duration, setPos]);
+    setPos((p) => ({ ...p, [posKey]: t >= timing.duration - 2 ? 0 : Math.round(t) }));
+  }, [t, posKey, timing.duration, setPos]);
 
   useEffect(() => {
     const a = audio.current;
@@ -178,32 +189,32 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
     <section aria-label={`Video lesson: ${title}`} className={full ? 'fixed inset-0 z-[60] flex flex-col justify-center bg-black p-2 sm:p-6' : 'mb-6'}>
       <audio
         ref={audio}
-        src={audioUrl(id)}
+        src={audioUrl(id, lang)}
         preload="metadata"
         onEnded={() => { setPlaying(false); setT(timing.duration); }}
         onPause={() => setPlaying(false)}
       />
       <div className={`overflow-hidden rounded-2xl bg-[#020718] shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)] ring-1 ring-white/10 ${full ? 'mx-auto w-full max-w-[min(100%,calc((100vh-7rem)*16/9))]' : ''}`}>
         <div className="relative aspect-video w-full cursor-pointer select-none" onClick={toggle} role="presentation">
-          <Stage video={video} flat={flat} timing={timing} t={t} chosen={chosen} onChoose={choose} />
+          <Stage rtl={rtl} video={video} flat={flat} timing={timing} t={t} chosen={chosen} onChoose={choose} />
           {!playing && !waiting && (
             <div className="absolute inset-0 grid place-items-center bg-black/30">
               <span className="grid h-16 w-16 place-items-center rounded-full bg-white/90 text-brand-700 shadow-2xl sm:h-20 sm:w-20">
                 <svg viewBox="0 0 24 24" className="h-8 w-8" fill="currentColor" aria-hidden>{ended ? <path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" /> : <path d="M8 5v14l11-7z" />}</svg>
               </span>
-              {t > 1 && !ended && <span className="absolute bottom-[12%] rounded-full bg-black/60 px-3 py-1 text-xs text-white">Resume from {fmtClock(t)}</span>}
+              {t > 1 && !ended && <span className="absolute bottom-[12%] rounded-full bg-black/60 px-3 py-1 text-xs text-white" dir={rtl ? 'rtl' : undefined}>{L.resume} {fmtClock(t)}</span>}
             </div>
           )}
           {waiting && (
             <div className="pointer-events-none absolute inset-x-0 bottom-[9%] flex justify-center">
-              <span className="pointer-events-auto rounded-full bg-black/70 px-3 py-1.5 text-xs text-white ring-1 ring-white/20 sm:text-sm">Pick an answer, or tap to reveal it</span>
+              <span className="pointer-events-auto rounded-full bg-black/70 px-3 py-1.5 text-xs text-white ring-1 ring-white/20 sm:text-sm" dir={rtl ? 'rtl' : undefined}>{L.pick}</span>
             </div>
           )}
           {menu && (
-            <div className="absolute inset-0 overflow-y-auto bg-[#020718]/95 p-4 text-white sm:p-6" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Chapters">
+            <div className="absolute inset-0 overflow-y-auto bg-[#020718]/95 p-4 text-white sm:p-6" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Chapters" dir={rtl ? 'rtl' : undefined}>
               <div className="mb-3 flex items-center justify-between">
-                <div className="text-sm font-bold uppercase tracking-widest text-cyan-300">Chapters</div>
-                <button className="min-h-9 rounded-lg px-3 text-sm hover:bg-white/10" onClick={() => setMenu(false)}>Close</button>
+                <div className="text-sm font-bold uppercase tracking-widest text-cyan-300">{L.chapters}</div>
+                <button className="min-h-9 rounded-lg px-3 text-sm hover:bg-white/10" onClick={() => setMenu(false)}>{L.close}</button>
               </div>
               <ol className="grid gap-2 sm:grid-cols-2">
                 {video.chapters.map((c, i) => {
@@ -211,9 +222,9 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
                   const on = i === loc.chapter;
                   return (
                     <li key={i}>
-                      <button className={`flex w-full items-center gap-3 rounded-xl p-2.5 text-left ring-1 ${on ? 'bg-sky-500/25 ring-cyan-300/60' : 'bg-white/5 ring-white/10 hover:bg-white/10'}`} onClick={() => { seek(starts[i]); setMenu(false); }}>
+                      <button className={`flex w-full items-center gap-3 rounded-xl p-2.5 text-start ring-1 ${on ? 'bg-sky-500/25 ring-cyan-300/60' : 'bg-white/5 ring-white/10 hover:bg-white/10'}`} onClick={() => { seek(starts[i]); setMenu(false); }}>
                         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-cyan-300 to-sky-500 text-xs font-black text-[#03102e]">{String(i).padStart(2, '0')}</span>
-                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{c.title}</span><span className="text-xs text-blue-200/80">{fmtClock(starts[i])} · {Math.max(1, Math.round((end - starts[i]) / 60))} min</span></span>
+                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{c.title}</span><span className="text-xs text-blue-200/80">{fmtClock(starts[i])} · {Math.max(1, Math.round((end - starts[i]) / 60))} {L.min}</span></span>
                       </button>
                     </li>
                   );
@@ -224,7 +235,7 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
         </div>
 
         {cc && (
-          <div className="flex min-h-[3.4rem] items-center justify-center bg-[#020718] px-4 py-2 text-center text-[13px] leading-snug text-white sm:text-[15px]" aria-live="off">{caption}</div>
+          <div className="flex min-h-[3.4rem] items-center justify-center bg-[#020718] px-4 py-2 text-center text-[13px] leading-snug text-white sm:text-[15px]" aria-live="off" dir={rtl ? 'rtl' : undefined} lang={lang}>{caption}</div>
         )}
         <div className="bg-[#061033] px-3 pb-2 pt-1.5 text-white">
           <div className="relative">
@@ -239,7 +250,7 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
             <CtlBtn label="Next chapter" onClick={() => goChapter(1)} d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
             <span className="ml-1 shrink-0 tabular-nums text-blue-100">{fmtClock(t)}<span className="hidden sm:inline"> / {fmtClock(timing.duration)}</span></span>
             <button className="min-h-9 min-w-0 flex-1 truncate rounded-lg px-2 text-left text-blue-200 hover:bg-white/10" onClick={() => setMenu(!menu)} aria-label="Chapters" aria-expanded={menu}>
-              <span className="font-semibold text-white">Ch {loc.chapter + 1}/{video.chapters.length}</span><span className="hidden sm:inline"> · {video.chapters[loc.chapter]?.title}</span> ▾
+              <span className="font-semibold text-white">Ch {loc.chapter + 1}/{video.chapters.length}</span><span className="hidden sm:inline"> · <bdi>{video.chapters[loc.chapter]?.title}</bdi></span> ▾
             </button>
             <button className="min-h-9 shrink-0 rounded-lg px-1.5 font-semibold hover:bg-white/10" aria-label="Playback speed" onClick={() => setRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])}>{rate}×</button>
             <button className={`min-h-9 shrink-0 rounded-lg px-1.5 font-bold hover:bg-white/10 ${cc ? 'text-white' : 'text-white/40'}`} aria-pressed={cc} aria-label="Captions" onClick={() => setCc(!cc)}>CC</button>
@@ -247,7 +258,7 @@ function Player({ id, title, video, timing, onWatched }: { id: string; title: st
           </div>
           <div className="mt-0.5 flex justify-between text-[11px] text-blue-200/70">
             <span>{watched[id] ? <span className="text-emerald-300">✓ Watched {watched[id]}</span> : `${Math.round(timing.duration / 60)} min · ${video.chapters.length - 1} chapters · works offline`}</span>
-            <span>Voice: Kokoro (AI)</span>
+            <span>{rtl ? 'Voice: Ramy, VoiceTut (AI)' : 'Voice: Kokoro (AI)'}</span>
           </div>
         </div>
       </div>

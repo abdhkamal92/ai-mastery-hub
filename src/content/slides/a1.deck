@@ -1,0 +1,248 @@
+# Who writes the rules? || مين اللي بيكتب القواعد؟
+== layers : Four kinds of system, one inside the next || أربع أنواع من الأنظمة، كل واحد جوه اللي قبله
+> The quickest way into AI is one question: **who writes the rules?** Each layer hands a little more of that job from people to data. || أسهل مدخل للـ AI سؤال واحد: **مين اللي بيكتب القواعد؟** كل طبقة بتنقل جزء أكبر من الشغل ده من البني آدم للـ data.
+- Rule-based automation | A person writes every rule. "If the spacing is under the limit, flag it." | Same input, same output, every time. || Rule-based automation | إنسان بيكتب كل قاعدة. "لو المسافة أقل من الحد، علّم عليها." | نفس الـ input بيدّي نفس الـ output كل مرة.
+- Machine learning | You give examples with answers. An algorithm finds the rule and stores it as numbers called weights. | Good at patterns nobody can write down. || Machine learning | بتدّي أمثلة ومعاها الإجابات. الـ algorithm بيلاقي القاعدة ويخزنها أرقام اسمها weights. | شاطر في الأنماط اللي محدش يعرف يكتبها.
+- Generative AI | A very large learned model that produces new text, images or code instead of a label. | An LLM is this kind. || Generative AI | model كبير جدًا متعلّم، بيطلّع نص أو صور أو كود جديد بدل ما يطلّع label. | الـ LLM من النوع ده.
+- Agentic system | A generative model in a loop with tools: it acts, looks at the result and decides again. | "Agentic" describes the system, not the model. || Agentic system | generative model جوه loop ومعاه tools: بيعمل حاجة، يشوف النتيجة، ويقرر تاني. | كلمة "agentic" بتوصف النظام، مش الـ model.
+== cards : Four ways a machine learns || أربع طرق الـ machine بتتعلم بيها
+> All four adjust the same thing, the weights. What differs is where the feedback comes from. || الأربعة بيظبطوا نفس الحاجة: الـ weights. الفرق بينهم إن التصحيح جاي منين.
+- Supervised | Each example comes with its correct label, and the model is corrected toward it. | 10,000 layout images, each marked "pass" or "fail". || Supervised | كل مثال معاه الإجابة الصح، والـ model بيتصحح ناحيتها. | 10,000 صورة layout، كل واحدة عليها "pass" أو "fail".
+- Unsupervised | No labels. The algorithm looks for structure by itself. | Grouping failure reports that look alike. || Unsupervised | مفيش labels. الـ algorithm بيدوّر على الشكل لوحده. | تجميع failure reports اللي شبه بعض.
+- Self-supervised | The label is hidden inside the data: cover the next word and predict it. | This is how an LLM reads trillions of tokens without human labels. || Self-supervised | الإجابة مستخبية جوه الـ data نفسها: غطّي الكلمة الجاية وخمّنها. | كده الـ LLM بيقرا تريليونات tokens من غير ما حد يعمل labels.
+- Reinforcement | The model acts, then gets a reward or a penalty for the result. | Used late in training to teach reasoning and good behaviour. || Reinforcement | الـ model بيتصرف، وبعدها ياخد مكافأة أو خصم على النتيجة. | بيتستخدم في آخر التدريب عشان التفكير والسلوك الكويس.
+== decide : Should this job use AI at all? || هل الشغلانة دي محتاجة AI أصلًا؟
+> Ask in this order and stop at the first yes. A known rule always beats a model. || اسأل بالترتيب ده، وأول ما تقول أيوه اقف. القاعدة المعروفة دايمًا بتكسب الـ model.
+- Can you write the rule down, and must the result be exact? | Plain code. DRC, LVS, arithmetic, netlist checks. || تقدر تكتب القاعدة، والنتيجة لازم تكون مظبوطة؟ | كود عادي. زي DRC و LVS والحسابات ومراجعة الـ netlist.
+- Will an auditor ask "why exactly?" for every result? | Plain code, or a person who signs. || فيه حد هيراجع ويسأل "ليه بالظبط؟" في كل نتيجة؟ | كود عادي، أو إنسان بيمضي عليها.
+- Is the input messy: free text, images, many formats? | AI reads it. Code checks what it extracted. || الـ input مش منظم: نص حر أو صور أو أشكال كتير؟ | الـ AI يقراه، والكود يراجع اللي طلع منه.
+- Is a rough first draft useful if an expert corrects it? | AI drafts. The expert owns the result. || مسودة أولى تفيدك لو خبير هيصححها؟ | الـ AI يكتب المسودة، والخبير مسؤول عن النتيجة.
+* Leave it with people for now. || سيبها للناس دلوقتي.
+!tip The strongest designs combine both: AI proposes, and deterministic tools verify. || أقوى التصميمات بتجمع الاتنين: الـ AI يقترح، وأدوات ثابتة تتأكد.
+
+# What a model physically is || الـ model ده إيه فعليًا
+== cols : A model is two things in two files || الـ model حاجتين في ملفين
+> When someone says "I downloaded a model", they mean a small program and a very large list of numbers. || لما حد يقول "نزّلت model"، يقصد برنامج صغير ومعاه لستة أرقام ضخمة.
+* Architecture: the program || الـ Architecture: البرنامج
+- A few thousand lines of code that say how the calculation runs: layers, attention, sizes. || كام ألف سطر كود بيقولوا الحسبة تمشي إزاي: layers و attention ومقاسات.
+- People choose it before training. Choices such as the number of layers are **hyperparameters**. || الناس بتختاره قبل التدريب. اختيارات زي عدد الـ layers اسمها **hyperparameters**.
+- Two models can share one architecture and still behave very differently. || ممكن اتنين models بنفس الـ architecture وسلوكهم مختلف خالص.
+* Weights: the numbers || الـ Weights: الأرقام
+- Billions of values learned in training. "8B" means eight billion of them. || مليارات الأرقام اللي اتعلمها في التدريب. "8B" يعني تمانية مليار رقم.
+- At 16 bits each, 8 billion weights take about 16 GB. || كل رقم 16 bit، يبقى 8 مليار محتاجين حوالي 16 GB.
+- Frozen when you use the model. Nothing you type changes them. || ثابتين وإنت بتستخدم الـ model. مفيش حاجة بتكتبها بتغيّرهم.
+!like The architecture is a circuit schematic. The weights are the component values. The same schematic with other values is another circuit. || الـ architecture زي الـ schematic، والـ weights زي قيم الـ components. نفس الـ schematic بقيم تانية يبقى دايرة تانية.
+== graph : The one operation behind everything || العملية الواحدة اللي ورا كل حاجة
+> An LLM is a function. It takes a list of tokens and returns a probability for every possible next token. Software picks one, adds it to the list and calls the function again. || الـ LLM عبارة عن function. بتاخد لستة tokens وترجّع احتمال لكل token ممكن ييجي بعدهم. الـ software بيختار واحد، يضيفه للّستة، وينادي الـ function تاني.
+h: 300
+nh: 470
+n: a 11 28 0 | Tokens so far | "The gate is" || الـ tokens لحد دلوقتي | "The gate is"
+n: b 38 28 5 | The model | fixed weights || الـ model | weights ثابتة
+n: c 65 28 1 | Probabilities | oxide 0.41, open 0.22 … || احتمالات | oxide 0.41, open 0.22 …
+n: d 89 28 2 | Pick one | "open" || اختار واحد | "open"
+n: e 50 84 3 | Add it to the end | then run again || ضيفه في الآخر | وشغّل تاني
+e: a b
+e: b c
+e: c d
+e: d e
+e: e a
+!fact Chat, tools, memory and agents are ordinary software wrapped around this one call. || الـ chat والـ tools والـ memory والـ agents كلهم software عادي ملفوف حوالين الـ call ده.
+== cols : What changes a model, and what does not || إيه اللي بيغيّر الـ model وإيه اللي لأ
+> This separates people who guess from people who design. If you want new knowledge in an answer, you nearly always change the context, not the weights. || النقطة دي بتفرق بين اللي بيخمّن واللي بيصمم. لو عايز معلومة جديدة في الإجابة، غالبًا هتغيّر الـ context مش الـ weights.
+* Changes the weights || بيغيّر الـ weights
+- Pre-training, for months, by the provider || الـ pre-training، شهور، عند الشركة
+- Fine-tuning, as a separate project with its own data || الـ fine-tuning، مشروع لوحده بـ data لوحدها
+* Changes only the context || بيغيّر الـ context بس
+- Your prompt and the conversation so far || الـ prompt بتاعك والمحادثة لحد دلوقتي
+- Files you attach and passages found by search || الملفات اللي بترفعها والأجزاء اللي الـ search بيجيبها
+- Results returned by tools || النتايج اللي الـ tools بترجّعها
+- "Memory" in a chat app, which is saved text pasted back in || الـ "memory" في برامج الـ chat: نص محفوظ بيترجع يتلزق
+!warn Correcting the model in chat teaches it nothing for tomorrow. The correction lives only in that conversation, unless you save it somewhere. || لما تصحح للـ model في الـ chat مش بيتعلم لبكرة. التصحيح عايش في المحادثة دي بس، إلا لو حفظته في حتة.
+
+# Tokens and the context window || الـ tokens والـ context window
+== chips : Models read tokens, not words || الـ model بيقرا tokens مش كلمات
+> Text is cut into pieces from a fixed vocabulary. Common words are one piece. Rare words, part numbers and many Arabic words break into several. The dot shows a space. || النص بيتقطع لحتت من قاموس ثابت. الكلمات المشهورة حتة واحدة. الكلمات النادرة وأرقام القطع وكلمات عربي كتير بتتكسر لكذا حتة. النقطة مكان المسافة.
+c: The| amplifier| oscill|ates| at| high| gain|.
+c: TX|-|112|G|-A|3
+c: الم|كبر| بي|تذ|بذ|ب
+- English sentence | 8 pieces for 6 words || جملة إنجليزي | 8 حتت لـ 6 كلمات
+- Part number | 6 pieces for one "word", which is why models misspell part numbers || رقم قطعة | 6 حتت لـ "كلمة" واحدة، وعشان كده الـ models بتغلط في أرقام القطع
+- Arabic phrase | More pieces per word, so the same text usually costs more || جملة عربي | حتت أكتر لكل كلمة، فنفس الكلام غالبًا بيتكلف أكتر
+!fact These splits illustrate the idea. Every model family has its own tokenizer, so use the provider's token counter for real numbers. || التقطيع ده للتوضيح. كل عيلة models ليها tokenizer خاص، فاستخدم الـ token counter بتاع الـ provider عشان الأرقام الحقيقية.
+== bars : How many tokens is that? || ده كام token تقريبًا؟
+> In English prose, one token is about 4 characters or 0.75 words. That is enough for a first estimate. || في الإنجليزي العادي، الـ token حوالي 4 حروف أو 0.75 كلمة. ده كفاية لأول تقدير.
+- A short email, 150 words | 200 | 200 || إيميل قصير، 150 كلمة | 200 | 200
+- One page, 500 words | 670 | ~670 || صفحة واحدة، 500 كلمة | 670 | ~670
+- A paper, 6,000 words | 8000 | ~8,000 || بحث، 6,000 كلمة | 8000 | ~8,000
+* A 30-page review, 15,000 words | 20000 | ~20,000 || مراجعة 30 صفحة، 15,000 كلمة | 20000 | ~20,000
+!tip Newer tokenizers may count the same text as noticeably more tokens than older ones. Measure again when you change models. || الـ tokenizers الجديدة ممكن تعدّ نفس النص tokens أكتر بشكل واضح. قيس تاني لما تغيّر الـ model.
+== segs : The context window is everything the model can see || الـ context window هي كل اللي الـ model شايفه
+> It is one fixed space for a single call, and input and output share it. Many current models offer about a million tokens. The share below is an example of a chat after an hour of work. || مساحة واحدة ثابتة للـ call الواحد، والـ input والـ output بيتقاسموها. models كتير دلوقتي بتدّي حوالي مليون token. التقسيمة دي مثال لـ chat بعد ساعة شغل.
+- Instructions | 4 | Set by the app before your first word || تعليمات | 4 | التطبيق حاططها قبل أول كلمة منك
+- Attached documents | 38 | Two specs you uploaded || ملفات مرفوعة | 38 | اتنين specs رفعتهم
+- Earlier messages | 34 | Every turn, sent again each time || رسايل قديمة | 34 | كل المحادثة، بتتبعت تاني كل مرة
+- Your new question | 2 | The only part you just typed || سؤالك الجديد | 2 | الجزء الوحيد اللي لسه كاتبه
+- Room for the answer | 22 | Must be kept free || مكان للإجابة | 22 | لازم يفضل فاضي
+!like A desk. You can only work with papers that are on it now. The model has no drawer to open by itself. || مكتب. تقدر تشتغل بس بالورق اللي عليه دلوقتي. الـ model معندوش درج يفتحه لوحده.
+== line : Why long chats get slow and expensive || ليه الـ chats الطويلة بتبقى أبطأ وأغلى
+> The model remembers nothing between calls, so the app resends the whole conversation every turn. If each turn adds 500 tokens, turn 40 alone sends 20,000, and the total sent so far is 410,000. || الـ model مش فاكر حاجة بين الـ calls، فالتطبيق بيبعت المحادثة كلها كل مرة. لو كل رسالة بتزوّد 500 token، الرسالة رقم 40 لوحدها بتبعت 20,000، والمجموع لحد عندها 410,000.
+x: Turn number || رقم الرسالة
+y: Total input tokens sent so far (thousands) || مجموع الـ input tokens لحد دلوقتي (بالألف)
+xt: 1 | 10 | 20 | 30 | 40
+yt: 0 | 100 | 200 | 300 | 400
+- Whole history resent || المحادثة كلها بتتبعت | 1,0.5 5,7.5 10,27.5 15,60 20,105 25,162.5 30,232.5 35,315 40,410
+- If only new text were sent || لو الجديد بس بيتبعت | 1,0.5 10,5 20,10 30,15 40,20
+!tip Start a fresh chat with a short summary when the topic changes. Prompt caching (Module 15) lowers the price of the repeated part. || ابدأ chat جديد بملخص قصير لما الموضوع يتغيّر. والـ prompt caching (Module 15) بيقلل سعر الجزء المتكرر.
+
+# Cost and speed || التكلفة والسرعة
+== formula : What one call costs || الـ call الواحد بيتكلف كام
+> Providers charge separately for what goes in and what comes out. Output usually costs several times more per token. || الشركات بتحاسب على اللي داخل لوحده واللي طالع لوحده. والـ output غالبًا أغلى كذا مرة لكل token.
+f: cost = \frac{N<sub>in</sub> × p<sub>in</sub> + N<sub>out</sub> × p<sub>out</sub>}{1,000,000}
+- N<sub>in</sub> | Input tokens: instructions, files, history, question || N<sub>in</sub> | الـ input tokens: تعليمات وملفات ومحادثة وسؤال
+- N<sub>out</sub> | Output tokens, including hidden thinking || N<sub>out</sub> | الـ output tokens، ومعاها التفكير المستخبي
+- p<sub>in</sub> | Price per million input tokens || p<sub>in</sub> | سعر المليون input token
+- p<sub>out</sub> | Price per million output tokens || p<sub>out</sub> | سعر المليون output token
+!warn Prices change often. Copy them from the provider's pricing page and write the date beside your estimate. || الأسعار بتتغيّر كتير. خدها من صفحة الأسعار بتاعة الـ provider واكتب التاريخ جنب حسابك.
+== steps : Worked example: summarising design reviews || مثال محلول: تلخيص مراجعات التصميم
+> A team of 21 engineers summarises 4 review documents each per week. Example prices: $3 per million in, $15 per million out. || فريق 21 مهندس، كل واحد بيلخّص 4 مستندات في الأسبوع. أسعار للمثال: $3 لكل مليون داخل و $15 لكل مليون طالع.
+- One document is 30 pages, about 15,000 words | 20,000 tokens in || المستند 30 صفحة، حوالي 15,000 كلمة | 20,000 tokens داخلة
+- Input cost: 20,000 × 3 ÷ 1,000,000 | $0.060 || تكلفة الداخل: 20,000 × 3 ÷ 1,000,000 | $0.060
+- A 400-word summary is about 530 tokens: 530 × 15 ÷ 1,000,000 | $0.008 || ملخص 400 كلمة حوالي 530 token: 530 × 15 ÷ 1,000,000 | $0.008
+- One summary costs | about $0.07 || الملخص الواحد بيتكلف | حوالي $0.07
+- 84 summaries a week for the whole team | about $6 a week || 84 ملخص في الأسبوع للفريق كله | حوالي $6 في الأسبوع
+!fact Money is not the problem here. The time engineers spend checking the summaries is worth far more. || الفلوس مش المشكلة هنا. وقت المهندسين في مراجعة الملخصات أغلى بكتير.
+== time : Where the waiting time goes || وقت الانتظار بيروح فين
+> The whole prompt is read in parallel, so input is fast. The answer is written one token at a time, so a long answer means a long wait. || الـ prompt كله بيتقري مرة واحدة بالتوازي، فالـ input سريع. الإجابة بتتكتب token ورا token، فالإجابة الطويلة يعني انتظار طويل.
+- Request sent | Your text travels to the provider and may wait in a queue. || الطلب اتبعت | النص بيوصل للـ provider وممكن يستنى في طابور.
+- Prompt read | All input tokens are processed together. Longer input adds a little. || قراية الـ prompt | كل الـ input tokens بتتعالج مع بعض. الطول بيزوّد شوية.
+* First token appears | This wait is the time to first token, or TTFT. || أول token يظهر | الانتظار ده اسمه time to first token أو TTFT.
+* Answer is written | 600 tokens at 60 tokens per second take 10 seconds. || الإجابة بتتكتب | 600 token بسرعة 60 في الثانية ياخدوا 10 ثواني.
+- Finished | A stop reason and the token counts come back. || خلصت | بيرجع stop reason وعدد الـ tokens.
+!tip The cheapest speed-up is a shorter answer. Ask for a table or five bullets instead of an essay. || أرخص طريقة للسرعة إجابة أقصر. اطلب جدول أو خمس نقط بدل مقال.
+
+# Choosing the next token || اختيار الـ token اللي بعده
+== bars : The model gives odds, not an answer || الـ model بيدّي احتمالات مش إجابة
+> After "The amplifier is", the model scores every token it knows. A formula called **softmax** turns the scores into probabilities that add up to 1. **Sampling** picks one of them. The numbers are an example. || بعد "The amplifier is"، الـ model بيدّي درجة لكل token يعرفه. معادلة اسمها **softmax** بتحوّل الدرجات لاحتمالات مجموعها 1. والـ **sampling** بيختار واحد منهم. الأرقام دي مثال.
+max: 60
+* stable | 50 | 0.50
+- unstable | 25 | 0.25
+- biased | 13 | 0.13
+- noisy | 8 | 0.08
+- all other tokens together | 4 | 0.04 || كل الـ tokens التانية مع بعض | 4 | 0.04
+!fact Two runs can differ because the choice is partly random. It does not mean the model changed its mind. || ممكن مرتين يطلعوا مختلفين عشان الاختيار فيه عشوائية. ده مش معناه إن الـ model غيّر رأيه.
+== table : Temperature reshapes the odds || الـ temperature بتغيّر شكل الاحتمالات
+> Temperature divides the scores before softmax. Low values sharpen the odds, so the favourite almost always wins. High values flatten them, so rare words get a chance. || الـ temperature بتقسم الدرجات قبل الـ softmax. القيمة القليلة بتحدّد الاحتمالات فالأول بيكسب دايمًا تقريبًا. والعالية بتفردها فالكلمات النادرة تاخد فرصة.
+- Token | Score | T = 0.5 | T = 1 | T = 2 || الـ token | الدرجة | T = 0.5 | T = 1 | T = 2
+- stable | 2 | 0.87 | 0.67 | 0.51
+- unstable | 1 | 0.12 | 0.24 | 0.31
+- biased | 0 | 0.02 | 0.09 | 0.19
+!warn Several current models, including the newest Claude models, no longer accept temperature, top-p or top-k. There you steer with instructions, a schema and an effort setting. || models حالية، ومنها أحدث Claude models، مابقتش بتقبل temperature ولا top-p ولا top-k. هناك بتتحكم بالتعليمات والـ schema وإعداد الـ effort.
+== cols : Top-k and top-p cut off the long tail || الـ top-k والـ top-p بيقصّوا الذيل الطويل
+> Thousands of unlikely tokens each hold a tiny chance. Together they add up, and picking one can derail a sentence. Both settings remove them before the draw. || آلاف الـ tokens الضعيفة كل واحد ليه فرصة صغيرة. مع بعض بيعملوا رقم، واختيار واحد منهم ممكن يبوّظ الجملة. الإعدادين بيشيلوهم قبل السحب.
+* Top-k: keep a fixed number || الـ top-k: سيب عدد ثابت
+- k = 3 keeps the three best: 0.50, 0.25 and 0.13. || k = 3 بيسيب أحسن تلاتة: 0.50 و 0.25 و 0.13.
+- Simple, but blind. It keeps three even when only one makes sense. || بسيط بس أعمى. بيسيب تلاتة حتى لو واحد بس منطقي.
+* Top-p: keep a share of probability || الـ top-p: سيب نسبة من الاحتمال
+- p = 0.75 keeps the smallest group that reaches 75%: here the first two. || p = 0.75 بيسيب أصغر مجموعة توصل 75%: هنا أول اتنين.
+- Adapts. It keeps few tokens when the model is sure and many when it is not. || بيتأقلم. بيسيب قليل لما الـ model متأكد وكتير لما يكون محتار.
+* What to use || تستخدم إيه
+- Extraction, classification, code: low temperature, if the model has it. || extraction و classification وكود: temperature قليلة لو متاحة.
+- Naming, ideas, options: ask for ten options in one call. || أسماء وأفكار وبدايل: اطلب عشر اختيارات في call واحد.
+== quad : Repeatable is not the same as correct || متكرر مش معناه صح
+> Temperature zero makes the model give the same answer again. If the answer is wrong, you now get the same wrong number every time, and nobody becomes suspicious. || temperature بصفر بتخلّي الـ model يدّي نفس الإجابة. لو غلط، هتاخد نفس الرقم الغلط كل مرة، ومحدش هيشك.
+y: Correct? | yes | no || صح؟ | أيوه | لأ
+x: Repeatable? | no | yes || متكرر؟ | لأ | أيوه
+- Sometimes right | Test with several runs. Tighten the instructions. || صح أحيانًا | جرّب كذا مرة وظبّط التعليمات.
+- What you want | Usually needs the fact in the context, with its source. || اللي إنت عايزه | غالبًا محتاج المعلومة تكون في الـ context ومعاها مصدرها.
+- Visibly unreliable | Annoying, but you notice it. || واضح إنه مش مضمون | مزعج، بس بتاخد بالك.
+- Dangerous | Looks trustworthy, and is wrong every time. || خطر | شكله موثوق، وغلط كل مرة.
+!tip For facts such as rule values, fetch the value from the controlled source and cite it (Module 8). || في الحقايق زي قيم الـ rules، هات القيمة من المصدر المعتمد واذكره (Module 8).
+
+# Reading the response || قراية الرد
+== table : Every response says why it stopped || كل رد بيقول وقف ليه
+> Your code must check this before it trusts the text. A cut-off answer looks almost normal, and that is what makes it dangerous. || الكود بتاعك لازم يبص على دي قبل ما يثق في النص. الإجابة المقطوعة شكلها طبيعي تقريبًا، وده اللي بيخليها خطر.
+- Stop reason | What happened | What your code should do || الـ stop reason | إيه اللي حصل | الكود يعمل إيه
+- `end_turn` | The model finished by itself | Use the answer || `end_turn` | الـ model خلّص لوحده | استخدم الإجابة
+- `max_tokens` | It hit the output limit and was cut off | Do not parse it. Raise the limit or ask for less || `max_tokens` | وصل لحد الـ output واتقطع | ماتعملش parse. زوّد الحد أو اطلب أقل
+- `tool_use` | It asks you to run a tool | Validate, run it, send the result back || `tool_use` | بيطلب منك تشغّل tool | راجع الطلب، شغّلها، وابعت النتيجة
+- `stop_sequence` | It reached a marker you defined | Use the text before the marker || `stop_sequence` | وصل لعلامة إنت محددها | استخدم النص اللي قبلها
+- `refusal` | A safety check declined the request | Show a clear message or use another route || `refusal` | safety check رفض الطلب | اعرض رسالة واضحة أو امشي في طريق تاني
+!fact These are the names in the Claude API. Other providers use other names for the same events. || دي الأسماء في الـ Claude API. الشركات التانية ليها أسماء تانية لنفس الحاجات.
+== code : The bug everyone meets once || الـ bug اللي كل الناس بتقع فيه
+<<<
+reply = call_model(prompt, max_tokens=300)
+
+# Wrong: crashes with "unexpected end of JSON"
+data = json.loads(reply.text)
+
+# Right: look at the stop reason first
+if reply.stop_reason == "max_tokens":
+    raise Truncated("raise the limit or ask for less")
+data = json.loads(reply.text)
+
+log(reply.usage)   # input, output, cached tokens
+>>>
+- The JSON was fine until token 300. Then it was cut in the middle of a string. || الـ JSON كان سليم لحد token رقم 300. وبعدها اتقطع في نص string.
+- Changing the prompt will not help. The limit is the cause. || تغيير الـ prompt مش هيحلها. السبب هو الحد.
+- Log the usage numbers from the first day. They are your cost and capacity record. || سجّل أرقام الـ usage من أول يوم. دي سجل التكلفة والحمل عندك.
+== flow : Three different meanings of "right" || تلات معاني مختلفة لكلمة "صح"
+> "Minimum M3 spacing is 0.05 µm." How far has this sentence been checked? || "Minimum M3 spacing is 0.05 µm." الجملة دي اتراجعت لحد فين؟
+- Generated | The model wrote it, and it sounds fluent. | Fluency is not evidence. || اتكتبت | الـ model كتبها وشكلها سلس. | السلاسة مش دليل.
+- Verified | A person or a tool compared it with the rule deck, and it matched. | Only as good as the deck. || اتراجعت | إنسان أو أداة قارنوها بالـ rule deck وطلعت مطابقة. | على قد جودة الـ deck.
+- Correct here | It is also the right process, PDK revision, layer and condition. | This is the one you sign. || صح هنا | وكمان نفس الـ process والـ PDK revision والـ layer والظروف. | دي اللي بتمضي عليها.
+!warn Most expensive mistakes sit between step 2 and step 3: a true value, from the wrong revision. || أغلى الأخطاء بتبقى بين خطوة 2 و 3: قيمة صح، بس من revision غلط.
+
+# Five ways to reach the same model || خمس طرق لنفس الـ model
+== table : Same weights, different software around them || نفس الـ weights، و software مختلف حواليها
+> If the same model behaves differently in two places, look at the wrapper first: hidden instructions, tools, file access and memory. || لو نفس الـ model بيتصرف مختلف في مكانين، بص الأول على اللي ملفوف حواليه: تعليمات مستخبية و tools وملفات و memory.
+- Interface | What it adds | Best for | Watch out for || الـ interface | بيضيف إيه | أحسن في | خلي بالك من
+- Chat app | History, files, search, projects | Thinking, writing, questions | Hidden settings and memory || Chat app | محادثة وملفات و search و projects | تفكير وكتابة وأسئلة | إعدادات و memory مش ظاهرة
+- AI CLI | An agent loop, your files, your shell | Multi-step work in a folder | It acts with your permissions || AI CLI | agent loop وملفاتك والـ shell | شغل من كذا خطوة في folder | بيتصرف بصلاحياتك
+- IDE agent | The open project and the editor | Code you are looking at | Large edits that are easy to accept || IDE agent | المشروع المفتوح والـ editor | الكود اللي قدامك | تعديلات كبيرة سهل توافق عليها
+- API | Nothing: raw input and output | Your own product or script | You must build every safety check || API | ولا حاجة: داخل وطالع بس | product أو script بتاعك | كل الحماية عليك
+- SDK | Typed calls, retries, streaming | The same, with less code | Library versions || SDK | calls منظمة و retries و streaming | نفس الكلام بكود أقل | إصدارات الـ library
+== graph : Where things run is a separate question || الحاجة بتشتغل فين ده سؤال تاني
+> A hosted model can drive commands on your laptop. "Where is the model?" and "where do its tools run?" have different answers and different risks. || model على الـ cloud ممكن يشغّل أوامر على اللابتوب بتاعك. "الـ model فين؟" و "الـ tools بتشتغل فين؟" إجابتين مختلفتين وخطرين مختلفين.
+h: 320
+nh: 470
+n: y 9 50 0 | You | approve or refuse || إنت | توافق أو ترفض
+n: h 38 50 5 | Harness | loop, permissions || الـ harness | loop وصلاحيات
+n: m 72 14 3 | Model | provider's servers || الـ model | عند الشركة
+n: t 72 50 1 | Tools in a sandbox | on your machine || tools جوه sandbox | على جهازك
+n: s 72 88 2 | Company systems | reached with keys || أنظمة الشركة | بتوصلها بـ keys
+e: y h b
+e: h m b | text only || نص بس
+e: h t b | commands || أوامر
+e: h s b | requests || طلبات
+!warn Permissions are the most important safety setting you control. Keep API keys in environment variables or a secrets manager, never in a prompt. || الـ permissions أهم إعداد أمان في إيدك. حط الـ API keys في environment variables أو secrets manager، مش في الـ prompt.
+== cols : Hosted or open weights? || Hosted ولا open weights؟
+* Hosted, proprietary || Hosted ومقفول
+- The GPT, Claude and Gemini families, used as a service. || عائلات GPT و Claude و Gemini، بتستخدمها كخدمة.
+- Highest quality with nothing to install. || أعلى جودة ومن غير ما تنزّل حاجة.
+- Your data leaves the building, and the provider can retire a model. || الـ data بتخرج من عندك، والشركة ممكن توقف model.
+* Open weights || Open weights
+- Families such as Qwen, Gemma, Llama, Mistral and gpt-oss that you can download. || عائلات زي Qwen و Gemma و Llama و Mistral و gpt-oss تقدر تنزّلها.
+- You control the data and the version. || إنت متحكم في الـ data والإصدار.
+- You own the hardware, updates and security. Licences differ. || الـ hardware والتحديثات والأمان عليك. والرخص بتختلف.
+!warn PDK files, rule decks and design databases are usually under NDA. "The tool let me upload it" is not an approval. Ask which providers and data classes your company allows. || ملفات الـ PDK والـ rule decks والـ design databases غالبًا تحت NDA. "الأداة سابتني أرفعها" مش موافقة. اسأل شركتك أنهي providers وأنهي أنواع data مسموحة.
+
+# Check yourself || اختبر نفسك
+== myth : Five beliefs to drop today || خمس أفكار سيبها من النهارده
+- The model learns from my chats. | The weights are frozen. Saved memory is text pasted back into the context. || الـ model بيتعلم من الـ chats بتاعتي. | الـ weights ثابتة. الـ memory نص محفوظ بيترجع للـ context.
+- It looks things up in a database of facts. | It predicts likely text. It looks things up only when a search tool is connected. || بيدوّر في database فيها حقايق. | بيتوقع نص محتمل. بيدوّر بس لو متوصّل بـ search tool.
+- A confident tone means it is sure. | Tone and truth are separate. Ask for the source and open it. || لو بيتكلم بثقة يبقى متأكد. | الأسلوب حاجة والحقيقة حاجة. اطلب المصدر وافتحه.
+- Temperature zero removes errors. | It removes variety. The errors stay and repeat. || temperature بصفر بتلغي الأخطاء. | بتلغي التنوّع. الأخطاء بتفضل وبتتكرر.
+- A bigger context window means better answers. | More room also holds more noise. Relevant text matters more than volume. || context window أكبر يعني إجابات أحسن. | المساحة الأكبر بتشيل دوشة أكتر. المهم النص المناسب مش الكمية.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- A flow uses 400 hand-written regular expressions and a waiver database. Is it AI? | No. It is rule-based automation, because people wrote every rule. || flow فيه 400 regular expression مكتوبة بالإيد و waiver database. ده AI؟ | لأ. ده rule-based automation، عشان الناس كتبت كل القواعد.
+- Your parser reports "unexpected end of JSON" on some replies. What do you check first? | The stop reason. `max_tokens` means the reply was cut off. || الـ parser بيقول "unexpected end of JSON" في شوية ردود. تبص على إيه الأول؟ | الـ stop reason. `max_tokens` يعني الرد اتقطع.
+- A call has 10,000 tokens in and 1,000 out, at $2 and $10 per million. What does it cost? | 0.02 + 0.01 = $0.03. || call فيه 10,000 token داخلة و 1,000 طالعة، بسعر $2 و $10 للمليون. بكام؟ | 0.02 + 0.01 = $0.03.
+- The same model reads your folder in a CLI but not through the API. Why? | The CLI is a harness with file tools. The API gives you only the model. || نفس الـ model بيقرا الـ folder في الـ CLI ومش بيقراه من الـ API. ليه؟ | الـ CLI عبارة عن harness معاه file tools. الـ API بيدّيك الـ model بس.
+== recap : What to remember || اللي تفتكره
+- If you can write the rule, write the rule. Use AI for messy input and first drafts. || لو تقدر تكتب القاعدة، اكتبها. استخدم الـ AI للـ input المش منظم والمسودات.
+- A model is an architecture plus frozen weights. Your prompt changes only the context. || الـ model هو architecture ومعاها weights ثابتة. الـ prompt بيغيّر الـ context بس.
+- It predicts one token at a time, and everything else is software around that. || بيتوقع token واحد كل مرة، والباقي software حواليه.
+- Input fills the window, output drives the wait, and both have a price. || الـ input بيملا الـ window، والـ output بيحدد الانتظار، والاتنين بفلوس.
+- Check the stop reason and log the usage on every call. || بص على الـ stop reason وسجّل الـ usage في كل call.
+- Generated, verified and correct here are three different things. || اتكتبت واتراجعت وصح هنا: تلات حاجات مختلفة.
+@src Claude API: Handling stop reasons https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons

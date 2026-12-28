@@ -222,10 +222,10 @@
      "kind": "checkpoint",
      "question": "B fixes 14 cases A failed and breaks 2 that A passed. What does that suggest?",
      "options": [
-      "Still noise for sure",
+      "Still noise for sure, with this few cases",
       "Strong evidence B is better on this kind of case",
-      "A is better",
-      "Nothing; ignore disagreements"
+      "A is better, since B broke two of A's passes",
+      "Nothing; disagreements should be ignored"
      ],
      "answer": 1,
      "why": "14 vs 2 is very unlikely under 'equally good' (exact p ≈ 0.004).",
@@ -507,10 +507,10 @@
    {
     "q": "A: 21/30, B: 24/30 on the same cases; B fixed 5, broke 2. Conclusion?",
     "options": [
-     "B is clearly better",
+     "B is clearly better, since 24 beats 21",
      "Not yet shown (McNemar p ≈ 0.45)",
-     "A is better",
-     "Statistics can't help"
+     "A is better, since B broke two cases",
+     "Statistics can't help with only 30 cases"
     ],
     "answer": 1,
     "why": "5 vs 2 disagreements is weak evidence."
@@ -518,10 +518,10 @@
    {
     "q": "In a paired comparison, which cases carry the information?",
     "options": [
-     "Cases where both pass",
+     "Cases where both versions pass the test",
      "Cases where the versions disagree",
-     "Cases where both fail",
-     "All equally"
+     "Cases where both versions fail the test",
+     "All the cases carry equal information"
     ],
     "answer": 1,
     "why": "Agreements say nothing about which version is better."
@@ -540,10 +540,10 @@
    {
     "q": "A case passes on some runs and fails on others. Best practice?",
     "options": [
-     "Ignore it",
+     "Ignore it, since it passes some of the time",
      "Run several times and track it as flaky",
-     "Delete the case",
-     "Use the best run"
+     "Delete the case so the results stay stable",
+     "Use the best run and record that as the score"
     ],
     "answer": 1,
     "why": "Flaky cases often reveal ambiguity; costly errors should use the worst run."
@@ -551,10 +551,10 @@
    {
     "q": "Why use the Wilson interval for small samples?",
     "options": [
-     "It's always narrower",
+     "It's always narrower than the other intervals, at any sample size",
      "It behaves better than the simple normal formula for small n",
-     "It removes bias",
-     "It's required by law"
+     "It removes bias from the grader, which small samples tend to have",
+     "It's required by the standards that most eval reports must follow"
     ],
     "answer": 1,
     "why": "The simple formula misbehaves near 0%, 100% and small n."

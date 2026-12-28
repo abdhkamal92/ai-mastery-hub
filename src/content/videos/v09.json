@@ -141,10 +141,10 @@
      "predict": true,
      "question": "You upload a 2-hour lecture recording and ask for every formula mentioned. What should you expect?",
      "options": [
-      "A perfect list",
+      "A perfect list of every formula, in order of appearance",
       "A useful draft that may miss or garble some formulas",
-      "A refusal",
-      "Only the first ten minutes"
+      "A refusal, because recordings cannot be processed",
+      "Only formulas from the first ten minutes of the lecture"
      ],
      "answer": 1,
      "why": "Long multimodal input is powerful but lossy. Treat the output as a draft and spot-check against the recording.",
@@ -455,10 +455,10 @@
      "kind": "checkpoint",
      "question": "A notebook answer has a citation. When must you click it?",
      "options": [
-      "Never, it's grounded",
+      "Never, since the answer is grounded in your sources",
       "For anything you will publish, teach, or decide on",
-      "Only for numbers above 100",
-      "Only if the answer seems odd"
+      "Only for numbers above 100 or very precise values",
+      "Only if the answer seems odd or surprising to you"
      ],
      "answer": 1,
      "why": "Citations make checking cheap. For anything that matters, use them.",
@@ -503,9 +503,9 @@
     "q": "What does “source-grounded” mean in Gemini Notebook?",
     "options": [
      "Answers come from your uploaded sources, with citations",
-     "Answers are always correct",
-     "It searches the whole web",
-     "It never makes mistakes with tables"
+     "Answers are always correct for the files you upload",
+     "It searches the whole web and then cites the best pages",
+     "It never makes mistakes with tables or numbers in sources"
     ],
     "answer": 0,
     "why": "Grounded answers are built from your sources. They can still misread them."
@@ -513,10 +513,10 @@
    {
     "q": "Which job suits a Gem best?",
     "options": [
-     "A one-off question",
+     "A one-off question you will never need to ask again",
      "Feedback on lab reports in a fixed format, every week",
-     "Browsing the web",
-     "Editing code in a repository"
+     "Browsing the web for the latest news on a fast topic",
+     "Editing code across many files in a large repository"
     ],
     "answer": 1,
     "why": "Gems save instructions for a job you repeat."
@@ -524,10 +524,10 @@
    {
     "q": "Why not build an automated pipeline on notebooks?",
     "options": [
-     "They are too slow",
+     "They are too slow to answer for automated jobs",
      "There is no public consumer API for notebooks",
-     "They forget sources",
-     "They only accept PDFs"
+     "They forget sources after a few days of use",
+     "They only accept PDFs, never other file types"
     ],
     "answer": 1,
     "why": "Use notebooks as an app; there is no public consumer API to automate them."
@@ -535,10 +535,10 @@
    {
     "q": "A cited answer says “no paper studies ageing effects.” What should you do?",
     "options": [
-     "Put it in your thesis",
+     "Put it in your thesis as a literature gap, citing the notebook",
      "Ask for the passages and check, because absence claims are risky",
-     "Ignore it",
-     "Ask a different notebook"
+     "Ignore it, since notebooks can never handle claims about absence",
+     "Ask a different notebook the same question and take the majority"
     ],
     "answer": 1,
     "why": "Claims that something is missing are the easiest to get wrong."
@@ -546,10 +546,10 @@
    {
     "q": "What is a fix rate?",
     "options": [
-     "The model's error code",
+     "The error code the model returns when a request fails",
      "The share of generated items you had to fix or discard",
-     "A Google pricing metric",
-     "Upload speed"
+     "A Google pricing metric used for the paid notebook plans",
+     "How fast new sources upload and index into a notebook"
     ],
     "answer": 1,
     "why": "It's your own quality baseline for generated material."

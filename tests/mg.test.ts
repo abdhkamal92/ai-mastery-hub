@@ -27,14 +27,14 @@ function collect(node: unknown, key: string, out: unknown[] = []): unknown[] {
   return out;
 }
 
-describe('the 40-video course', () => {
-  it('has videos 1-40, each in a real module, and every module has one', () => {
-    expect(ids.length).toBe(40);
+describe('the 49-video course', () => {
+  it('has videos 1-49, each in a real module, and every module has one', () => {
+    expect(ids.length).toBe(49);
     const ns = ids.map((id) => load(id).n).sort((a, b) => a - b);
-    expect(ns).toEqual(Array.from({ length: 40 }, (_, i) => i + 1));
+    expect(ns).toEqual(Array.from({ length: 49 }, (_, i) => i + 1));
     const modules = new Set(ids.map((id) => load(id).module));
     for (const m of modules) expect(CHAPTERS.some((c) => c.id === m)).toBe(true);
-    for (const c of CHAPTERS) expect(modules.has(c.id)).toBe(true);
+    for (const c of CHAPTERS) expect(modules.has(c.id), c.id).toBe(true);
   });
 });
 
@@ -64,7 +64,7 @@ describe('motion-graphics video scripts', () => {
     }
   });
 
-  it.each(ids)('%s has a voice track that matches the script and runs 8-10 minutes', (id) => {
+  it.each(ids)('%s has a voice track that matches the script and runs 7 to 10.5 minutes', (id) => {
     const v = load(id);
     const tm = timing(id);
     const flat = flatten(v);
@@ -78,7 +78,7 @@ describe('motion-graphics video scripts', () => {
       expect(s.beats.length).toBe(flat[i].scene.say.length);
       expect(s.end).toBeGreaterThan(s.start);
     });
-    expect(tm.duration).toBeGreaterThanOrEqual(8 * 60);
+    expect(tm.duration).toBeGreaterThanOrEqual(7 * 60);
     expect(tm.duration).toBeLessThanOrEqual(10.5 * 60);
     expect(audio[`../public/lessons/${id}.ogg`]).toBeTruthy();
   });

@@ -148,10 +148,10 @@
      "predict": true,
      "question": "A script that checks every net name against a naming rule. Automation or AI?",
      "options": [
-      "AI, because there are thousands of nets",
+      "AI, because there are thousands of nets to check",
       "Automation, because the rule is known and exact",
-      "AI, because naming is language",
-      "Either, it makes no difference"
+      "AI, because naming is a kind of language",
+      "Either one, since it makes no real difference"
      ],
      "answer": 1,
      "why": "The rule is known and must be applied exactly. Volume alone is never a reason for AI.",
@@ -348,10 +348,10 @@
      "kind": "checkpoint",
      "question": "You correct the model five times in one chat. What has changed?",
      "options": [
-      "Its weights, slightly",
+      "Its weights, slightly, after each correction",
       "Only the context of this conversation",
-      "Its training data",
-      "Its architecture"
+      "Its training data, from your corrections",
+      "Its architecture, adapted to your style"
      ],
      "answer": 1,
      "why": "Corrections live in this conversation's context. Open a new chat and they are gone, unless a memory feature re-inserts them.",
@@ -591,10 +591,10 @@
    {
     "q": "Which job is the best fit for plain rule-based automation?",
     "options": [
-     "Summarising a long design review",
+     "Summarising a long design review for your managers",
      "Checking every net name against a fixed naming rule",
-     "Drafting replies to customer emails",
-     "Grouping free-text bug reports by theme"
+     "Drafting polite, personal replies to customer emails",
+     "Grouping free-text bug reports by their common theme"
     ],
     "answer": 1,
     "why": "The rule is known and must be applied exactly. Summaries, drafts and fuzzy grouping are where AI helps."
@@ -602,10 +602,10 @@
    {
     "q": "What turns a language model into an agent?",
     "options": [
-     "A bigger model",
+     "A bigger model with more parameters",
      "Software that runs it in a loop with tools",
-     "A lower temperature",
-     "Fine-tuning on your data"
+     "A lower temperature so it acts consistently",
+     "Fine-tuning it on examples of your own data"
     ],
     "answer": 1,
     "why": "Agentic is a property of the system: a loop, tools, and permissions around the model."
@@ -613,9 +613,9 @@
    {
     "q": "You paste your team's style guide into a chat. What changes?",
     "options": [
-     "The model's weights",
+     "The model's weights, for every future chat",
      "The context for this conversation only",
-     "The model's architecture",
+     "The model's architecture and its layers",
      "The provider's training data, immediately"
     ],
     "answer": 1,
@@ -624,10 +624,10 @@
    {
     "q": "In the hybrid pattern, who checks the numbers in an AI-drafted status report?",
     "options": [
-     "The model, by re-reading its answer",
+     "The model, by re-reading its own answer",
      "Deterministic software pulling from the source",
-     "Nobody, the draft is final",
-     "A second chat with the same model"
+     "Nobody; the AI draft is treated as final",
+     "A second chat with the same model and prompt"
     ],
     "answer": 1,
     "why": "AI proposes, software verifies. Numbers should come from the tracker, not from the model's text."

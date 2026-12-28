@@ -1,0 +1,152 @@
+# Workflow or agent || workflow ولا agent
+== cols : Known path, unknown path || طريق معروف، طريق مش معروف
+> A **workflow** follows steps you wrote. An **agent** finds its steps while working. Most good systems are workflows with one agent inside a single step. || الـ **workflow** بيمشي على خطوات إنت كتبتها. الـ **agent** بيلاقي خطواته وهو شغال. معظم الأنظمة الكويسة workflow وجواه agent واحد في خطوة واحدة.
+* Workflow || Workflow
+- "Every Monday: export, summarise, file" || "Every Monday: export, summarise, file"
+- The same cost each time || نفس التكلفة كل مرة
+- A failure points to one step || الفشل بيشاور على خطوة واحدة
+* Agent || Agent
+- "Find out why three corners fail" || "Find out why three corners fail"
+- The cost depends on what it finds || التكلفة على حسب هيلاقي إيه
+- A failure needs a trace to understand || الفشل محتاج trace عشان تفهمه
+!like A train and a taxi. You do not take a taxi when there is a train at the same time every day. || قطر وتاكسي. مش هتاخد تاكسي لو فيه قطر في نفس الميعاد كل يوم.
+== graph : One agent inside a workflow || agent واحد جوه workflow
+> Only the box in the middle is uncertain. Everything around it is ordinary code that you can test. || المربع اللي في النص بس هو اللي مش مضمون. كل اللي حواليه كود عادي تقدر تختبره.
+h: 330
+nh: 640
+n: a 9 40 0 | Nightly run | ends at 05:00 || الـ run الليلي | بيخلص 05:00
+n: b 29 40 1 | Code | list the failures || كود | يعد اللي فشل
+n: c 50 40 5 | Agent | find the likely cause || Agent | يلاقي السبب الغالب
+n: d 71 40 1 | Code | check the evidence || كود | يراجع الدليل
+n: e 91 40 0 | Report | in your mail at 07:00 || تقرير | في الـ mail 07:00
+n: h 71 88 4 | You | when evidence is weak || إنت | لما الدليل ضعيف
+e: a b
+e: b c
+e: c d
+e: d e
+e: d h
+
+# Reaching other systems || الوصول لأنظمة تانية
+== layers : The integration ladder || سلم الـ integration
+> Take the highest step that your system offers. Each step down is slower and breaks more easily. || خد أعلى درجة النظام بتاعك بيقدمها. كل درجة لتحت أبطأ وبتتكسر أسهل.
+- 1. API, as a small tool | Exact, fast, easy to test. | The wiki, tickets, a results database || 1. API كـ tool صغيرة | دقيق وسريع وسهل تختبره. | الـ wiki والـ tickets و database النتايج
+- 2. Command line in a sandbox | Powerful. Allow only listed commands. | git, simulators, report tools || 2. Command line في sandbox | قوي. اسمح بأوامر محددة بس. | git والـ simulators وأدوات التقارير
+- 3. MCP server | The same tool for every AI app. | When several apps or people need it || 3. MCP server | نفس الـ tool لكل AI app. | لما كذا app أو ناس محتاجينها
+- 4. Browser use | Works on web pages. Breaks when they change. | An old internal website || 4. Browser use | بيشتغل على صفحات ويب. بيتكسر لما تتغيّر. | موقع داخلي قديم
+- 5. Computer use | Screenshots, clicks, typing. | A viewer without any other way in || 5. Computer use | screenshots و clicks وكتابة. | viewer مالوش أي مدخل تاني
+== table : The price of each step || تمن كل درجة
+> Typical ranges, only to compare. Measure your own system. || أرقام تقريبية للمقارنة بس. قيس نظامك إنت.
+- Way | Time per action | Reliability | Main risk || الطريقة | وقت الـ action | الثبات | أكبر خطر
+- API | Under a second | High | A token with too many rights || API | أقل من ثانية | عالي | token بصلاحيات زيادة
+- Command line | Seconds | High | A dangerous command || Command line | ثواني | عالي | أمر خطير
+- MCP | About a second | High | An untrusted server || MCP | حوالي ثانية | عالي | server مش موثوق
+- Browser | Several seconds | Medium | Hostile text on a page || Browser | كذا ثانية | متوسط | نص خبيث في صفحة
+- Computer use | Several seconds per click | Lower | It acts as you, everywhere || Computer use | كذا ثانية لكل click | أقل | بيتصرف باسمك في كل حتة
+!warn Run screen control in a separate virtual machine, with an account that can reach only what the task needs. || شغّل التحكم في الشاشة في virtual machine لوحدها، وبحساب يوصل للي المهمة محتاجاه بس.
+== decide : Which way in? || أدخل منين؟
+- Is there an API or an export? | Use it. || فيه API أو export؟ | استخدمه.
+- Is there a batch mode or a command? | A sandboxed command line. || فيه batch mode أو أمر؟ | command line جوه sandbox.
+- Will more than one AI app need it? | Wrap it as an MCP server. || أكتر من AI app هيحتاجه؟ | لفّه كـ MCP server.
+- Is it only a web page? | Browser use, read-only first. || صفحة ويب بس؟ | browser use، والأول قراية بس.
+* Computer use in an isolated machine, with approval. || computer use في جهاز معزول وبموافقة.
+
+# Several agents || أكتر من agent
+== cols : Why split the work at all? || ليه تقسّم الشغل أصلًا؟
+> The benefit is not "more brains". It is separate, clean context windows, and work at the same time. || الفايدة مش "عقول أكتر". الفايدة context windows نضيفة ومنفصلة، وشغل في نفس الوقت.
+*- One agent reads 40 logs || agent واحد بيقرا 40 log
+- 40 × 5,000 = 200,000 tokens in one window || 40 × 5,000 = 200,000 token في window واحدة
+- Early logs are forgotten or mixed up || أول logs بتتنسي أو تتلخبط
+*+ Four helpers read 10 each || أربع مساعدين، كل واحد 10
+- 50,000 tokens each, in parallel || 50,000 token لكل واحد، مع بعض
+- Each returns 300 tokens || كل واحد بيرجّع 300 token
+- The lead reads 1,200 tokens || القائد بيقرا 1,200 token
+== graph : Orchestrator and subagents || orchestrator و subagents
+> The lead splits the task, briefs the helpers, and joins their answers. The helpers do not talk to each other. || القائد بيقسّم المهمة ويدّي كل مساعد briefing ويجمّع الإجابات. المساعدين مش بيكلموا بعض.
+h: 380
+nh: 540
+n: u 9 50 0 | Question || السؤال
+n: o 36 50 5 | Lead agent | plans and joins || Lead agent | يخطط ويجمّع
+n: a 70 14 1 | Helper 1 | papers 2024 || مساعد 1 | أبحاث 2024
+n: b 70 50 2 | Helper 2 | papers 2025 || مساعد 2 | أبحاث 2025
+n: c 70 86 3 | Helper 3 | vendor documents || مساعد 3 | مستندات الشركات
+e: u o b
+e: o a b | brief · summary || brief · ملخص
+e: o b b
+e: o c b
+!tip It fits broad reading. It does not fit writing one program together, where everyone needs to know every decision. || بينفع في القراية الواسعة. ومش بينفع في كتابة برنامج واحد سوا، لأن الكل محتاج يعرف كل قرار.
+== table : Four shapes of teamwork || أربع أشكال للشغل الجماعي
+- Shape | How it works | Good for | Watch out for || الشكل | بيشتغل إزاي | ينفع في | خلي بالك من
+- Orchestrator | One lead, several helpers | Broad research | Vague briefs, double work || Orchestrator | قائد وكذا مساعد | بحث واسع | briefs غامضة وشغل متكرر
+- Pipeline | Draft, review, format | Documents, reports | An early error travels on || Pipeline | draft ومراجعة و format | مستندات وتقارير | غلطة الأول بتكمل للآخر
+- Critic | One works, one attacks | Finding mistakes | Two models agreeing politely || Critic | واحد بيشتغل وواحد بينقد | إيجاد الأخطاء | اتنين models بيجاملوا بعض
+- Handoff | A receptionist passes you on | Support desks | Lost history || Handoff | استقبال بيحوّلك | خدمة العملاء | تاريخ المحادثة بيضيع
+== bars : What it costs || بيكلّف كام
+> Anthropic reported in 2025 that its agents used about 4 times the tokens of a chat, and its multi-agent research system about 15 times. || Anthropic قالت في 2025 إن الـ agents عندها بتستخدم حوالي 4 أضعاف tokens الـ chat، ونظام الـ multi-agent حوالي 15 ضعف.
+- Chat | 1 | 1× || Chat | 1 | 1×
+- One agent | 4 | about 4× || agent واحد | 4 | حوالي 4×
+* Multi-agent research | 15 | about 15× || Multi-agent research | 15 | حوالي 15×
+!fact So use it where the answer is worth much more than the tokens, and where the parts are truly independent. || يعني استخدمه لما الإجابة تستاهل أكتر بكتير من الـ tokens، والأجزاء مستقلة بجد.
+== code : A brief that a helper can follow || brief المساعد يعرف يمشي عليه
+<<<
+GOAL
+Find published SRAM PUF bit error rates at 7 nm
+or below. You cover 2024 only.
+
+NOT YOUR JOB
+Other years, arbiter PUFs, security attacks.
+Other helpers do these.
+
+TOOLS     web search, page reader. No downloads.
+BUDGET    at most 15 searches.
+
+RETURN    a table: paper, node, error rate,
+          temperature range, link, exact quote.
+          Then one line: what you could not find.
+          Under 400 words.
+>>>
+- Write it for a contractor who cannot ask you anything. || اكتبه لـ contractor مايقدرش يسألك.
+- "Not your job" prevents double work. || جملة "Not your job" بتمنع الشغل المتكرر.
+- A budget stops endless searching. || الميزانية بتوقف البحث اللي مابيخلصش.
+- The exact quote protects facts on the way back. || الـ quote بالحرف بيحمي المعلومة وهي راجعة.
+== cards : Four new ways to fail || أربع طرق فشل جديدة
+- Double work | Two helpers search for the same thing. | Fix the split || شغل متكرر | اتنين بيدوّروا على نفس الحاجة. | صلّح التقسيم
+- Lost detail | "Up to 5%, only at 125°C" comes back as "5%". | Ask for quotes || تفاصيل ضاعت | "Up to 5%, only at 125°C" بترجع "5%". | اطلب quotes
+- Disagreement | Two answers, no rule to choose. | Write a tie-break rule || اختلاف | إجابتين ومفيش قاعدة تختار. | اكتب قاعدة للحسم
+- Hard to debug | The error is in one of five transcripts. | One trace id for all || صعب تتبعه | الغلط في واحد من خمس transcripts. | trace id واحد للكل
+
+# Deciding with numbers || القرار بالأرقام
+== table : A weighted decision matrix || مصفوفة قرار بأوزان
+> Nightly failure triage, three designs. Scores from 1 to 5, multiplied by the weight. || فرز الفشل كل ليلة، بتلات تصميمات. درجات من 1 لـ 5 مضروبة في الوزن.
+- Criterion | Weight | Workflow | Workflow with one agent | Multi-agent || المعيار | الوزن | Workflow | Workflow فيه agent | Multi-agent
+- Finds the real cause | 4 | 2 → 8 | 4 → 16 | 5 → 20 || بيلاقي السبب الحقيقي | 4 | 2 → 8 | 4 → 16 | 5 → 20
+- Easy to test | 3 | 5 → 15 | 4 → 12 | 2 → 6 || سهل تختبره | 3 | 5 → 15 | 4 → 12 | 2 → 6
+- Cost per night | 2 | 5 → 10 | 4 → 8 | 1 → 2 || تكلفة الليلة | 2 | 5 → 10 | 4 → 8 | 1 → 2
+- Team can maintain it | 3 | 5 → 15 | 4 → 12 | 2 → 6 || الفريق يقدر يصونه | 3 | 5 → 15 | 4 → 12 | 2 → 6
+- **Total** | 12 | **48** | **48** | **34** || **المجموع** | 12 | **48** | **48** | **34**
+== steps : Test how strong the decision is || اختبر القرار قوي قد إيه
+> 48 against 48. Move one weight and look again. This is **sensitivity analysis**. || 48 قدام 48. حرّك وزن واحد وبص تاني. ده اسمه **sensitivity analysis**.
+- "Finds the real cause" goes from 4 to 5 | 50 against 52 || "بيلاقي السبب الحقيقي" من 4 لـ 5 | 50 قدام 52
+- "Cost per night" goes from 2 to 3 | 53 against 52 || "تكلفة الليلة" من 2 لـ 3 | 53 قدام 52
+- Multi-agent, in every version | always last || الـ Multi-agent في كل الحالات | دايمًا الأخير
+- What you can say | "Not multi-agent" is a strong result || اللي تقدر تقوله | "مش multi-agent" نتيجة قوية
+- What you cannot say | that one of the first two is better || اللي ماتقدرش تقوله | إن واحد من الأولانيين أحسن
+- So build the simple workflow and add the agent when it misses causes | start simple || فاعمل الـ workflow البسيط، وضيف الـ agent لما يفوته أسباب | ابدأ بسيط
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Five agents are five times better. | They cost more, and they help only with independent parts. || خمس agents أحسن خمس مرات. | تكلفتهم أكتر، وبيفيدوا بس في الأجزاء المستقلة.
+- Give each agent a job title, and it is a team. | A clear brief and a budget make the difference, not the title. || ادّي كل agent لقب وظيفي يبقى فريق. | الـ brief الواضح والميزانية هم الفرق، مش اللقب.
+- Computer use can replace integrations. | It is the last choice: slow, fragile, broad rights. || الـ computer use بيغني عن الـ integrations. | ده آخر اختيار: بطيء وهش وصلاحياته واسعة.
+- The matrix made the decision. | It shows your judgement. Test the weights. || المصفوفة هي اللي قررت. | هي بتوضّح حكمك. اختبر الأوزان.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- An old viewer has no API and no batch mode. What do you do? | Computer use in an isolated machine, with approval before it submits. || viewer قديم من غير API ولا batch mode. تعمل إيه؟ | computer use في جهاز معزول، وموافقة قبل الإرسال.
+- Three helpers return the same five papers. What is wrong? | The split. Divide by year or topic, and say what is not theirs. || تلات مساعدين رجّعوا نفس الخمس أبحاث. الغلط فين؟ | التقسيم. قسّم بالسنة أو الموضوع، وقول إيه مش بتاعهم.
+- A chat costs 1 cent. What will multi-agent research cost, roughly? | About 15 cents. || الـ chat بسنت. الـ multi-agent research بكام تقريبًا؟ | حوالي 15 سنت.
+- A small weight change flips the winner. What does that tell you? | The two options are about equal. Choose the simpler. || تغيير صغير في وزن قلب الفايز. ده معناه إيه؟ | الاتنين متساويين تقريبًا. اختار الأبسط.
+== recap : What to remember || اللي تفتكره
+- Known order: workflow. Unknown path: agent. || ترتيب معروف: workflow. طريق مش معروف: agent.
+- API, then command line, MCP, browser, screen. || API، وبعده command line و MCP و browser والشاشة.
+- Split work to keep contexts clean. || قسّم الشغل عشان الـ contexts تفضل نضيفة.
+- Independent parts only. || الأجزاء المستقلة بس.
+- A brief needs goal, limits, budget, format. || الـ brief محتاج هدف وحدود وميزانية و format.
+- When two designs tie, build the simpler one. || لما تصميمين يتعادلوا، اعمل الأبسط.
