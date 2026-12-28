@@ -63,7 +63,7 @@
   "options": [
    "“You are a world-class expert in this field.”",
    "“If the report doesn't say, write ‘not stated’.”",
-   "“Think very carefully before you answer this.”",
+   "“Think very carefully, step by step, before you answer.”",
    "“Be concise and keep the answer short.”"
   ],
   "answer": 1,
@@ -117,7 +117,7 @@
   "module": "b1",
   "q": "Your project has an old spec and the current spec in its files. What happens?",
   "options": [
-   "Claude always picks the newest file automatically",
+   "Claude always picks the newest file automatically for you",
    "Answers can mix the two; keep files current and few",
    "Nothing, since project files are ignored in chat",
    "The project refuses to answer until you choose"
@@ -204,7 +204,7 @@
    "Tool A is better, since its answer was brilliant and B's was weak",
    "Almost nothing yet: one task, different days, maybe different setups",
    "Tool B is broken and should be reported to the vendor right away",
-   "Switch everything to Tool A from now on and cancel Tool B today"
+   "Switch everything to Tool A from now on, and cancel Tool B right away"
   ],
   "answer": 1,
   "why": "One task on different days with different context is an anecdote. You need the same inputs and several tasks."
@@ -383,7 +383,7 @@
   "module": "a4",
   "q": "Recall at 5 is 60%. Before touching the prompt, what should you try?",
   "options": [
-   "A bigger generation model for better answers",
+   "A bigger generation model, so the answers get better",
    "Chunking changes, hybrid search, or a larger k",
    "Higher temperature so it explores more chunks",
    "Shorter answers so less can go wrong"
@@ -512,7 +512,7 @@
    "Execution: the tool that enforces the rule failed to run",
    "Context: the rule was lost in compaction and not reloaded",
    "Environment: the machine it runs on was reset overnight",
-   "Observability: nobody was watching the logs at that hour"
+   "Observability: nobody was watching the logs at that late hour"
   ],
   "answer": 1,
   "why": "Rules must be reloaded from files every session or protected from compaction; that's the context job."
@@ -736,7 +736,7 @@
    "Too many cases, so the eval takes too long to run",
    "They're cleaner than real use, so scores look too good",
    "JSON output is too slow to grade for 40 questions",
-   "None; 40 questions written with care are plenty"
+   "None; 40 questions written with real care are always plenty"
   ],
   "answer": 1,
   "why": "Invented cases miss the messiness, ambiguity and edge cases of real inputs."
@@ -973,7 +973,7 @@
   "options": [
    "To look impressive in the review meeting and win the budget for it",
    "Successful tools spread; you need to know if cost still makes sense",
-   "Providers require it before they agree to raise your rate limits",
+   "Providers require it before they agree to raise your API rate limits",
    "It doesn't matter much; cost always scales well with more users"
   ],
   "answer": 1,
@@ -1027,7 +1027,7 @@
   "module": "c1",
   "q": "Three months in, usage is high but nobody can name a task that improved. What does that suggest?",
   "options": [
-   "Success: high usage means that the rollout has worked well",
+   "Success: high usage alone means that the rollout has worked well",
    "Activity without value: revisit use cases and measure outcomes",
    "Buy more licences so that more people can use it every day",
    "Ban AI, since it clearly isn't helping anyone in the team"

@@ -188,7 +188,7 @@
      "options": [
       "“You are a world-class expert in this field.”",
       "“If the report doesn't say, write ‘not stated’.”",
-      "“Think very carefully before you answer this.”",
+      "“Think very carefully, step by step, before you answer.”",
       "“Be concise and keep the answer short.”"
      ],
      "answer": 1,

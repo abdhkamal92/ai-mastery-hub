@@ -3,7 +3,7 @@ import practice from '../content/videos/practice.json';
 import type { QuizQuestion } from '../content/types';
 import arManifest from '../content/ar/manifest.json';
 import type { LessonLang } from './settings';
-import type { MgVideo, VideoTiming } from './mg';
+import { withEnglishQuestions, type MgVideo, type VideoTiming } from './mg';
 
 export interface VideoMeta { module: string; n: number; title: string; chapters: number; duration: number; hash: string; bytes: number }
 
@@ -40,8 +40,9 @@ export async function loadVideo(id: string, lang: LessonLang = 'en'): Promise<{ 
   const ar = videoLang(id, lang) === 'ar';
   const load = ar ? arScripts[`../content/ar/videos/${id}.json`] : scripts[`../content/videos/${id}.json`];
   if (!load) throw new Error(`No video script for ${id}`);
+  const english = ar ? scripts[`../content/videos/${id}.json`] : undefined;
   const [video, timing] = await Promise.all([
-    load(),
+    english ? Promise.all([load(), english()]).then(([v, en]) => withEnglishQuestions(v, en)) : load(),
     fetch(`./lessons/${ar ? 'ar/' : ''}${id}.timing.json`).then((r) => {
       if (!r.ok) throw new Error(`Timing missing for ${id}`);
       return r.json() as Promise<VideoTiming>;

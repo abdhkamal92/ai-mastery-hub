@@ -707,16 +707,17 @@ function Sketch({ s, t, beat, beatStarts, clock }: K<'sketch'>) {
   return <div className="grid h-full w-full grid-cols-[1.1fr_1fr] items-center gap-[3cqw]">{right ? <>{text}{art}</> : <>{art}{text}</>}</div>;
 }
 
-function Checkpoint({ s, t, beat, beatStarts, rtl, chosen, onChoose }: K<'checkpoint'>) {
+/** Questions are always in English (see withEnglishQuestions), so this scene is laid out left to right. */
+function Checkpoint({ s, t, beat, beatStarts, chosen, onChoose }: K<'checkpoint'>) {
   const revealAt = beatStarts[1] ?? Infinity;
   const revealed = beat >= 1;
   const rv = enter(t, revealAt, 0.6);
   const L = 'ABCD';
   return (
-    <div className="flex h-full w-full flex-col">
+    <div className="flex h-full w-full flex-col" dir="ltr" lang="en">
       <div className="flex items-center gap-[1.2cqw]" style={rise(enter(t, 0, 0.5))}>
-        <span className="rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-[1.6cqw] py-[0.5cqw] text-[1.7cqw] font-black uppercase tracking-widest text-[#1a0f00]">{rtl ? (s.predict ? 'توقّع' : 'سؤال') : s.predict ? 'Predict' : 'Checkpoint'}</span>
-        <span className="text-[1.8cqw] text-blue-100/80">{rtl ? (revealed ? 'الإجابة أهي' : onChoose ? 'دوس على إجابتك' : 'وقّف وفكّر') : revealed ? 'Here is the answer' : onChoose ? 'Tap your answer' : 'Pause and think'}</span>
+        <span className="rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-[1.6cqw] py-[0.5cqw] text-[1.7cqw] font-black uppercase tracking-widest text-[#1a0f00]">{s.predict ? 'Predict' : 'Checkpoint'}</span>
+        <span className="text-[1.8cqw] text-blue-100/80">{revealed ? 'Here is the answer' : onChoose ? 'Tap your answer' : 'Pause and think'}</span>
       </div>
       <h3 className="mt-[1.4cqw] text-[3.2cqw] font-extrabold leading-tight" style={rise(enter(t, 0.15, 0.6))}>{s.question}</h3>
       <div className="mt-[2cqw] grid grid-cols-2 gap-[1.4cqw]">

@@ -25,19 +25,19 @@ describe('quiz options do not give the answer away by length', () => {
     const qs = CHAPTERS.flatMap((c) => c.quiz as Q[]);
     const { share, worst } = lengthBias(qs);
     // Random placement would make the right answer the longest about 25% of the time.
-    expect(share).toBeLessThanOrEqual(0.35);
+    expect(share).toBeLessThanOrEqual(0.28);
     expect(worst).toBeLessThanOrEqual(1.3);
   });
   it('video quizzes', () => {
     const { share, worst } = lengthBias(Object.values(videos).flatMap((v) => v.activities?.quiz ?? []));
-    expect(share).toBeLessThanOrEqual(0.35);
+    expect(share).toBeLessThanOrEqual(0.28);
     expect(worst).toBeLessThanOrEqual(1.3);
   });
   it('video checkpoints', () => {
     const cps = Object.values(videos).flatMap((v) => v.chapters.flatMap((c) => c.scenes)).filter((s) => s.kind === 'checkpoint' && s.options);
     const { share, worst } = lengthBias(cps.map((s) => ({ q: s.question ?? '', options: s.options!, answer: s.answer ?? 0 })));
     expect(cps.length).toBeGreaterThan(100);
-    expect(share).toBeLessThanOrEqual(0.35);
+    expect(share).toBeLessThanOrEqual(0.28);
     expect(worst).toBeLessThanOrEqual(1.3);
   });
 });

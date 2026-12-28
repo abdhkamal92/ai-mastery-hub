@@ -456,7 +456,7 @@
      "kind": "checkpoint",
      "question": "Recall at 5 is 60%. Before touching the prompt, what should you try?",
      "options": [
-      "A bigger generation model for better answers",
+      "A bigger generation model, so the answers get better",
       "Chunking changes, hybrid search, or a larger k",
       "Higher temperature so it explores more chunks",
       "Shorter answers so less can go wrong"

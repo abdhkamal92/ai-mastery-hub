@@ -116,7 +116,7 @@
       "Tool A is better, since its answer was brilliant and B's was weak",
       "Almost nothing yet: one task, different days, maybe different setups",
       "Tool B is broken and should be reported to the vendor right away",
-      "Switch everything to Tool A from now on and cancel Tool B today"
+      "Switch everything to Tool A from now on, and cancel Tool B right away"
      ],
      "answer": 1,
      "why": "One task on different days with different context is an anecdote. You need the same inputs and several tasks.",

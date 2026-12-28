@@ -156,7 +156,7 @@
       "Execution: the tool that enforces the rule failed to run",
       "Context: the rule was lost in compaction and not reloaded",
       "Environment: the machine it runs on was reset overnight",
-      "Observability: nobody was watching the logs at that hour"
+      "Observability: nobody was watching the logs at that late hour"
      ],
      "answer": 1,
      "why": "Rules must be reloaded from files every session or protected from compaction; that's the context job.",

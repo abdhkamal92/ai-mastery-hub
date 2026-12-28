@@ -176,3 +176,23 @@ export const fmtClock = (sec: number) => {
   const s = Math.max(0, Math.floor(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
+
+/**
+ * Questions are always shown in English, also in an Arabic video: the Arabic
+ * narration stays, but each checkpoint takes its question, options, answer and
+ * explanation from the English script at the same place. A checkpoint with no
+ * English twin keeps its own text.
+ */
+export function withEnglishQuestions(video: MgVideo, english: MgVideo): MgVideo {
+  return {
+    ...video,
+    chapters: video.chapters.map((ch, ci) => ({
+      ...ch,
+      scenes: ch.scenes.map((s, si) => {
+        const en = english.chapters[ci]?.scenes[si];
+        if (s.kind !== 'checkpoint' || en?.kind !== 'checkpoint' || en.options.length !== s.options.length) return s;
+        return { ...s, question: en.question, options: en.options, answer: en.answer, why: en.why };
+      }),
+    })),
+  };
+}

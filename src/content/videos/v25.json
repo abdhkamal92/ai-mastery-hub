@@ -131,7 +131,7 @@
       "Too many cases, so the eval takes too long to run",
       "They're cleaner than real use, so scores look too good",
       "JSON output is too slow to grade for 40 questions",
-      "None; 40 questions written with care are plenty"
+      "None; 40 questions written with real care are always plenty"
      ],
      "answer": 1,
      "why": "Invented cases miss the messiness, ambiguity and edge cases of real inputs.",
