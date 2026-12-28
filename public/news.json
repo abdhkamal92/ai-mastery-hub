@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T11:47:44.397Z",
+ "updatedAt": "2026-12-28T14:16:31.685Z",
  "sources": [
   {
    "source": "OpenAI News",
@@ -43,6 +43,35 @@
   }
  ],
  "items": [
+  {
+   "title": "Publishing Git repos with a static site generator",
+   "link": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+   "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP. Via Lobste.rs Tags: git , open-source",
+   "date": "2026-12-27T12:25:25.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
+  {
+   "title": "Endings and Beginnings",
+   "link": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+   "summary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction: Many of the people I worked with, learned fro",
+   "date": "2026-12-27T11:54:04.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": [
+    "agents"
+   ]
+  },
+  {
+   "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+   "link": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+   "summary": "My comment on You Can&#x27;t Force People to Fix Things: An Interview with Colin Percival &mdash; Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it",
+   "date": "2026-12-27T10:05:56.000Z",
+   "source": "Simon Willison",
+   "platform": "general",
+   "topics": []
+  },
   {
    "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
    "link": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
@@ -4948,43 +4977,6 @@
    "platform": "research",
    "topics": [
     "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Power Grid Representation for Large Language Models: A Case Study on Voltage Control",
-   "link": "https://arxiv.org/abs/2612.29486",
-   "summary": "arXiv:2612.29486v1 Announce Type: cross Abstract: Power system operation requires handling complex physical constraints and responding to unexpected events, where optimization-based tools may not always provide practical guidance. Large language models (LLMs) offer a new way to reason about such situations using natural-language descriptions of system states. In this paper, we explore different wa",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "An AI-Based Virtual Client for Educational Role-Playing in the Training of Online Counselors",
-   "link": "https://arxiv.org/abs/2612.29487",
-   "summary": "arXiv:2612.29487v1 Announce Type: cross Abstract: The paper presents the Virtual Client for Online Counseling (VirCo), a novel system for training online counselors through simulated client interactions. Addressing the rising need for digital communication skills in counseling, VirCo leverages large language models (LLMs) to create a chatbot that generates realistic responses from different client",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "research"
-   ]
-  },
-  {
-   "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
-   "link": "https://arxiv.org/abs/2612.29491",
-   "summary": "arXiv:2612.29491v1 Announce Type: cross Abstract: Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into source-grounded agent trajectories, with actions an",
-   "date": "2026-12-21T05:00:00.000Z",
-   "source": "arXiv cs.CL",
-   "platform": "research",
-   "topics": [
-    "paper",
-    "agents",
     "research"
    ]
   }
