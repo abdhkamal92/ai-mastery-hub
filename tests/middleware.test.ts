@@ -47,4 +47,17 @@ describe('site gate', () => {
     expect(passed(await req('/login/assets/index-a1.js'))).toBe(true);
     for (const p of ['/login/../news.json', '/login/%2e%2e/news.json', '/login/..%2fnews.json', '//news.json', '/login/assets/..%2f..%2findex.html', '/favicon.svg/x']) expect(passed(await req(p))).toBe(false);
   });
+  it('steps aside when SIGN_IN=off, and sends the old sign-in page home', async () => {
+    process.env.SIGN_IN = 'off';
+    try {
+      expect(passed(await req('/'))).toBe(true);
+      expect(passed(await req('/lessons/ar/v01.ogg'))).toBe(true);
+      const r = await req('/login/', undefined, { accept: 'text/html' });
+      expect(r.status).toBe(302);
+      expect(r.headers.get('location')).toBe('https://hub.test/');
+    } finally {
+      delete process.env.SIGN_IN;
+    }
+    expect((await req('/lessons/ar/v01.ogg')).status).toBe(401);
+  });
 });

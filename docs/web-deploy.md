@@ -27,6 +27,14 @@ A private website for one person. Supabase handles sign-in and stores progress a
 4. Settings → Deployment Protection: turn on **Vercel Authentication** for all deployments, so preview addresses also need a Vercel sign-in. The site's own sign-in still protects production.
 5. Daily news: Settings → Git → Deploy Hooks → create a hook for the `main` branch and copy its URL. In GitHub: Settings → Secrets and variables → Actions → New repository secret named `VERCEL_DEPLOY_HOOK` with that URL. The `Daily news` workflow then asks for one build a day, and every build fetches the 8 news sources (`npm run build:vercel`). Without the hook the news updates only when you push.
 
+### Without the site's sign-in page (how the owner runs it)
+
+Vercel Authentication alone can keep the site private: only someone signed in to Vercel as a member of the team gets in. Then:
+
+- Set `SIGN_IN` = `off`, and remove `VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY` and `OWNER_EMAIL`. The middleware steps aside and the app opens straight away.
+- Progress then stays on each device (as on Android). Moving it between devices is the backup export/import in Settings; there is no automatic sync.
+- Deployment Protection must stay on **All Deployments**. Turning it off makes the whole site public.
+
 Deploy through GitHub, not the Vercel CLI: the free plan limits CLI uploads to 100 MB of source, and the audio alone is about 180 MB. The documentation states that limit only for the CLI. If a GitHub deployment is ever refused for size, move `public/lessons/` to a private Supabase Storage bucket (1 GB on the free plan) and have `src/lib/videos.ts` use signed URLs.
 
 ## Check it
