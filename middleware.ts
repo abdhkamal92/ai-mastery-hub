@@ -6,6 +6,10 @@ declare const process: { env: Record<string, string | undefined> };
 /**
  * Runs before every request on Vercel. Only the owner's valid Supabase sign-in gets past it, so pages,
  * scripts, audio, slides and PDFs are all private. If anything is not configured, nothing is served.
+ *
+ * SIGN_IN=off turns this gate off, for a project that Vercel Authentication already protects
+ * (Settings → Deployment Protection → All Deployments). Leave the VITE_SUPABASE_* variables unset
+ * then too, so the app stays local and never sends you to the sign-in page.
  */
 const PUBLIC = /^\/(login\/(index\.html|assets\/[\w.-]+)?|favicon\.svg|icon-(192|512)\.png|manifest\.webmanifest)$/;
 
@@ -39,6 +43,7 @@ async function reject(request: Request): Promise<string | null> {
 
 export default async function middleware(request: Request): Promise<Response> {
   const url = new URL(request.url);
+  if (process.env.SIGN_IN === 'off') return url.pathname.startsWith('/login/') ? Response.redirect(new URL('/', url), 302) : next();
   if (PUBLIC.test(url.pathname)) return next();
   const why = await reject(request);
   // The login page asks here whether the site will let it in, so it can explain a refusal instead of looping.
