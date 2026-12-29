@@ -24,7 +24,7 @@ export default function Learn() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#000208_0%,#06123d_40%,#1035b8_80%,#2f8cff_100%)] p-5 text-white shadow-[0_30px_60px_-30px_rgba(16,53,184,.8)] sm:p-7">
+      <section className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#000208_0%,#06123d_40%,#29439f_80%,#4e8fe0_100%)] p-5 text-white shadow-[0_30px_60px_-30px_rgba(16,53,184,.8)] sm:p-7">
         <div className="grid items-center gap-4 md:grid-cols-[1fr_1.1fr]">
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-sky-300">Self-paced · {STAGES.length} stages · {MODULE_ORDER.length} modules</div>
@@ -48,7 +48,7 @@ export default function Learn() {
         return (
           <section key={s.id} aria-labelledby={`stage-${s.id}`}>
             <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#040b1f] via-[#0b1f5c] to-brand-700 text-white shadow-[0_20px_50px_-25px_rgba(16,53,184,.9)]">
-              <div className="grid md:grid-cols-[1.1fr_1fr]">
+              <div className="grid md:grid-cols-[1.1fr_1fr] xl:grid-cols-[1.7fr_1fr]">
                 <div className="p-5 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-300">
                     Stage {s.n} · Modules {moduleNo(s.modules[0])}–{moduleNo(s.modules[s.modules.length - 1])} · {st.complete}/{st.total} complete
@@ -66,13 +66,13 @@ export default function Learn() {
               </div>
             </motion.div>
 
-            <div className="mt-3 grid gap-3 lg:grid-cols-2">
+            <div className="mt-3 grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
               {s.modules.map((id) => <ModuleCard key={id} id={id} />)}
             </div>
 
             {/* Stage exam */}
             <div className={`mt-3 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center ${st.passed ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10' : st.unlocked ? 'border-brand-300 bg-brand-50 dark:border-sky-500/30 dark:bg-sky-500/10' : 'border-slate-200 bg-white/60 dark:border-white/10 dark:bg-white/[.03]'}`}>
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#0b2a7a] to-brand-500 text-lg text-white" aria-hidden>{st.passed ? '🏅' : st.unlocked ? '✎' : '🔒'}</div>
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#1c3169] to-brand-500 text-lg text-white" aria-hidden>{st.passed ? '🏅' : st.unlocked ? '✎' : '🔒'}</div>
               <div className="min-w-0 flex-1">
                 <div className="font-semibold">Stage {s.n} exam: {s.name}</div>
                 <div className="text-sm text-slate-600 dark:text-slate-400">

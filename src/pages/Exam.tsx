@@ -62,7 +62,7 @@ export default function Exam() {
   };
 
   const header = (
-    <header className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#1035b8_60%,#2f8cff_100%)] p-6 text-white shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)]">
+    <header className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#29439f_60%,#4e8fe0_100%)] p-6 text-white shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)]">
       <div className="text-xs font-semibold uppercase tracking-wider text-sky-200">Stage {stage.n} exam</div>
       <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{stage.name}</h1>
       <p className="mt-1 text-sm text-blue-100">{stage.outcome}</p>

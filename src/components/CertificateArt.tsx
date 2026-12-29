@@ -20,8 +20,8 @@ const CertificateArt = forwardRef<SVGSVGElement, { cert: Certificate }>(function
         <linearGradient id="cg-band" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#000208" />
           <stop offset="0.45" stopColor="#06123d" />
-          <stop offset="0.8" stopColor="#1035b8" />
-          <stop offset="1" stopColor="#2f8cff" />
+          <stop offset="0.8" stopColor="#29439f" />
+          <stop offset="1" stopColor="#4e8fe0" />
         </linearGradient>
         <linearGradient id="cg-gold" x1="0" x2="1">
           <stop offset="0" stopColor="#38bdf8" />
@@ -29,7 +29,7 @@ const CertificateArt = forwardRef<SVGSVGElement, { cert: Certificate }>(function
         </linearGradient>
       </defs>
       <rect width={CERT_W} height={CERT_H} fill="#ffffff" />
-      <rect x="18" y="18" width={CERT_W - 36} height={CERT_H - 36} fill="none" stroke="#0b2a7a" strokeWidth="2" />
+      <rect x="18" y="18" width={CERT_W - 36} height={CERT_H - 36} fill="none" stroke="#1c3169" strokeWidth="2" />
       <rect x="28" y="28" width={CERT_W - 56} height={CERT_H - 56} fill="none" stroke="#bfdbfe" strokeWidth="1" />
       {/* Header band */}
       <path d={`M28 28 H${CERT_W - 28} V170 C ${CERT_W * 0.7} 210, ${CERT_W * 0.3} 140, 28 190 Z`} fill="url(#cg-band)" />
@@ -43,13 +43,13 @@ const CertificateArt = forwardRef<SVGSVGElement, { cert: Certificate }>(function
       <text x="140" y="86" fill="#ffffff" fontSize="26" fontWeight="800" letterSpacing="0.5">AI Mastery Hub</text>
       <text x="140" y="112" fill="#bfdbfe" fontSize="15" fontWeight="600" letterSpacing="2">AI ACADEMY · SELF-PACED PROGRAM</text>
 
-      <text x={CERT_W / 2} y="268" textAnchor="middle" fill="#0b2a7a" fontSize="40" fontWeight="800" letterSpacing="3">CERTIFICATE OF COMPLETION</text>
+      <text x={CERT_W / 2} y="268" textAnchor="middle" fill="#1c3169" fontSize="40" fontWeight="800" letterSpacing="3">CERTIFICATE OF COMPLETION</text>
       <rect x={CERT_W / 2 - 90} y="286" width="180" height="4" rx="2" fill="url(#cg-gold)" />
       <text x={CERT_W / 2} y="336" textAnchor="middle" fill="#475569" fontSize="18">This records that</text>
       <text x={CERT_W / 2} y="398" textAnchor="middle" fill="#020617" fontSize="46" fontWeight="800">{cert.name}</text>
       <line x1={CERT_W / 2 - 260} y1="416" x2={CERT_W / 2 + 260} y2="416" stroke="#cbd5e1" strokeWidth="1.5" />
       <text x={CERT_W / 2} y="456" textAnchor="middle" fill="#334155" fontSize="18">completed Stage {stage.n} of the AI Academy,</text>
-      <text x={CERT_W / 2} y="496" textAnchor="middle" fill="#1035b8" fontSize="28" fontWeight="800">{stage.name}</text>
+      <text x={CERT_W / 2} y="496" textAnchor="middle" fill="#29439f" fontSize="28" fontWeight="800">{stage.name}</text>
       <text x={CERT_W / 2} y="532" textAnchor="middle" fill="#334155" fontSize="18">and passed the stage exam with a score of <tspan fontWeight="800" fill="#020617">{cert.score}%</tspan>.</text>
 
       {/* Modules */}

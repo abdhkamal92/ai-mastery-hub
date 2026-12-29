@@ -112,13 +112,24 @@ export function TrackArt({ track }: { track: TrackId }) {
 
 /** The path through the stages with a marker at the learner's position. */
 export function PathArt({ pct }: { pct: number }) {
+  // Two cubic segments; the second's first control point mirrors the first's last (the S command).
+  const SEG: [number, number][][] = [
+    [[20, 120], [90, 20], [150, 150], [220, 70]],
+    [[220, 70], [290, -10], [320, 40], [380, 30]],
+  ];
   const d = 'M20 120 C 90 20, 150 150, 220 70 S 320 40, 380 30';
+  const at = (seg: number, t: number) => {
+    const [a, b, c, e] = SEG[seg];
+    const u = 1 - t;
+    const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+    return { x: k[0] * a[0] + k[1] * b[0] + k[2] * c[0] + k[3] * e[0], y: k[0] * a[1] + k[1] * b[1] + k[2] * c[1] + k[3] * e[1] };
+  };
   const stops = [
-    { x: 20, y: 120, l: 'Start' },
-    { x: 128, y: 95, l: 'Foundations' },
-    { x: 220, y: 70, l: 'Applied' },
-    { x: 300, y: 45, l: 'Leadership' },
-    { x: 380, y: 30, l: 'Specialist' },
+    { ...at(0, 0), l: 'Start' },
+    { ...at(0, 0.5), l: 'Foundations' },
+    { ...at(1, 0), l: 'Applied' },
+    { ...at(1, 0.5), l: 'Leadership', above: true },
+    { ...at(1, 1), l: 'Specialist' },
   ];
   return (
     <svg viewBox="0 0 400 150" className="h-full w-full" aria-hidden>
@@ -136,7 +147,7 @@ export function PathArt({ pct }: { pct: number }) {
       {stops.map((s) => (
         <g key={s.l}>
           <circle cx={s.x} cy={s.y} r={5} fill={NAVY} stroke="#93c5fd" strokeWidth={2} />
-          <text x={s.x} y={s.y + 20} textAnchor={s.x > 360 ? 'end' : s.x < 40 ? 'start' : 'middle'} fontSize={11} fill="#dbeafe" fontWeight={600}>{s.l}</text>
+          <text x={s.x} y={'above' in s ? s.y - 11 : s.y + 20} textAnchor={s.x > 360 ? 'end' : s.x < 40 ? 'start' : 'middle'} fontSize={11} fill="#dbeafe" fontWeight={600}>{s.l}</text>
         </g>
       ))}
       <circle r={7} fill={CYAN}>
