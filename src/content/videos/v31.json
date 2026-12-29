@@ -1,7 +1,7 @@
 {
  "id": "v31",
  "module": "b6",
- "n": 31,
+ "n": 14,
  "title": "Your platform router",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 31 · Module 16 · Architecture & Leadership",
+     "module": "Video 14 · Module 4 · Foundations & expert use",
      "title": "Your platform router",
      "sub": "Which tool for which job, based on your own evidence",
      "say": [
@@ -190,7 +190,7 @@
       "For each job, write three short lines.",
       "The typical input and how large it is.",
       "The output you actually use, not just what is nice to read.",
-      "And two or three checkable criteria for good, exactly like the evals in module thirteen. These lines turn vague impressions into a test you can run."
+      "And two or three checkable criteria for good, exactly like the evals you will meet later in the course. These lines turn vague impressions into a test you can run."
      ]
     }
    ]
@@ -234,7 +234,7 @@
       }
      ],
      "say": [
-      "A fair comparison is simple, and it is the same discipline as video eight.",
+      "A fair comparison is simple, and it is the same discipline as comparing AI tools fairly.",
       "Pick three to five real inputs for one job.",
       "Use the same prompt in each tool. The app's open-in buttons help here: one prompt, sent to Claude, ChatGPT, Gemini, or Copilot.",
       "Score the outputs against your criteria, ideally without looking at which tool produced which.",
@@ -269,7 +269,7 @@
       "Tool A scores eight point six out of ten across five cases.",
       "Tool B, seven point nine.",
       "Tool C, eight point two.",
-      "Tool D, six point four. With only five cases, A and C are effectively tied, as module thirteen taught you. Choose between them on friction and data rules, and keep the other as backup."
+      "Tool D, six point four. With only five cases, A and C are effectively tied, as the evals module will show you. Choose between them on friction and data rules, and keep the other as backup."
      ]
     },
     {
@@ -416,7 +416,7 @@
      "say": [
       "Each subscription should earn its place. A simple model helps.",
       "Value equals the hours it saves you per month, times what an hour of your time is worth, minus its price.",
-      "The hard part is measuring hours saved honestly, including the time spent checking and fixing output, as video twenty-two showed.",
+      "The hard part is measuring hours saved honestly, including the time spent checking and fixing output.",
       "If two subscriptions do the same jobs on your card, one of them is probably not earning its price. The Subscription value calculator in this module does this arithmetic for you."
      ]
     },
@@ -484,7 +484,7 @@
       "Compare tools with the same inputs and the same prompt, score blind, and note the friction.",
       "Write the card: for each job, a default, a backup, and a data rule.",
       "Review it quarterly, or when a relevant major release appears.",
-      "And check that each subscription's hours saved justify its price. Next: how a modern language model is actually made."
+      "And check that each subscription's hours saved justify its price. Next: structured outputs, the bridge from using AI to building with it."
      ]
     }
    ]

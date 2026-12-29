@@ -1,7 +1,7 @@
 {
  "id": "v41",
  "module": "d1",
- "n": 41,
+ "n": 3,
  "title": "Inside an LLM",
  "chapters": [
   {
@@ -9,11 +9,11 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 41 · Module 23 · Specialist Topics",
+     "module": "Video 3 · Module 1 · Foundations & expert use",
      "title": "Inside an LLM",
      "sub": "Transformers, attention and MoE",
      "say": [
-      "In module one, a language model was a box. Tokens go in, and probabilities come out. Today we open that box.",
+      "So far, a language model was a box. Tokens go in, and probabilities come out. Today we open that box.",
       "You do not need this to write a good prompt. You do need it to understand why long context is expensive, and why output is slower than input.",
       "We will follow one token through the model, work through a small attention example, and size the memory behind a long conversation."
      ]
@@ -558,11 +558,11 @@
      "kind": "words",
      "lines": [
       "Now the box is *open*.",
-      "Next: models that *think* first."
+      "Next: prompting, instructions the model follows."
      ],
      "say": [
       "So now the box is open.",
-      "Next, we look at models that think before they answer."
+      "Next, we turn to prompting: how to write instructions the model follows."
      ]
     }
    ]

@@ -1,7 +1,7 @@
 {
  "id": "v07",
  "module": "b2",
- "n": 7,
+ "n": 9,
  "title": "ChatGPT building blocks",
  "chapters": [
   {
@@ -9,11 +9,11 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 7 · Module 4 · Foundations",
+     "module": "Video 9 · Module 3 · Foundations & expert use",
      "title": "ChatGPT building blocks",
      "sub": "Same ideas, different names",
      "say": [
-      "If you learned the Claude workspace in module three, you already know most of ChatGPT. The building blocks are parallel, with different names and different strengths.",
+      "If you learned the Claude workspace earlier in this module, you already know most of ChatGPT. The building blocks are parallel, with different names and different strengths.",
       "This video maps them one by one, so you can set ChatGPT up deliberately instead of by accident.",
       "And it ends with a twenty minute setup you can copy today.",
       "Loyalty to one tool is not the goal. Knowing which tool wins for which job, based on your own evidence, is."
@@ -341,7 +341,7 @@
       "ChatGPT also has two ways of doing work, not just answering.",
       "Agent mode operates a browser and tools to complete multi-step tasks, like gathering information across sites or filling in a form. It is designed to ask before consequential actions.",
       "Codex is OpenAI's coding agent. It works on tasks in a code repository and proposes changes for you to review.",
-      "The rules from video six apply unchanged: small tasks, clear checks, and your review before anything ships."
+      "The rules from the Claude Code video apply unchanged: small tasks, clear checks, and your review before anything ships."
      ]
     },
     {

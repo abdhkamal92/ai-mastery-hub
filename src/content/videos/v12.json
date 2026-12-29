@@ -1,7 +1,7 @@
 {
  "id": "v12",
  "module": "a3",
- "n": 12,
+ "n": 16,
  "title": "The tool-use loop",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 12 · Module 7 · Foundations",
+     "module": "Video 16 · Module 5 · Foundations & expert use",
      "title": "The tool-use loop",
      "sub": "How a model asks your code to act",
      "say": [
@@ -520,7 +520,7 @@
       "Name tools by intent, and say when to use them and when not to.",
       "Prefer fewer, sharper tools that return compact results.",
       "Write errors that tell the model how to fix the call.",
-      "And confirm anything that sends, deletes, pays, or publishes. That completes the Foundations stage. Next, Applied Systems, starting with retrieval."
+      "And confirm anything that sends, deletes, pays, or publishes. That completes the Foundations stage. Next, building AI systems, starting with retrieval."
      ]
     }
    ]

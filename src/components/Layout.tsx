@@ -89,7 +89,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <img src="./favicon.svg" alt="" className="h-9 w-9 animate-float drop-shadow-[0_6px_14px_rgba(56,189,248,.6)]" />
           <div>
             <div className="text-sm font-bold text-white">AI Mastery Hub</div>
-            <div className="text-xs text-blue-300">Foundations · Applied · Leadership</div>
+            <div className="text-xs text-blue-300">16 modules · 4 stages</div>
           </div>
         </NavLink>
         <button onClick={() => setSearchOpen(true)} className="mb-4 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-left text-sm text-blue-200 ring-1 ring-white/10 transition hover:bg-white/15">

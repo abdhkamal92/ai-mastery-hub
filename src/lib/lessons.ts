@@ -1,6 +1,7 @@
 /** Lessons, the daily check and the main goal: pure logic behind Home, the Academy and the lesson pages. */
 
-export interface Lesson { id: string; module: string; n: number; title: string; minutes: number }
+/** `chapter` is the source chapter the video was written for (its slide deck); `n` is its place in the module, from 1. */
+export interface Lesson { id: string; module: string; chapter: string; n: number; title: string; minutes: number }
 export interface ReadMark { max: number }
 
 /** A lesson is one video. It counts as done only after the video was watched AND its module's reading reached the end. */
@@ -13,12 +14,18 @@ export function lessonStarted(l: Pick<Lesson, 'id' | 'module'>, watched: Record<
 }
 
 /** All lessons in teaching order: modules in academy order, videos by their number. */
-export function buildLessons(order: string[], manifest: Record<string, { module: string; n: number; title: string; duration: number }>): Lesson[] {
+export function buildLessons(order: string[], manifest: Record<string, { module: string; chapter?: string; n: number; title: string; duration: number }>, partsOf: (module: string) => string[] = (m) => [m]): Lesson[] {
   const rank = new Map(order.map((m, i) => [m, i]));
-  return Object.entries(manifest)
+  const part = (m: { module: string; chapter?: string }) => Math.max(0, partsOf(m.module).indexOf(m.chapter ?? m.module));
+  const sorted = Object.entries(manifest)
     .filter(([, m]) => rank.has(m.module))
-    .map(([id, m]) => ({ id, module: m.module, n: m.n, title: m.title, minutes: Math.max(1, Math.round(m.duration / 60)) }))
-    .sort((a, b) => rank.get(a.module)! - rank.get(b.module)! || a.n - b.n);
+    .sort(([, a], [, b]) => rank.get(a.module)! - rank.get(b.module)! || part(a) - part(b) || a.n - b.n);
+  const seen = new Map<string, number>();
+  return sorted.map(([id, m]) => {
+    const n = (seen.get(m.module) ?? 0) + 1;
+    seen.set(m.module, n);
+    return { id, module: m.module, chapter: m.chapter ?? m.module, n, title: m.title, minutes: Math.max(1, Math.round(m.duration / 60)) };
+  });
 }
 
 /** The first lesson not done; a started one wins over an untouched one earlier in the list only if nothing before it is open. */

@@ -1,7 +1,7 @@
 {
  "id": "v06",
  "module": "b1",
- "n": 6,
+ "n": 8,
  "title": "From chat to system: skills and Claude Code",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 6 · Module 3 · Foundations",
+     "module": "Video 8 · Module 3 · Foundations & expert use",
      "title": "From chat to system",
      "sub": "Skills and Claude Code",
      "say": [
@@ -136,7 +136,7 @@
      "say": [
       "Think of it as a ladder.",
       "A chat, for one-off questions.",
-      "A project, when the context repeats. We covered that in video five.",
+      "A project, when the context repeats. We covered that in the last video.",
       "A skill, when the procedure repeats.",
       "And an agent like Claude Code, when the work lives in files and has to be run and checked. Climb only as high as the job needs."
      ]

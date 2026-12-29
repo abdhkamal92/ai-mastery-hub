@@ -1,7 +1,7 @@
 {
  "id": "v43",
  "module": "d3",
- "n": 43,
+ "n": 13,
  "title": "Images, video and voice",
  "chapters": [
   {
@@ -9,12 +9,12 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 43 · Module 25 · Specialist Topics",
+     "module": "Video 13 · Module 4 · Foundations & expert use",
      "title": "Images, video and voice",
      "sub": "How models see, hear and speak",
      "say": [
       "A multimodal model accepts more than text. You can give it an image, a document, audio, or video, and some models can also produce them.",
-      "One rule from module two still holds. Everything the model sees takes space in the context window. And what it cannot see clearly, it guesses.",
+      "One rule from the prompting module still holds. Everything the model sees takes space in the context window. And what it cannot see clearly, it guesses.",
       "So this video shows how a model sees, how to get reliable answers from pictures, and what makes a voice agent feel natural."
      ]
     },
@@ -518,7 +518,7 @@
       "For a long video, start with the transcript.",
       "Get technical diagrams from code that you can check.",
       "Choose chained voice when you need control, and speech to speech when natural conversation matters most.",
-      "And always ask for consent, and say when a voice is synthetic. Next: running models on your own machine."
+      "And always ask for consent, and say when a voice is synthetic. Next: your platform router."
      ]
     }
    ]

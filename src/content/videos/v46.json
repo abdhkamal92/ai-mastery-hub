@@ -1,7 +1,7 @@
 {
  "id": "v46",
  "module": "d6",
- "n": 46,
+ "n": 28,
  "title": "Agent frameworks and A2A",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 46 · Module 28 · Specialist Topics",
+     "module": "Video 28 · Module 9 · Building AI systems",
      "title": "Agent frameworks and A2A",
      "sub": "LangChain, LangGraph and agents that work together",
      "say": [
@@ -221,7 +221,7 @@
       "Here is a small agent that answers questions about stock. Its one tool is a normal Python function.",
       "Look at the marked lines. The function name, the types, and the short description under them are what the model sees.",
       "Then one call joins a model, a list of tools, and a system prompt. The loop itself is ready.",
-      "So everything you learned about writing tools in module seven still applies."
+      "So everything you learned about writing tools with tool use still applies."
      ]
     },
     {
@@ -570,7 +570,7 @@
      ],
      "say": [
       "If both agents are yours, and run in the same program, you do not need A two A. A function call is simpler.",
-      "Next video: how to keep an AI system healthy after launch."
+      "Next module: coding agents on real work."
      ]
     }
    ]

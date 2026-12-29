@@ -17,7 +17,7 @@ export function weekStart(iso: string): string {
   return addDays(iso, -dow);
 }
 
-/** Lab, quiz and review time per chapter on top of its reading minutes (calibrated so 5 h/week is about 17 weeks for all 31 modules). */
+/** Lab, quiz and review time per chapter on top of its reading minutes (calibrated so 5 h/week is about 17 weeks for the whole course; counted per source chapter folded into a module). */
 export const EXTRA_MINUTES = 70;
 
 /**
@@ -29,7 +29,7 @@ export function planSchedule(chapters: Chapter[], startIso: string, status: Reco
   const ordered = chapters; // already in module order
   let cursor = 0;
   return ordered.map((c) => {
-    const days = (c.minutes + EXTRA_MINUTES) / perDay;
+    const days = (c.minutes + EXTRA_MINUTES * (c.parts?.length ?? 1)) / perDay; // quiz and lab time for each folded-in chapter
     const s = Math.floor(cursor);
     const e = Math.max(s, Math.ceil(cursor + days) - 1);
     cursor += days;

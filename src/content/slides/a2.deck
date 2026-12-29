@@ -76,7 +76,7 @@ Classify each review comment as BLOCKER, FIX or NOTE.
 - User | The person | The task and its data | High || User | المستخدم | المهمة والـ data بتاعتها | عالية
 - Assistant | The model, earlier | What was already said | Context only || Assistant | الـ model قبل كده | اللي اتقال | context بس
 - Tool result or document | Anyone at all | Material to read | Treat as data || Tool result أو مستند | أي حد في الدنيا | مادة تتقري | عاملها كـ data
-!warn The ordering is a tendency, not a wall. Text inside a document can still steer the model. That gap is called prompt injection (Module 14). || الترتيب ده ميل مش حيطة. نص جوه مستند ممكن برضه يوجّه الـ model. الفجوة دي اسمها prompt injection (Module 14).
+!warn The ordering is a tendency, not a wall. Text inside a document can still steer the model. That gap is called prompt injection (Module 12). || الترتيب ده ميل مش حيطة. نص جوه مستند ممكن برضه يوجّه الـ model. الفجوة دي اسمها prompt injection (Module 12).
 
 # Long context || الـ context الطويل
 == line : Middle pages get less attention || الصفحات اللي في النص بتاخد انتباه أقل
@@ -172,3 +172,151 @@ mid: Keep every version in git || احفظ كل نسخة في git
 - Trim tool results. Loops multiply everything. || قصّر نتايج الـ tools. الـ loops بتضرب كل حاجة.
 - Important rules live in files. Critical rules live in code. || القواعد المهمة في ملفات. والقواعد الخطيرة في كود.
 - Change a prompt only against a test set. || غيّر الـ prompt بس قدام test set.
+
+# Two ways to be smarter || طريقتين تبقى أذكى
+== cols : A bigger brain, or more time || مخ أكبر، ولا وقت أكتر
+> A **reasoning model** writes a private working-out before it answers. It can try, notice an error and go back. || الـ **reasoning model** بيكتب مسودة خاصة قبل ما يجاوب. ممكن يجرّب ويلاحظ غلط ويرجع.
+* Training-time compute || Training-time compute
+- A larger, better-trained model || model أكبر ومتدرب أحسن
+- You pay in the price per token || بتدفع في سعر الـ token
+- The same for every question || نفس الحاجة لكل سؤال
+* Test-time compute || Test-time compute
+- More thinking on this one question || تفكير أكتر في السؤال ده
+- You pay in more tokens and more waiting || بتدفع tokens أكتر واستنى أكتر
+- Adjustable for each question || بيتظبط لكل سؤال
+!like An exam. One student knows more. Another has twenty more minutes and scrap paper. || امتحان. طالب عارف أكتر. وطالب تاني معاه عشرين دقيقة زيادة وورق مسودة.
+== cycle : What happens in the scrap paper || بيحصل إيه في ورقة المسودة
+> Written tokens become part of the context, so each step can use the previous ones. This is why thinking helps. || الـ tokens المكتوبة بتبقى جزء من الـ context، فكل خطوة تستخدم اللي قبلها. عشان كده التفكير بيفيد.
+mid: Then the visible answer || وبعدها الإجابة الظاهرة
+- Set up | What is asked? Which limits? || يجهّز | المطلوب إيه؟ والحدود إيه؟
+- Try a way | Calculate or construct. || يجرّب طريق | يحسب أو يبني.
+- Check | Does it satisfy all limits? || يراجع | بيحقق كل الحدود؟
+- Go back | If not, choose another way. || يرجع | لو لأ، يختار طريق تاني.
+== flow : How this ability is trained || القدرة دي بتتدرب إزاي
+> Reinforcement learning on tasks whose answers a program can check. DeepSeek-R1 is a well-documented public example. || Reinforcement learning على مهام برنامج يقدر يراجع إجابتها. و DeepSeek-R1 مثال منشور ومشروح كويس.
+- A hard problem | Mathematics, code. || مسألة صعبة | رياضيات أو كود.
+- Many attempts | Each with its own path. || محاولات كتير | كل واحدة بطريقها.
+- Automatic check | Tests pass, or the number is right. || مراجعة أوتوماتيك | الـ tests نجحت أو الرقم صح.
+- Reward | Paths that worked become more likely. || مكافأة | الطرق اللي نجحت احتمالها بيزيد.
+!fact Nobody has to write the perfect solution. It is enough to be able to check one. || محدش محتاج يكتب الحل المثالي. كفاية تعرف تراجع حل.
+
+# When it pays || إمتى يستاهل
+== quad : Think or answer at once? || يفكر ولا يجاوب على طول؟
+y: Cost of a mistake | High | Low || تمن الغلط | عالي | قليل
+x: Steps that depend on each other | One | Many || خطوات معتمدة على بعض | واحدة | كتير
+- Low effort plus a check | Reading an amount from an invoice. || effort قليل ومعاه check | قراية مبلغ من فاتورة.
+- High effort | Choosing a design, finding a rare bug. || effort عالي | اختيار تصميم أو bug نادر.
+- No thinking | Sorting mail, changing a format. || من غير تفكير | ترتيب mail أو تغيير format.
+- Medium effort | A plan for the week, a small script. || effort متوسط | خطة أسبوع أو script صغير.
+!tip Would a competent person need paper for this? If not, begin with little or no thinking. || حد شاطر محتاج ورقة وقلم عشان دي؟ لو لأ، ابدأ بتفكير قليل أو من غير.
+== table : Good fit, poor fit, cannot help || مناسب، مش مناسب، مش هيفيد
+- Task | Fit | Reason || المهمة | مناسب؟ | السبب
+- A floorplan with five conflicting limits | Good | Many ideas must be tried and rejected || floorplan بخمس شروط متعارضة | مناسب | أفكار كتير تتجرّب وتترفض
+- "Why does it fail only at −40°C?" | Good | A chain of causes || "ليه بيفشل عند −40°C بس؟" | مناسب | سلسلة أسباب
+- Put 500 comments into 6 groups | Poor | One small decision each || 500 comment في 6 مجموعات | مش مناسب | قرار صغير لكل واحد
+- Translate one line | Poor | Same result, more waiting || ترجمة سطر | مش مناسب | نفس النتيجة وانتظار أكتر
+- "What does our internal rule 7.3 say?" | Cannot help | The fact is not there || "قاعدة 7.3 الداخلية بتقول إيه؟" | مش هيفيد | المعلومة مش موجودة
+!warn Without the fact, more thinking gives you a more convincing guess. || من غير المعلومة، تفكير أكتر بيدّيك تخمين مقنع أكتر.
+== line : More thinking helps, then it stops helping || تفكير أكتر بيفيد وبعدين بيقف
+> Typical shape for a hard and an easy kind of task. Example curves. Measure your own. || الشكل المعتاد لمهام صعبة ومهام سهلة. منحنيات مثال. قيس مهامك إنت.
+x: Thinking tokens (thousands) || thinking tokens (بالألف)
+y: Correct answers (%) || إجابات صح (%)
+min: 30
+max: 100
+xt: 0 | 4 | 8 | 16
+yt: 40 | 60 | 80 | 100
+- Easy tasks || مهام سهلة | 0,94 1,95 2,95.5 4,95.5 8,95.5 16,95
+- Hard tasks || مهام صعبة | 0,42 1,55 2,64 4,74 8,81 16,84
+
+# Prompting it || تكتبله إزاي
+== cols : Give the goal, not the recipe || ادّيله الهدف مش الوصفة
+*- A recipe || وصفة
+- "First list the devices, then sort them by width, then…" || "First list the devices, then sort them by width, then…"
+- "Think step by step" || "Think step by step"
+- Your ten steps may contain the error || العشر خطوات بتوعك ممكن فيهم الغلط
+*+ A goal with limits || هدف بحدود
+- "Find a placement that satisfies these four limits." || "Find a placement that satisfies these four limits."
+- "Check the result against the table before you answer." || "Check the result against the table before you answer."
+- "If no solution exists, say which limit prevents it." || "If no solution exists, say which limit prevents it."
+!tip The check instruction gives the thinking something useful to do. || تعليمات المراجعة بتدّي التفكير حاجة مفيدة يعملها.
+== code : A complete request || طلب كامل
+<<<
+Goal
+Choose the wire width for a 2 mm supply line.
+
+Limits
+- current 12 mA, at most 0.8 mA per um of width
+- voltage drop at most 15 mV
+- sheet resistance 0.02 ohm per square
+- widths allowed: 5, 10, 15, 20, 30 um
+
+Before you answer
+Check both limits for the width you choose
+and for the next smaller one.
+
+Answer
+Width, drop in mV, which limit decides. One line each.
+>>>
+- Four hard limits, and no recipe. || أربع حدود واضحة ومفيش وصفة.
+- The check compares two neighbours, so it cannot be skipped easily. || المراجعة بتقارن اتنين جنب بعض فصعب تتفوت.
+- Next slide: solve it yourself. || الـ slide الجاية: حلّها بنفسك.
+== steps : Verify the answer yourself || راجع الإجابة بنفسك
+- Width from the current limit: 12 ÷ 0.8 | 15 µm or more || العرض من حد التيار: 12 ÷ 0.8 | 15 µm أو أكتر
+- Squares at 15 µm: 2000 ÷ 15 | 133.3 || squares عند 15 µm: 2000 ÷ 15 | 133.3
+- Resistance: 133.3 × 0.02 | 2.67 Ω || المقاومة: 133.3 × 0.02 | 2.67 Ω
+- Drop at 15 µm: 2.67 × 12 mA | 32 mV, too much || الـ drop عند 15 µm: 2.67 × 12 mA | 32 mV، كتير
+- Drop at 30 µm: 66.7 × 0.02 × 12 mA | 16 mV, still too much || الـ drop عند 30 µm: 66.7 × 0.02 × 12 mA | 16 mV، لسه كتير
+- Result | no listed width works: the drop limit prevents it || النتيجة | مفيش عرض مناسب: حد الـ drop هو المانع
+!fact A trap on purpose. A good answer says "no solution". That is why the prompt must allow it. || فخ مقصود. الإجابة الصح "مفيش حل". عشان كده الـ prompt لازم يسمح بيها.
+
+# Cost and control || التكلفة والتحكم
+== bars : The same visible answer, five effort levels || نفس الإجابة الظاهرة بخمس درجات effort
+> 1,000 tokens in, 500 visible tokens out. Example prices of $3 and $15 per million. The thinking amounts are examples. || 1,000 token داخلين و 500 ظاهرين. أسعار مثال $3 و $15 للمليون. وأرقام التفكير أمثلة.
+- No thinking | 1.05 | 1.05 cents || من غير تفكير | 1.05 | 1.05 سنت
+- Low: 500 thinking tokens | 1.8 | 1.8 || Low: 500 thinking tokens | 1.8 | 1.8
+- Medium: 1,500 | 3.3 | 3.3
+- High: 4,000 | 7.05 | 7.05
+* Max: 12,000 | 19.05 | 19.05
+!fact You pay for all thinking tokens as output, even if you see only a summary. || بتدفع كل الـ thinking tokens كـ output حتى لو شايف ملخص بس.
+== table : The control has different names || التحكم ليه أسامي مختلفة
+> Snapshot of December 2026. || الوضع في ديسمبر 2026.
+- Where | Setting | Note || فين | الإعداد | ملاحظة
+- Claude API | `effort`: low to max | Adaptive: it decides whether to think at all || Claude API | `effort`: من low لـ max | Adaptive: هو بيقرر يفكر ولا لأ
+- Older Claude models | A fixed token budget | Rejected by models from 4.7 onward || Claude models أقدم | ميزانية tokens ثابتة | مرفوضة من 4.7 وطالع
+- OpenAI API | Reasoning effort | The same idea || OpenAI API | Reasoning effort | نفس الفكرة
+- Gemini API | Thinking level | The same idea || Gemini API | Thinking level | نفس الفكرة
+- Chat apps | A menu near the text box | Names change often || تطبيقات الـ chat | menu جنب مكان الكتابة | الأسماء بتتغيّر كتير
+!warn Thinking and answer share one output limit. If the limit is small, the answer is cut off or never begins. || التفكير والإجابة ليهم نفس الـ output limit. لو صغير، الإجابة بتتقطع أو مابتبدأش.
+== cols : The thinking is not a confession || التفكير مش اعتراف
+> Anthropic gave models a hint and checked whether they admitted using it. Claude 3.7 Sonnet did in about 25% of cases, DeepSeek R1 in about 39%. || Anthropic ادّت models تلميح وشافت هيعترفوا إنهم استخدموه ولا لأ. Claude 3.7 Sonnet حوالي 25% من المرات، و DeepSeek R1 حوالي 39%.
+*+ Good for || ينفع في
+- Seeing that it misunderstood your request || تشوف إنه فهم طلبك غلط
+- Finding a missing fact in the prompt || تلاقي معلومة ناقصة في الـ prompt
+*- Not good for || ماينفعش في
+- Proving that the answer is right || إثبات إن الإجابة صح
+- Documenting why a decision was made || توثيق سبب قرار
+!tip Check the answer in another way: run it, recalculate it, or open the source. || راجع الإجابة بطريقة تانية: شغّلها أو احسبها أو افتح المصدر.
+== decide : How much effort should I set? || أحط effort قد إيه؟
+- Do you have an eval for this task? | Use the lowest level that passes. || عندك eval للمهمة دي؟ | استخدم أقل درجة بتنجح.
+- Does it run thousands of times a day? | Start low, raise only with evidence. || بتشتغل آلاف المرات في اليوم؟ | ابدأ low وزوّد بدليل بس.
+- Is it one important decision? | High, then check it yourself. || قرار واحد مهم؟ | High، وبعدها راجعه بنفسك.
+* Leave the default. || سيب الـ default.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Always use maximum effort. | For easy tasks you pay and wait for nothing. || دايمًا استخدم max effort. | في المهام السهلة بتدفع وتستنى على الفاضي.
+- Long thinking means it is right. | It can be long and wrong. || تفكير طويل يعني صح. | ممكن طويل وغلط.
+- Thinking replaces retrieval. | It cannot think of a fact it never saw. || التفكير بيغني عن الـ retrieval. | مش هيفكر في معلومة عمره ما شافها.
+- I must explain each step. | Explain the goal, the limits and the check. || لازم أشرح كل خطوة. | اشرح الهدف والحدود والمراجعة.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- 1,000 in at $3, 500 answer and 4,000 thinking at $15. Cost? | 0.003 + 0.0675 = $0.0705. || 1,000 in بـ $3، و 500 إجابة و 4,000 تفكير بـ $15. التكلفة؟ | 0.003 + 0.0675 = $0.0705.
+- The answer stops in the middle of a sentence. What do you check? | The output limit. Thinking used it up. || الإجابة وقفت في نص جملة. تراجع إيه؟ | الـ output limit. التفكير خلّصه.
+- Five runs give 42, 42, 17, 42, 42. What can you do? | Take the majority: self-consistency. || خمس مرات طلعوا 42، 42، 17، 42، 42. تعمل إيه؟ | خد الأغلبية: self-consistency.
+- It thinks well, but the policy number is wrong. Remedy? | Put the policy in the context. || بيفكر حلو بس رقم السياسة غلط. العلاج؟ | حط السياسة في الـ context.
+== recap : What to remember || اللي تفتكره
+- Thinking is time spent on one question. || التفكير وقت بيتصرف على سؤال واحد.
+- Many dependent steps: yes. Simple sorting: no. || خطوات كتير معتمدة على بعض: أيوه. ترتيب بسيط: لأ.
+- Goal, limits, check, and permission to say "impossible". || هدف وحدود ومراجعة، ويقدر يقول "مستحيل".
+- Thinking is billed as output. || التفكير بيتحاسب كـ output.
+- Choose the lowest effort that passes your eval. || اختار أقل effort ينجح في الـ eval.
+- Verify the answer, not the story. || راجع الإجابة مش الحكاية.

@@ -1,7 +1,7 @@
 {
  "id": "v25",
  "module": "a8",
- "n": 25,
+ "n": 32,
  "title": "Test sets and graders",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 25 · Module 13 · Applied Systems",
+     "module": "Video 32 · Module 11 · Quality, safety & operations",
      "title": "Test sets and graders",
      "sub": "Turning 'seems better' into a number",
      "say": [

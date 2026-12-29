@@ -1,7 +1,7 @@
 {
  "id": "v33",
  "module": "a11",
- "n": 33,
+ "n": 42,
  "title": "Prompt, RAG, tools or training?",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 33 · Module 17 · Architecture & Leadership",
+     "module": "Video 42 · Module 14 · Architecture & leadership",
      "title": "Prompt, RAG, tools or training?",
      "sub": "Choosing the right lever, cheapest first",
      "say": [

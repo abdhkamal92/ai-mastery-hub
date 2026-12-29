@@ -19,7 +19,7 @@
 **Q2_K**، يعني 3.2 bits: حوالي 3.0 GiB. توقّع خسارة واضحة في الجودة.
 الأحجام دي من الـ documentation بتاعة llama.cpp. خد بالك إن Q4 مش 4 bits بالظبط: الـ tensors المهمة بتفضل بـ precision أعلى.
 هيكفي؟
-تلات حاجات محتاجين memory: الـ **weights**، والـ **KV cache** (Module 23)، وشوية مساحة للشغل. لو كلهم مادخلوش في الـ GPU memory، جزء من الـ model بيشتغل على الـ CPU والسرعة بتقع جامد.
+تلات حاجات محتاجين memory: الـ **weights**، والـ **KV cache** (Module 1)، وشوية مساحة للشغل. لو كلهم مادخلوش في الـ GPU memory، جزء من الـ model بيشتغل على الـ CPU والسرعة بتقع جامد.
 مثال محلول: model حجمه 8B على GPU فيها 8 GB
 الـ weights على Q4_K_M: حوالي 4.6 GiB.
 الـ KV cache عند 8k tokens، بـ 128 KiB لكل token: 1 GiB.

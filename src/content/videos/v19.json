@@ -1,7 +1,7 @@
 {
  "id": "v19",
  "module": "a6",
- "n": 19,
+ "n": 24,
  "title": "MCP security",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 19 · Module 10 · Applied Systems",
+     "module": "Video 24 · Module 8 · Building AI systems",
      "title": "MCP security",
      "sub": "Every server is code running with someone's keys",
      "say": [
@@ -252,7 +252,7 @@
       "The user asks for a summary of new issues.",
       "One issue, filed by an outsider, contains instructions aimed at the model.",
       "A well-behaved model treats that text as data. But you cannot rely on the model alone.",
-      "So the harness adds a deterministic rule: during a read-only task, writes are blocked whatever the model decides. Module fourteen covers prompt injection in depth."
+      "So the harness adds a deterministic rule: during a read-only task, writes are blocked whatever the model decides. The security module covers prompt injection in depth."
      ]
     },
     {

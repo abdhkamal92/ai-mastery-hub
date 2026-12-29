@@ -1,6 +1,6 @@
 import type { Chapter } from './types';
 
-/** Stage 4, modules 28–31: building with frameworks, operating, governing and controlling AI tools. */
+/** Source chapters d6–d9, each folded into a module (see modules.ts): building with frameworks, operating, governing and controlling AI tools. */
 export const trackD2: Chapter[] = [
   {
     id: 'd6', track: 'D', week: 15, minutes: 110, asOf: '2026-12',
@@ -13,7 +13,7 @@ export const trackD2: Chapter[] = [
       'Explain what A2A adds next to MCP',
     ],
     blocks: [
-      { type: 'p', text: 'In Module 9 you saw that an agent is a model in a loop with tools. You can write that loop in about fifty lines. A **framework** gives you the parts that come after those fifty lines: saved state, retries, approvals, streaming, and connections to many models. It also adds a layer that you must learn, update and debug.' },
+      { type: 'p', text: 'In Module 7 you saw that an agent is a model in a loop with tools. You can write that loop in about fifty lines. A **framework** gives you the parts that come after those fifty lines: saved state, retries, approvals, streaming, and connections to many models. It also adds a layer that you must learn, update and debug.' },
       { type: 'h', text: 'Do you need a framework?' },
       { type: 'list', items: [
         '**One call, or a fixed chain of calls**: use the provider\'s SDK. No framework.',
@@ -30,7 +30,7 @@ export const trackD2: Chapter[] = [
       ] },
       { type: 'h', text: 'An agent in LangChain' },
       { type: 'code', lang: 'python', code: 'from langchain.agents import create_agent\nfrom langchain.tools import tool\n\n@tool\ndef get_stock(part_number: str) -> str:\n    """Return the stock level for one exact part number."""\n    return lookup(part_number)          # your own code\n\nagent = create_agent(\n    model="<provider>:<model>",\n    tools=[get_stock],\n    system_prompt="Answer stock questions. If a part is unknown, say so.",\n)\n\nresult = agent.invoke(\n    {"messages": [{"role": "user", "content": "Do we have TX-112?"}]}\n)\nprint(result["messages"][-1].content)' },
-      { type: 'p', text: 'The function name, the types and the docstring are what the model sees. Everything you learned about writing tools in Module 7 applies here without change.' },
+      { type: 'p', text: 'The function name, the types and the docstring are what the model sees. Everything you learned about writing tools in Module 5 applies here without change.' },
       { type: 'h', text: 'Middleware: your rules around the loop' },
       { type: 'p', text: '**Middleware** is code that runs at fixed points of the loop, before or after a model call or a tool call. This is where rules belong that must always hold. LangChain includes ready ones for the common needs.' },
       { type: 'list', items: [
@@ -56,11 +56,11 @@ export const trackD2: Chapter[] = [
       { type: 'list', items: [
         '**OpenAI Agents SDK**, **Claude Agent SDK** and **Google ADK**: made by the model providers. Each is the shortest path to its own platform.',
         '**Microsoft Agent Framework**: version 1.0 for .NET and Python came out in April 2026. It joins Semantic Kernel and AutoGen, which makes it the natural choice in a Microsoft environment.',
-        '**CrewAI**: describes agents as roles in a team. Quick for demonstrations. Check that the roles really improve the result (Module 12).',
+        '**CrewAI**: describes agents as roles in a team. Quick for demonstrations. Check that the roles really improve the result (earlier in this module).',
       ] },
       { type: 'p', text: 'Choose by these questions, in this order. Does it support my language and my models? Can I see every prompt it sends? Can I save and resume a run? How often do updates break it? Can I leave it later? Keep your tools and prompts in your own files, so that changing the framework does not mean starting again.' },
       { type: 'h', text: 'A2A: agents from different owners' },
-      { type: 'p', text: 'MCP (Module 10) connects an agent to **tools and data**. **A2A**, the Agent2Agent protocol, lets one agent hand a **task** to another agent that may run elsewhere, on another framework, in another company. Google published it in April 2025. Version 1.0 was fixed in March 2026, and it is now governed by the Agentic AI Foundation, next to MCP.' },
+      { type: 'p', text: 'MCP (Module 8) connects an agent to **tools and data**. **A2A**, the Agent2Agent protocol, lets one agent hand a **task** to another agent that may run elsewhere, on another framework, in another company. Google published it in April 2025. Version 1.0 was fixed in March 2026, and it is now governed by the Agentic AI Foundation, next to MCP.' },
       { type: 'list', items: [
         '**Agent Card**: a JSON file at `/.well-known/agent-card.json` that says who the agent is, what it can do and how to reach it.',
         '**Task**: the unit of work, with a state such as submitted, working, input required, completed, failed or rejected.',
@@ -145,7 +145,7 @@ export const trackD2: Chapter[] = [
       { type: 'h', text: 'Releasing a change' },
       { type: 'p', text: 'A prompt is code. So are the model name, the tool descriptions and the retrieval settings. Keep them under version control, and release them in steps.' },
       { type: 'list', items: [
-        '**1. Offline eval**: run the test set (Module 13). Block the release if a critical case fails.',
+        '**1. Offline eval**: run the test set (earlier in this module). Block the release if a critical case fails.',
         '**2. Shadow**: send a copy of real traffic to the new version, and do not show its answers.',
         '**3. Canary**: give it to 5% of users and compare the signals.',
         '**4. Full release**, with a way back in minutes. Practise going back before you need it.',

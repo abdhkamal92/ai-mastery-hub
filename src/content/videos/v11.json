@@ -1,7 +1,7 @@
 {
  "id": "v11",
  "module": "a3",
- "n": 11,
+ "n": 15,
  "title": "Structured outputs",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 11 · Module 7 · Foundations",
+     "module": "Video 15 · Module 5 · Foundations & expert use",
      "title": "Structured outputs",
      "sub": "When a program reads the answer",
      "say": [

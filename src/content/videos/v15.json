@@ -1,7 +1,7 @@
 {
  "id": "v15",
  "module": "a5",
- "n": 15,
+ "n": 20,
  "title": "Workflow patterns before agents",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 15 · Module 9 · Applied Systems",
+     "module": "Video 20 · Module 7 · Building AI systems",
      "title": "Workflow patterns before agents",
      "sub": "The simplest thing that works",
      "say": [

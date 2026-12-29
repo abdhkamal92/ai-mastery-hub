@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { moduleOf } from './content/modules';
 import ErrorBoundary from './components/ErrorBoundary';
 import Layout from './components/Layout';
 import { useSettings } from './lib/settings';
@@ -34,8 +35,19 @@ const ModuleReview = lazy(() => import('./pages/ModuleReview'));
 
 /** Remount the chapter page per chapter so quiz answers, notes and widgets never carry over. */
 function ChapterRoute() {
-  const { id } = useParams();
+  const { id = '' } = useParams();
+  const to = moduleOf(id);
+  if (to !== id) return <Navigate to={`/learn/${to}`} replace />;
   return <ChapterPage key={id} />;
+}
+
+/** Chapters merged into a module keep working links: send them to the module that now holds them. */
+function ModuleRedirect({ base, children }: { base: string; children: ReactNode }) {
+  const { id = '' } = useParams();
+  const to = moduleOf(id);
+  const loc = useLocation();
+  if (to !== id) return <Navigate to={`${base}/${to}${base === '/learn' ? '/review' : ''}${loc.search}`} replace />;
+  return <>{children}</>;
 }
 
 function LessonRoute() {
@@ -77,9 +89,9 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/learn" element={<Learn />} />
             <Route path="/learn/:id" element={<ChapterRoute />} />
-            <Route path="/learn/:id/review" element={<ModuleReview />} />
+            <Route path="/learn/:id/review" element={<ModuleRedirect base="/learn"><ModuleReview /></ModuleRedirect>} />
             <Route path="/lesson/:id" element={<LessonRoute />} />
-            <Route path="/slides/:id" element={<SlidesPage />} />
+            <Route path="/slides/:id" element={<ModuleRedirect base="/slides"><SlidesPage /></ModuleRedirect>} />
             <Route path="/lab" element={<Lab />} />
             <Route path="/arch" element={<ArchLabPage />} />
             <Route path="/review" element={<Review />} />

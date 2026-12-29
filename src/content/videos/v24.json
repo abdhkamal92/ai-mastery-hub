@@ -1,7 +1,7 @@
 {
  "id": "v24",
  "module": "a7",
- "n": 24,
+ "n": 27,
  "title": "Multi-agent patterns and failures",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 24 · Module 12 · Applied Systems",
+     "module": "Video 27 · Module 9 · Building AI systems",
      "title": "Multi-agent patterns and failures",
      "sub": "When splitting work pays, and when it multiplies problems",
      "say": [
@@ -306,7 +306,7 @@
       "A rough cost model helps you reason before building.",
       "Total cost is the lead agent's planning, plus the sum of every worker's cost, plus the synthesis.",
       "Each worker pays for its own brief and its own sources, so adding workers adds cost almost linearly.",
-      "And the lead pays again to read all the results. Estimate this before you build, using the calculators in module fifteen."
+      "And the lead pays again to read all the results. Estimate this before you build, using the calculators in the cost module."
      ]
     }
    ]
@@ -521,7 +521,7 @@
       "The cost is large: around fifteen times the tokens of a chat, in Anthropic's reported research system.",
       "The failures are duplicated work, lost caveats, missing tie-breaks, and hard debugging.",
       "Brief each subagent like a contractor: objective, scope, format, tools, and budget.",
-      "And start with a single agent, splitting only when contexts overflow. Next module: evaluation, how to know any of this works."
+      "And start with a single agent, splitting only when contexts overflow. Next: agent frameworks, and how agents from different owners talk."
      ]
     }
    ]

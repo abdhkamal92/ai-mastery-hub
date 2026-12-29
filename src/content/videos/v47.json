@@ -1,7 +1,7 @@
 {
  "id": "v47",
  "module": "d7",
- "n": 47,
+ "n": 34,
  "title": "LLMOps: healthy after launch",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 47 · Module 29 · Specialist Topics",
+     "module": "Video 34 · Module 11 · Quality, safety & operations",
      "title": "LLMOps: healthy after launch",
      "sub": "Tracing, monitoring and safe releases",
      "say": [
@@ -540,7 +540,7 @@
      ],
      "say": [
       "AI systems fail quietly. Your job is to make the failures visible.",
-      "Next video: responsible AI, and how to use these systems in a way that you can defend."
+      "Next module: hallucination and prompt injection."
      ]
     }
    ]

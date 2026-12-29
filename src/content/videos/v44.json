@@ -1,7 +1,7 @@
 {
  "id": "v44",
  "module": "d4",
- "n": 44,
+ "n": 40,
  "title": "Running models locally",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 44 · Module 26 · Specialist Topics",
+     "module": "Video 40 · Module 13 · Quality, safety & operations",
      "title": "Running models locally",
      "sub": "Quantization, Ollama and vLLM",
      "say": [
@@ -264,7 +264,7 @@
      "say": [
       "Will it fit? Take the same model, and a graphics card with eight gigabytes. Three things need memory.",
       "First, the weights. At Q four K M, about four point six gigabytes.",
-      "Second, the KV cache, from module twenty-three. At eight thousand tokens, one gigabyte.",
+      "Second, the KV cache, from the first module. At eight thousand tokens, one gigabyte.",
       "And third, some working space. Allow about one more. If they do not all fit, part of the model runs on the CPU, and the speed drops sharply."
      ]
     },
@@ -467,7 +467,7 @@
       "Quantization makes it smaller, and Q four K M is a common first choice.",
       "Add the weights, the cache, and the working space before you download.",
       "Divide the memory bandwidth by the model size to get the top speed.",
-      "And use Ollama for one person, and V L L M for many. Next: advanced RAG."
+      "And use Ollama for one person, and V L L M for many. That completes the operations stage. Next: how a modern language model is made."
      ]
     }
    ]

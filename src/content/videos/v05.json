@@ -1,7 +1,7 @@
 {
  "id": "v05",
  "module": "b1",
- "n": 5,
+ "n": 7,
  "title": "The Claude workspace",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 5 · Module 3 · Foundations",
+     "module": "Video 7 · Module 3 · Foundations & expert use",
      "title": "The Claude workspace",
      "sub": "Stop re-explaining yourself",
      "say": [
@@ -260,7 +260,7 @@
      "art": "pipeline",
      "side": "right",
      "title": "Connectors reach your tools",
-     "caption": "Many are built on MCP, the open protocol in Module 10.",
+     "caption": "Many are built on MCP, the open protocol in Module 8.",
      "lead": 1,
      "labels": [
       "Search your mail, files and code",
@@ -268,7 +268,7 @@
       "Only connect what the task needs"
      ],
      "say": [
-      "Connectors let Claude reach your other tools, like your files, your calendar, or your code host. Many are built on MCP, the open protocol we cover in module ten.",
+      "Connectors let Claude reach your other tools, like your files, your calendar, or your code host. Many are built on MCP, the open protocol we cover in the MCP module.",
       "With a connector, Claude can search your mail, documents, or repositories instead of waiting for you to paste them.",
       "It can also take actions, but only with the permissions you grant.",
       "So connect only what the task needs. Every extra connector is more context, more cost, and more risk."

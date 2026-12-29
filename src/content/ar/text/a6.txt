@@ -18,7 +18,7 @@
 الـ Security model
 الـ server بيشتغل بالـ credentials بتاعته: GitHub server معاه full-access token يقدر يعمل أي حاجة إنت تقدر تعملها.
 **الـ Tool poisoning**: server خبيث ممكن يخبّي تعليمات جوه وصف الـ tools. نزّل servers من مصادر بتثق فيها بس، وراجعها.
-نتايج الـ tools هي input مش موثوق فيه، وباب للـ prompt injection (Chapter A9).
+نتايج الـ tools هي input مش موثوق فيه، وباب للـ prompt injection (Module 12).
 لو جمعت بين server بيقرا private data و server يقدر يبعت data بره، يبقى عملت طريق لتسريب الـ data.
 قبل ما توصّل أي MCP server اسأل تلات أسئلة: مين كتبه، ومعاه credentials إيه، وإيه أسوأ حاجة يقدر يعملها؟
 تخصيص الـ agent بالملفات

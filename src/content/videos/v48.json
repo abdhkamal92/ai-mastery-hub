@@ -1,7 +1,7 @@
 {
  "id": "v48",
  "module": "d8",
- "n": 48,
+ "n": 37,
  "title": "Responsible AI in practice",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 48 · Module 30 · Specialist Topics",
+     "module": "Video 37 · Module 12 · Quality, safety & operations",
      "title": "Responsible AI in practice",
      "sub": "Know the risk, name an owner, test like an attacker",
      "say": [
@@ -496,7 +496,7 @@
      ],
      "say": [
       "If you remember only one question, ask who is responsible, and write down a name.",
-      "Next video: how to teach and control an AI tool."
+      "Next module: cost and latency."
      ]
     }
    ]

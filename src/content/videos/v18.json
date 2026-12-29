@@ -1,7 +1,7 @@
 {
  "id": "v18",
  "module": "a6",
- "n": 18,
+ "n": 23,
  "title": "MCP: roles and transports",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 18 · Module 10 · Applied Systems",
+     "module": "Video 23 · Module 8 · Building AI systems",
      "title": "MCP: roles and transports",
      "sub": "One protocol between AI apps and everything else",
      "say": [
@@ -306,7 +306,7 @@
      "say": [
       "Here is a tool definition, as the server sends it.",
       "The description is written for the model. It is effectively part of your prompt, so write it as carefully as one: what the tool does and what it returns.",
-      "The input schema is JSON Schema, the same structured format you met in module seven.",
+      "The input schema is JSON Schema, the same structured format you met with structured outputs.",
       "Good names, clear descriptions, and tight schemas are most of what makes an MCP server pleasant for a model to use."
      ]
     },
@@ -461,7 +461,7 @@
      "kind": "callout",
      "tone": "warn",
      "text": "A local server can do anything you can do on that machine.",
-     "source": "Install servers only from sources you trust; module 10 video 19 covers MCP security",
+     "source": "Install servers only from sources you trust; module 8 video 24 covers MCP security",
      "say": [
       "One warning before the recap. A local server is a program running as you. It can read whatever you can read and run whatever you can run.",
       "So install servers only from sources you trust, and read the next video, which is all about MCP security."

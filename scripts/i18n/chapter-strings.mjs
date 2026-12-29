@@ -31,7 +31,7 @@ export const mapChapter = (c, fn) => ({ id: c.id, title: fn(c.title), summary: f
 const [cmd, ...ids] = process.argv.slice(2);
 const server = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 try {
-  const { CHAPTERS } = await server.ssrLoadModule('/src/content/index.ts');
+  const { SOURCE_CHAPTERS: CHAPTERS } = await server.ssrLoadModule('/src/content/index.ts'); // one text file per source chapter, folded into modules at load
   const get = (id) => CHAPTERS.find((c) => c.id === id) ?? (() => { throw new Error(`No module ${id}`); })();
   if (cmd === 'extract') {
     for (const id of ids) mapChapter(get(id), (s) => { console.log(s); return s; });

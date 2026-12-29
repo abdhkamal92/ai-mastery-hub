@@ -232,7 +232,7 @@ const MEM = [
   { key: 'state', label: 'Session state', life: 2, color: '#818cf8', info: 'Structured variables: current task, files touched, run IDs. Lives for one session.' },
   { key: 'scratch', label: 'Scratchpad / progress file', life: 3, color: '#a78bfa', info: 'Notes the agent writes to itself (progress.md). Survives compaction, lives for the task.' },
   { key: 'persist', label: 'Persistent memory', life: 4, color: '#c084fc', info: 'Facts saved across sessions in files or a database, re-inserted when relevant. CLAUDE.md, saved memories, project instructions.' },
-  { key: 'kb', label: 'Knowledge store (RAG)', life: 5, color: '#2dd4bf', info: 'A searchable document index, managed separately and retrieved per question (Chapter A4).' },
+  { key: 'kb', label: 'Knowledge store (RAG)', life: 5, color: '#2dd4bf', info: 'A searchable document index, managed separately and retrieved per question (Module 6).' },
   { key: 'weights', label: 'Model weights', life: 6, color: '#f59e0b', info: 'What the model learned in training. Changes only with a new model or fine-tuning; chatting never updates it.' },
 ];
 const LIFETIMES = ['one call', 'one conversation', 'one session', 'one task', 'across sessions', 'managed separately', 'until a new model'];

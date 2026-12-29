@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { CHAPTERS } from '../content';
-import { GLOSSARY } from '../content/glossary';
+import { GLOSSARY } from '../content';
 import { useStored } from './store';
 import { useLabs, useReading } from './progress';
 import type { CardState } from './srs';

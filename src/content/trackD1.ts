@@ -1,6 +1,6 @@
 import type { Chapter } from './types';
 
-/** Stage 4, modules 23–27: what is inside a model, and the forms it comes in. */
+/** Source chapters d1–d5, each folded into a module (see modules.ts): what is inside a model, and the forms it comes in. */
 export const trackD1: Chapter[] = [
   {
     id: 'd1', track: 'D', week: 13, minutes: 100,
@@ -13,7 +13,7 @@ export const trackD1: Chapter[] = [
       'Say what a mixture-of-experts model saves and what it does not save',
     ],
     blocks: [
-      { type: 'p', text: 'Module 1 treated the model as a box: tokens in, probabilities out. This module opens the box. You do not need it to write a good prompt. You do need it to understand why long context is expensive, why output is slower than input, and what a model card is telling you.' },
+      { type: 'p', text: 'The first part of this module treated the model as a box: tokens in, probabilities out. This part opens it. You do not need it to write a good prompt. You do need it to understand why long context is expensive, why output is slower than input, and what a model card is telling you.' },
       { type: 'h', text: 'The path of a token' },
       { type: 'list', items: [
         '**Embedding**: each token id is looked up in a table and becomes a vector, a list of a few thousand numbers.',
@@ -44,7 +44,7 @@ export const trackD1: Chapter[] = [
         'At 8,192 tokens the cache takes 1 GiB. At 131,072 tokens it takes 16 GiB, more than the weights of the same model in 16-bit.',
         'With 32 key/value heads instead of 8, every one of these numbers would be four times larger. Sharing key/value heads between query heads is called **grouped-query attention**, and this is the reason for it.',
       ] },
-      { type: 'callout', kind: 'tip', text: 'Prompt caching (Module 15) is the same idea offered as a service. The provider keeps the processed prefix, so the next request with the same prefix skips most of the prefill.' },
+      { type: 'callout', kind: 'tip', text: 'Prompt caching (Module 13) is the same idea offered as a service. The provider keeps the processed prefix, so the next request with the same prefix skips most of the prefill.' },
       { type: 'h', text: 'Mixture of experts (MoE)' },
       { type: 'p', text: 'In a **dense** model, every token uses every weight. In a **mixture-of-experts** model, the feed-forward part of each layer is split into several experts, and a small router sends each token to a few of them. Mixtral 8x7B, a well-documented example, has 8 experts per layer and uses 2 for each token. It holds about 47 billion parameters and uses about 13 billion per token.' },
       { type: 'list', items: [
@@ -136,7 +136,7 @@ export const trackD1: Chapter[] = [
       { type: 'list', items: [
         'Run the code, recompute the number, or open the cited source.',
         'Ask a second model, in a clean context, to find the error.',
-        'Keep an eval set (Module 13) and compare effort levels on it. Choose the lowest level that passes.',
+        'Keep an eval set (Module 11) and compare effort levels on it. Choose the lowest level that passes.',
       ] },
       { type: 'callout', kind: 'warn', text: 'When a model thinks between tool calls, the API may require you to send its thinking blocks back unchanged together with the tool results. If you drop or edit them, you can get errors or worse answers. Check the tool-use rules of your provider.' },
     ],
@@ -197,7 +197,7 @@ export const trackD1: Chapter[] = [
         '**Give the original data when it exists.** A CSV file is better than a screenshot of a spreadsheet.',
         '**Know the weak spots**: counting many small objects, exact positions, rotated or tiny images, and reading values off a chart with no labels.',
       ] },
-      { type: 'callout', kind: 'warn', text: 'Images can carry hidden instructions, just like web pages (Module 14). An agent that reads screenshots or photos from strangers is reading untrusted input.' },
+      { type: 'callout', kind: 'warn', text: 'Images can carry hidden instructions, just like web pages (Module 12). An agent that reads screenshots or photos from strangers is reading untrusted input.' },
       { type: 'h', text: 'Video' },
       { type: 'p', text: 'Most systems treat a video as sampled frames plus the audio track. An event that falls between two frames may be missed. For a long recording, start with the transcript, find the right minutes, and then look at frames from that part only. This is cheaper and usually more accurate.' },
       { type: 'h', text: 'Generating images and video' },
@@ -228,7 +228,7 @@ export const trackD1: Chapter[] = [
         '**A way out**: it can pass the call to a person together with a summary.',
         '**Your own test calls**: noise, accents, mixed Arabic and English, and long numbers.',
       ] },
-      { type: 'callout', kind: 'warn', text: 'Never clone a voice without the clear consent of its owner, and tell people when they are talking to an AI or hearing a synthetic voice. In the EU, transparency rules of this kind apply from August 2026 (Module 30).' },
+      { type: 'callout', kind: 'warn', text: 'Never clone a voice without the clear consent of its owner, and tell people when they are talking to an AI or hearing a synthetic voice. In the EU, transparency rules of this kind apply from August 2026 (Module 12).' },
     ],
     quiz: [
       { q: 'An image is 560 × 280 pixels and each 28 × 28 patch costs one token. How many tokens?', options: ['28', '200', '840', '156,800'], answer: 1, why: '560 / 28 = 20 and 280 / 28 = 10, so 20 × 10 = 200.' },
@@ -286,7 +286,7 @@ export const trackD1: Chapter[] = [
       ] },
       { type: 'callout', kind: 'fact', text: 'These sizes are from the llama.cpp documentation. Notice that Q4 is not exactly 4 bits: important tensors are kept at a higher precision.' },
       { type: 'h', text: 'Will it fit?' },
-      { type: 'p', text: 'Three things need memory: the **weights**, the **KV cache** (Module 23), and some working space. If they do not all fit in GPU memory, part of the model runs on the CPU and speed drops sharply.' },
+      { type: 'p', text: 'Three things need memory: the **weights**, the **KV cache** (Module 1), and some working space. If they do not all fit in GPU memory, part of the model runs on the CPU and speed drops sharply.' },
       { type: 'example', title: 'Worked example: an 8B model on an 8 GB GPU', steps: [
         'Weights at Q4_K_M: about 4.6 GiB.',
         'KV cache at 8k tokens, 128 KiB per token: 1 GiB.',
@@ -353,7 +353,7 @@ export const trackD1: Chapter[] = [
       'Decide when GraphRAG or agentic RAG is worth its cost',
     ],
     blocks: [
-      { type: 'p', text: 'Module 8 built the basic pipeline: chunk, embed, retrieve, rerank, answer. This module is about the cases where it fails. The rule is simple. **Find out which step failed, then fix that step.** Every technique here costs time or money, so none of them is a default.' },
+      { type: 'p', text: 'The first part of this module built the basic pipeline: chunk, embed, retrieve, rerank, answer. This module is about the cases where it fails. The rule is simple. **Find out which step failed, then fix that step.** Every technique here costs time or money, so none of them is a default.' },
       { type: 'h', text: 'Start with the failure' },
       { type: 'list', items: [
         '**The answer is not in any document**: this is a content problem. No technique will help.',
@@ -412,7 +412,7 @@ export const trackD1: Chapter[] = [
       title: 'Upgrade one step of your RAG',
       goal: 'Improve a RAG system with evidence, one change at a time.',
       steps: [
-        'Take the system and the 10 questions from the Module 8 lab. For each wrong answer, mark the step that failed, using the list in this module.',
+        'Take the system and the 10 questions from the first lab of this module. For each wrong answer, mark the step that failed, using the list in this module.',
         'Choose the most common failure and only one technique that addresses it.',
         'Run the same questions before and after. Record how often the right chunk is retrieved, how many answers are correct, and the tokens per question.',
         'Keep the change only if the gain is worth the extra cost.',

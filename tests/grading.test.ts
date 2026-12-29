@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../src/content';
 import { RULES, STAGES } from '../src/content/academy';
-import { buildExam, gradeExam, recordExam } from '../src/lib/academy';
+import { buildExam, examSize, gradeExam, recordExam } from '../src/lib/academy';
 
 describe('stage exams and grading', () => {
   it('draws the same number of questions from every module', () => {
     for (const s of STAGES) {
       const ex = buildExam(s, CHAPTERS, 7);
-      expect(ex).toHaveLength(s.modules.length * RULES.examPerModule);
-      for (const m of s.modules) expect(ex.filter((q) => q.module === m)).toHaveLength(RULES.examPerModule);
+      expect(ex).toHaveLength(examSize(s, CHAPTERS));
+      expect(ex.length).toBeGreaterThanOrEqual(12);
+      for (const m of s.modules) expect(ex.filter((q) => q.module === m)).toHaveLength((CHAPTERS.find((c) => c.id === m)!.parts?.length ?? 1) * RULES.examPerModule);
       for (const q of ex) expect(q.options[q.answer]).toBe(q.options[q.answer]); // answer index valid after shuffling
     }
   });

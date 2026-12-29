@@ -1,7 +1,7 @@
 {
  "id": "v45",
  "module": "d5",
- "n": 45,
+ "n": 19,
  "title": "Advanced RAG",
  "chapters": [
   {
@@ -9,11 +9,11 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 45 · Module 27 · Specialist Topics",
+     "module": "Video 19 · Module 6 · Building AI systems",
      "title": "Advanced RAG",
      "sub": "Vector databases, GraphRAG, agentic RAG",
      "say": [
-      "In module eight, you built the basic pipeline: chunk, embed, retrieve, rerank, and answer. This video is about the days when it fails.",
+      "Earlier in this module, you built the basic pipeline: chunk, embed, retrieve, rerank, and answer. This video is about the days when it fails.",
       "There are many advanced techniques, and each one costs time or money. So none of them is a default.",
       "The rule is simple. Find out which step failed, and then fix that step."
      ]
@@ -528,7 +528,7 @@
       "Filter by permissions before the text reaches the model.",
       "Combine rankings by position, and give every chunk its context.",
       "Use GraphRAG for questions about the whole collection.",
-      "And use agentic RAG for questions with several steps, with a limit on searches. Next: agent frameworks."
+      "And use agentic RAG for questions with several steps, with a limit on searches. Next module: agents, starting with the workflow patterns you should try first."
      ]
     }
    ]

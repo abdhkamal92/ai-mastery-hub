@@ -82,7 +82,7 @@ export const trackB: Chapter[] = [
       { type: 'h', text: 'Running a fair comparison' },
       { type: 'list', items: [
         'Same prompt, same files, fresh chats, same day.',
-        'Score blind if you can: paste both answers into a third tool and judge against a rubric (watch position bias, Chapter A8).',
+        'Score blind if you can: paste both answers into a third tool and judge against a rubric (watch position bias, Module 11).',
         'Test at least 5 tasks before concluding; one task proves nothing.',
       ] },
     ],

@@ -3,9 +3,9 @@ import { CHAPTERS, GLOSSARY } from '../src/content';
 import { INTERACTIVES } from '../src/interactives/registry';
 
 describe('content integrity', () => {
-  it('has 31 chapters with unique ids', () => {
-    expect(CHAPTERS).toHaveLength(31);
-    expect(new Set(CHAPTERS.map((c) => c.id)).size).toBe(31);
+  it('has 16 modules with unique ids', () => {
+    expect(CHAPTERS).toHaveLength(16);
+    expect(new Set(CHAPTERS.map((c) => c.id)).size).toBe(16);
   });
   it('every quiz answer index is valid and every chapter has a lab and sources', () => {
     for (const c of CHAPTERS) {

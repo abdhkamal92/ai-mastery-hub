@@ -150,3 +150,190 @@ RETURN    a table: paper, node, error rate,
 - Independent parts only. || الأجزاء المستقلة بس.
 - A brief needs goal, limits, budget, format. || الـ brief محتاج هدف وحدود وميزانية و format.
 - When two designs tie, build the simpler one. || لما تصميمين يتعادلوا، اعمل الأبسط.
+
+# What a framework is for || الـ framework لازمته إيه
+== code : The loop you could write yourself || الـ loop اللي تقدر تكتبها بنفسك
+<<<
+messages = [user(question)]
+
+for step in range(20):                    # step limit
+    reply = call_model(messages, tools)
+    messages.append(reply)
+
+    if not reply.tool_calls:
+        return reply.text                 # finished
+
+    for call in reply.tool_calls:
+        if call.name in NEEDS_APPROVAL:
+            ask_human(call)
+        result = TOOLS[call.name](**call.args)
+        messages.append(tool_result(call.id, result))
+
+raise RuntimeError("step limit reached")
+>>>
+- This is an agent, complete in 15 lines. || ده agent كامل في 15 سطر.
+- What happens if the program crashes in step 12? || إيه اللي يحصل لو البرنامج وقع في خطوة 12؟
+- What if the approval arrives on Sunday? || ولو الموافقة جات يوم الأحد؟
+- Those two questions are why frameworks exist. || السؤالين دول سبب وجود الـ frameworks.
+== cols : What you gain, what you pay || بتكسب إيه وبتدفع إيه
+*+ You gain || بتكسب
+- Saved state: stop, continue, repeat || state محفوظة: توقّف وكمّل وعيد
+- Approvals, retries, streaming || موافقات و retries و streaming
+- One interface to many models || interface واحدة لـ models كتير
+- Traces of each step || traces لكل خطوة
+*- You pay || بتدفع
+- Another layer to learn and debug || طبقة زيادة تتعلمها وتتتبعها
+- Updates that break things || updates بتكسر حاجات
+- Prompts you may not see || prompts ممكن ماتشوفهاش
+!like A PCell library. It saves days when it fits, and costs days when it hides the detail you need to change. || زي PCell library. بتوفّر أيام لما تناسب، وبتاكل أيام لما تخبّي التفصيلة اللي محتاج تغيّرها.
+== decide : Do I need one? || محتاج واحد؟
+- One call, or a fixed row of calls? | The provider's SDK. || call واحد أو سلسلة ثابتة؟ | الـ SDK بتاع الشركة.
+- One agent, a few tools, minutes? | Your own loop, or a light framework. || agent واحد وكام tool وفي دقايق؟ | loop بتاعتك أو framework خفيف.
+- Hours or days, approvals, must survive a crash? | A framework with saved state. || ساعات أو أيام وموافقات ولازم يكمّل بعد crash؟ | framework بـ state محفوظة.
+* Write the simple loop once, then decide again. || اكتب الـ loop البسيطة مرة وبعدها قرر تاني.
+
+# The LangChain family || عيلة LangChain
+== layers : Three levels and a platform || تلات مستويات ومنصة
+> Each upper level is built on the one below. LangChain now recommends that most builders start with Deep Agents. || كل مستوى فوق مبني على اللي تحته. و LangChain بتنصح معظم الناس تبدأ بـ Deep Agents.
+- Deep Agents | A complete harness: planning, files, subagents, skills, memory. | For long, open tasks || Deep Agents | harness كامل: تخطيط وملفات و subagents و skills و memory. | للمهام الطويلة المفتوحة
+- LangChain | A standard agent loop, `create_agent`, with many connections. | For normal agents you want to adjust || LangChain | loop جاهزة `create_agent` و connections كتير. | للـ agents العادية اللي عايز تظبطها
+- LangGraph | The runtime below: steps, state, saving. | For mixing fixed code with agent steps || LangGraph | الـ runtime اللي تحت: خطوات و state وحفظ. | لخلط كود ثابت مع خطوات agent
+- LangSmith | A commercial platform for traces and evals. | Optional || LangSmith | منصة تجارية للـ traces والـ evals. | اختيارية
+== code : An agent with one tool || agent بـ tool واحدة
+<<<
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+@tool
+def get_eye_margin(lot: str) -> str:
+    """Eye margin of one measured lot, in UI.
+    Lot looks like L-42. Not for trends."""
+    return db.margin(lot)
+
+agent = create_agent(
+    model="<provider>:<model>",
+    tools=[get_eye_margin],
+    system_prompt="Answer questions about lots. "
+                  "If a lot is unknown, say so.",
+)
+
+out = agent.invoke({"messages": [
+    {"role": "user", "content": "Is L-42 fine?"}]})
+print(out["messages"][-1].content)
+>>>
+- The model sees the function name, the types and the docstring. Module 5 applies unchanged. || الـ model بيشوف اسم الـ function والـ types والـ docstring. كلام Module 5 زي ما هو.
+- `create_agent` contains the loop from the first slide. || الـ `create_agent` جواه الـ loop بتاعة أول slide.
+- Changing the provider is one line. Your eval must still run again. || تغيير الشركة سطر واحد. بس الـ eval لازم يتشغّل تاني.
+== graph : Middleware: your rules around the loop || الـ middleware: قواعدك حوالين الـ loop
+> Code that runs at fixed points, before or after the model and the tools. The model cannot skip it. || كود بيشتغل في نقط ثابتة، قبل أو بعد الـ model والـ tools. الـ model مايقدرش يفوّته.
+h: 350
+nh: 620
+n: i 8 50 0 | Request || Request
+n: a 29 50 2 | Before the model | shorten, hide names || قبل الـ model | اختصار وإخفاء أسماء
+n: m 50 50 5 | Model || الـ model
+n: b 71 50 2 | Before the tool | limit, approval || قبل الـ tool | حد وموافقة
+n: t 92 50 1 | Tool || Tool
+n: r 60 92 3 | After the tool | retry, shorten || بعد الـ tool | retry واختصار
+e: i a
+e: a m
+e: m b
+e: b t
+e: t r
+e: r a
+== table : Ready-made middleware || middleware جاهزة
+- You need | Name in LangChain | Without it || محتاج | الاسم في LangChain | من غيرها
+- Approval before sending | `HumanInTheLoopMiddleware` | The mail is already gone || موافقة قبل الإرسال | `HumanInTheLoopMiddleware` | الـ mail راح خلاص
+- A maximum of calls | `ModelCallLimitMiddleware` | An expensive night || أقصى عدد calls | `ModelCallLimitMiddleware` | ليلة غالية
+- Shorter history | `SummarizationMiddleware` | The window overflows || history أقصر | `SummarizationMiddleware` | الـ window بتفيض
+- A second try | `ToolRetryMiddleware` | One timeout ends the run || محاولة تانية | `ToolRetryMiddleware` | timeout واحد ينهي الـ run
+- A backup model | `ModelFallbackMiddleware` | A provider fault stops you || model احتياطي | `ModelFallbackMiddleware` | عطل الشركة يوقفك
+
+# Thinking in graphs || التفكير بالـ graphs
+== graph : A purchase request with one model step || طلب شراء وفيه خطوة model واحدة
+> **State** travels, **nodes** change it, **edges** decide what comes next. Only the dark node uses a model. || الـ **state** بتمشي، والـ **nodes** بتغيّرها، والـ **edges** بتقرر الجاي. الـ node الغامق بس فيه model.
+h: 380
+nh: 620
+n: m 9 34 0 | E-mail || E-mail
+n: x 30 34 5 | Extract | item, amount, price || استخراج | الصنف والعدد والسعر
+n: c 53 34 1 | Check | price list, budget || مراجعة | قايمة أسعار وميزانية
+n: w 53 88 2 | Wait for the manager | hours or days || استنى المدير | ساعات أو أيام
+n: o 77 34 1 | Create order | with request number || اعمل الطلب | برقم الطلب
+n: z 94 80 0 | Confirm || تأكيد
+e: m x
+e: x c
+e: c o | ok || تمام
+e: c w | above || أعلى
+e: w o | approved || اتوافق
+e: o z
+== flow : Checkpoints: the save game of an agent || الـ checkpoints: زي save في اللعبة
+- Step 1 finished | State is saved. || خطوة 1 خلصت | الـ state اتحفظت.
+- Step 2 finished | Saved. || خطوة 2 خلصت | اتحفظت.
+- Crash | The server restarts. || Crash | الـ server عمل restart.
+- Load | Continue from step 3, not from step 1. || تحميل | كمّل من خطوة 3 مش 1.
+!fact The same mechanism lets a run wait two days for an approval, or be replayed from step 2 when you search for an error. || نفس الآلية بتخلي run يستنى موافقة يومين، أو تعيد من خطوة 2 وإنت بتدوّر على غلط.
+!warn `InMemorySaver` forgets everything when the program ends. For real use, save to a database. || الـ `InMemorySaver` بينسى كله لما البرنامج يقفل. للاستخدام الحقيقي احفظ في database.
+== cols : Idempotent: safe to do twice || Idempotent: آمن لو اتعمل مرتين
+> After a crash the last step may run again. So a step that pays or sends must check first. || بعد الـ crash آخر خطوة ممكن تتعمل تاني. فأي خطوة بتدفع أو تبعت لازم تراجع الأول.
+*- Dangerous || خطر
+- `pay(500)` || `pay(500)`
+- Runs twice: 1,000 paid || اتعمل مرتين: 1,000 اتدفعت
+*+ Safe || آمن
+- `pay(500, request="PR-118")` || `pay(500, request="PR-118")`
+- The second time: "PR-118 is already paid" || المرة التانية: "PR-118 is already paid"
+!like The button of a lift. Pressing it five times does not call five lifts. || زرار الأسانسير. لو دوست عليه خمس مرات مش هييجي خمسة.
+
+# Choosing || الاختيار
+== table : Other frameworks || frameworks تانية
+> Snapshot of December 2026. || الوضع في ديسمبر 2026.
+- Framework | Natural choice when || Framework | اختيار طبيعي لما
+- Claude Agent SDK | You want the harness of Claude Code inside your own program || Claude Agent SDK | عايز الـ harness بتاع Claude Code جوه برنامجك
+- OpenAI Agents SDK | You build on OpenAI models and services || OpenAI Agents SDK | بتبني على models وخدمات OpenAI
+- Google ADK | You run on Google Cloud || Google ADK | شغال على Google Cloud
+- Microsoft Agent Framework | .NET or Python in a Microsoft environment. Joins Semantic Kernel and AutoGen || Microsoft Agent Framework | .NET أو Python في بيئة Microsoft. بيجمع Semantic Kernel و AutoGen
+- CrewAI | A quick demonstration with roles || CrewAI | demo سريع بأدوار
+== cards : Six questions before you commit || ست أسئلة قبل ما تلتزم
+- My language and models? | Python only, or also TypeScript? || اللغة والـ models بتوعي؟ | Python بس ولا TypeScript كمان؟
+- Can I see each prompt? | If not, you cannot debug it. || أقدر أشوف كل prompt؟ | لو لأ، مش هتعرف تتتبعه.
+- Can I save and continue? | Test it: stop the program in the middle. || أقدر أحفظ وأكمّل؟ | جرّب: اقفل البرنامج في النص.
+- How often do updates break it? | Read the last three release notes. || الـ updates بتكسره كل قد إيه؟ | اقرا آخر تلات release notes.
+- Can I leave? | Keep prompts and tools in your own files. || أقدر أسيبه؟ | خلي الـ prompts والـ tools في ملفاتك.
+- Who maintains it with me? | A colleague who can read the code. || مين هيصونه معايا؟ | زميل يعرف يقرا الكود.
+
+# Agents of different owners || agents أصحابها مختلفين
+== cols : MCP and A2A || MCP و A2A
+* MCP: agent to tool || MCP: من agent لـ tool
+- "Read lot L-42" || "Read lot L-42"
+- The tool does exactly this || الـ tool بتعمل ده بالظبط
+- Your agent keeps control || الـ agent بتاعك متحكم
+* A2A: agent to agent || A2A: من agent لـ agent
+- "Get me three offers for 500 wafers" || "Get me three offers for 500 wafers"
+- The other side plans by itself || الطرف التاني بيخطط لوحده
+- It may ask questions, and take days || ممكن يسأل وياخد أيام
+!like A tool is a calculator on your desk. The other agent is a supplier: you give a task, and check the delivery. || الـ tool آلة حاسبة على مكتبك. والـ agent التاني supplier: بتدّيله مهمة وتراجع اللي سلّمه.
+== flow : One A2A task from start to end || مهمة A2A من أولها لآخرها
+> Version 1.0 was fixed in March 2026. Like MCP, A2A now belongs to the Agentic AI Foundation. || النسخة 1.0 ثبتت في مارس 2026. وزي MCP، بقى تحت الـ Agentic AI Foundation.
+- Agent Card | A public file: who I am, what I can do. | `/.well-known/agent-card.json` || Agent Card | ملف عام: أنا مين وبعمل إيه. | `/.well-known/agent-card.json`
+- Submit | You send a task. | submitted || إرسال | بتبعت task. | submitted
+- Work | You follow the state. | working || شغل | بتتابع الحالة. | working
+- Question | It needs something from you. | input required || سؤال | محتاج حاجة منك. | input required
+- Deliver | The result is an artifact. | completed || تسليم | النتيجة artifact. | completed
+!warn Treat the answer of a foreign agent like a mail from a stranger: useful, and untrusted. || عامل رد agent غريب زي mail من حد غريب: مفيد ومش موثوق.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- A serious project needs a framework. | Many serious systems are 200 lines and an SDK. || المشروع الجد محتاج framework. | أنظمة جد كتير هي 200 سطر و SDK.
+- The framework makes my agent safe. | It offers the places for rules. You write the rules. || الـ framework بيأمّن الـ agent. | بيوفّر مكان القواعد. وإنت بتكتبها.
+- Two of my agents should talk through A2A. | In one program a function call is enough. || اتنين agents عندي يتكلموا بـ A2A. | جوه برنامج واحد function call كفاية.
+- Switching models is one line, so it is free. | One line, and a full eval. || تبديل الـ model سطر واحد يبقى ببلاش. | سطر واحد و eval كامل.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- One model call summarises a report every morning. What do you need? | The SDK and a timer. || model call واحد بيلخص report كل يوم. محتاج إيه؟ | الـ SDK و timer.
+- "Never send without approval." Where does it go? | In middleware before the send tool. || "Never send without approval." تتحط فين؟ | في middleware قبل الـ send tool.
+- The payment step ran twice. What was missing? | A request number that is checked first. || خطوة الدفع اتعملت مرتين. كان ناقص إيه؟ | رقم طلب بيتراجع الأول.
+- Fixed code, one model step, two days of waiting. Which tool? | LangGraph with stored checkpoints. || كود ثابت وخطوة model واستنى يومين. أنهي أداة؟ | LangGraph بـ checkpoints محفوظة.
+== recap : What to remember || اللي تفتكره
+- Write the loop once before you use a framework. || اكتب الـ loop مرة قبل ما تستخدم framework.
+- Frameworks earn their place with state and approval. || الـ frameworks بتستاهل عشان الـ state والموافقات.
+- Deep Agents, LangChain, LangGraph: from ready to free. || Deep Agents ثم LangChain ثم LangGraph: من الجاهز للحر.
+- Rules live in middleware. || القواعد في الـ middleware.
+- Steps with effects must be idempotent. || الخطوات اللي ليها أثر لازم idempotent.
+- MCP reaches tools. A2A hands over tasks. || MCP بيوصل للـ tools. و A2A بيسلّم مهام.

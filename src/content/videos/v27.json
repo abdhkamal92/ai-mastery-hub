@@ -1,7 +1,7 @@
 {
  "id": "v27",
  "module": "a9",
- "n": 27,
+ "n": 35,
  "title": "Hallucination",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 27 · Module 14 · Applied Systems",
+     "module": "Video 35 · Module 12 · Quality, safety & operations",
      "title": "Hallucination",
      "sub": "Fluent, confident, and wrong",
      "say": [
@@ -323,7 +323,7 @@
      ],
      "say": [
       "The defences stack, and each one catches what the previous one missed.",
-      "Ground the answer: retrieve the relevant source and instruct the model to answer only from it. This is what module eight's retrieval is for.",
+      "Ground the answer: retrieve the relevant source and instruct the model to answer only from it. This is what retrieval, from the RAG module, is for.",
       "Require citations: a quote or a pointer to the passage behind each claim.",
       "Explicitly allow I do not know, and make it a valid, rewarded answer in your evals.",
       "Verify in code: check that quoted passages really exist in the source, and that numbers match.",

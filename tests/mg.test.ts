@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chapterStarts, flatten, locateAt, revealBeat, revealTime, roughTokens, scriptHash, softmaxT, type MgVideo, type VideoTiming } from '../src/lib/mg';
-import { CHAPTERS } from '../src/content';
+import { CHAPTERS, SOURCE_CHAPTERS } from '../src/content';
+import { moduleOf } from '../src/content/modules';
 import { ART_NAMES } from '../src/components/mg/Art';
 import { ICON_NAMES } from '../src/components/mg/Icon';
 import manifestJson from '../src/content/videos/manifest.json';
@@ -32,7 +33,7 @@ describe('the 49-video course', () => {
     expect(ids.length).toBe(49);
     const ns = ids.map((id) => load(id).n).sort((a, b) => a - b);
     expect(ns).toEqual(Array.from({ length: 49 }, (_, i) => i + 1));
-    const modules = new Set(ids.map((id) => load(id).module));
+    const modules = new Set(ids.map((id) => moduleOf(load(id).module)));
     for (const m of modules) expect(CHAPTERS.some((c) => c.id === m)).toBe(true);
     for (const c of CHAPTERS) expect(modules.has(c.id), c.id).toBe(true);
   });
@@ -41,7 +42,7 @@ describe('the 49-video course', () => {
 describe('motion-graphics video scripts', () => {
   it.each(ids)('%s belongs to a module and is well formed', (id) => {
     const v = load(id);
-    expect(CHAPTERS.some((c) => c.id === v.module)).toBe(true);
+    expect(SOURCE_CHAPTERS.some((c) => c.id === v.module)).toBe(true);
     expect(v.id).toBe(id);
     for (const a of collect(v.chapters, 'art')) expect(ART_NAMES).toContain(a);
     for (const i of collect(v.chapters, 'icon')) expect(ICON_NAMES).toContain(i);

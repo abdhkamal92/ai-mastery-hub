@@ -33,7 +33,7 @@
 يعني إيه agent harness
 الـ **harness** هو البنية بتاعة التنفيذ والتحكم والربط والإدارة اللي بتخلّي الـ model يشتغل كـ agent جوه بيئة متحكم فيها. Claude Code و Codex هما harnesses؛ وكمان الـ runtime اللي ممكن تبنيه بنفسك. المصطلح جديد، وكل شركة بترسم حدوده بشكل مختلف، فاستخدم القايمة دي كـ checklist:
 **الـ Execution**: بيشغّل الـ loop، ويسجّل الـ tools ويناديها، ويتعامل مع النتايج وإعادة المحاولة وحدود الوقت وشروط التوقف.
-**الـ Context**: بيحمّل التعليمات والقواعد، ويكتشف الـ skills، ويختار الـ context ويعمله compaction (Chapter A2).
+**الـ Context**: بيحمّل التعليمات والقواعد، ويكتشف الـ skills، ويختار الـ context ويعمله compaction (Module 2).
 **الـ State**: الـ session state والـ memory وملفات التقدم والـ checkpoints، عشان الشغل يكمّل لو وقف في النص.
 **الـ Environment**: file system و terminal جوه sandbox، ومعاهم credentials محدودة.
 **الـ Control**: الـ permissions وموافقة الإنسان والـ hooks والـ validators والميزانيات.
@@ -44,7 +44,7 @@
 أربع مستويات للشغل على الـ harness
 **استخدام**: تشغّل harness جاهز زي ما هو.
 **ضبط**: الـ project instructions والـ permissions (allow / ask / deny) والـ MCP servers والـ sandbox.
-**توسيع**: custom tools و skills و hooks و validators و subagents (Chapter A6).
+**توسيع**: custom tools و skills و hooks و validators و subagents (Module 8).
 **بناء**: runtime بتاعك حوالين model API، لما الـ harnesses الجاهزة ماتقدرش تلتزم بقواعد الـ data أو الربط عندك.
 Interactive و headless و background
 **الـ Interactive**: إنسان بيتابع ويوافق ويوجّه (Claude Code أو Codex في terminal أو IDE). محتاج رسايل موافقة واضحة.

@@ -1,7 +1,7 @@
 {
  "id": "v08",
  "module": "b2",
- "n": 8,
+ "n": 10,
  "title": "Comparing AI tools fairly",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 8 · Module 4 · Foundations",
+     "module": "Video 10 · Module 3 · Foundations & expert use",
      "title": "Comparing AI tools fairly",
      "sub": "Evidence beats loyalty",
      "say": [
@@ -354,7 +354,7 @@
      "say": [
       "Why swap the order? Because judges, human and AI, tend to favour an answer just for its position.",
       "Language model judges are known to be sensitive to order, often preferring the first or the second answer regardless of content.",
-      "If a judge picks a different winner when you swap the order, that verdict was noise. Only count the ones that hold both ways. Module thirteen measures this properly."
+      "If a judge picks a different winner when you swap the order, that verdict was noise. Only count the ones that hold both ways. The evals module measures this properly."
      ]
     },
     {
@@ -470,7 +470,7 @@
       "Each row is a task type: writing, analysis of files, research, code.",
       "Then the winner, and by how much. A narrow win means either is fine.",
       "Then the data rules: which tool is approved for this kind of data. That can overrule the scores.",
-      "And a retest date. Tools change every few months, so your router should too. We build the full version in module sixteen."
+      "And a retest date. Tools change every few months, so your router should too. We build the full version at the end of the next module."
      ]
     },
     {
@@ -531,7 +531,7 @@
       "Use at least five tasks from your real week.",
       "Write the rubric before you read any answers.",
       "Judge blind, and swap the order.",
-      "And keep a simple router, retested every few months. Next, module five: Gemini and Notebook."
+      "And keep a simple router, retested every few months. Next: Gemini and Notebook."
      ]
     }
    ]

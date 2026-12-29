@@ -1,7 +1,7 @@
 {
  "id": "v17",
  "module": "a5",
- "n": 17,
+ "n": 22,
  "title": "The agent harness",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 17 · Module 9 · Applied Systems",
+     "module": "Video 22 · Module 7 · Building AI systems",
      "title": "The agent harness",
      "sub": "Everything around the loop",
      "say": [
@@ -280,7 +280,7 @@
       "There are four levels of harness work, and most people should stop at the second or third.",
       "Use: run an existing harness, like Claude Code or Codex, as it ships.",
       "Configure: add project instructions, set permissions to allow, ask, or deny, connect MCP servers, and choose the sandbox.",
-      "Extend: add your own tools, skills, hooks, validators, and subagents. Module ten covers these.",
+      "Extend: add your own tools, skills, hooks, validators, and subagents. The MCP module covers these.",
       "Build: write your own runtime around a model API. Only do this when existing harnesses cannot meet your data, integration, or compliance rules."
      ]
     },

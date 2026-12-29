@@ -1,7 +1,7 @@
 {
  "id": "v10",
  "module": "b4",
- "n": 10,
+ "n": 12,
  "title": "Microsoft 365 Copilot",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 10 · Module 6 · Foundations",
+     "module": "Video 12 · Module 4 · Foundations & expert use",
      "title": "Microsoft 365 Copilot",
      "sub": "AI where your work data already lives",
      "say": [
@@ -507,7 +507,7 @@
       "Ask meeting recaps for decisions, owners, dates, and uncertainties, and check them against your notes.",
       "Draft fast, verify the facts, and own the send.",
       "Use agents for jobs you repeat.",
-      "And keep confidential work inside the approved tenant. Next, module seven: structured outputs and the tool-use loop."
+      "And keep confidential work inside the approved tenant. Next: images, video and voice."
      ]
     }
    ]
