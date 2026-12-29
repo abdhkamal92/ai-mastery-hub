@@ -34,19 +34,31 @@ export function currentStage(quiz: Record<string, QuizBest | undefined>, exams: 
 
 export interface ExamQuestion extends ShuffledQuestion { module: string }
 
-/** Draw RULES.examPerModule questions from each module's quiz bank, in a seeded random order, with shuffled options. */
+/** Question ranges of a module: one per folded-in chapter, so a merged module is examined on all its parts. */
+export function quizParts(ch: Chapter): [number, number][] {
+  const starts = (ch.parts ?? [{ quizStart: 0 }]).map((p) => p.quizStart);
+  return starts.map((s, i) => [s, starts[i + 1] ?? ch.quiz.length]);
+}
+/** How many questions a stage exam has: RULES.examPerModule from each part of each module. */
+export function examSize(stage: Stage, chapters: Chapter[]): number {
+  return stage.modules.reduce((a, id) => { const ch = chapters.find((c) => c.id === id); return a + (ch ? quizParts(ch).reduce((b, [x, y]) => b + Math.min(RULES.examPerModule, y - x), 0) : 0); }, 0);
+}
+
+/** Draw RULES.examPerModule questions from each part of each module's quiz bank, in a seeded random order, with shuffled options. */
 export function buildExam(stage: Stage, chapters: Chapter[], seed: number): ExamQuestion[] {
   const r = rng(seed);
   const picked: { q: QuizQuestion; module: string }[] = [];
   for (const id of stage.modules) {
     const ch = chapters.find((c) => c.id === id);
     if (!ch) continue;
-    const idx = ch.quiz.map((_, i) => i);
-    for (let i = idx.length - 1; i > 0; i--) {
-      const j = Math.floor(r() * (i + 1));
-      [idx[i], idx[j]] = [idx[j], idx[i]];
+    for (const [from, to] of quizParts(ch)) {
+      const idx = Array.from({ length: to - from }, (_, i) => from + i);
+      for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      idx.slice(0, RULES.examPerModule).forEach((i) => picked.push({ q: ch.quiz[i], module: id }));
     }
-    idx.slice(0, RULES.examPerModule).forEach((i) => picked.push({ q: ch.quiz[i], module: id }));
   }
   for (let i = picked.length - 1; i > 0; i--) {
     const j = Math.floor(r() * (i + 1));

@@ -1,5 +1,6 @@
+import { moduleOf } from './modules';
 /** Where each topic is taught, so nothing is hidden inside a chapter title. */
-export const TOPICS: { topic: string; chapters: string[] }[] = [
+const RAW: { topic: string; chapters: string[] }[] = [
   { topic: 'AI vs automation', chapters: ['a1', 'a7'] },
   { topic: 'How models work', chapters: ['a1'] },
   { topic: 'Tokens and cost', chapters: ['a1', 'a10'] },
@@ -54,7 +55,7 @@ export const TOPICS: { topic: string; chapters: string[] }[] = [
 ];
 
 /** Your crash-course PDF, module by module, mapped onto the hub's chapters. */
-export const CRASH_MAP: { module: string; title: string; chapters: string[] }[] = [
+const RAW_CRASH: { module: string; title: string; chapters: string[] }[] = [
   { module: 'M1', title: 'AI foundations and the AI landscape', chapters: ['a1'] },
   { module: 'M2', title: 'Understanding models and LLMs', chapters: ['a1'] },
   { module: 'M3', title: 'Interfaces and execution environments', chapters: ['a1'] },
@@ -68,3 +69,9 @@ export const CRASH_MAP: { module: string; title: string; chapters: string[] }[] 
   { module: 'M11', title: 'Mastering modern AI platforms', chapters: ['b1', 'b2', 'b6'] },
   { module: 'M12', title: 'Decision guide and cheat sheet', chapters: ['a11', 'a12', 'c4'] },
 ];
+
+/** Topics, pointing at the modules that now teach them. */
+export const TOPICS = RAW.map((t) => ({ topic: t.topic, chapters: t.chapters.map(moduleOf).filter((c, i, all) => all.indexOf(c) === i) }));
+
+/** Your crash course's modules, pointing at the Academy modules that cover them. */
+export const CRASH_MAP = RAW_CRASH.map((m) => ({ ...m, chapters: m.chapters.map(moduleOf).filter((c, i, all) => all.indexOf(c) === i) }));

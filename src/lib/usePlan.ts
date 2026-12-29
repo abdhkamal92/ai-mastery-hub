@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { CHAPTERS } from '../content';
+import { CHAPTERS, chapterById, labsDone } from '../content';
 import { percentDone, planSchedule, type Evidence } from './plan';
 import { useLabs, useQuiz, useReading, useStatus } from './progress';
 import { useSettings } from './settings';
@@ -17,7 +17,7 @@ export function useProgress() {
   const [reading] = useReading();
   const [quiz] = useQuiz();
   const [labs] = useLabs();
-  const evidence = useCallback((id: string): Evidence => ({ read: reading[id]?.max ?? 0, quiz: quiz[id], lab: labs[id]?.done }), [reading, quiz, labs]);
+  const evidence = useCallback((id: string): Evidence => ({ read: reading[id]?.max ?? 0, quiz: quiz[id], lab: (() => { const ch = chapterById(id); return ch ? labsDone(ch, labs) : labs[id]?.done; })() }), [reading, quiz, labs]);
   const overall = useMemo(() => percentDone(CHAPTERS.map((c) => c.id), evidence), [evidence]);
   return { evidence, overall };
 }

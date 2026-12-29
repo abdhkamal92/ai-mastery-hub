@@ -1,17 +1,18 @@
 import type { TrackId } from './types';
+import { moduleOf } from './modules';
 
-/** The self-paced AI Academy: every chapter is one module, grouped into stages in teaching order. New modules go at the end, because the recorded videos say module numbers aloud. */
-export type StageId = 'foundations' | 'applied' | 'leadership' | 'specialist';
+/** The self-paced AI Academy: 16 modules (each one or more source chapters) grouped into 4 stages in teaching order. The videos never say a module number aloud, so modules can be reordered freely. */
+export type StageId = 'foundations' | 'applied' | 'operations' | 'leadership';
 
 export interface Stage {
   id: StageId;
   n: 1 | 2 | 3 | 4;
-  code: 'F' | 'A' | 'L' | 'S';
+  code: 'F' | 'A' | 'O' | 'L';
   name: string;
   blurb: string;
   outcome: string;
   learn: string[];
-  /** chapter ids in teaching order */
+  /** module ids in teaching order (see ./modules.ts for the chapters inside each) */
   modules: string[];
   /** illustration to reuse */
   art: TrackId;
@@ -19,42 +20,42 @@ export interface Stage {
 
 export const STAGES: Stage[] = [
   {
-    id: 'foundations', n: 1, code: 'F', name: 'Foundations',
-    blurb: 'How a model call really works, how to feed it context, and how to use each major assistant at expert level.',
-    outcome: 'You can explain tokens, context and sampling, and pick and drive the right assistant for a task.',
-    learn: ['What an LLM call is: tokens, context window, sampling, stop reasons', 'Context engineering, memory and token budgets', 'Claude, ChatGPT, Gemini and Notebook, Microsoft 365 Copilot', 'Structured outputs and tool calls: the bridge to building'],
-    modules: ['a1', 'a2', 'b1', 'b2', 'b3', 'b4', 'a3'],
+    id: 'foundations', n: 1, code: 'F', name: 'Foundations & expert use',
+    blurb: 'How a model call works, inside and out, how to feed it context, and how to drive each major assistant at expert level.',
+    outcome: 'You can explain tokens, context, sampling and attention, and pick and drive the right assistant for a task.',
+    learn: ['What an LLM call is, and what happens inside the model', 'Prompting, context budgets, memory and reasoning models', 'Claude, ChatGPT, Gemini, Copilot and multimodal, with one routing card', 'Structured outputs and tool calls: the bridge to building'],
+    modules: ['a1', 'a2', 'b1', 'b3', 'a3'],
     art: 'B',
   },
   {
-    id: 'applied', n: 2, code: 'A', name: 'Applied Systems',
-    blurb: 'Build working AI systems: retrieval, agents and their harness, MCP and skills, coding agents, evals, security, cost.',
-    outcome: 'You can build, measure, secure and cost an AI system that does real work.',
-    learn: ['RAG, agents and harness engineering', 'MCP, skills, plugins, hooks and coding agents', 'Workflows and multi-agent patterns', 'Evals, failure modes, security, cost and latency'],
-    modules: ['a4', 'a5', 'a6', 'b5', 'a7', 'a8', 'a9', 'a10'],
+    id: 'applied', n: 2, code: 'A', name: 'Building AI systems',
+    blurb: 'Build working AI systems: retrieval, agents and their harness, MCP and skills, workflows and frameworks, and coding agents.',
+    outcome: 'You can build an AI system that retrieves, acts and integrates, and keep a coding agent under control.',
+    learn: ['Retrieval, from basic to agentic RAG', 'Agents and harness engineering', 'MCP, skills, plugins and hooks', 'Workflows, multi-agent, frameworks and coding agents'],
+    modules: ['a4', 'a5', 'a6', 'a7', 'b5'],
     art: 'A',
   },
   {
-    id: 'leadership', n: 3, code: 'L', name: 'Architecture & Leadership',
-    blurb: 'Choose the right lever, defend an architecture, and multiply AI across a team, a classroom and a startup.',
-    outcome: 'You can lead AI adoption: design decisions, a reviewed capstone, a team playbook and a personal operating system.',
-    learn: ['A routing card for your platforms', 'Prompt, RAG, tools or training: choosing the lever', 'Capstone architecture review', 'AI for a team, for teaching and for a startup'],
-    modules: ['b6', 'a11', 'a12', 'c1', 'c2', 'c3', 'c4'],
-    art: 'C',
+    id: 'operations', n: 3, code: 'O', name: 'Quality, safety & operations',
+    blurb: 'Prove a system works, keep it safe and governed, and run it at a cost and speed you can defend.',
+    outcome: 'You can measure, secure, monitor and cost an AI system after launch.',
+    learn: ['Evals, graders and LLMOps', 'Hallucination, prompt injection, governance and red teaming', 'Caching, routing, latency and local models'],
+    modules: ['a8', 'a9', 'a10'],
+    art: 'D',
   },
   {
-    id: 'specialist', n: 4, code: 'S', name: 'Specialist Topics',
-    blurb: 'Go deeper: what is inside a model, advanced retrieval, frameworks, operations, governance, and full control of an AI tool.',
-    outcome: 'You can explain how models work inside, run and operate AI systems responsibly, and teach and control a tool such as Claude.',
-    learn: ['Transformers, reasoning models, multimodal and voice', 'Local models, vector databases, GraphRAG and agentic RAG', 'LangChain, LangGraph, agent frameworks and A2A', 'LLMOps, responsible AI, and controlling Claude and its environments'],
-    modules: ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'],
-    art: 'D',
+    id: 'leadership', n: 4, code: 'L', name: 'Architecture & leadership',
+    blurb: 'Choose the right lever, defend an architecture, and multiply AI across a team, a classroom and a startup.',
+    outcome: 'You can lead AI adoption: design decisions, a reviewed capstone, a team playbook and a personal operating system.',
+    learn: ['Prompt, RAG, tools or training: choosing the lever', 'Capstone architecture review', 'AI for a team and for teaching', 'AI in a startup and your AI operating system'],
+    modules: ['a11', 'c1', 'c3'],
+    art: 'C',
   },
 ];
 
 export const MODULE_ORDER: string[] = STAGES.flatMap((s) => s.modules);
-export const moduleNo = (id: string): number => MODULE_ORDER.indexOf(id) + 1;
-export const stageOf = (id: string): Stage | undefined => STAGES.find((s) => s.modules.includes(id));
+export const moduleNo = (id: string): number => MODULE_ORDER.indexOf(moduleOf(id)) + 1;
+export const stageOf = (id: string): Stage | undefined => STAGES.find((s) => s.modules.includes(moduleOf(id)));
 export const stageById = (id: string): Stage | undefined => STAGES.find((s) => s.id === id);
 
 /** Assessment rules, shown to the learner word for word. */

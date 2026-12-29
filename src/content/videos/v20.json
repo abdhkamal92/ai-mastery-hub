@@ -1,7 +1,7 @@
 {
  "id": "v20",
  "module": "a6",
- "n": 20,
+ "n": 25,
  "title": "Skills, plugins and rules files",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 20 · Module 10 · Applied Systems",
+     "module": "Video 25 · Module 8 · Building AI systems",
      "title": "Skills, plugins and rules files",
      "sub": "Customising an agent with files",
      "say": [
@@ -280,7 +280,7 @@
       "A subagent is a specialised helper that the main agent delegates to.",
       "It has its own context window. It can read fifty files and return a one-page summary, so the main context stays clean.",
       "It can have its own tools, for example a reviewer that may only read.",
-      "And its own instructions, for a narrow role. Use subagents for broad searches and independent reviews, and module twelve covers when splitting work across agents actually pays."
+      "And its own instructions, for a narrow role. Use subagents for broad searches and independent reviews, and the multi-agent module covers when splitting work across agents actually pays."
      ]
     },
     {
@@ -484,7 +484,7 @@
       "Hooks enforce, while rules files only advise.",
       "Subagents keep the main context clean.",
       "Knowing how, being allowed to, and being able to are three different things.",
-      "And plugins bundle it all, so review them like any third-party code. Next module: coding agents on real work."
+      "And plugins bundle it all, so review them like any third-party code. Next module: workflows, integrations, and multi-agent systems."
      ]
     }
    ]

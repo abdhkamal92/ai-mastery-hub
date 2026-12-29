@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { chapterById } from '../content';
+import { CHAPTERS, chapterById } from '../content';
 import { MODULE_ORDER, moduleNo, RULES, STAGES } from '../content/academy';
 import { CRASH_MAP } from '../content/topics';
-import { moduleComplete } from '../lib/academy';
+import { examSize, moduleComplete } from '../lib/academy';
 import { useAcademy } from '../lib/useAcademy';
 import { useLabs, useQuiz } from '../lib/progress';
 import { useProgress } from '../lib/usePlan';
@@ -79,7 +79,7 @@ export default function Learn() {
                   {st.passed
                     ? `Passed with ${st.best}%.`
                     : st.unlocked
-                      ? `${s.modules.length * RULES.examPerModule} questions drawn from all ${s.modules.length} modules. Pass mark ${RULES.examPass * 100}%.`
+                      ? `${examSize(s, CHAPTERS)} questions drawn from all ${s.modules.length} modules. Pass mark ${RULES.examPass * 100}%.`
                       : `Unlocks when every module quiz in this stage reaches ${RULES.moduleQuizPass * 100}%. ${st.missing.length} to go: ${st.missing.map((m) => `M${moduleNo(m)}`).join(', ')}.`}
                 </div>
               </div>
@@ -98,7 +98,7 @@ export default function Learn() {
         <ul className="space-y-1 text-sm text-slate-600 dark:text-slate-400">
           <li>• <strong>Self-paced.</strong> No deadlines. Turn on a weekly schedule in Settings if you want one.</li>
           <li>• <strong>Module complete</strong> when its quiz reaches {RULES.moduleQuizPass * 100}%. Quizzes draw new option orders every attempt.</li>
-          <li>• <strong>Stage exam</strong>: {RULES.examPerModule} random questions per module, untimed, unlimited retakes, pass mark {RULES.examPass * 100}%.</li>
+          <li>• <strong>Stage exam</strong>: {RULES.examPerModule} random questions per topic, untimed, unlimited retakes, pass mark {RULES.examPass * 100}%.</li>
           <li>• <strong>Certificate of completion</strong> with your name, score and an ID you can check in the app. It records self-paced study; it is not an accredited qualification.</li>
         </ul>
         <div className="flex flex-wrap gap-2 pt-1"><Link to="/progress" className="btn-ghost">My progress</Link><Link to="/verify" className="btn-ghost">Verify a certificate</Link><Link to="/map" className="btn-ghost">Knowledge map</Link></div>

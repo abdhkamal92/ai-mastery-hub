@@ -21,6 +21,8 @@ const only = args.filter((a) => !a.startsWith('--'));
 const vite = await createServer({ root, server: { middlewareMode: true, watch: null, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
 const { CHAPTERS } = await vite.ssrLoadModule('/src/content/index.ts');
 const { moduleNo, stageOf } = await vite.ssrLoadModule('/src/content/academy.ts');
+const { partsOf, specOf } = await vite.ssrLoadModule('/src/content/modules.ts');
+const { buildArabicModule } = await vite.ssrLoadModule('/src/content/arabicModule.ts');
 
 const font = (n) => readFileSync(join(root, `node_modules/@fontsource-variable/cairo/files/cairo-${n}-wght-normal.woff2`)).toString('base64');
 const face = (n, r) => `@font-face{font-family:Cairo;font-weight:200 1000;src:url(data:font/woff2;base64,${font(n)}) format("woff2");unicode-range:${r}}`;
@@ -30,7 +32,7 @@ const fixed = (n, w) => readFileSync(join(root, `node_modules/@fontsource/cairo/
 const printFonts = [400, 700, 800].flatMap((w) => ['arabic', 'latin'].map((n) => `@font-face{font-family:CairoP;font-weight:${w === 800 ? '800 1000' : w === 700 ? '600 700' : '200 500'};src:url(data:font/woff2;base64,${fixed(n, w)}) format("woff2");${n === 'arabic' ? 'unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE80-FEFC' : ''}}`)).join('') + 'body{font-family:CairoP,Cairo,sans-serif!important}';
 const js = readFileSync(join(here, 'deck.js'), 'utf8');
 const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const STAGE_AR = { F: 'الأساسيات', A: 'الأنظمة التطبيقية', L: 'الـ Architecture والقيادة', S: 'مواضيع متخصصة' };
+const STAGE_AR = { F: 'الأساسيات والاستخدام المحترف', A: 'بناء أنظمة الـ AI', O: 'الجودة والأمان والتشغيل', L: 'الـ Architecture والقيادة' };
 
 function html(ch, ar, deck, fits) {
   const no = moduleNo(ch.id), stage = stageOf(ch.id);
@@ -44,7 +46,7 @@ function html(ch, ar, deck, fits) {
     const head = (title, n, i, body) => `<section class="slide"><div class="top"><span></span><span class="pg" dir="ltr">${n} / ${total}</span></div><h2>${title}</h2><div class="body" style="--k:${k(i)}"><div class="main">${body}</div></div></section>`;
     return [
       `<section class="slide cover"><div class="in"><div class="m">${li ? inline(`Module ${no}`, true) : `Module ${no}`}</div><h1>${inline(c.title, !!li)}</h1><p>${inline(c.summary, !!li)}</p><div class="s">${li ? inline(`${STAGE_AR[stage.code]} · AI Mastery Hub · ديسمبر 2026`, true) : `${stage.name} · AI Mastery Hub · December 2026`}</div></div></section>`,
-      head(li ? 'اللي هنشرحه هنا' : 'What this deck covers', 2, 1, `<ol class="map">${parts.map((p, i) => `<li><span class="n">${i + 1}</span><b>${inline(p.t[li], !!li)}</b><a href="#${p.n}" data-go="${p.n}">${p.n}</a></li>`).join('')}</ol>`),
+      head(li ? 'اللي هنشرحه هنا' : 'What this deck covers', 2, 1, `<ol class="map${parts.length > 8 ? ' two' : ''}"${parts.length > 8 ? ` style="grid-template-rows:repeat(${Math.ceil(parts.length / 2)},auto);grid-auto-flow:column"` : ''}>${parts.map((p, i) => `<li><span class="n">${i + 1}</span><b>${inline(p.t[li], !!li)}</b><a href="#${p.n}" data-go="${p.n}">${p.n}</a></li>`).join('')}</ol>`),
       ...deck.slides.map((s, i) => `<section class="slide">${renderSlide(s, li, { id: ch.id, n: i + 3, total, k: k(i + 2) })}</section>`),
       head(li ? 'المصادر' : 'Sources', total, total - 1, `<div class="srcs">${sources.map((s) => `<div dir="ltr"><a href="${s.url.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer">${inline(s.label, false)}</a><small>${s.url.replace('https://', '')}</small></div>`).join('')}</div>`),
     ].join('\n');
@@ -68,7 +70,7 @@ const problems = [];
 for (const ch of CHAPTERS) {
   const src = join(root, `src/content/slides/${ch.id}.deck`);
   if ((only.length && !only.includes(ch.id)) || !existsSync(src)) continue;
-  const ar = JSON.parse(readFileSync(join(root, `src/content/ar/chapters/${ch.id}.json`), 'utf8'));
+  const ar = buildArabicModule(specOf(ch.id) ?? { parts: [ch.id] }, partsOf(ch.id).map((p) => JSON.parse(readFileSync(join(root, `src/content/ar/chapters/${p}.json`), 'utf8'))));
   const deck = parse(readFileSync(src, 'utf8'));
   const file = join(out, `${ch.id}.html`);
   writeFileSync(file, html(ch, ar, deck, null));

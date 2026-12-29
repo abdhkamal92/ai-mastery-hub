@@ -127,9 +127,9 @@ export function PathArt({ pct }: { pct: number }) {
   const stops = [
     { ...at(0, 0), l: 'Start' },
     { ...at(0, 0.5), l: 'Foundations' },
-    { ...at(1, 0), l: 'Applied' },
-    { ...at(1, 0.5), l: 'Leadership', above: true },
-    { ...at(1, 1), l: 'Specialist' },
+    { ...at(1, 0), l: 'Building' },
+    { ...at(1, 0.5), l: 'Operations', above: true },
+    { ...at(1, 1), l: 'Leadership' },
   ];
   return (
     <svg viewBox="0 0 400 150" className="h-full w-full" aria-hidden>

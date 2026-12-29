@@ -1,7 +1,7 @@
 {
  "id": "v38",
  "module": "c2",
- "n": 38,
+ "n": 47,
  "title": "Teaching AI and teaching with AI",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 38 · Module 20 · Architecture & Leadership",
+     "module": "Video 47 · Module 15 · Architecture & leadership",
      "title": "Teaching AI and teaching with AI",
      "sub": "Building real skill when every student has an assistant",
      "say": [
@@ -329,7 +329,7 @@
      ],
      "say": [
       "Using AI well is itself a professional skill your graduates will need. Teach it on purpose.",
-      "Asking well: giving context, constraints, and criteria, as in module two.",
+      "Asking well: giving context, constraints, and criteria, as in the prompting module.",
       "Verifying: checking claims against sources and first principles.",
       "Spotting confident errors, especially in niche technical detail, where models are weakest.",
       "And data judgement: knowing what must never be pasted into which tool. Employers will value this as much as any technical skill."

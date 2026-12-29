@@ -1,7 +1,7 @@
 {
  "id": "v04",
  "module": "a2",
- "n": 4,
+ "n": 5,
  "title": "Context budgets, memory and compaction",
  "chapters": [
   {
@@ -9,11 +9,11 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 4 · Module 2 · Foundations",
+     "module": "Video 5 · Module 2 · Foundations & expert use",
      "title": "Context budgets, memory and compaction",
      "sub": "What the model sees is all it knows",
      "say": [
-      "In video three, you learned what goes into a good prompt.",
+      "In the last video, you learned what goes into a good prompt.",
       "Now we zoom out to the whole system. Every call has a budget, every application decides what fills it, and every long task eventually runs out of room.",
       "Get this right and your AI stays fast, cheap and on task. Get it wrong and it slowly forgets the rules you gave it."
      ]
@@ -570,7 +570,7 @@
       "Trim tool results, retrieve fewer and better chunks, and count tokens instead of guessing.",
       "Memory is just text written somewhere and put back into the context later.",
       "Place each piece of information by how long it must live.",
-      "And never trust the conversation alone to keep a rule that matters. Put it in a file, and enforce it in code. Next, module three, starting with the Claude workspace."
+      "And never trust the conversation alone to keep a rule that matters. Put it in a file, and enforce it in code. Next: reasoning models, and when their extra thinking pays."
      ]
     }
    ]

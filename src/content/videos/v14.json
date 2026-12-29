@@ -1,7 +1,7 @@
 {
  "id": "v14",
  "module": "a4",
- "n": 14,
+ "n": 18,
  "title": "Hybrid search, reranking and sizing",
  "chapters": [
   {
@@ -9,12 +9,12 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 14 · Module 8 · Applied Systems",
+     "module": "Video 18 · Module 6 · Building AI systems",
      "title": "Hybrid search, reranking and sizing",
      "sub": "From a demo to a system you can trust",
      "say": [
       "A basic RAG demo takes an afternoon. A RAG system people trust takes a few more ideas.",
-      "In video thirteen you learned embeddings and chunking. Now we add the two upgrades that, in many systems, improve quality more than any prompt change: hybrid search and reranking.",
+      "In the last video you learned embeddings and chunking. Now we add the two upgrades that, in many systems, improve quality more than any prompt change: hybrid search and reranking.",
       "Then we size the system, so you know what it costs before you build it, and we finish with the answer prompt that ties it all together."
      ]
     },
@@ -298,7 +298,7 @@
       "Ask it to cite each claim with a source label.",
       "Give it explicit permission to say the sources do not answer the question.",
       "Ask it to show both sides when sources disagree, instead of silently picking one.",
-      "And put the sources first and the question last, as you learned in module two."
+      "And put the sources first and the question last, as you learned in the prompting module."
      ]
     },
     {
@@ -518,7 +518,7 @@
       "Retrieve broadly, then rerank down to a few strong passages.",
       "Answer only from sources, cite every claim, and allow not stated.",
       "Retrieved chunks dominate the cost per question.",
-      "And keep superseded versions out of the index. Next module: agents, starting with the workflow patterns you should try first."
+      "And keep superseded versions out of the index. Next: advanced RAG, for when the basic pipeline is not enough."
      ]
     }
    ]

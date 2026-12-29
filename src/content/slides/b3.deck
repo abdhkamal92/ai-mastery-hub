@@ -46,7 +46,7 @@ e: q f
 e: f m
 e: m a
 e: a c
-!tip This is retrieval-augmented generation, or RAG. Module 8 builds it piece by piece. || ده اسمه retrieval-augmented generation أو RAG. الـ Module 8 بيبنيه حتة حتة.
+!tip This is retrieval-augmented generation, or RAG. Module 6 builds it piece by piece. || ده اسمه retrieval-augmented generation أو RAG. الـ Module 6 بيبنيه حتة حتة.
 == layers : Grounded can still be wrong, in four ways || grounded وممكن برضه يغلط، بأربع طرق
 - The source is wrong | An old spec gives an old answer, with a perfect citation. | Put dates in file names || المصدر نفسه غلط | spec قديمة بتدّي إجابة قديمة، و citation مظبوط. | حط التاريخ في اسم الملف
 - The wrong passage | It found a similar paragraph, not the right one. | Open the citation || الجزء الغلط | لقى فقرة شبهها، مش الصح. | افتح الـ citation
@@ -145,3 +145,393 @@ Using only the sources in this notebook:
 - One notebook per question area. || notebook واحد لكل مجال.
 - Pictures are described, not measured. || الصور بتتوصف، مابتتقاسش.
 - Save your instructions as plain text. || احفظ تعليماتك كنص عادي.
+
+# What makes Copilot different || إيه اللي مميز Copilot
+== cols : Its strength is your work data || قوته في الـ data بتاعة شغلك
+> The model behind it is similar to others. The difference is that it can read your mail, meetings, chats and files, within your permissions. || الـ model اللي وراه شبه غيره. الفرق إنه يقدر يقرا الـ mail والـ meetings والـ chats والملفات، جوه صلاحياتك.
+* A general assistant || مساعد عام
+- Knows the world || عارف الدنيا
+- You paste the background each time || بتلزقله الخلفية كل مرة
+- "Write an email about a delay" || "Write an email about a delay"
+* Microsoft 365 Copilot || Microsoft 365 Copilot
+- Knows your work, if licensed || عارف شغلك، لو فيه licence
+- Finds the background itself || بيلاقي الخلفية لوحده
+- "Write to the PLL team about the delay we discussed on Tuesday" || "Write to the PLL team about the delay we discussed on Tuesday"
+!like A capable new hire compared with a colleague who sat in every meeting. || زي موظف جديد شاطر، قصاد زميل كان قاعد في كل meeting.
+== graph : How a question becomes a grounded answer || السؤال بيبقى إجابة إزاي
+> **Microsoft Graph** is the index of your organisation's mail, files, chats and calendar. Copilot searches it as you, never as an administrator. || **Microsoft Graph** هو الـ index بتاع الـ mail والملفات والـ chats والـ calendar. Copilot بيدوّر فيه باسمك إنت، مش كـ admin.
+h: 370
+nh: 540
+n: y 10 50 0 | You | in Teams or Word || إنت | في Teams أو Word
+n: c 35 50 5 | Copilot || Copilot
+n: g 62 20 1 | Microsoft Graph | mail, files, meetings || Microsoft Graph | mail وملفات و meetings
+n: p 90 20 2 | Permission check | only what you may open || فحص الصلاحيات | اللي مسموحلك تفتحه بس
+n: m 62 82 4 | Model | writes the answer || الـ model | بيكتب الإجابة
+n: r 90 82 3 | Answer | with links to files || الإجابة | ولينكات للملفات
+e: y c
+e: c g b
+e: g p b
+e: c m
+e: m r
+!fact Your colleague's Copilot may know about a meeting that yours cannot see. Same tool, different permissions. || Copilot عند زميلك ممكن يعرف meeting اللي عندك مايشوفهاش. نفس الأداة، صلاحيات مختلفة.
+== table : Copilot is a family, not one thing || Copilot عيلة مش حاجة واحدة
+> Snapshot of December 2026. What you see depends on your licence and on your administrator. || الوضع في ديسمبر 2026. اللي بتشوفه بيعتمد على الـ licence وعلى الـ admin.
+- Name | What it does | Sees work data? || الاسم | بيعمل إيه | بيشوف data الشغل؟
+- Copilot Chat | Questions and drafts | Only with the right licence || Copilot Chat | أسئلة و drafts | بس بالـ licence المناسبة
+- Copilot in apps | Works inside Word, Excel, Teams, Outlook | Yes, within your permissions || Copilot جوه الـ apps | شغال جوه Word و Excel و Teams و Outlook | أيوه، جوه صلاحياتك
+- Copilot Cowork | Longer jobs across several apps | Yes, with approvals || Copilot Cowork | شغل أطول على كذا app | أيوه، وبموافقات
+- Agents | One repeated job, set up once | What you connect || Agents | شغلانة متكررة، بتتجهز مرة | اللي توصله بيها
+- GitHub Copilot | A separate product, for code | Repositories || GitHub Copilot | منتج تاني، للكود | الـ repositories
+
+# A team lead's week || أسبوع قائد الفريق
+== flow : From meeting to action || من الـ meeting للتنفيذ
+> The recap is a draft. The value comes from the two minutes in which you correct it. || الـ recap مجرد draft. القيمة في الدقيقتين اللي بتصححه فيهم.
+- Before | Turn on the transcript and tell people. || قبلها | شغّل الـ transcript وعرّف الناس.
+- During | Say decisions aloud: "Decision: we keep the 2-row bias." || وإنتوا فيها | قول القرارات بصوت: "Decision: we keep the 2-row bias."
+- After | Ask for decisions, owners, dates and open questions. || بعدها | اطلب القرارات والمسؤولين والتواريخ والأسئلة المفتوحة.
+- Correct | Names, numbers and "maybe" that became "yes". || صحّح | أسماء وأرقام و"ممكن" اللي بقت "أيوه".
+- Send | From you, with your name on it. || ابعت | منك إنت، وباسمك.
+== code : Prompts for a Thursday report || prompts لتقرير الخميس
+<<<
+1) From this week's meetings and Teams messages about
+   the RX project, list decisions made.
+   Columns: decision, who decided, date, link.
+
+2) List blockers people mentioned that have no owner.
+
+3) Compare with last week's report /RX-week-49.docx.
+   What moved, what did not move?
+
+4) Draft a one-page status for the design manager.
+   Start with the largest risk. No adjectives.
+
+5) What are you least sure about in this draft?
+>>>
+- One question per step is easier to check than one large request. || سؤال في كل خطوة أسهل في المراجعة من طلب كبير واحد.
+- Name the exact project, period and file. || حدد المشروع والفترة والملف بالظبط.
+- Ask for a link, so you can open the source. || اطلب لينك عشان تفتح المصدر.
+- Step 5 shows where to look first. || خطوة 5 بتقولك تبص فين الأول.
+== table : One good use in each app || استخدام واحد مفيد في كل app
+- App | Ask for | Then check || الـ app | اطلب | وراجع
+- Teams | "What was decided, and what is still open?" | A decision that was only an idea || Teams | "What was decided, and what is still open?" | قرار كان مجرد فكرة
+- Outlook | "Summarise this thread. What do they need from me?" | The last mail in the thread || Outlook | "Summarise this thread. What do they need from me?" | آخر mail في الـ thread
+- Word | "Turn these notes into a one-page proposal" | Claims without a source || Word | "Turn these notes into a one-page proposal" | كلام من غير مصدر
+- Excel | "Explain this formula. Then show blocks over 10% late" | One row by hand || Excel | "Explain this formula. Then show blocks over 10% late" | صف واحد بإيدك
+- PowerPoint | "Six slides from this document" | Whether each slide has one message || PowerPoint | "Six slides from this document" | كل slide فيها رسالة واحدة؟
+== steps : What is it worth? A small calculation || يستاهل قد إيه؟ حسبة صغيرة
+> Example numbers. Replace them with your own before you ask for budget. || أرقام مثال. حط أرقامك إنت قبل ما تطلب ميزانية.
+- Meetings per week that need notes | 6 || عدد الـ meetings في الأسبوع اللي محتاجة notes | 6
+- Minutes to write the notes by hand | 20 each || دقايق كتابة الـ notes بإيدك | 20 لكل واحدة
+- Minutes to correct a Copilot recap | 6 each || دقايق تصحيح الـ recap | 6 لكل واحدة
+- Saved per week: 6 × (20 − 6) | 84 minutes || التوفير في الأسبوع: 6 × (20 − 6) | 84 دقيقة
+- Saved in a year of 46 weeks: 84 × 46 ÷ 60 | about 64 hours || التوفير في سنة 46 أسبوع: 84 × 46 ÷ 60 | حوالي 64 ساعة
+!tip Always subtract the correction time. Many "time saved" claims forget it. || دايمًا اطرح وقت التصحيح. ناس كتير بتقول "وفّرنا وقت" وبتنساه.
+
+# Data boundaries || حدود الـ data
+== layers : Your data passes through these gates || الـ data بتاعتك بتعدي على البوابات دي
+> A **tenant** is your organisation's private area in Microsoft's cloud. || الـ **tenant** هو المكان الخاص بشركتك في cloud بتاع Microsoft.
+- Company policy | Decides which tools and which data are allowed. | Ask first when unsure || سياسة الشركة | بتحدد أنهي أدوات وأنهي data مسموحة. | لو مش متأكد اسأل
+- Tenant | Business data stays under the company's contract. | Different from a personal account || الـ tenant | data الشغل تحت عقد الشركة. | غير الحساب الشخصي
+- Permissions | Copilot opens only what you can open. | The same rule as for you || الصلاحيات | Copilot بيفتح بس اللي إنت تقدر تفتحه. | نفس القاعدة اللي عليك
+- Labels | "Confidential" labels can block or mark content. | Set by your administrator || الـ labels | علامة "Confidential" ممكن تمنع أو تعلّم المحتوى. | الـ admin بيظبطها
+- You | You decide what is sent and to whom. | The last gate || إنت | بتقرر إيه يتبعت ولمين. | آخر بوابة
+== cols : Oversharing: an old problem becomes visible || الـ oversharing: مشكلة قديمة بانت
+> Copilot does not break permissions. It makes bad permissions easy to find. || Copilot مش بيكسر الصلاحيات. هو بيخلي الصلاحيات الغلط تبان بسهولة.
+*- Before Copilot || قبل Copilot
+- A salary file was shared with "everyone" by mistake || ملف مرتبات اتشارك مع "everyone" بالغلط
+- Nobody knew the folder existed || محدش كان عارف إن الـ folder موجود
+- Hidden, but never protected || مستخبي، بس عمره ما كان محمي
+*+ What to do now || تعمل إيه دلوقتي
+- Search your team's sites for open links || دوّر في مواقع الفريق على لينكات مفتوحة
+- Share with named people, not "anyone" || شارك مع ناس بالاسم مش "anyone"
+- Tell IT when Copilot shows something it should not || بلّغ الـ IT لو Copilot ورّى حاجة ماينفعش تظهر
+== decide : May I paste this here? || ينفع ألزق ده هنا؟
+- Is it public already? | Any tool is fine. || هو أصلًا عام؟ | أي أداة تمام.
+- Is it under a foundry or customer NDA? | Only a tool that the contract and your company allow. || تحت NDA بتاع foundry أو عميل؟ | بس أداة العقد والشركة سامحين بيها.
+- Is it internal but not secret? | The approved company Copilot. || داخلي بس مش سري؟ | Copilot المعتمد من الشركة.
+- Does it name a person's performance or health? | Do not paste it. Write that yourself. || فيه تقييم أو صحة شخص؟ | ماتلزقوش. اكتبه بنفسك.
+* Ask before you paste. || اسأل قبل ما تلزق.
+
+# Agents in Copilot || الـ agents في Copilot
+== layers : Three ways to automate a repeated job || تلات طرق لأتمتة شغلانة متكررة
+- A saved prompt | You run it, and you read the result. | Start here. No approval needed || prompt محفوظ | إنت بتشغّله وبتقرا النتيجة. | ابدأ هنا. مش محتاج موافقات
+- A simple agent | Instructions plus a few files, built inside Copilot. | "Answers questions from our layout guide" || agent بسيط | تعليمات وشوية ملفات، بتتعمل جوه Copilot. | "Answers questions from our layout guide"
+- Copilot Studio | Connections, steps, triggers and actions. | Needs an administrator and may bill by use || Copilot Studio | connections وخطوات و triggers و actions. | محتاج admin وممكن يتحاسب بالاستخدام
+!warn From the second level on, someone must own it: who updates the files, and who reads its mistakes? || من المستوى التاني لازم يبقى فيه مسؤول: مين بيحدّث الملفات، ومين بيقرا الأخطاء؟
+== flow : A first agent for new engineers || أول agent للمهندسين الجداد
+- Collect 20 questions | Real ones that new people asked you. || اجمع 20 سؤال | حقيقيين سألهم الجداد.
+- Add the guide | One current document, checked by you. || ضيف الدليل | مستند واحد حديث، إنت مراجعه.
+- Write the limits | "If the guide does not say it, send them to me." || اكتب الحدود | "If the guide does not say it, send them to me."
+- Test the 20 | Count correct, wrong, and "I don't know". || جرّب الـ 20 | عدّ الصح والغلط و"معرفش".
+- Open it to two people | Then to the whole team. || افتحه لاتنين | وبعدها للفريق كله.
+!fact A clear "I don't know, ask Ahmed" is a correct answer. Count it as one. || إجابة "معرفش، اسأل أحمد" واضحة هي إجابة صح. احسبها صح.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- Copilot reads the whole company. | Only what you could open yourself. || Copilot بيقرا الشركة كلها. | بس اللي إنت تقدر تفتحه.
+- The recap is the official record. | It is a draft until a person corrects it. || الـ recap هو الـ record الرسمي. | ده draft لحد ما حد يصححه.
+- No answer means the information does not exist. | It may be outside your licence or permissions. || مفيش إجابة يعني المعلومة مش موجودة. | ممكن تكون بره الـ licence أو الصلاحيات.
+- An approved tool may see all data. | Approval covers certain kinds of data. Check which. || أداة معتمدة يبقى تشوف كل الـ data. | الموافقة على أنواع معينة. اعرف أنهي.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- Copilot says "no meeting found", but your colleague sees it. Why? | You were not invited, or your permissions differ. || Copilot بيقول "no meeting found" وزميلك شايفها. ليه؟ | ماكنتش معزوم، أو صلاحياتك مختلفة.
+- The recap says "Mona will finish by Sunday". Mona said "I will try". What now? | Correct it before you send it. || الـ recap بيقول "Mona will finish by Sunday" ومنى قالت "هحاول". تعمل إيه؟ | صححها قبل ما تبعت.
+- You do the same report every Thursday. Do you build an agent at once? | Save the prompt first. Build an agent when the prompt is stable. || بتعمل نفس التقرير كل خميس. تعمل agent على طول؟ | احفظ الـ prompt الأول. ولما يثبت اعمل agent.
+- Why is a company Copilot better than a personal account for design notes? | It works under the company's contract and rules. || ليه Copilot الشركة أحسن من حساب شخصي لملاحظات التصميم؟ | شغال تحت عقد الشركة وقواعدها.
+== recap : What to remember || اللي تفتكره
+- The advantage is your work data, not the model. || الميزة في data شغلك مش في الـ model.
+- It sees exactly what you may see. || بيشوف بالظبط اللي مسموحلك تشوفه.
+- Correct each recap before you send it. || صحّح كل recap قبل ما تبعته.
+- Good permissions come before good AI. || صلاحيات مظبوطة قبل AI كويس.
+- Prompt first, agent later. || prompt الأول، و agent بعدين.
+- When unsure about data, ask before you paste. || مش متأكد من الـ data؟ اسأل قبل ما تلزق.
+
+# How a model sees || الـ model بيشوف إزاي
+== flow : A picture becomes tokens || الصورة بتبقى tokens
+> After this step the model treats picture pieces and words alike. Both sit in the same context window. || بعد الخطوة دي الـ model بيعامل حتت الصورة والكلمات زي بعض. الاتنين في نفس الـ context window.
+- Shrink | If the image is above the limit. Fine print can disappear here. || تصغير | لو الصورة أكبر من الحد. الكتابة الصغيرة ممكن تضيع هنا.
+- Cut | Squares of 28 × 28 pixels, called patches. || تقطيع | مربعات 28 × 28 pixel اسمها patches.
+- Convert | Each patch becomes one vector: one token. || تحويل | كل patch بيبقى vector: token واحد.
+- Read | Together with your question. || قراية | مع سؤالك.
+!like You look at a page through a sheet of squared paper, and remember one short note per square. || بتبص على صفحة من ورا ورق مربعات، وبتفتكر ملاحظة قصيرة لكل مربع.
+== steps : What does one scanned page cost? || الصفحة الممسوحة بكام token؟
+> An A4 page at 150 dots per inch is 1,240 × 1,754 pixels. The formula is for current Claude models, others differ. || صفحة A4 بـ 150 dpi تبقى 1,240 × 1,754 pixel. المعادلة لـ Claude models الحالية، وغيرها مختلف.
+- Columns: 1,240 ÷ 28 = 44.3, rounded up | 45 || الأعمدة: 1,240 ÷ 28 = 44.3 وبتتقرب لفوق | 45
+- Rows: 1,754 ÷ 28 = 62.6, rounded up | 63 || الصفوف: 1,754 ÷ 28 = 62.6 وبتتقرب لفوق | 63
+- Tokens: 45 × 63 | 2,835
+- Standard models accept at most | 1,568 per image, so the page is shrunk || الـ models العادية بتقبل بالكتير | 1,568 للصورة، فالصفحة بتتصغّر
+- High-resolution models accept up to | 4,784, so it stays sharp || الـ high-resolution models بتقبل لحد | 4,784، فبتفضل واضحة
+!tip When small text matters, send half a page twice. Do not send a full page once. || لما الكتابة الصغيرة مهمة، ابعت نص صفحة مرتين. ماتبعتش صفحة كاملة مرة.
+== bars : Tokens for common images || tokens لصور معروفة
+> Before any shrinking, with 28 × 28 patches. || قبل أي تصغير، و patches بـ 28 × 28.
+- Small crop of a table, 560 × 280 | 200 | 200 || جزء من جدول، 560 × 280 | 200 | 200
+- Phone screenshot, 1170 × 2532 | 3822 | 3,822 || screenshot موبايل، 1170 × 2532 | 3822 | 3,822
+- A4 at 150 dpi | 2835 | 2,835 || A4 بـ 150 dpi | 2835 | 2,835
+* Full HD screen, 1920 × 1080 | 2691 | 2,691 || شاشة Full HD، 1920 × 1080 | 2691 | 2,691
+!fact A page of plain text is only about 500 to 800 tokens. If you have the text, send the text. || صفحة نص عادي حوالي 500 لـ 800 token بس. لو عندك النص، ابعت النص.
+
+# Reliable answers from images || إجابات يتعمد عليها من الصور
+== flow : Transcribe first, analyse second || انسخ الأول وحلّل بعدين
+- Crop | Only the table or the area in question. || قص | الجدول أو الجزء المطلوب بس.
+- "Copy it as a table" | No opinion yet. || "Copy it as a table" | من غير رأي لسه.
+- Compare | Thirty seconds, with your own eyes. || قارن | تلاتين ثانية بعينك.
+- "Now analyse the table" | On text that you have checked. || "Now analyse the table" | على نص إنت راجعته.
+!tip This separates two kinds of error: reading wrong, and thinking wrong. || ده بيفصل نوعين غلط: قراية غلط وتفكير غلط.
+== table : Strong and weak in reading images || قوي وضعيف في قراية الصور
+- Reliable | Use with care | Avoid || مضمون | بحرص | ابعد
+- Printed text | Handwriting | Tiny or blurred text || نص مطبوع | خط إيد | نص صغير أو مش واضح
+- "What kind of chart is this?" | Values from a chart with labels | Values from a chart without labels || "ده أنهي نوع chart؟" | قيم من chart عليه أرقام | قيم من chart من غير أرقام
+- Describing a schematic | Naming each connection | Counting 60 small devices || وصف schematic | تسمية كل connection | عد 60 device صغير
+- Main parts of a layout | Which layer is on top | Distances and spacing || الأجزاء الأساسية في layout | أنهي layer فوق | مسافات و spacing
+!warn A photo from a stranger can contain hidden instructions, just like a web page. || صورة من حد غريب ممكن فيها تعليمات مخفية، زي صفحة الويب.
+== cards : Video: search the words first || الفيديو: دوّر في الكلام الأول
+> A video is usually read as single frames plus the sound. What happens between two frames can be missed. || الفيديو غالبًا بيتقري كـ frames منفصلة ومعاها الصوت. اللي بيحصل بين اتنين frames ممكن يفوت.
+- Transcript first | Two hours of speech are about 20,000 words. Searchable at once. || الـ transcript الأول | ساعتين كلام حوالي 20,000 كلمة. وبيتبحث فيها فورًا.
+- Find the minutes | "Where does the speaker explain guard rings?" || لاقي الدقايق | "Where does the speaker explain guard rings?"
+- Then the frames | Only from minute 41 to 44. || وبعدها الـ frames | من الدقيقة 41 لـ 44 بس.
+
+# Making pictures and video || تعمل صور وفيديو
+== layers : Describe the picture, not the mood || اوصف الصورة مش الإحساس
+- Subject | Who or what, doing what? | "An engineer points at a wafer map" || الموضوع | مين أو إيه، وبيعمل إيه؟ | "An engineer points at a wafer map"
+- Setting | Where and when? | "Small meeting room, morning light" || المكان | فين وإمتى؟ | "Small meeting room, morning light"
+- Composition | How near, from which side? | "Half figure, from the left, empty space on the right" || التكوين | قريب قد إيه ومن أنهي ناحية؟ | "Half figure, from the left, empty space on the right"
+- Style | Photo, drawing, flat? | "Clean flat illustration, two colours" || الأسلوب | صورة ولا رسم ولا flat؟ | "Clean flat illustration, two colours"
+- Not wanted | What must not appear? | "No text, no logos" || الممنوع | إيه اللي مايظهرش؟ | "No text, no logos"
+== cols : Pixels or code? || pixels ولا كود؟
+> A generated picture can look perfect and be technically wrong. For anything exact, ask for code that draws it. || الصورة المتولّدة ممكن شكلها ممتاز وهي غلط فنيًا. لأي حاجة دقيقة، اطلب كود يرسمها.
+* Image model || Image model
+- Covers, atmosphere, people, scenes || أغلفة وأجواء وناس ومشاهد
+- You check with your eyes || بتراجع بعينك
+- Changing one detail may change all || تغيير تفصيلة ممكن يغيّر الكل
+*+ SVG, chart or diagram code || كود SVG أو chart أو diagram
+- Circuits, charts, block diagrams || دواير و charts و block diagrams
+- You check each value and each line || بتراجع كل قيمة وكل خط
+- Change one number and nothing else moves || غيّر رقم واحد ومفيش حاجة تانية بتتحرك
+!fact The diagrams in these slides are drawn by code, for exactly this reason. || الرسومات في الـ slides دي مرسومة بكود، عشان السبب ده بالظبط.
+== decide : May I publish it? || ينفع أنشرها؟
+- Does it show or imitate a real person without consent? | No. || بتوري أو بتقلّد شخص حقيقي من غير موافقة؟ | لأ.
+- Does the tool's licence forbid this use? | No. || ترخيص الأداة بيمنع الاستخدام ده؟ | لأ.
+- Could somebody believe that it is a real event? | Only with a clear label. || حد ممكن يفتكرها حدث حقيقي؟ | بس مع label واضح.
+* Yes, and say that it was made with AI. || أيوه، وقول إنها معمولة بـ AI.
+
+# Voice agents || الـ voice agents
+== graph : Design A: a chain of three || تصميم A: سلسلة من تلاتة
+> Every stage can be logged, checked and replaced. The waiting times add up. || كل مرحلة تتسجل وتتراجع وتتبدّل. وأوقات الانتظار بتتجمع.
+h: 330
+nh: 640
+n: c 8 40 0 | Caller || المتصل
+n: s 29 40 1 | Speech to text || Speech to text
+n: m 52 40 5 | Text model | plus tools || Text model | ومعاه tools
+n: t 75 40 1 | Text to speech || Text to speech
+n: o 93 40 0 | Reply || الرد
+n: k 52 90 2 | Check and log | before it is spoken || مراجعة و log | قبل ما يتقال
+e: c s
+e: s m
+e: m t
+e: t o
+e: m k b
+== cols : Chain, or one speech model? || سلسلة ولا speech model واحد؟
+* Chained || Chained
+- The text can be approved before it is spoken || النص ممكن يتراجع قبل ما يتقال
+- Any text model, any tool || أي text model وأي tool
+- Tone of voice is lost on the way || نبرة الصوت بتضيع في الطريق
+- For banking, health, records || للبنوك والصحة والسجلات
+* Speech to speech || Speech to speech
+- Hears tone, laughter, hesitation || بيسمع النبرة والضحك والتردد
+- Handles interruptions naturally || بيتعامل مع المقاطعة بشكل طبيعي
+- Less control over the exact words || تحكم أقل في الكلام بالظبط
+- For tutoring, practice, free conversation || للتدريس والتمرين والكلام الحر
+== segs : Where 1.3 seconds of silence come from || الـ 1.3 ثانية سكوت جايين منين
+> Example values for a chained agent. In normal talk people answer after about 0.2 to 0.5 seconds. || أرقام مثال لـ chained agent. في الكلام العادي الناس بترد بعد حوالي 0.2 لـ 0.5 ثانية.
+- Notice that the caller has finished | 400 | The largest part. Too short interrupts people || يلاحظ إن المتصل خلّص | 400 | أكبر جزء. لو قصير زيادة بيقاطع الناس
+- Finish the transcript | 200 | Transcribe while the person speaks || يخلّص الـ transcript | 200 | انسخ والشخص بيتكلم
+- First words of the model | 500 | Small model, short context || أول كلام الـ model | 500 | model صغير و context قصير
+- First sound | 200 | Begin with the first sentence || أول صوت | 200 | ابدأ من أول جملة
+== cards : What makes it pleasant to use || إيه اللي بيخليه مريح
+- Stops when interrupted | At once, in the middle of a word. || بيسكت لما تقاطعه | فورًا، في نص الكلمة.
+- Short sentences | One or two. No lists, no tables. || جمل قصيرة | واحدة أو اتنين. من غير قوايم ولا جداول.
+- Repeats risky details | "Two thousand five hundred. Correct?" || بيكرر التفاصيل الخطيرة | "ألفين وخمسمية. صح؟"
+- A way to a person | With a summary, so nobody repeats the story. || طريق لإنسان | ومعاه ملخص عشان محدش يعيد الحكاية.
+- Fills silence honestly | "One moment, I am checking the order." || بيملا السكوت بأمانة | "لحظة، بشوف الطلب."
+- Tested on real calls | Noise, dialect, Arabic mixed with English. || متجرّب على مكالمات حقيقية | دوشة ولهجة وعربي مخلوط بإنجليزي.
+!warn Never clone a voice without the owner's clear consent. Tell people when they speak with an AI. In the EU such rules apply from August 2026. || ماتستنسخش صوت من غير موافقة واضحة من صاحبه. وقول للناس إنهم بيكلموا AI. في أوروبا قواعد زي دي سارية من أغسطس 2026.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- A sharper photo is always read better. | Above the limit it is shrunk. Crop instead. || الصورة الأعلى دقة دايمًا بتتقري أحسن. | فوق الحد بتتصغّر. قص بدالها.
+- It saw the entire video. | It saw samples and heard the sound. || شاف الفيديو كله. | شاف عينات وسمع الصوت.
+- A screenshot of the table is enough. | The CSV file is cheaper and exact. || screenshot للجدول كفاية. | ملف الـ CSV أرخص ومظبوط.
+- A natural voice means it understood. | Voice quality and correctness are separate. || صوت طبيعي يعني فاهم. | جودة الصوت حاجة والصح حاجة تانية.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- How many tokens has an image of 840 × 560? | 30 × 20 = 600. || صورة 840 × 560 كام token؟ | 30 × 20 = 600.
+- The model misreads one cell of a scanned table. What do you do first? | Crop closer, and ask for a transcription only. || الـ model قرا خانة غلط في جدول ممسوح. تعمل إيه الأول؟ | قص أقرب واطلب نسخ بس.
+- A clinic must store each sentence before it is spoken. Which design? | Chained. || عيادة لازم تسجّل كل جملة قبل ما تتقال. أنهي تصميم؟ | Chained.
+- You need a correct PLL block diagram. What do you ask for? | SVG or diagram code, then you check it. || محتاج PLL block diagram صح. تطلب إيه؟ | كود SVG أو diagram، وتراجعه.
+== recap : What to remember || اللي تفتكره
+- An image is a grid of tokens, and it costs like text. || الصورة شبكة tokens وتكلفتها زي النص.
+- Crop, transcribe, check, then analyse. || قص وانسخ وراجع وبعدها حلّل.
+- Original data beats a picture of the data. || الـ data الأصلية أحسن من صورتها.
+- Exact drawings come from code. || الرسومات الدقيقة بتيجي من كود.
+- Chain for control, speech model for naturalness. || السلسلة للتحكم والـ speech model للطبيعية.
+- Consent and a label, always. || موافقة و label دايمًا.
+
+# From opinions to a routing card || من آراء لـ routing card
+== cols : Decide once, then stop thinking about it || قرر مرة، وبعدها بطّل تفكر فيها
+> A **routing card** is one page: for each recurring job, the default tool, the backup and the data rule. || الـ **routing card** صفحة واحدة: لكل شغلانة متكررة، الأداة الأساسية والبديل وقاعدة الـ data.
+*- Without a card || من غير card
+- Each task begins with "which AI should I use?" || كل مهمة بتبدأ بـ "أستخدم أنهي AI؟"
+- Three tools, three histories, nothing complete || تلات أدوات وتلات histories ومفيش حاجة كاملة
+- The loudest news decides || أعلى خبر صوتًا هو اللي بيقرر
+*+ With a card || مع card
+- The answer takes two seconds || الإجابة في ثانيتين
+- Work collects in one place || الشغل بيتجمّع في مكان واحد
+- Your own tests decide, once a quarter || تجاربك إنت بتقرر، مرة كل ربع سنة
+!like The routing layers of a chip. You decide once which layer carries what, then the whole team works faster. || زي الـ routing layers في الـ chip. بتقرر مرة أنهي layer يشيل إيه، والفريق كله يشتغل أسرع.
+== decide : Three questions, in this order || تلات أسئلة بالترتيب ده
+> Data comes first, ability second, price third. Many people ask in the opposite order. || الـ data الأول، والقدرة التاني، والسعر التالت. ناس كتير بتسأل بالعكس.
+- Is it confidential to your employer or a customer? | Only the approved tools, even if they are weaker. || سري بتاع الشركة أو عميل؟ | الأدوات المعتمدة بس، حتى لو أضعف.
+- Does it need your files, mail or repository? | The tool that already has them. || محتاج ملفاتك أو الـ mail أو الـ repository؟ | الأداة اللي عندها الحاجات دي.
+- Did one tool clearly win your test? | That one. || فيه أداة كسبت تجربتك بوضوح؟ | هي دي.
+* The one you know best. || اللي إنت عارفها أكتر.
+
+# Evidence || الدليل
+== table : A small test sheet || ورقة تجربة صغيرة
+> Five jobs you do every week, the same input for each tool, scored from 1 to 5. The numbers are an example. || خمس مهام بتعملها كل أسبوع، ونفس الـ input لكل أداة، ودرجة من 1 لـ 5. الأرقام مثال.
+- Job | Tool A | Tool B | Tool C | Note || المهمة | أداة A | أداة B | أداة C | ملاحظة
+- Meeting to actions | 3 | 3 | **5** | C already has the transcript || meeting لـ actions | 3 | 3 | **5** | C عندها الـ transcript
+- Literature question | 4 | **5** | 2 | B shows the page || سؤال في الأبحاث | 4 | **5** | 2 | B بتوري الصفحة
+- Python script | **5** | 4 | 3 | A ran the tests || Python script | **5** | 4 | 3 | A شغّلت الـ tests
+- Lecture questions | 4 | 4 | 3 | A tie: use the default || أسئلة محاضرة | 4 | 4 | 3 | تعادل: استخدم الأساسية
+- Hard design reasoning | **5** | 4 | 3 | Checked by hand || تفكير تصميم صعب | **5** | 4 | 3 | اتراجع بالإيد
+!tip The note column is the valuable one. Next quarter it tells you why. || خانة الملاحظة هي الأهم. الربع الجاي هتقولك ليه.
+== quad : Strengths come from position || القوة بتيجي من المكان
+y: Where is the information? | In your files | On the web || المعلومة فين؟ | في ملفاتك | على الويب
+x: What do you need? | An answer | An action || محتاج إيه؟ | إجابة | تنفيذ
+- Grounded notebook or work Copilot | Answers with links to your sources. || notebook معتمد على مصادر أو Copilot الشغل | إجابات بلينكات لمصادرك.
+- Coding agent or Cowork-style tool | Changes files, and you review. || coding agent أو أداة زي Cowork | بيغيّر ملفات وإنت بتراجع.
+- Search or deep research | A short fact, or a report. || search أو deep research | معلومة قصيرة أو تقرير.
+- Browser agent | Reads first, acts with approval. || browser agent | يقرا الأول وينفّذ بموافقة.
+== code : An example routing card || مثال لـ routing card
+<<<
+ROUTING CARD            reviewed: January 2027
+
+Job                  Default        Backup
+-------------------  -------------  -------------
+Work mail, meetings  work Copilot   by hand
+Design documents     work Copilot   by hand
+PhD papers           notebook       Claude project
+Scripts, parsers     Claude Code    Codex
+Hard thinking        Claude         ChatGPT
+Lecture material     Claude         notebook
+
+DATA RULES
+red     PDK, layouts, customers -> work tools only
+yellow  unpublished research    -> training off
+green   public                  -> anything
+>>>
+- One page. If it does not fit, you have too many tools. || صفحة واحدة. لو مابتكفيش يبقى عندك أدوات كتير.
+- Write the date. An old card misleads. || اكتب التاريخ. الـ card القديمة بتضلل.
+- The backup matters on the day a service is down. || البديل مهم يوم ما الـ service تقع.
+- This is an example. Your evidence fills yours. || ده مثال. تجاربك هي اللي تملا بتاعتك.
+
+# Data rules || قواعد الـ data
+== cols : Three colours || تلات ألوان
+*- Red || أحمر
+- Layouts, PDK, customer specifications || layouts و PDK و specs العملاء
+- Data about colleagues || معلومات عن زملاء
+- Only employer-approved tools || الأدوات المعتمدة من الشركة بس
+* Yellow || أصفر
+- Unpublished PhD results || نتايج PhD مش منشورة
+- Startup plans || خطط الـ startup
+- Tools whose terms you have read, training off || أدوات قريت شروطها، والـ training مقفول
+*+ Green || أخضر
+- Published papers, public documentation || أبحاث منشورة و documentation عامة
+- Your general teaching notes || ملاحظات التدريس العامة
+- Any tool || أي أداة
+!warn A photo of a screen is the same data as the file. Its colour does not change. || صورة الشاشة هي نفس data الملف. لونها مابيتغيّرش.
+== table : What to read in the privacy settings || تقرا إيه في إعدادات الخصوصية
+- Question | Why it matters | Where to look || السؤال | مهم ليه | تبص فين
+- Are my chats used for training? | Yellow data needs "no" | Privacy or data controls || الـ chats بتتستخدم في الـ training؟ | الأصفر محتاج "لأ" | Privacy أو data controls
+- How long are they kept? | A deleted chat may stay for some weeks | Privacy center || بتتحفظ قد إيه؟ | الـ chat الممسوح ممكن يفضل كام أسبوع | Privacy center
+- Is a business plan different? | Often no training by default | Terms of the plan || الـ business plan مختلف؟ | غالبًا مفيش training افتراضيًا | شروط الـ plan
+- Who else can see it? | Shared links and team spaces | Share settings || مين تاني يشوفه؟ | لينكات متشاركة ومساحات فريق | Share settings
+
+# Is each subscription worth it? || كل اشتراك يستاهل؟
+== steps : A calculation for one subscription || حسبة اشتراك واحد
+> Example: $20 a month. Use your own numbers. || مثال: $20 في الشهر. استخدم أرقامك.
+- Tasks per month where this tool is your default | 18 || المهام في الشهر اللي الأداة دي الأساسية فيها | 18
+- Time saved per task, after corrections | 10 minutes || الوقت المتوفّر للمهمة بعد التصحيح | 10 دقايق
+- Saved per month: 18 × 10 ÷ 60 | 3 hours || التوفير في الشهر: 18 × 10 ÷ 60 | 3 ساعات
+- Price per saved hour: 20 ÷ 3 | about $6.70 || سعر الساعة المتوفّرة: 20 ÷ 3 | حوالي $6.70
+- What would the next best tool save? | 2.5 of these 3 hours || الأداة اللي بعدها كانت هتوفّر كام؟ | 2.5 من الـ 3 ساعات
+- So this one really adds | half an hour for $20 || يعني دي بتزوّد فعلًا | نص ساعة بـ $20
+!tip Compare with your next best tool, not with "no AI". That is the honest number. || قارن بالأداة اللي بعدها، مش بـ "من غير AI". ده الرقم الأمين.
+== flow : The one-month test || تجربة الشهر
+> For two subscriptions that overlap. || لما اتنين اشتراكات شبه بعض.
+- Cancel one | It runs until the end of the period. || الغي واحد | بيفضل شغال لآخر المدة.
+- Keep a list | Write down each time you miss it, and why. || اعمل قايمة | اكتب كل مرة احتجته وليه.
+- Count | Fewer than three real cases? || عِد | أقل من تلات حالات حقيقية؟
+- Decide | Stay without it, or return with a clear reason. || قرر | كمّل من غيره، أو ارجعله بسبب واضح.
+== time : Keep the card alive || خلي الـ card عايشة
+- Each week | Nothing. Just use it. || كل أسبوع | ولا حاجة. استخدمها بس.
+- Large release | Test one job, the one it claims to improve. || إصدار كبير | جرّب مهمة واحدة، اللي بيقول إنه حسّنها.
+* Each quarter | Repeat the five tests. Change the date. || كل ربع سنة | عيد الخمس تجارب. وغيّر التاريخ.
+- Once a year | Remove one tool. || مرة في السنة | شيل أداة.
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- The best model is the best tool. | The best tool has your files and your permission to use them. || أحسن model هو أحسن أداة. | أحسن أداة عندها ملفاتك ومسموح تستخدمها.
+- I pay for it, so company data is safe there. | Paying does not make it approved. || أنا بدفع يبقى data الشركة في أمان. | الدفع مش موافقة.
+- More subscriptions make me faster. | Every switch costs attention. || اشتراكات أكتر بتسرّعني. | كل تنقّل بياكل تركيز.
+- I decided last year. | A year is a long time here. Test again. || أنا قررت السنة اللي فاتت. | السنة هنا وقت طويل. جرّب تاني.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- The stronger tool is not approved, and the document is red. What do you do? | Use the approved tool, or write it yourself. || الأداة الأقوى مش معتمدة والمستند أحمر. تعمل إيه؟ | استخدم المعتمدة أو اكتبه بنفسك.
+- Two tools tie in your test. Which goes on the card? | The one where your work already lives. || أداتين اتعادلوا. أنهي واحدة على الـ card؟ | اللي شغلك موجود فيها أصلًا.
+- A new model tops a leaderboard today. What do you change? | Nothing yet. Test one job first. || model جديد أول الـ leaderboard النهارده. تغيّر إيه؟ | ولا حاجة لسه. جرّب مهمة واحدة الأول.
+- You missed a cancelled tool once in a month. What do you do? | Stay without it. || احتجت أداة لغيتها مرة في الشهر. تعمل إيه؟ | كمّل من غيرها.
+== recap : What to remember || اللي تفتكره
+- Data first, ability second, price third. || الـ data الأول، والقدرة التاني، والسعر التالت.
+- One page, one default for each job. || صفحة واحدة، وأداة أساسية لكل شغلانة.
+- Test with your work, not with leaderboards. || جرّب بشغلك مش بالـ leaderboards.
+- Red, yellow, green, before you paste. || أحمر وأصفر وأخضر، قبل ما تلزق.
+- Count only what the next best tool cannot do. || احسب بس اللي الأداة اللي بعدها ماتعملوش.
+- Repeat every quarter, and write the date. || عيدها كل ربع سنة واكتب التاريخ.

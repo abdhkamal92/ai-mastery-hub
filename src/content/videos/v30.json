@@ -1,7 +1,7 @@
 {
  "id": "v30",
  "module": "a10",
- "n": 30,
+ "n": 39,
  "title": "Routing and latency",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 30 · Module 15 · Applied Systems",
+     "module": "Video 39 · Module 13 · Quality, safety & operations",
      "title": "Routing and latency",
      "sub": "The right model for each request, and answers that feel fast",
      "say": [
@@ -531,7 +531,7 @@
       "Run evals per slice, and re-run them whenever a model changes.",
       "Output generation often dominates latency.",
       "Stream, shorten, parallelise, cache, and right-size the thinking.",
-      "And measure your own numbers, because prices and speeds change. That completes Applied Systems. Next: choosing platforms, and how models are made."
+      "And measure your own numbers, because prices and speeds change. Next: running models on your own machine."
      ]
     }
    ]

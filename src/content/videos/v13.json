@@ -1,7 +1,7 @@
 {
  "id": "v13",
  "module": "a4",
- "n": 13,
+ "n": 17,
  "title": "Embeddings and chunking",
  "chapters": [
   {
@@ -9,11 +9,11 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 13 · Module 8 · Applied Systems",
+     "module": "Video 17 · Module 6 · Building AI systems",
      "title": "Embeddings and chunking",
      "sub": "How AI finds the right page in your documents",
      "say": [
-      "Welcome to Applied Systems. From here on, we build real things.",
+      "Welcome to building AI systems. From here on, we build real things.",
       "We start with the most common production pattern in AI: retrieval augmented generation, or RAG. It lets a model answer from documents it was never trained on, like your specs, your papers, and your team's notes.",
       "This video covers the two foundations that decide whether it works at all: embeddings, and chunking."
      ]
@@ -98,7 +98,7 @@
       "There are two ways to make a model answer from your documents.",
       "You could fine-tune it, changing the weights. But updating is slow and costly, facts tend to blur together, and the model cannot tell you where an answer came from.",
       "Or you retrieve: at question time, you find the relevant passages and put them in the prompt, with an instruction to answer only from them and cite.",
-      "Updating is as simple as adding a file, and every answer can point to its source. For facts in documents, retrieve. Train only to change behaviour or style. Module seventeen returns to that choice."
+      "Updating is as simple as adding a file, and every answer can point to its source. For facts in documents, retrieve. Train only to change behaviour or style. The module on choosing the lever returns to that choice."
      ]
     },
     {

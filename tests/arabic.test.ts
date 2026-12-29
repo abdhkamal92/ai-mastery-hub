@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { CHAPTERS } from '../src/content';
+import { CHAPTERS, SOURCE_CHAPTERS } from '../src/content';
+import { buildArabicModule } from '../src/content/arabicModule';
+import { partsOf, specOf } from '../src/content/modules';
 import { splitWords } from '../src/components/mg/Scenes';
 import { flatten, scriptHash, type MgVideo, type VideoTiming } from '../src/lib/mg';
 import type { ArabicChapter } from '../src/lib/arabic';
@@ -37,9 +39,9 @@ describe('Arabic video lessons', () => {
 });
 
 describe('Arabic reading', () => {
-  it.each(Object.keys(chapters).map(idOf))('%s lines up block by block with the English module', (id) => {
+  it.each(Object.keys(chapters).map(idOf))('%s lines up block by block with the English chapter', (id) => {
     const a = chapters[`../src/content/ar/chapters/${id}.json`];
-    const e = CHAPTERS.find((c) => c.id === id)!;
+    const e = SOURCE_CHAPTERS.find((c) => c.id === id)!;
     expect(a.blocks.map((b) => b.type)).toEqual(e.blocks.map((b) => b.type));
     expect(a.objectives.length).toBe(e.objectives.length);
     a.blocks.forEach((b, i) => {
@@ -47,6 +49,16 @@ describe('Arabic reading', () => {
       if (b.type === 'list' && x.type === 'list') expect(b.items.length).toBe(x.items.length);
       if (b.type === 'p') expect(isArabic(b.text), b.text).toBe(true);
     });
+  });
+});
+
+describe('Arabic modules', () => {
+  it.each(CHAPTERS.map((c) => c.id))('%s folds its Arabic chapters the same way as the English ones', (id) => {
+    const parts = partsOf(id).map((p) => chapters[`../src/content/ar/chapters/${p}.json`]);
+    const a = buildArabicModule(specOf(id) ?? { parts: partsOf(id) }, parts);
+    const e = CHAPTERS.find((c) => c.id === id)!;
+    expect(a.blocks.map((b) => b.type)).toEqual(e.blocks.map((b) => b.type));
+    if (partsOf(id).length > 1) expect(isArabic(a.title), a.title).toBe(true);
   });
 });
 

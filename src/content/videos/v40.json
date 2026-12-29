@@ -1,7 +1,7 @@
 {
  "id": "v40",
  "module": "c4",
- "n": 40,
+ "n": 49,
  "title": "Your AI operating system",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 40 · Module 22 · Architecture & Leadership",
+     "module": "Video 49 · Module 16 · Architecture & leadership",
      "title": "Your AI operating system",
      "sub": "A small system that keeps you expert",
      "say": [
@@ -183,7 +183,7 @@
      ],
      "say": [
       "Five assets are worth maintaining, because they compound.",
-      "Your routing card, from video thirty-one.",
+      "Your routing card, from the platform router video.",
       "Eval sets, one for each important prompt or system. These are what let you adopt a new model in an afternoon instead of guessing.",
       "A library of tested prompts and skills, versioned like code.",
       "Rules files and hooks for every repository you work in.",

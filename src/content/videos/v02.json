@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 2 · Module 1 · Foundations",
+     "module": "Video 2 · Module 1 · Foundations & expert use",
      "title": "Tokens, sampling and stop reasons",
      "sub": "What really happens inside one call",
      "say": [
@@ -467,7 +467,7 @@
       "It may be a natural end of turn. The model finished.",
       "It may have hit the max tokens limit, which means the answer was cut off mid-sentence.",
       "It may have hit a stop sequence, a marker that you defined.",
-      "Or the model may be asking to call a tool. That is how every agent loop works, and we build one in module seven."
+      "Or the model may be asking to call a tool. That is how every agent loop works, and we build one in the module on structured outputs and tool use."
      ]
     },
     {

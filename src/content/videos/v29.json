@@ -1,7 +1,7 @@
 {
  "id": "v29",
  "module": "a10",
- "n": 29,
+ "n": 38,
  "title": "Caching and batching",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 29 · Module 15 · Applied Systems",
+     "module": "Video 38 · Module 13 · Quality, safety & operations",
      "title": "Caching and batching",
      "sub": "Pay once for work you repeat",
      "say": [
@@ -406,7 +406,7 @@
       "Caching makes repeated tokens cheaper. Sending fewer tokens makes them free.",
       "Retrieve fewer, better chunks. Five reranked passages often answer as well as thirty raw ones, at a fraction of the cost.",
       "Trim tool results. A tool that returns the three fields the model needs, instead of the whole record, can cut an agent's cost dramatically, because every result stays in the context for later steps.",
-      "And compact long conversations, summarising old turns instead of re-sending them all, as you saw in video four."
+      "And compact long conversations, summarising old turns instead of re-sending them all, as you saw in the video on context budgets."
      ]
     },
     {

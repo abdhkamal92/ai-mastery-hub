@@ -1,7 +1,7 @@
 {
  "id": "v09",
  "module": "b3",
- "n": 9,
+ "n": 11,
  "title": "Gemini and Notebook",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 9 · Module 5 · Foundations",
+     "module": "Video 11 · Module 4 · Foundations & expert use",
      "title": "Gemini and Notebook",
      "sub": "Long context, multimodal, and source-grounded study",
      "say": [

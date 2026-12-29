@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { CHAPTERS, chapterById } from '../content';
+import { CHAPTERS, chapterById, moduleLabs } from '../content';
 import { moduleNo, stageOf } from '../content/academy';
 import ChapterBlocks from '../components/ChapterBlocks';
 import Quiz from '../components/Quiz';
@@ -147,7 +147,6 @@ export default function ChapterPage() {
     setReading((r) => ({ ...r, [ch.id]: { max: Math.max(r[ch.id]?.max ?? 0, 0.5), pos: r[ch.id]?.pos ?? 0, at: new Date().toISOString() } }));
   };
   const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
-  const lab = labs[ch.id] ?? { done: false, notes: '' };
   const text = arText ?? ch;
   const rtl = arText ? 'rtl' : undefined;
   const sectionIds = ch.blocks.map((b) => (b.type === 'h' ? `s-${slugify(b.text)}` : ''));
@@ -236,24 +235,26 @@ export default function ChapterPage() {
       <div className="mt-10 space-y-6">
         <Quiz chapterId={ch.id} chapterTitle={ch.title} questions={ch.quiz} />
 
-        <section className="card" aria-labelledby="lab-h">
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Lab on your own work</div>
-          <h2 id="lab-h" className="text-lg font-semibold">{ch.lab.title}</h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{ch.lab.goal}</p>
-          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{ch.lab.steps.map((s) => <li key={s}><Inline text={s} /></li>)}</ol>
-          <div className="mt-4">
-            <div className="label">Starter prompt</div>
-            <pre className="whitespace-pre-wrap rounded-xl bg-slate-100 p-3 text-xs dark:bg-slate-800">{ch.lab.prompt}</pre>
-            <div className="mt-2"><OpenIn prompt={ch.lab.prompt} /></div>
-          </div>
-          <p className="mt-2 text-sm"><strong>Deliverable:</strong> <Inline text={ch.lab.deliverable} /></p>
-          <label className="label mt-4" htmlFor="lab-notes">Your lab notes</label>
-          <DebouncedTextarea key={ch.id} id="lab-notes" className="input h-28" value={lab.notes} onSave={(v) => setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), notes: v } }))} placeholder="Results, numbers, what surprised you…" />
-          <label className="mt-2 flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={lab.done} onChange={(e) => { const done = e.target.checked; setLabs((all) => ({ ...all, [ch.id]: { ...(all[ch.id] ?? { done: false, notes: '' }), done, doneAt: done ? new Date().toISOString() : undefined } })); if (done) log(3); }} />
-            Lab completed
-          </label>
-        </section>
+        {moduleLabs(ch).map((l, i, all) => (
+          <section key={l.id} className="card" aria-labelledby={`lab-h-${l.id}`}>
+            <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Lab on your own work{all.length > 1 ? ` · ${i + 1} of ${all.length}` : ''}</div>
+            <h2 id={`lab-h-${l.id}`} className="text-lg font-semibold">{l.lab.title}</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{l.lab.goal}</p>
+            <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{l.lab.steps.map((st) => <li key={st}><Inline text={st} /></li>)}</ol>
+            <div className="mt-4">
+              <div className="label">Starter prompt</div>
+              <pre className="whitespace-pre-wrap rounded-xl bg-slate-100 p-3 text-xs dark:bg-slate-800">{l.lab.prompt}</pre>
+              <div className="mt-2"><OpenIn prompt={l.lab.prompt} /></div>
+            </div>
+            <p className="mt-2 text-sm"><strong>Deliverable:</strong> <Inline text={l.lab.deliverable} /></p>
+            <label className="label mt-4" htmlFor={`lab-notes-${l.id}`}>Your lab notes</label>
+            <DebouncedTextarea key={l.id} id={`lab-notes-${l.id}`} className="input h-28" value={labs[l.id]?.notes ?? ''} onSave={(v) => setLabs((a) => ({ ...a, [l.id]: { ...(a[l.id] ?? { done: false, notes: '' }), notes: v } }))} placeholder="Results, numbers, what surprised you…" />
+            <label className="mt-2 flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={!!labs[l.id]?.done} onChange={(e) => { const done = e.target.checked; setLabs((a) => ({ ...a, [l.id]: { ...(a[l.id] ?? { done: false, notes: '' }), done, doneAt: done ? new Date().toISOString() : undefined } })); if (done) log(3); }} />
+              Lab completed
+            </label>
+          </section>
+        ))}
 
         <section className="card">
           <h2 className="mb-2 text-lg font-semibold">Sources and further reading</h2>

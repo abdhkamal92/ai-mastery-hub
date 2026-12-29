@@ -1,7 +1,7 @@
 {
  "id": "v49",
  "module": "d9",
- "n": 49,
+ "n": 31,
  "title": "Teach and control an AI tool",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 49 · Module 31 · Specialist Topics",
+     "module": "Video 31 · Module 10 · Building AI systems",
      "title": "Teach and control an AI tool",
      "sub": "Three questions, with Claude as the example",
      "say": [
@@ -573,7 +573,7 @@
      ],
      "say": [
       "Teach the tool, limit it, and then let it work.",
-      "This was the last video of the specialist topics. Now choose one small, real project, and try these controls on it."
+      "That completes the building stage. Now choose one small, real project, and try these controls on it."
      ]
     }
    ]

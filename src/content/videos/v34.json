@@ -1,7 +1,7 @@
 {
  "id": "v34",
  "module": "a12",
- "n": 34,
+ "n": 43,
  "title": "The architecture review",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 34 · Module 18 · Architecture & Leadership",
+     "module": "Video 43 · Module 14 · Architecture & leadership",
      "title": "The architecture review",
      "sub": "Design it, measure it, defend it",
      "say": [
@@ -175,7 +175,7 @@
       "The eval report is the evidence. It contains four parts.",
       "The test set: how many cases, where they came from, which edge cases are included, and which part was held out.",
       "Metrics for each component separately: retrieval recall, answer faithfulness, format validity.",
-      "Results with confidence ranges, as you learned in video twenty-six, not bare numbers.",
+      "Results with confidence ranges, as you learned in the statistics video, not bare numbers.",
       "And known failures: which cases still fail, and why. A report with no known failures is not a sign of quality. It is a sign that nobody looked hard enough."
      ]
     },
@@ -241,7 +241,7 @@
       "Here, each request uses six thousand input tokens, four thousand of them cached, plus four hundred output tokens. At these illustrative prices, about one point three cents.",
       "At three hundred requests a day for twenty-two working days, about eighty-seven dollars a month.",
       "At ten times the load, about eight hundred and seventy.",
-      "It also lists the levers already applied, from module fifteen, and the prices used, so anyone can update the numbers when prices change."
+      "It also lists the levers already applied, from the cost module, and the prices used, so anyone can update the numbers when prices change."
      ]
     },
     {

@@ -1,7 +1,7 @@
 {
  "id": "v36",
  "module": "c1",
- "n": 36,
+ "n": 45,
  "title": "Rolling AI out to a team",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 36 · Module 19 · Architecture & Leadership",
+     "module": "Video 45 · Module 15 · Architecture & leadership",
      "title": "Rolling AI out to a team",
      "sub": "From one expert user to a capable team",
      "say": [
@@ -281,7 +281,7 @@
      "say": [
       "Here is an illustrative pilot result.",
       "Before the pilot, eight specification reviews took six and a half days on average from first draft to sign-off.",
-      "With AI-assisted preparation, eight reviews took four point eight days. Promising. But with eight reviews each, report it as a promising early result, not proof, exactly as module thirteen taught. Then extend the pilot."
+      "With AI-assisted preparation, eight reviews took four point eight days. Promising. But with eight reviews each, report it as a promising early result, not proof, exactly as the evals module taught. Then extend the pilot."
      ]
     }
    ]
@@ -348,7 +348,7 @@
       "Use AI to capture knowledge as a side effect of normal work.",
       "Turn review findings into a lessons file.",
       "Turn recurring questions into an FAQ that the onboarding assistant can search.",
-      "And turn repeated fixes into skills and rules files, from module ten. Over a year, this becomes the team's memory, and it survives people moving on."
+      "And turn repeated fixes into skills and rules files, from the MCP module. Over a year, this becomes the team's memory, and it survives people moving on."
      ]
     }
    ]

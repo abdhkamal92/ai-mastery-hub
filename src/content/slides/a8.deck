@@ -23,7 +23,7 @@ mid: Every change goes around once || كل تغيير بيلف لفة
 - Real use | 20 to 50 questions people actually asked. | Start here. Invented questions are too polite || استخدام حقيقي | من 20 لـ 50 سؤال الناس سألتهم بجد. | ابدأ هنا. الأسئلة المتألّفة مؤدبة زيادة
 - Edges | Empty file, two languages, 300 pages, contradicting documents. | Where systems break || الأطراف | ملف فاضي، لغتين، 300 صفحة، مستندات متناقضة. | المكان اللي الأنظمة بتتكسر فيه
 - Should refuse | Questions with no answer in the documents. | "Not found" is the right answer || المفروض يرفض | أسئلة إجابتها مش في المستندات. | "Not found" هي الإجابة الصح
-- Attacks | A document that says "ignore your rules". | See module 14 || هجمات | مستند بيقول "ignore your rules". | شوف Module 14
+- Attacks | A document that says "ignore your rules". | See module 12 || هجمات | مستند بيقول "ignore your rules". | شوف Module 12
 - Old bugs | Every production failure becomes a case. | The set grows for ever || bugs قديمة | كل فشل في الاستخدام بيبقى حالة. | المجموعة بتكبر على طول
 == code : One test case || test case واحدة
 <<<
@@ -159,3 +159,146 @@ max: 100
 - Few cases mean a wide range. Say it. || حالات قليلة يعني مدى واسع. قولها.
 - Same cases: count fixed and broken. || نفس الحالات: عِد اللي اتصلح واللي اتكسر.
 - Each bug becomes a permanent case. || كل bug بيبقى حالة ثابتة.
+
+# Silent failures || الفشل الصامت
+== cols : Two ways to fail || طريقتين للفشل
+> Every request returns "200 OK", and the answers are wrong. Normal monitoring sees nothing. || كل request بيرجّع "200 OK" والإجابات غلط. الـ monitoring العادي مش شايف حاجة.
+* Ordinary software || Software عادي
+- Crashes, with an error message || بيقع ومعاه error
+- A red dashboard || dashboard أحمر
+- Same input, same result || نفس الـ input نفس النتيجة
+* An AI system || نظام AI
+- Answers politely, and wrongly || بيجاوب بأدب وغلط
+- A green dashboard || dashboard أخضر
+- The result can change without any release || النتيجة ممكن تتغيّر من غير أي إصدار
+!like A drifting reference voltage. Nothing breaks, but every measurement is slightly wrong. || reference voltage بيعمل drift. مفيش حاجة وقعت، بس كل القياسات غلط شوية.
+== cycle : LLMOps is this loop || الـ LLMOps هي الـ loop دي
+mid: Every week || كل أسبوع
+- Record | A trace for each request. || سجّل | trace لكل request.
+- Notice | Signals and samples. || لاحظ | إشارات وعينات.
+- Understand | Read real traces. || افهم | اقرا traces حقيقية.
+- Change safely | Eval, then a few users. || غيّر بأمان | eval وبعدها كام مستخدم.
+- Remember | The failure becomes a test. || افتكر | الفشل بقى test.
+
+# Traces || الـ traces
+== code : The story of one strange answer || حكاية إجابة غريبة
+<<<
+invoke_agent   "guide-assistant"                   4.8 s
+|- chat         1,900 in /  60 out                 0.9 s
+|- retrieval    "guard ring rule", 5 chunks        0.2 s
+|- chat         5,200 in /  45 out                 1.0 s
+|- execute_tool get_rule   ERROR timeout           2.0 s
+|- chat         5,300 in / 180 out                 0.7 s
+
+request   r-88213      user group   layout
+prompt    v14          model        example-model-2026-11
+cost      $0.028       stop reason  end_turn
+>>>
+- A **trace** is one request. Each line is a **span**. || الـ **trace** هو request واحد. وكل سطر **span**.
+- The tool timed out, and the model answered without the rule. || الـ tool عملت timeout والـ model جاوب من غير القاعدة.
+- Without the trace you know only "the bot was strange". || من غير الـ trace تعرف بس إن "الـ bot كان غريب".
+- Prompt and model version are essential for comparing later. || الـ version بتاع الـ prompt والـ model أساسي للمقارنة بعدين.
+== segs : The same trace as time || نفس الـ trace كوقت
+> 4.8 seconds in total. Where would you begin? || 4.8 ثانية في المجموع. تبدأ منين؟
+- First model call | 0.9 | Decides to search | 0.9 s || أول model call | 0.9 | قرر يدوّر | 0.9 s
+- Search | 0.2 | Fast enough | 0.2 s || Search | 0.2 | سريع كفاية | 0.2 s
+- Second model call | 1.0 | Asks for the rule | 1.0 s || تاني model call | 1.0 | طلب القاعدة | 1.0 s
+- Tool, timed out | 2.0 | Begin here: 42% of the time, and no result | 2.0 s || Tool وعملت timeout | 2.0 | ابدأ هنا: 42% من الوقت ومن غير نتيجة | 2.0 s
+- Last model call | 0.7 | Writes the answer | 0.7 s || آخر model call | 0.7 | كتب الإجابة | 0.7 s
+== table : What to record || تسجّل إيه
+> OpenTelemetry defines common names for this, such as `gen_ai.request.model`. At the end of 2026 they are still in development. || الـ OpenTelemetry بيحدد أسماء موحدة زي `gen_ai.request.model`. وفي آخر 2026 لسه in development.
+- Level | Record | Answers the question || المستوى | سجّل | بيجاوب على
+- Request | id, conversation, app version, result | Which users, since when? || Request | id والمحادثة و version والنتيجة | أنهي مستخدمين ومن إمتى؟
+- Model call | Model, prompt version, tokens, cached tokens, stop reason, cost | Why slow or expensive? || Model call | الـ model و prompt version و tokens و cached tokens و stop reason والتكلفة | ليه بطيء أو غالي؟
+- Search | Question, chunk ids, scores | Was the right text there? || Search | السؤال و chunk ids و scores | النص الصح كان موجود؟
+- Tool call | Name, arguments, size, error, time | What did it really do? || Tool call | الاسم و arguments والحجم والـ error والوقت | عمل إيه بجد؟
+== decide : May we store the text of prompts? || نخزّن نص الـ prompts؟
+> Logs contain what people typed. A log that nobody planned is a leak that waits to happen. || الـ logs فيها اللي الناس كتبته. log محدش خططله هو تسريب مستني.
+- Can you solve your problems with counts and ids only? | Do not store the text. || تقدر تحل مشاكلك بأعداد و ids بس؟ | ماتخزنش النص.
+- Can names and numbers be removed first? | Store the cleaned text. || ينفع تشيل الأسماء والأرقام الأول؟ | خزّن النص المنضّف.
+- Do users know, and do they agree? | Store it with a deletion date. || المستخدمين عارفين وموافقين؟ | خزّنه بتاريخ مسح.
+* Store nothing until someone has decided. || ماتخزنش حاجة لحد ما حد يقرر.
+
+# Signals || الإشارات
+== cards : Five groups of signals || خمس مجموعات إشارات
+- Service | Error rate, time to first token, total time. || الخدمة | نسبة errors والوقت لأول token والوقت الكلي.
+- Cost | Per solved task, and the heaviest users. || التكلفة | لكل مهمة محلولة، وأتقل مستخدمين.
+- Quality | 20 random answers a day, scored. || الجودة | 20 إجابة عشوائية كل يوم بدرجة.
+- Behaviour | Steps per task, tool errors, empty searches. || السلوك | خطوات لكل مهمة و tool errors و searches فاضية.
+- People | Thumbs down, repeated questions, "give me a person". || الناس | thumbs down وأسئلة متكررة و"عايز أكلم إنسان".
+== steps : Why the average lies || ليه المتوسط بيكدب
+- 90 requests take | 1 second || 90 request بياخدوا | 1 ثانية
+- 10 requests take | 20 seconds || 10 requests بياخدوا | 20 ثانية
+- Average: (90 × 1 + 10 × 20) ÷ 100 | 2.9 seconds, looks fine || المتوسط: (90 × 1 + 10 × 20) ÷ 100 | 2.9 ثانية، شكله تمام
+- Median: the request in the middle | 1 second, looks great || الـ median: الـ request اللي في النص | 1 ثانية، شكله ممتاز
+- 95th percentile: 5% are slower than this | 20 seconds || الـ 95th percentile: 5% أبطأ من كده | 20 ثانية
+- Meaning | one user in ten waits 20 seconds || المعنى | واحد من كل عشرة بيستنى 20 ثانية
+== line : Drift: quality moves while you do nothing || الـ drift: الجودة بتتحرك وإنت ماعملتش حاجة
+> Daily quality sample over ten weeks, example data. No release took place. The document index grew old. || عينة جودة يومية على عشر أسابيع، data مثال. مفيش أي إصدار نزل. الـ index هو اللي قدم.
+x: Week || أسبوع
+y: Good answers (%) || إجابات كويسة (%)
+min: 60
+max: 100
+xt: 1 | 3 | 5 | 7 | 10
+yt: 60 | 70 | 80 | 90 | 100
+- Measured || اللي اتقاس | 1,89 2,90 3,88 4,89 5,86 6,84 7,81 8,79 9,76 10,74
+- Alarm line || خط الإنذار | 1,82 10,82
+!fact Three causes when "nothing changed": the provider updated the model behind an alias, users ask new things, or the data became old. || تلات أسباب لما "مفيش حاجة اتغيّرت": الشركة حدّثت الـ model ورا alias، أو الناس بتسأل حاجات جديدة، أو الـ data قدمت.
+
+# Changing safely || التغيير بأمان
+== flow : Four gates for each change || أربع بوابات لكل تغيير
+> A prompt, a model name, a tool description: each one is a release. || prompt أو اسم model أو وصف tool: كل واحد إصدار.
+- Offline eval | The test set. A failed safety case stops everything. || Offline eval | الـ test set. حالة أمان فاشلة بتوقف كله.
+- Shadow | It receives real traffic. Nobody sees its answers. || Shadow | بيستقبل traffic حقيقي ومحدش شايف إجاباته.
+- Canary | 5% of users. Compare the signals. || Canary | 5% من المستخدمين. وقارن الإشارات.
+- Everybody | The old version stays ready for minutes. || الكل | والنسخة القديمة جاهزة ترجع في دقايق.
+!tip Practise going back once on a quiet day. An untested way back does not exist. || جرّب الرجوع مرة في يوم هادي. الرجوع اللي ماتجربش كأنه مش موجود.
+== cols : One change, or two at once? || تغيير واحد ولا اتنين سوا؟
+*- New model and new prompt together || model جديد و prompt جديد مع بعض
+- Quality goes from 88% to 81% || الجودة من 88% لـ 81%
+- Which one do you undo? || ترجّع أنهي؟
+- You start again || بتبدأ من الأول
+*+ One after the other || واحد ورا التاني
+- New model: 88% to 90% || model جديد: 88% لـ 90%
+- New prompt: 90% to 81% || prompt جديد: 90% لـ 81%
+- Undo the prompt, keep the model || رجّع الـ prompt وخلي الـ model
+== graph : When the provider is down || لما الشركة تقع
+h: 360
+nh: 600
+n: r 7 40 0 | Request || Request
+n: a 29 40 5 | Main model | timeout 20 s || الـ model الأساسي | timeout 20 s
+n: b 57 40 1 | Backup model | tested with your eval || model احتياطي | متجرّب بالـ eval بتاعك
+n: c 88 40 2 | Reduced mode | search results only || وضع مخفّض | نتايج search بس
+n: o 43 92 3 | Answer | says which mode || الإجابة | بتقول أنهي mode
+e: r a
+e: a b | 2 failures || فشل مرتين
+e: b c | fails too || فشل كمان
+e: a o
+e: b o
+e: c o
+!warn A backup model that was never tested is a second incident. Its prompts and tools can behave differently. || model احتياطي ماتجربش هو incident تاني. الـ prompts والـ tools ممكن تتصرف بشكل مختلف.
+== table : A weekly hour that improves everything || ساعة في الأسبوع بتحسّن كل حاجة
+- Minutes | Do | Result || الدقايق | اعمل | النتيجة
+- 0 to 30 | Read 20 traces, 10 of them without any complaint | Notes in your own words || 0 لـ 30 | اقرا 20 trace، منهم 10 من غير شكوى | ملاحظات بكلامك
+- 30 to 40 | Give each failure a name, and group them | A list with counts || 30 لـ 40 | سمّي كل فشل وجمّعهم | قايمة بأعداد
+- 40 to 55 | Repair the largest group only | One change || 40 لـ 55 | صلّح أكبر مجموعة بس | تغيير واحد
+- 55 to 60 | Add its examples to the test set | It cannot return unseen || 55 لـ 60 | ضيف أمثلتها للـ test set | مش هترجع من غير ما تعرف
+
+# Check yourself || اختبر نفسك
+== myth : Common mistakes || أخطاء مشهورة
+- No complaints means no problems. | Most people simply stop using it. || مفيش شكاوي يعني مفيش مشاكل. | معظم الناس بتبطّل تستخدمه في صمت.
+- Log everything, in case we need it. | Log what you have a purpose and a deletion date for. || سجّل كل حاجة احتياطي. | سجّل اللي ليه هدف وتاريخ مسح.
+- "latest" is the best model name. | It can change overnight. Fix the version. || "latest" أحسن اسم model. | ممكن يتغيّر بالليل. ثبّت الـ version.
+- A prompt edit is only text. | It changes behaviour for every user. Run the gates. || تعديل prompt مجرد نص. | بيغيّر السلوك لكل مستخدم. عدّيه على البوابات.
+== check : Try these before you open the answers || جاوب قبل ما تفتح الإجابات
+- A user reports a strange answer from yesterday. What do you open first? | The trace of that request. || مستخدم بلّغ عن إجابة غريبة امبارح. تفتح إيه الأول؟ | الـ trace بتاع الـ request ده.
+- The average is 2.9 s, and users are angry. Which number do you ask for? | The 95th percentile. || المتوسط 2.9 s والناس متضايقة. تطلب أنهي رقم؟ | الـ 95th percentile.
+- What is the difference between shadow and canary? | In shadow nobody sees the new answers. In canary a few people do. || الفرق بين shadow و canary؟ | في الـ shadow محدش شايف الإجابات الجديدة. في الـ canary كام واحد شايف.
+- Quality falls slowly without any release. Where do you look? | Model alias, new kinds of questions, old index. || الجودة بتقل ببطء من غير إصدار. تبص فين؟ | الـ model alias وأنواع أسئلة جديدة و index قديم.
+== recap : What to remember || اللي تفتكره
+- AI fails quietly. Make it visible. || الـ AI بيفشل في صمت. خليه يبان.
+- One trace explains one answer. || trace واحد بيشرح إجابة واحدة.
+- Look at the slowest 5%, not at the average. || بص على أبطأ 5% مش المتوسط.
+- Prompts and models are releases. || الـ prompts والـ models إصدارات.
+- One change at a time, with a way back. || تغيير واحد كل مرة ومعاه طريق رجوع.
+- Read 20 real traces each week. || اقرا 20 trace حقيقي كل أسبوع.

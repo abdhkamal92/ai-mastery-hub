@@ -4,7 +4,7 @@
 تحسب مثال attention صغير بإيدك
 تشرح ليه الـ context الطويل بياكل memory، وتحسب حجم الـ KV cache
 تقول الـ mixture-of-experts model بيوفّر إيه ومابيوفّرش إيه
-Module 1 اتعامل مع الـ model كأنه صندوق: tokens داخلة واحتمالات خارجة. الـ module ده بيفتح الصندوق. مش محتاجه عشان تكتب prompt كويس. بس محتاجه عشان تفهم ليه الـ context الطويل غالي، وليه الـ output أبطأ من الـ input، والـ model card بيقولك إيه.
+أول جزء من الـ module ده اتعامل مع الـ model كأنه صندوق: tokens داخلة واحتمالات خارجة. الجزء ده بيفتح الصندوق. مش محتاجه عشان تكتب prompt كويس. بس محتاجه عشان تفهم ليه الـ context الطويل غالي، وليه الـ output أبطأ من الـ input، والـ model card بيقولك إيه.
 طريق الـ token
 **الـ Embedding**: كل token id بندوّر عليه في جدول وبيتحوّل لـ vector، يعني قايمة فيها كام ألف رقم.
 **الـ Position**: الـ attention لوحده مايعرفش ترتيب الكلام، فبنضيف له الـ position. كتير من الـ models الحالية بتلفّ الـ vectors بزاوية بتعتمد على الـ position (RoPE).
@@ -31,7 +31,7 @@ Module 1 اتعامل مع الـ model كأنه صندوق: tokens داخلة �
 لكل token: 2 × 32 × 8 × 128 × 2 = 131,072 bytes، يعني 128 KiB.
 عند 8,192 tokens الـ cache بياخد 1 GiB. وعند 131,072 tokens بياخد 16 GiB، أكتر من الـ weights بتاعة نفس الـ model بـ 16-bit.
 لو عندنا 32 key/value heads بدل 8، كل رقم من دول كان هيبقى أكبر أربع مرات. مشاركة الـ key/value heads بين الـ query heads اسمها **grouped-query attention**، وده هو السبب إنها موجودة.
-الـ Prompt caching (Module 15) هو نفس الفكرة بس متقدّمة كخدمة. الـ provider بيحتفظ بالـ prefix بعد ما اتعالج، فالـ request الجاي اللي ليه نفس الـ prefix بيتخطّى معظم الـ prefill.
+الـ Prompt caching (Module 13) هو نفس الفكرة بس متقدّمة كخدمة. الـ provider بيحتفظ بالـ prefix بعد ما اتعالج، فالـ request الجاي اللي ليه نفس الـ prefix بيتخطّى معظم الـ prefill.
 الـ Mixture of experts (MoE)
 في الـ **dense** model، كل token بيستخدم كل الـ weights. في الـ **mixture-of-experts** model، جزء الـ feed-forward في كل layer متقسّم لكذا expert، و router صغير بيبعت كل token لكام واحد منهم. Mixtral 8x7B، وهو مثال موثّق كويس، فيه 8 experts في كل layer وبيستخدم 2 لكل token. عنده حوالي 47 مليار parameter وبيستخدم حوالي 13 مليار لكل token.
 **بيوفّر إيه**: الحسابات لكل token. الـ model بيشتغل تقريبًا بسرعة dense model أصغر منه بكتير.

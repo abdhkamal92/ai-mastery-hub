@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { CHAPTERS } from '../content';
 import { MODULE_ORDER } from '../content/academy';
+import { moduleOf, partsOf } from '../content/modules';
 import casesJson from '../content/videos/cases.json';
 import { useWatched } from '../components/VideoLesson';
 import { buildLessons, DEFAULT_GOAL_TITLE, lessonDone, lessonStarted, nextLesson, type DailyHistory, type DailyQ, type Goal, type Lesson } from './lessons';
@@ -10,13 +11,13 @@ import { useStored } from './store';
 import { VIDEO_MANIFEST } from './videos';
 
 /** Every lesson (one per video) in teaching order. */
-export const LESSONS: Lesson[] = buildLessons(MODULE_ORDER, VIDEO_MANIFEST);
+export const LESSONS: Lesson[] = buildLessons(MODULE_ORDER, VIDEO_MANIFEST, partsOf);
 export const lessonsOf = (module: string) => LESSONS.filter((l) => l.module === module);
 export const lessonById = (id: string) => LESSONS.find((l) => l.id === id);
 
 export interface Case { ref: string; video: string; module: string; q: string; options: string[]; answer: number; why: string }
 /** Checkpoint questions from the videos: real situations with one best action. */
-export const CASES = casesJson as Case[];
+export const CASES: Case[] = (casesJson as Case[]).map((c) => ({ ...c, module: moduleOf(c.module) }));
 export const casesOf = (module: string) => CASES.filter((c) => c.module === module);
 
 /** Pools for the daily check: a case from the videos, concept questions from the module quizzes. */

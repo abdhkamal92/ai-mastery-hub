@@ -1,7 +1,7 @@
 {
  "id": "v32",
  "module": "a11",
- "n": 32,
+ "n": 41,
  "title": "How a modern LLM is made",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 32 · Module 17 · Architecture & Leadership",
+     "module": "Video 41 · Module 14 · Architecture & leadership",
      "title": "How a modern LLM is made",
      "sub": "From random weights to a helpful assistant",
      "say": [
@@ -161,7 +161,7 @@
       "Data is split three ways.",
       "The training set adjusts the weights. The validation set is used to choose settings and decide when to stop.",
       "The test set is touched once, at the very end, for an honest estimate of real performance.",
-      "When training loss keeps falling while validation loss starts to rise, the model is memorising its training examples instead of learning general patterns. That is overfitting, and it is the same idea as tuning prompts on your report set, from video twenty-five."
+      "When training loss keeps falling while validation loss starts to rise, the model is memorising its training examples instead of learning general patterns. That is overfitting, and it is the same idea as tuning prompts on your report set, from the evals module."
      ]
     }
    ]
@@ -272,7 +272,7 @@
      "say": [
       "Here is the most practical lesson in this video.",
       "Fine-tuning a finished model mostly changes behaviour and format: tone, structure, which tasks it attempts, how it responds. It is an unreliable way to add new facts, which mainly come from pre-training.",
-      "So when you want a model to know your documents, use retrieval, from module eight. When you want it to respond in a consistent way, fine-tuning can help."
+      "So when you want a model to know your documents, use retrieval, from the RAG module. When you want it to respond in a consistent way, fine-tuning can help."
      ]
     }
    ]

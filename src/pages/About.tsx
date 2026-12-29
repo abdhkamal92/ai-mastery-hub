@@ -23,7 +23,7 @@ export default function About({ privacy = false }: { privacy?: boolean }) {
         <>
           <section className="card space-y-2 text-sm text-slate-700 dark:text-slate-300">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">What this is</h2>
-            <p>A self-paced academy for designing AI-powered systems (context, retrieval, agents, tools, MCP, evals, security, cost) and for using Claude, ChatGPT, Gemini, Microsoft 365 Copilot and coding agents at an expert level. It has 31 modules in four stages, short video lessons, interactive simulations, quizzes, hands-on labs, stage exams and certificates of completion.</p>
+            <p>A self-paced academy for designing AI-powered systems (context, retrieval, agents, tools, MCP, evals, security, cost) and for using Claude, ChatGPT, Gemini, Microsoft 365 Copilot and coding agents at an expert level. It has 16 modules in four stages, 49 video lessons, interactive simulations, quizzes, hands-on labs, stage exams and certificates of completion.</p>
           </section>
           <section className="card space-y-2 text-sm text-slate-700 dark:text-slate-300">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Accuracy</h2>

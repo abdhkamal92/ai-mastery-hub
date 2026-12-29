@@ -1,7 +1,7 @@
 {
  "id": "v42",
  "module": "d2",
- "n": 42,
+ "n": 6,
  "title": "Reasoning models",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 42 · Module 24 · Specialist Topics",
+     "module": "Video 6 · Module 2 · Foundations & expert use",
      "title": "Reasoning models",
      "sub": "When to use them, how, and at what cost",
      "say": [
@@ -457,7 +457,7 @@
       "So check the answer by other means.",
       "Run the code, recompute the number, or open the cited source.",
       "Ask a second model, in a clean context, to find the error.",
-      "And keep an eval set, from module thirteen. Compare effort levels on it, and choose the lowest level that passes."
+      "And keep an eval set, which the evals module shows you how to build. Compare effort levels on it, and choose the lowest level that passes."
      ]
     },
     {
@@ -510,7 +510,7 @@
       "It cannot create a missing fact. Retrieval and tools do that.",
       "Give the goal, the limits, and a way to check.",
       "Thinking is billed as output, so choose the lowest effort that passes.",
-      "And verify the answer in another way. Next: models that see, hear and speak."
+      "And verify the answer in another way. Next: the Claude workspace."
      ]
     }
    ]

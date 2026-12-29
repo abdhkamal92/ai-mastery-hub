@@ -1,7 +1,7 @@
 {
  "id": "v39",
  "module": "c3",
- "n": 39,
+ "n": 48,
  "title": "AI in a startup",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 39 · Module 21 · Architecture & Leadership",
+     "module": "Video 48 · Module 16 · Architecture & leadership",
      "title": "AI in a startup",
      "sub": "Moats, margins and the risks you rent",
      "say": [
@@ -286,7 +286,7 @@
       {
        "icon": "bolt",
        "text": "Caching and batching",
-       "sub": "Module 15 levers"
+       "sub": "Module 13 levers"
       },
       {
        "icon": "coin",
@@ -297,8 +297,8 @@
      "say": [
       "There are four main protections.",
       "Tiers and quotas: usage limits per plan, with higher tiers for heavy users.",
-      "Routing: send easy requests to small, cheap models, as in video thirty.",
-      "Caching and batching, from video twenty-nine.",
+      "Routing: send easy requests to small, cheap models, as in the video on routing and latency.",
+      "Caching and batching, from the cost module.",
       "And usage-based pricing for the heaviest workloads, so cost and revenue grow together."
      ]
     }

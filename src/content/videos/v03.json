@@ -1,7 +1,7 @@
 {
  "id": "v03",
  "module": "a2",
- "n": 3,
+ "n": 4,
  "title": "Prompts that work",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 3 · Module 2 · Foundations",
+     "module": "Video 4 · Module 2 · Foundations & expert use",
      "title": "Prompts that work",
      "sub": "From clever wording to engineered context",
      "say": [
@@ -285,7 +285,7 @@
       "The format part deserves its own moment, because it decides how much work is left for you.",
       "If you will compare or sort the result, ask for a table with named columns.",
       "If it goes into a report, give the exact template, headings and all, and ask the model to fill it.",
-      "And if software reads it next, ask for JSON that follows a schema. Module seven shows how to make that reliable."
+      "And if software reads it next, ask for JSON that follows a schema. The module on structured outputs shows how to make that reliable."
      ]
     },
     {
@@ -424,7 +424,7 @@
      "kind": "callout",
      "tone": "warn",
      "text": "Models lean towards this order. They do not enforce it.",
-     "source": "That gap is prompt injection (Module 14)",
+     "source": "That gap is prompt injection (Module 12)",
      "say": [
       "But here is the catch. Models are trained to lean towards this order. They do not enforce it reliably.",
       "A document that says ignore your instructions can still work. That gap is called prompt injection, and we will deal with it in the security module."
@@ -532,7 +532,7 @@
       "Collect ten real inputs: a few easy, a few typical, and a couple of nasty ones.",
       "For each, write down what a good answer must include, and what it must never say.",
       "Run your current prompt and your new one on all ten.",
-      "Count the passes, and keep the winner. Then repeat. The prompt lab in this app does exactly this, and module thirteen goes deeper."
+      "Count the passes, and keep the winner. Then repeat. The prompt lab in this app does exactly this, and the evals module goes deeper."
      ]
     }
    ]
@@ -559,7 +559,7 @@
       "Allowing not stated is one of the cheapest ways to cut inventions.",
       "One to three varied examples beat paragraphs of description.",
       "Durable rules belong in the system prompt or project instructions, and the task in your message.",
-      "And change prompts only against a test set. Next, video four: context budgets, memory, and compaction."
+      "And change prompts only against a test set. Next: context budgets, memory, and compaction."
      ]
     }
    ]

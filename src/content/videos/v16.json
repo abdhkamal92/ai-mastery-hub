@@ -1,7 +1,7 @@
 {
  "id": "v16",
  "module": "a5",
- "n": 16,
+ "n": 21,
  "title": "Controlling an agent",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 16 · Module 9 · Applied Systems",
+     "module": "Video 21 · Module 7 · Building AI systems",
      "title": "Controlling an agent",
      "sub": "Stop conditions, checkpoints, memory",
      "say": [
@@ -260,7 +260,7 @@
       "Log every step of every agent run. You will need it.",
       "For each step: the tool, the arguments, the result, the tokens used, and the time taken.",
       "One line per step is enough to answer the questions that always come up: why did it do that, where did the money go, and when did it go wrong?",
-      "These traces also become the raw material for evaluations later, in module thirteen."
+      "These traces also become the raw material for evaluations later, in the evals module."
      ]
     },
     {
@@ -418,7 +418,7 @@
       "An agent has two kinds of memory.",
       "Short-term memory is the context window: the running transcript of this task. It fills up, so it must be trimmed or summarised.",
       "Long-term memory is external: notes, files, or a database that the agent reads and writes through tools, and retrieves when relevant.",
-      "Under the hood, both end up as text in the context. Only the lifetime differs, exactly as you learned in module two."
+      "Under the hood, both end up as text in the context. Only the lifetime differs, exactly as you learned in the context module."
      ]
     },
     {

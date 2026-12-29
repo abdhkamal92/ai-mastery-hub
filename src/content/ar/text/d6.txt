@@ -4,7 +4,7 @@ LangChain و LangGraph والـ agent frameworks و A2A
 تفرّق بين LangChain و LangGraph و Deep Agents، وتختار واحد
 تبني agent معاه tools وحد أقصى للخطوات وموافقة من إنسان
 تشرح A2A بيضيف إيه جنب MCP
-في Module 9 شفت إن الـ agent هو model جوه loop ومعاه tools. تقدر تكتب الـ loop ده في حوالي خمسين سطر. الـ **framework** بيديك الحاجات اللي بتيجي بعد الخمسين سطر دول: state محفوظة، و retries، وموافقات، و streaming، وربط مع models كتير. وفي نفس الوقت بيضيف طبقة لازم تتعلمها وتحدّثها وتعمل لها debug.
+في Module 7 شفت إن الـ agent هو model جوه loop ومعاه tools. تقدر تكتب الـ loop ده في حوالي خمسين سطر. الـ **framework** بيديك الحاجات اللي بتيجي بعد الخمسين سطر دول: state محفوظة، و retries، وموافقات، و streaming، وربط مع models كتير. وفي نفس الوقت بيضيف طبقة لازم تتعلمها وتحدّثها وتعمل لها debug.
 هل انت محتاج framework؟
 **نداء واحد، أو سلسلة ثابتة من النداءات**: استخدم الـ SDK بتاع الـ provider. من غير framework.
 **agent واحد معاه كام tool**: loop صغير أو framework خفيف. الاتنين كويسين.
@@ -16,7 +16,7 @@ LangChain و LangGraph والـ agent frameworks و A2A
 **Deep Agents**: harness كامل فوق LangChain، فيه planning و file system و subagents و skills و memory. اختاره للمهام الطويلة المفتوحة. LangChain دلوقتي بتنصح إن معظم اللي بيبنوا يبدأوا من هنا.
 **LangSmith**: المنصة التجارية للـ tracing والـ evaluation والـ deployment. الـ libraries بتشتغل من غيرها.
 الـ agent في LangChain
-اسم الـ function والـ types والـ docstring هم اللي الـ model بيشوفه. كل اللي اتعلمته عن كتابة الـ tools في Module 7 بينطبق هنا من غير تغيير.
+اسم الـ function والـ types والـ docstring هم اللي الـ model بيشوفه. كل اللي اتعلمته عن كتابة الـ tools في Module 5 بينطبق هنا من غير تغيير.
 الـ Middleware: القواعد بتاعتك حوالين الـ loop
 الـ **Middleware** كود بيشتغل في نقط ثابتة من الـ loop، قبل أو بعد model call أو tool call. ده مكان القواعد اللي لازم تتطبق دايمًا. LangChain فيه middleware جاهز للاحتياجات المنتشرة.
 **موافقة من إنسان** قبل tools معينة انت بتختارها: `HumanInTheLoopMiddleware`.
@@ -37,10 +37,10 @@ Node 4، بالكود: اعمل أمر الشراء، وبعدين ابعت تأ
 الـ frameworks التانية
 **OpenAI Agents SDK** و **Claude Agent SDK** و **Google ADK**: عملتهم الشركات اللي بتقدّم الـ models. كل واحد منهم أقصر طريق للمنصة بتاعته.
 **Microsoft Agent Framework**: الـ version 1.0 لـ .NET و Python نزلت في أبريل 2026. بيجمع Semantic Kernel و AutoGen، وده بيخليه الاختيار الطبيعي في بيئة Microsoft.
-**CrewAI**: بيوصف الـ agents كأنهم أدوار في فريق. سريع في الـ demos. اتأكد إن الأدوار دي بتحسّن النتيجة فعلًا (Module 12).
+**CrewAI**: بيوصف الـ agents كأنهم أدوار في فريق. سريع في الـ demos. اتأكد إن الأدوار دي بتحسّن النتيجة فعلًا (في أول الـ module ده).
 اختار بالأسئلة دي، وبالترتيب ده. هل بيدعم اللغة بتاعتي والـ models بتاعتي؟ هل أقدر أشوف كل prompt بيبعته؟ هل أقدر أحفظ تشغيل وأكمّله بعدين؟ الـ updates بتكسره كل قد إيه؟ هل أقدر أسيبه بعدين؟ خلّي الـ tools والـ prompts في ملفاتك انت، عشان تغيير الـ framework مايبقاش معناه إنك تبدأ من الأول.
 A2A: لما كل agent ليه صاحب مختلف
-MCP (Module 10) بيوصّل الـ agent بالـ **tools والـ data**. أما **A2A**، يعني الـ Agent2Agent protocol، فبيخلّي agent يسلّم **task** لـ agent تاني ممكن يكون شغال في مكان تاني، وعلى framework تاني، وفي شركة تانية. Google نشرته في أبريل 2025. الـ version 1.0 اتثبّتت في مارس 2026، ودلوقتي الـ Agentic AI Foundation هي اللي بتديره، جنب MCP.
+MCP (Module 8) بيوصّل الـ agent بالـ **tools والـ data**. أما **A2A**، يعني الـ Agent2Agent protocol، فبيخلّي agent يسلّم **task** لـ agent تاني ممكن يكون شغال في مكان تاني، وعلى framework تاني، وفي شركة تانية. Google نشرته في أبريل 2025. الـ version 1.0 اتثبّتت في مارس 2026، ودلوقتي الـ Agentic AI Foundation هي اللي بتديره، جنب MCP.
 **Agent Card**: ملف JSON في `/.well-known/agent-card.json` بيقول الـ agent ده مين، ويقدر يعمل إيه، وتوصل له إزاي.
 **Task**: وحدة الشغل، وليها حالة زي submitted أو working أو input required أو completed أو failed أو rejected.
 **Message و artifact**: الكلام اللي بيدور عن الـ task، والنتيجة اللي بتتسلّم.

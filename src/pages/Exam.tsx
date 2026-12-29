@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CHAPTERS, chapterById } from '../content';
 import { moduleNo, RULES, stageById } from '../content/academy';
-import { buildExam, gradeExam, issueCertificate, recordExam, stageState, type ExamResult } from '../lib/academy';
+import { buildExam, examSize, gradeExam, issueCertificate, recordExam, stageState, type ExamResult } from '../lib/academy';
 import { useCertificates, useExams } from '../lib/useAcademy';
 import { useQuiz } from '../lib/progress';
 import { useSettings } from '../lib/settings';
@@ -29,7 +29,7 @@ export default function Exam() {
   if (!stage) return <div className="card">Stage not found. <Link className="text-brand-600 underline" to="/learn">Back to the Academy</Link></div>;
   const st = stageState(stage, quiz, exams);
   const record = exams[stage.id];
-  const nQ = stage.modules.length * RULES.examPerModule;
+  const nQ = examSize(stage, CHAPTERS);
 
   const start = () => {
     const sd = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0 || 1;
@@ -157,7 +157,7 @@ export default function Exam() {
         <section className="card space-y-3">
           <h2 className="font-semibold">Before you start</h2>
           <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-            <li>• <strong>{nQ} questions</strong>, {RULES.examPerModule} drawn at random from each of the {stage.modules.length} modules. Options are shuffled.</li>
+            <li>• <strong>{nQ} questions</strong>, {RULES.examPerModule} drawn at random from each topic of the {stage.modules.length} modules. Options are shuffled.</li>
             <li>• <strong>Pass mark {RULES.examPass * 100}%</strong> ({Math.ceil(RULES.examPass * nQ)} of {nQ}). Unanswered questions count as wrong.</li>
             <li>• Untimed, no hints, unlimited retakes. Each attempt draws new questions.</li>
             <li>• Pass to earn the <strong>Stage {stage.n} certificate of completion</strong>, with your name, score and an ID.</li>

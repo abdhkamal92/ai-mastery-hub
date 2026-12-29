@@ -1,3 +1,4 @@
+import { labsDone } from '../content/labs';
 import { moduleNo } from '../content/academy';
 /**
  * Learning engine: per-question history, a mistakes notebook, chapter (concept) mastery,
@@ -103,7 +104,7 @@ export function chapterMastery(ch: Chapter, inp: MasteryInputs): Mastery {
   const reviewed = terms.filter((t) => inp.cards[t]);
   const cards = reviewed.length ? terms.filter((t) => (inp.cards[t]?.interval ?? 0) >= 6).length / terms.length : undefined;
   const reading = inp.reading[ch.id]?.max ?? 0;
-  const lab = !!inp.labs[ch.id]?.done;
+  const lab = labsDone(ch, inp.labs);
   const score = 0.55 * (quiz ?? 0) + 0.2 * reading + 0.15 * (lab ? 1 : 0) + 0.1 * (cards ?? 0);
   return { chapter: ch.id, score: Math.round(score * 100) / 100, quiz, reading, lab, cards, touched: tried || reading > 0.05 || lab || reviewed.length > 0 };
 }

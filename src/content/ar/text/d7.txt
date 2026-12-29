@@ -31,7 +31,7 @@ OpenTelemetry بيحدد أسماء موحّدة للـ data دي، زي `gen_ai
 **الـ data بتتغيّر**: المستندات بتتحدّث، والـ index بيقدم.
 تنزيل تغيير
 الـ prompt كود. وكمان اسم الـ model، ووصف الـ tools، وإعدادات الـ retrieval. حطهم كلهم تحت version control، ونزّلهم على خطوات.
-**1. Offline eval**: شغّل الـ test set (Module 13). امنع الـ release لو حالة حرجة فشلت.
+**1. Offline eval**: شغّل الـ test set (في أول الـ module ده). امنع الـ release لو حالة حرجة فشلت.
 **2. Shadow**: ابعت نسخة من الـ traffic الحقيقي للـ version الجديدة، وماتعرضش إجاباتها.
 **3. Canary**: إديها لـ 5% من المستخدمين وقارن الـ signals.
 **4. Full release**، ومعاه طريقة ترجع بيها في دقايق. اتدرّب على الرجوع قبل ما تحتاجه.

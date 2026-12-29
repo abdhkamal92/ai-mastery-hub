@@ -77,6 +77,19 @@ export interface Chapter {
   sources: { label: string; url: string }[];
   /** Platform facts change fast: chapters with dated facts carry an as-of date. */
   asOf?: string;
+  /**
+   * Set on a module built from several source chapters: each part's id and title, the index of its
+   * first block and first quiz question, and its lab (the first part's lab is \`lab\`).
+   */
+  parts?: ChapterPart[];
+}
+
+export interface ChapterPart {
+  id: string;
+  title: string;
+  blockStart: number;
+  quizStart: number;
+  lab: Lab;
 }
 
 export interface GlossaryTerm {

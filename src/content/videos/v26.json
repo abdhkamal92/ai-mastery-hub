@@ -1,7 +1,7 @@
 {
  "id": "v26",
  "module": "a8",
- "n": 26,
+ "n": 33,
  "title": "The statistics you need",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 26 · Module 13 · Applied Systems",
+     "module": "Video 33 · Module 11 · Quality, safety & operations",
      "title": "The statistics you need",
      "sub": "Is 80% really better than 70%?",
      "say": [
@@ -496,7 +496,7 @@
       "Paired comparisons count only disagreements. That is McNemar's test.",
       "Four times the cases halves the range.",
       "Run cases several times, and track the flaky ones.",
-      "And a real difference is not automatically an important one. Next module: hallucination and prompt injection."
+      "And a real difference is not automatically an important one. Next: how to keep an AI system healthy after launch."
      ]
     }
    ]

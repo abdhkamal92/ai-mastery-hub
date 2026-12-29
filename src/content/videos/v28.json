@@ -1,7 +1,7 @@
 {
  "id": "v28",
  "module": "a9",
- "n": 28,
+ "n": 36,
  "title": "Prompt injection and controls",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 28 · Module 14 · Applied Systems",
+     "module": "Video 36 · Module 12 · Quality, safety & operations",
      "title": "Prompt injection and controls",
      "sub": "When the data gives the orders",
      "say": [
@@ -498,7 +498,7 @@
       "Prompt warnings help, but they are not a boundary.",
       "Assume the model will eventually try anything it is able to do.",
       "Rely on least privilege, human confirmation, output filtering, separation, and monitoring.",
-      "And at work, your company's data policy comes first. Next module: cost and latency."
+      "And at work, your company's data policy comes first. Next: responsible AI, and how to use these systems in a way that you can defend."
      ]
     }
    ]

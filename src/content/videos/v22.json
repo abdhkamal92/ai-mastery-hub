@@ -1,7 +1,7 @@
 {
  "id": "v22",
  "module": "b5",
- "n": 22,
+ "n": 30,
  "title": "Coding agents on a real repo",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 22 · Module 11 · Applied Systems",
+     "module": "Video 30 · Module 10 · Building AI systems",
      "title": "Coding agents on a real repo",
      "sub": "From demo to daily tool",
      "say": [
@@ -331,7 +331,7 @@
       "Several tools can also run an agent in the background, in a cloud environment, and return a pull request.",
       "It runs without your laptop, often started from an issue or a chat.",
       "It returns a pull request, which you review exactly like a colleague's.",
-      "Because nobody watches it work, everything must be decided up front: the permissions, the network access, and above all the acceptance tests. Keep confidential tools and data out of these environments, as video seventeen explained."
+      "Because nobody watches it work, everything must be decided up front: the permissions, the network access, and above all the acceptance tests. Keep confidential tools and data out of these environments, as the agent harness video explained."
      ]
     },
     {
@@ -483,7 +483,7 @@
       "Before changing legacy code, have the agent write characterisation tests.",
       "Use allow, ask, and deny rules with a sandbox, and follow your company's data rules.",
       "Give each parallel agent its own worktree, and treat background agents' pull requests like anyone else's.",
-      "And measure honestly, including review and rework. Next module: workflows, integrations, and multi-agent systems."
+      "And measure honestly, including review and rework. Next: how to teach and control an AI tool."
      ]
     }
    ]

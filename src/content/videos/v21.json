@@ -1,7 +1,7 @@
 {
  "id": "v21",
  "module": "b5",
- "n": 21,
+ "n": 29,
  "title": "The coding-agent loop",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 21 · Module 11 · Applied Systems",
+     "module": "Video 29 · Module 10 · Building AI systems",
      "title": "The coding-agent loop",
      "sub": "Plan, implement, test, review",
      "say": [
@@ -102,7 +102,7 @@
       }
      ],
      "say": [
-      "Inside, a coding agent runs the same tool loop you met in module seven, with tools for files and a terminal.",
+      "Inside, a coding agent runs the same tool loop you met with tool use, with tools for files and a terminal.",
       "It reads: searching the codebase and opening relevant files.",
       "It decides on the next edit or command.",
       "It edits one or more files.",

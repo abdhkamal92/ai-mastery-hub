@@ -1,7 +1,7 @@
 {
  "id": "v23",
  "module": "a7",
- "n": 23,
+ "n": 26,
  "title": "Workflows and integrations",
  "chapters": [
   {
@@ -9,7 +9,7 @@
    "scenes": [
     {
      "kind": "opener",
-     "module": "Video 23 · Module 12 · Applied Systems",
+     "module": "Video 26 · Module 9 · Building AI systems",
      "title": "Workflows and integrations",
      "sub": "Fixed paths, flexible steps, and how AI reaches your systems",
      "say": [
