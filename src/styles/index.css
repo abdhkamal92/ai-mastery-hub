@@ -13,16 +13,28 @@
 @theme {
   --font-sans: "Cairo Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
+  --color-brand-50: #f1f6fd;
+  --color-brand-100: #e0ebf9;
+  --color-brand-200: #c8dcf5;
+  --color-brand-300: #a2c6ee;
+  --color-brand-400: #76a7e4;
+  --color-brand-500: #5588dc;
+  --color-brand-600: #416dcf;
+  --color-brand-700: #375abe;
+  --color-brand-800: #324b9b;
+  --color-brand-900: #2d417b;
+  /* Softer sky scale: Tailwind's default sky read as too loud next to the brand blue. */
+  --color-sky-50: #f3f8fc;
+  --color-sky-100: #e6f1f8;
+  --color-sky-200: #c7e2f0;
+  --color-sky-300: #95cae4;
+  --color-sky-400: #5cafd4;
+  --color-sky-500: #3895bf;
+  --color-sky-600: #2778a2;
+  --color-sky-700: #216083;
+  --color-sky-800: #1f526d;
+  --color-sky-900: #1f455b;
+  --color-sky-950: #142d3d;
   --color-ink: #040b1f;
   --animate-drift: drift 22s ease-in-out infinite alternate;
   --animate-shimmer: shimmer 6s linear 3;

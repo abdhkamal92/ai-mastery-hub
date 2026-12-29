@@ -9,7 +9,7 @@ const REPO = 'https://github.com/abdhkamal92/ai-mastery-hub';
 export default function About({ privacy = false }: { privacy?: boolean }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <header className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#1035b8_60%,#2f8cff_100%)] p-6 text-white">
+      <header className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#29439f_60%,#4e8fe0_100%)] p-6 text-white">
         <div className="flex items-center gap-3">
           <img src="./favicon.svg" alt="" className="h-12 w-12" />
           <div>

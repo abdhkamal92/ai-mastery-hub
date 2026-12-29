@@ -116,7 +116,7 @@ function GoalCard() {
       </div>
       {edit ? <GoalForm goal={goal} onSave={(g) => { setGoal(g); setEdit(false); }} /> : (
         <>
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#040b1f] via-[#0b2a7a] to-brand-600 p-4 text-white">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#040b1f] via-[#1c3169] to-brand-600 p-4 text-white">
             <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 animate-drift rounded-full bg-[radial-gradient(circle,rgba(56,189,248,.45),transparent_70%)]" />
             <div className="relative">
               <div className="text-xs text-sky-200">Target {show(goal.target, { day: 'numeric', month: 'long', year: 'numeric' })} · {st.daysLeft >= 0 ? `${st.daysLeft} days left` : `${-st.daysLeft} days past`}</div>

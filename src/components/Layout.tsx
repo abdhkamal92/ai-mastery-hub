@@ -84,7 +84,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <div className="aurora" aria-hidden><span /><span /><span /></div>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">Skip to content</a>
 
-      <aside className={`sticky top-0 hidden h-screen ${focused ? '!hidden' : ''} w-64 shrink-0 flex-col bg-gradient-to-b from-[#040b1f] via-[#071a4d] to-[#0b2a7a] px-3 py-5 text-blue-100 lg:flex`}>
+      <aside className={`sticky top-0 hidden h-screen ${focused ? '!hidden' : ''} w-64 shrink-0 flex-col bg-gradient-to-b from-[#040b1f] via-[#071a4d] to-[#1c3169] px-3 py-5 text-blue-100 lg:flex`}>
         <NavLink to="/" aria-label="AI Mastery Hub, go to Home" className="mb-5 flex items-center gap-2.5 rounded-xl px-2 py-1 transition hover:bg-white/5">
           <img src="./favicon.svg" alt="" className="h-9 w-9 animate-float drop-shadow-[0_6px_14px_rgba(56,189,248,.6)]" />
           <div>
@@ -117,7 +117,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         {!online && (
           <div role="status" className="sticky top-0 z-40 hidden bg-amber-500 px-4 py-1.5 text-center text-xs font-semibold text-amber-950 lg:block">{OFFLINE_MSG}</div>
         )}
-        <header className={`sticky top-0 z-30 ${focused ? 'hidden' : ''} bg-gradient-to-r from-[#040b1f] via-[#0b2a7a] to-brand-600 pt-[var(--sat)] text-white shadow-[0_6px_20px_-10px_rgba(4,11,31,.8)] lg:hidden`}>
+        <header className={`sticky top-0 z-30 ${focused ? 'hidden' : ''} bg-gradient-to-r from-[#040b1f] via-[#1c3169] to-brand-600 pt-[var(--sat)] text-white shadow-[0_6px_20px_-10px_rgba(4,11,31,.8)] lg:hidden`}>
           <div className="flex h-14 items-center gap-1 px-2">
             <NavLink to="/" aria-label="AI Mastery Hub, go to Home" className="flex min-w-0 flex-1 items-center rounded-xl py-1 active:bg-white/10">
               <img src="./favicon.svg" alt="" className="ml-1 h-8 w-8 drop-shadow-[0_4px_10px_rgba(56,189,248,.6)]" />
@@ -128,7 +128,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
           {!online && <div role="status" className="bg-amber-500 px-3 py-1 text-center text-[11px] font-semibold leading-4 text-amber-950">{OFFLINE_MSG}</div>}
         </header>
-        <main id="main" className={`mx-auto w-full max-w-5xl flex-1 px-4 ${focused ? 'pb-[calc(var(--sab)+2rem)] pt-[calc(var(--sat)+3.5rem)] lg:pt-8' : 'pb-[calc(var(--sab)+7rem)] pt-5'} sm:px-6 lg:pb-12 ${focused ? '' : 'lg:pt-8'}`}>
+        <main id="main" className={`mx-auto w-full max-w-[1680px] flex-1 px-4 ${focused ? 'pb-[calc(var(--sab)+2rem)] pt-[calc(var(--sat)+3.5rem)] lg:pt-8' : 'pb-[calc(var(--sab)+7rem)] pt-5'} sm:px-6 lg:px-8 xl:px-10 lg:pb-12 ${focused ? '' : 'lg:pt-8'}`}>
           <motion.div key={loc.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: 'easeOut' }}>
             {children}
           </motion.div>

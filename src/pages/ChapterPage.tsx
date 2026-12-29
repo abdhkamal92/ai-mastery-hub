@@ -160,9 +160,10 @@ export default function ChapterPage() {
   };
 
   return (
-    <article>
+    // Reading and video stay at a comfortable width even though the shell now spans the screen.
+    <article className="mx-auto max-w-6xl">
       <nav className="mb-3 text-xs text-slate-500" aria-label="Breadcrumb"><Link to="/learn" className="hover:underline">AI Academy</Link> / Stage {stage?.n}: {stage?.name} / Module {mod}</nav>
-      <header className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#1035b8_60%,#2f8cff_100%)] p-6 text-white shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)]">
+      <header className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(120%_140%_at_0%_100%,#06123d_0%,#29439f_60%,#4e8fe0_100%)] p-6 text-white shadow-[0_24px_50px_-28px_rgba(16,53,184,.9)]">
         <div className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 animate-drift rounded-full bg-[radial-gradient(circle,rgba(125,211,252,.45),transparent_68%)]" />
         <div className="relative mb-2 flex flex-wrap items-center gap-2 [&_.chip]:!bg-white/15 [&_.chip]:!text-white [&_.chip]:!ring-white/25">
           <span className="chip">Module {mod} of {CHAPTERS.length}</span>
@@ -204,7 +205,7 @@ export default function ChapterPage() {
         </Suspense>
       ) : (
         <button className="card card-hover mb-6 flex w-full items-center gap-3 !p-3 text-left" onClick={() => setShowVideo(true)}>
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0b2a7a] to-brand-500 text-white">▶</span>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#1c3169] to-brand-500 text-white">▶</span>
           <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Watch the video lesson</span><span className="block text-xs text-slate-500">A short animated summary with narration and captions. Works offline.</span></span>
         </button>
       )}
