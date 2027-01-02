@@ -185,7 +185,7 @@
   "ref": "v07.c.1",
   "video": "v07",
   "module": "b2",
-  "q": "Agent mode reaches a payment page while booking travel. What should happen?",
+  "q": "An agent reaches a payment page while booking travel. What should happen?",
   "options": [
    "It pays automatically to keep the booking",
    "It stops and asks you to confirm",

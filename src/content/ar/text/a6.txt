@@ -12,9 +12,9 @@
 **الـ Host**: التطبيق اللي المستخدم بيشغّله (Claude Desktop أو IDE أو ChatGPT connectors أو تطبيقك إنت).
 **الـ Client**: connection جوه الـ host، واحد لكل server.
 **الـ Server**: برنامج بيفتح نظام معين للـ AI. بيقدّم **tools** (actions الـ model بيناديها)، و **resources** (data التطبيق بيرفقها)، و **prompts** (templates المستخدم بيختارها).
-الـ clients كمان ممكن تقدّم قدرات للـ servers، زي **sampling** (الـ server يطلب من الـ model بتاع الـ host يعمل generate) و **roots** (أنهي folders داخلة في الشغل).
+الـ server كمان يقدر يطلب من المستخدم معلومة ناقصة عن طريق الـ client (**elicitation**). فيه حاجتين أقدم، **sampling** (الـ server يستلف الـ model بتاع الـ host) و **roots** (أنهي folders داخلة في الشغل)، بقوا deprecated من مواصفات يوليو 2026: ماتبنيش عليهم servers جديدة.
 الـ Transports
-**stdio**: الـ host بيشغّل الـ server كـ local process، وبيكلّمه عن طريق standard input و output؛ بسيط وخاص، بس بيشتغل بصلاحيات الـ user بتاعك. **Streamable HTTP**: الـ server شغال على جهاز بعيد؛ والـ servers المحمية بتستخدم authorisation مبني على OAuth. الـ remote servers هي الطريقة اللي بتشتغل بيها الـ SaaS "connectors" في برامج الـ chat.
+**stdio**: الـ host بيشغّل الـ server كـ local process، وبيكلّمه عن طريق standard input و output؛ بسيط وخاص، بس بيشتغل بصلاحيات الـ user بتاعك. **Streamable HTTP**: الـ server شغال على جهاز بعيد؛ والـ servers المحمية بتستخدم authorisation مبني على OAuth. الـ remote servers هي الطريقة اللي بتشتغل بيها الـ SaaS "connectors" في برامج الـ chat. ومن مواصفات 2026-07-28 الـ MCP بقى **stateless**: مفيش handshake في الأول، وكل request شايل معاه الـ protocol version والـ client capabilities. الـ servers القديمة لسه بتبدأ بـ `initialize`، وده الشكل اللي في الفيديو المسجّل.
 الـ Security model
 الـ server بيشتغل بالـ credentials بتاعته: GitHub server معاه full-access token يقدر يعمل أي حاجة إنت تقدر تعملها.
 **الـ Tool poisoning**: server خبيث ممكن يخبّي تعليمات جوه وصف الـ tools. نزّل servers من مصادر بتثق فيها بس، وراجعها.
@@ -33,7 +33,7 @@
 الوصف القصير بتاع الـ skill هو بس اللي بيقعد في الـ context لحد ما مهمة تطابقه؛ وساعتها التعليمات الكاملة بتتحمّل. الـ **progressive disclosure** ده بيخلّي الـ context خفيف: عشرين skill بيكلفوا كام مية token لحد ما واحدة فيهم تلزم. الـ skill ممكن يبدأها الـ model (عشان طابقت المهمة) أو إنسان كـ **slash command**: في Claude Code، الملف `.claude/skills/lvs-triage/SKILL.md` بيتشغّل بـ `/lvs-triage <cell>`. أما الـ **Hooks** فهي deterministic code الـ harness بيشغّله مع أحداث معينة؛ الـ PreToolUse hook بيشوف كل tool call قبل ما يتنفذ، ويقدر يمنعه، مهما كانت نية الـ model.
 ماتخلطش بينهم: اللي الـ agent **يعرف** يعمله (training و skills و instructions) ≠ اللي **مسموح** له يعمله (permissions و hooks و approvals) ≠ اللي النظام يقدر **ينفّذه** (tools و MCP servers والـ sandbox). skill بتشرح إزاي تشغّل LVS مش بتدّي إذن بتشغيله؛ والإذن من غير tool مالوش لازمة؛ والـ tool من غير permissions خطر.
 الـ Plugins والـ connectors والـ extensions والـ integrations
-**الـ Connector / app**: اسم تجاري لخدمة متوصّلة، بتضيفها وتعمل sign in. في تطبيقات Claude الـ connectors هي MCP servers؛ وفي ChatGPT نفس الفكرة اتغيّر اسمها لـ "apps"، ومبنية بالـ Apps SDK بتاع OpenAI فوق الـ MCP. أسماء مختلفة، ونفس الـ protocol تحت.
+**الـ Connector / app**: اسم تجاري لخدمة متوصّلة، بتضيفها وتعمل sign in. في تطبيقات Claude الـ connectors هي MCP servers؛ وفي ChatGPT نفس الفكرة اتغيّر اسمها لـ "apps"، ومبنية بالـ Apps SDK بتاع OpenAI فوق الـ MCP. والـ plugins في ChatGPT دلوقتي بتجمع الـ apps دي مع skills. أسماء مختلفة، ونفس الـ protocol تحت.
 **الـ Plugin**: حزمة بتتنزّل مرة واحدة. الـ Claude Code plugin هو folder فيه skills و subagents و hooks وتعريفات MCP ومعاهم manifest، وبيتنزّل من marketplace. الـ plugin الشغال بيشغّل الـ hooks والـ servers بتاعته بصلاحياتك إنت: راجعه زي أي third-party code.
 **الـ Extension**: إضافة لتطبيق تاني (IDE extension، أو browser extension زي Claude in Chrome). اسأل دايمًا "extension لإيه؟"
 **الـ Integration**: الكلمة العامة لأي ربط بين الأنظمة. مش بتقول الطريقة؛ فاسأل "مربوط إزاي: API ولا MCP ولا plugin ولا file export؟"

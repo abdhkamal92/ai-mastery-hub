@@ -142,7 +142,7 @@ export const trackC: Chapter[] = [
   {
     id: 'c4', track: 'C', week: 12, minutes: 60,
     title: 'Your AI operating system',
-    summary: 'Review the 12 weeks, lock in habits, and plan the next 90 days.',
+    summary: 'Review the whole course, lock in habits, and plan the next 90 days.',
     objectives: [
       'Review your progress data and lab outputs honestly',
       'Choose three habits to keep',
@@ -172,7 +172,7 @@ export const trackC: Chapter[] = [
         'Pick three habits and one monthly build theme.',
         'Schedule the quarterly review.',
       ],
-      prompt: 'Help me write a 90-day AI practice plan. Context: I completed a 12-week program on AI system architecture and platform use. Wins: [list]. Gaps: [list]. Available time: 4 hours/week. Give weekly habits, three monthly builds tied to my work (SerDes team lead, PhD on PUF security, lecturer, startup founder), and measurable checkpoints.',
+      prompt: 'Help me write a 90-day AI practice plan. Context: I completed a 16-module program on AI system architecture and platform use. Wins: [list]. Gaps: [list]. Available time: 4 hours/week. Give weekly habits, three monthly builds tied to my work (SerDes team lead, PhD on PUF security, lecturer, startup founder), and measurable checkpoints.',
       deliverable: 'A 90-day plan with checkpoints.',
     },
     sources: [

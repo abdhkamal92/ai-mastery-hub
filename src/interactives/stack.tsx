@@ -398,7 +398,7 @@ export function IntegrationLadder() {
   const r = recommendPath(s);
   const order: (keyof typeof PATH_INFO)[] = ['mcp', 'api', 'cli', 'browser', 'computer'];
   return (
-    <Frame title="How should the AI reach this system?" kind="Decision matrix" note="Ladder from the crash course: prefer API → CLI → MCP server → browser use → computer use. MCP and API sit at the top because they give narrow, typed tools; screens are slow, brittle and act with whatever account is logged in.">
+    <Frame title="How should the AI reach this system?" kind="Decision matrix" note="Ladder from the crash course: when you build the connection, prefer API → CLI → MCP server → browser use → computer use. If an MCP server already exists, start with it: someone has already wrapped the system as narrow, typed tools. Screens are slow, brittle and act with whatever account is logged in.">
       <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
         <div className="grid gap-2">{SYS_Q.map((q) => <Toggle key={q.k} on={s[q.k]} label={q.label} onClick={() => setS({ ...s, [q.k]: !s[q.k] })} />)}</div>
         <div>

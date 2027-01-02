@@ -347,7 +347,7 @@
     {
      "kind": "checkpoint",
      "predict": true,
-     "question": "Agent mode reaches a payment page while booking travel. What should happen?",
+     "question": "An agent reaches a payment page while booking travel. What should happen?",
      "options": [
       "It pays automatically to keep the booking",
       "It stops and asks you to confirm",
@@ -517,18 +517,18 @@
     "why": "Remembered facts are injected into context; outdated ones mislead."
    },
    {
-    "q": "You want colleagues to use the same configured assistant. Best fit?",
+    "q": "You want colleagues to use the same procedure with the same connected apps. Best fit?",
     "options": [
      "Send them your chat link",
-     "A custom GPT",
+     "A shared plugin",
      "Custom instructions",
      "Memory"
     ],
     "answer": 1,
-    "why": "Custom GPTs package instructions, knowledge and actions for others to use."
+    "why": "A plugin bundles skills with connected apps so others can install it. Skills and plugins replaced custom GPTs, which were retired for most accounts in December 2026."
    },
    {
-    "q": "What must never go into a shared custom GPT?",
+    "q": "What must never go into a skill or plugin you share?",
     "options": [
      "A role description for the assistant",
      "An output format for every answer",
@@ -536,7 +536,7 @@
      "A few example answers to copy"
     ],
     "answer": 2,
-    "why": "Assume users can extract a GPT's instructions and files."
+    "why": "Assume anyone who installs it can read its instructions and files."
    },
    {
     "q": "Which task suits deep research best?",
@@ -571,16 +571,16 @@
     "def": "Facts ChatGPT saves about you and re-injects into later chats. Review and prune it."
    },
    {
-    "term": "Custom GPT",
-    "def": "A shareable assistant with instructions, knowledge files and optional actions."
+    "term": "Skill and plugin (ChatGPT)",
+    "def": "A skill is a saved procedure. A plugin bundles skills with connected apps so others can install it. They replaced custom GPTs."
    },
    {
     "term": "Deep research",
     "def": "Multi-step web research that produces a cited report in minutes."
    },
    {
-    "term": "Agent mode",
-    "def": "ChatGPT operating a browser and tools for multi-step tasks, asking before consequential actions."
+    "term": "ChatGPT Work",
+    "def": "Longer multi-step tasks with a browser and plugins, asking before consequential actions. It took over from agent mode."
    },
    {
     "term": "Codex",
@@ -590,7 +590,7 @@
   "tryIt": {
    "title": "Map your setup across both assistants",
    "deliverable": "A table: each recurring task → Claude building block and ChatGPT building block, with the instructions to paste.",
-   "prompt": "Here are my recurring AI tasks:\n1. \n2. \n3. \n4. \n\nFor each one, recommend the right building block in ChatGPT (custom instructions, project, custom GPT, deep research, agent mode, data analysis) and the equivalent in Claude (project, artifact, connector, research, skill, Claude Code). Give one line of reasoning each, then draft the project or GPT instructions for the task that would save me the most time. Don't assume features I haven't mentioned; flag anything I should check in the current help pages."
+   "prompt": "Here are my recurring AI tasks:\n1. \n2. \n3. \n4. \n\nFor each one, recommend the right building block in ChatGPT (custom instructions, project, skill or plugin, deep research, ChatGPT Work, data analysis) and the equivalent in Claude (project, artifact, connector, research, skill, Claude Code). Give one line of reasoning each, then draft the project or skill instructions for the task that would save me the most time. Don't assume features I haven't mentioned; flag anything I should check in the current help pages."
   },
   "interactive": "platform-matrix"
  }

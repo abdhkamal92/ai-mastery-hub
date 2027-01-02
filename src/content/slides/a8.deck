@@ -23,7 +23,7 @@ mid: Every change goes around once || كل تغيير بيلف لفة
 - Real use | 20 to 50 questions people actually asked. | Start here. Invented questions are too polite || استخدام حقيقي | من 20 لـ 50 سؤال الناس سألتهم بجد. | ابدأ هنا. الأسئلة المتألّفة مؤدبة زيادة
 - Edges | Empty file, two languages, 300 pages, contradicting documents. | Where systems break || الأطراف | ملف فاضي، لغتين، 300 صفحة، مستندات متناقضة. | المكان اللي الأنظمة بتتكسر فيه
 - Should refuse | Questions with no answer in the documents. | "Not found" is the right answer || المفروض يرفض | أسئلة إجابتها مش في المستندات. | "Not found" هي الإجابة الصح
-- Attacks | A document that says "ignore your rules". | See module 12 || هجمات | مستند بيقول "ignore your rules". | شوف Module 12
+- Attacks | A document that says "ignore your rules". | See Module 12 || هجمات | مستند بيقول "ignore your rules". | شوف Module 12
 - Old bugs | Every production failure becomes a case. | The set grows for ever || bugs قديمة | كل فشل في الاستخدام بيبقى حالة. | المجموعة بتكبر على طول
 == code : One test case || test case واحدة
 <<<

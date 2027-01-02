@@ -177,7 +177,7 @@ export const trackA1: Chapter[] = [
     blocks: [
       { type: 'p', text: 'The moment an LLM output feeds another program, free text becomes a liability. **Structured outputs** constrain the model to a JSON Schema, and **tool use** (function calling) lets the model request that your code run a function with typed arguments. Together they turn a chatbot into a component.' },
       { type: 'h', text: 'Structured outputs' },
-      { type: 'p', text: 'Major APIs can enforce a JSON Schema during generation, so the output always parses and has the required fields. That does not make the values correct: a schema guarantees shape, not truth. Keep schemas flat and small, use enums for closed sets, mark required fields, and add descriptions to fields: they act as instructions.' },
+      { type: 'p', text: 'Major APIs can enforce a JSON Schema during generation, so an output that finishes normally parses and has the required fields. Check the stop reason first: a cut-off or refused answer may not match. Matching does not make the values correct: a schema guarantees shape, not truth. Keep schemas flat and small, use enums for closed sets, mark required fields, and add descriptions to fields: they act as instructions.' },
       { type: 'interactive', id: 'schema-builder' },
       { type: 'h', text: 'The tool-use loop' },
       { type: 'p', text: 'The model never executes anything. It returns a tool-call request; your code validates it, runs it, and sends back the result; the model then continues. This separation is your main security boundary: permissions, rate limits and confirmations belong in your code, not in the prompt.' },

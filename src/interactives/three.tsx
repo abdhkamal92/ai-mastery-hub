@@ -255,7 +255,7 @@ export function Memory3D() {
   const geo = MEM.map((m, i) => ({ ...m, r: 0.6 + i * 0.42, y: i * 0.32 - 1 }));
   const info = MEM.find((m) => m.key === sel)!;
   return (
-    <Frame title="Where an AI system's memory really lives" kind="3D model" note="Memory kinds and lifetimes follow the crash course's Module 4 table. An application remembers without retraining by writing text somewhere and putting it back into the context later: that is the whole mechanism.">
+    <Frame title="Where an AI system's memory really lives" kind="3D model" note="Memory kinds and lifetimes follow the crash course's memory table. An application remembers without retraining by writing text somewhere and putting it back into the context later: that is the whole mechanism.">
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative h-80 overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_center,#0b1e4a_0%,#020617_70%)]">
           <Scene camera={{ position: [0, 3.2, 6.4], fov: 50 }}>

@@ -6,7 +6,7 @@
 تتعامل مع أخطاء الـ tools والـ validation في الكود
 أول ما الـ output بتاع الـ LLM يدخل على برنامج تاني، النص الحر بيبقى مشكلة. الـ **Structured outputs** بتلزم الـ model بـ JSON Schema، والـ **tool use** (function calling) بيخلّي الـ model يطلب من الكود بتاعك يشغّل function بـ arguments ليها types محددة. الاتنين مع بعض بيحوّلوا الـ chatbot لـ component.
 الـ Structured outputs
-الـ APIs الكبيرة تقدر تفرض JSON Schema أثناء الـ generation، فالـ output دايمًا بيتقري صح وفيه الـ fields المطلوبة. بس ده مش معناه إن القيم صح: الـ schema بتضمن الشكل، مش الحقيقة. خلّي الـ schemas مسطّحة وصغيرة، واستخدم enums لما الاختيارات محدودة، وعلّم على الـ required fields، وضيف وصف لكل field: الوصف ده بيشتغل كأنه تعليمات.
+الـ APIs الكبيرة تقدر تفرض JSON Schema أثناء الـ generation، فالـ output اللي بيخلص طبيعي بيتقري صح وفيه الـ fields المطلوبة. راجع الـ stop reason الأول: الإجابة المقطوعة أو المرفوضة ممكن ماتطابقش الـ schema. والمطابقة مش معناها إن القيم صح: الـ schema بتضمن الشكل، مش الحقيقة. خلّي الـ schemas مسطّحة وصغيرة، واستخدم enums لما الاختيارات محدودة، وعلّم على الـ required fields، وضيف وصف لكل field: الوصف ده بيشتغل كأنه تعليمات.
 الـ tool-use loop
 الـ model مابينفّذش أي حاجة بنفسه. هو بيرجّع tool-call request، والكود بتاعك يراجعه ويشغّله ويبعت النتيجة، وبعدها الـ model يكمّل. الفصل ده هو خط الدفاع الأساسي عندك: الـ permissions والـ rate limits والتأكيدات مكانها الكود، مش الـ prompt.
 إزاي تكتب tools الـ model يستخدمها كويس

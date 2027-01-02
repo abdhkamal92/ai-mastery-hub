@@ -1,5 +1,5 @@
 # Who writes the rules? || مين اللي بيكتب القواعد؟
-== layers : Four kinds of system, one inside the next || أربع أنواع من الأنظمة، كل واحد جوه اللي قبله
+== layers : Four kinds of system, from rules to agents || أربع أنواع من الأنظمة، من القواعد للـ agents
 > The quickest way into AI is one question: **who writes the rules?** Each layer hands a little more of that job from people to data. || أسهل مدخل للـ AI سؤال واحد: **مين اللي بيكتب القواعد؟** كل طبقة بتنقل جزء أكبر من الشغل ده من البني آدم للـ data.
 - Rule-based automation | A person writes every rule. "If the spacing is under the limit, flag it." | Same input, same output, every time. || Rule-based automation | إنسان بيكتب كل قاعدة. "لو المسافة أقل من الحد، علّم عليها." | نفس الـ input بيدّي نفس الـ output كل مرة.
 - Machine learning | You give examples with answers. An algorithm finds the rule and stores it as numbers called weights. | Good at patterns nobody can write down. || Machine learning | بتدّي أمثلة ومعاها الإجابات. الـ algorithm بيلاقي القاعدة ويخزنها أرقام اسمها weights. | شاطر في الأنماط اللي محدش يعرف يكتبها.

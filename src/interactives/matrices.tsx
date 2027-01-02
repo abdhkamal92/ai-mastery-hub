@@ -86,7 +86,7 @@ export function PlatformMatrix() {
   return (
     <DecisionMatrix data={{
       title: 'Which platform for which job (your router)',
-      note: 'Starting scores are my judgments as of December 2026 for typical work, not benchmarks. Platforms change monthly: re-score after the B-chapters labs using your own side-by-side tests.',
+      note: 'Starting scores are my judgments as of December 2026 for typical work, not benchmarks. Platforms change monthly: re-score after the Module 3 and 4 labs using your own side-by-side tests.',
       options: ['Claude', 'ChatGPT', 'Gemini', 'Gemini Notebook', 'M365 Copilot'],
       criteria: ['Long technical writing', 'Coding / agents', 'Source-grounded study', 'Office files and email', 'Multimodal (image, audio, video)'],
       weights: [4, 4, 3, 3, 2],

@@ -50,7 +50,7 @@ project تاني محتاج نفس التجهيز: غلّفه في plugin.
 تجهيز cloud environment
 **الـ Network access**: None، أو Limited (الـ package registries و GitHub والعناوين اللي انت تضيفها)، أو Full. ابدأ بـ Limited. الـ agent اللي بيقرا صفحات مش موثوق فيها ويقدر يوصل لأي عنوان ممكن يسرّب data.
 **الـ Environment variables**: إعدادات عادية زي `NODE_ENV`. أي حد بيستخدم الـ environment يقدر يقراها، فهي مش مكان للـ secrets.
-**الـ Network secrets**: للـ API keys. الـ key بيتخزّن بره الـ machine وبيتضاف للـ request بعد ما يخرج منها، فمابيظهرش في الـ session.
+**الـ Network secrets**: للـ API keys. الـ key بيتخزّن بره الـ machine وبيتضاف للـ request بعد ما يخرج منها، فمش موجود جوه الـ session. بس ممكن service ترجّعه في الرد، فاستخدم key صلاحياته محدودة.
 **الـ Setup script**: بينزّل اللي ناقص. بيشتغل قبل ما الـ session تبدأ، والنتيجة في العادي بتتستخدم تاني في الـ sessions اللي بعدها.
 ملفاتك الشخصية مابتسافرش للـ cloud. `~/.claude/CLAUDE.md` والـ skills الشخصية والـ settings الشخصية بيفضلوا على الكمبيوتر بتاعك. لو cloud session "نسيت" قواعدك، حطها في الـ repository.
 ترتيب آمن لـ project جديد

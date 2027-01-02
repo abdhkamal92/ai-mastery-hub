@@ -511,7 +511,7 @@
     "why": "Grounded answers are built from your sources. They can still misread them."
    },
    {
-    "q": "Which job suits a Gem best?",
+    "q": "Which job suits a saved skill in Gemini best?",
     "options": [
      "A one-off question you will never need to ask again",
      "Feedback on lab reports in a fixed format, every week",
@@ -519,7 +519,7 @@
      "Editing code across many files in a large repository"
     ],
     "answer": 1,
-    "why": "Gems save instructions for a job you repeat."
+    "why": "A skill saves instructions for a job you repeat. Skills replaced Gems on personal accounts in December 2026."
    },
    {
     "q": "Why not build an automated pipeline on notebooks?",
@@ -561,8 +561,8 @@
     "def": "A Google tool that answers only from sources you add, with citations, and makes study aids. Renamed in July 2026."
    },
    {
-    "term": "Gem",
-    "def": "A reusable Gemini assistant with saved instructions."
+    "term": "Skill (Gemini)",
+    "def": "Saved instructions for a job you repeat, started with / or picked by Gemini. Skills replace Gems."
    },
    {
     "term": "Source-grounded answer",

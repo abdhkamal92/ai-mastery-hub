@@ -4,7 +4,7 @@
 تشرح الـ vector database بتضيف إيه، والـ recall اللي بتضحّي بيه
 تدمج الـ rankings بالـ reciprocal rank fusion
 تقرّر إمتى GraphRAG أو agentic RAG يستاهل تكلفته
-أول جزء من الـ module ده بنى الـ pipeline الأساسي: chunk، embed، retrieve، rerank، answer. الـ module ده عن الحالات اللي بيفشل فيها. القاعدة بسيطة. **اعرف أنهي خطوة فشلت، وبعدها صلّح الخطوة دي.** كل technique هنا بتكلّف وقت أو فلوس، فمفيش واحدة فيهم default.
+أول جزء من الـ module ده بنى الـ pipeline الأساسي: chunk، embed، retrieve، rerank، answer. الجزء ده عن الحالات اللي بيفشل فيها. القاعدة بسيطة. **اعرف أنهي خطوة فشلت، وبعدها صلّح الخطوة دي.** كل technique هنا بتكلّف وقت أو فلوس، فمفيش واحدة فيهم default.
 ابدأ من الفشل
 **الإجابة مش في أي مستند**: دي مشكلة محتوى. مفيش technique هتساعد.
 **الـ chunk الصح موجود بس مارجعش في الـ retrieval**: حسّن الـ chunks، أو ضيف hybrid search، أو أعد كتابة الـ query.
