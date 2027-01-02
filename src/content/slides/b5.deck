@@ -327,9 +327,9 @@ exit 0
 == cards : Setting up a cloud environment || تجهيز cloud environment
 - Network | None, Limited or Full. Begin with Limited. || Network | None أو Limited أو Full. ابدأ بـ Limited.
 - Variables | For normal settings. Everyone who uses the environment can read them. || Variables | للإعدادات العادية. كل اللي بيستخدم الـ environment يقدر يقراها.
-- Network secrets | For API keys. The key is added outside the machine, so the session never sees it. || Network secrets | للـ API keys. الـ key بيتضاف بره الجهاز فالـ session مش بتشوفه.
+- Network secrets | For API keys. The key is added outside the machine, so the session does not hold it. Use a narrow key. || Network secrets | للـ API keys. الـ key بيتضاف بره الجهاز فمش موجود جوه الـ session. استخدم key صلاحياته محدودة.
 - Setup script | Installs what is missing, before the start. || Setup script | بينزّل الناقص قبل البداية.
-!warn Full network plus untrusted web pages plus private code: that is the trifecta of module 12. || Full network ومعاه صفحات مش موثوقة وكود خاص: دي الـ trifecta بتاعة Module 12.
+!warn Full network plus untrusted web pages plus private code: that is the trifecta of Module 12. || Full network ومعاه صفحات مش موثوقة وكود خاص: دي الـ trifecta بتاعة Module 12.
 
 # From zero to controlled || من الصفر للتحكم
 == time : A safe order for a new project || ترتيب آمن لمشروع جديد

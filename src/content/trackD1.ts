@@ -353,7 +353,7 @@ export const trackD1: Chapter[] = [
       'Decide when GraphRAG or agentic RAG is worth its cost',
     ],
     blocks: [
-      { type: 'p', text: 'The first part of this module built the basic pipeline: chunk, embed, retrieve, rerank, answer. This module is about the cases where it fails. The rule is simple. **Find out which step failed, then fix that step.** Every technique here costs time or money, so none of them is a default.' },
+      { type: 'p', text: 'The first part of this module built the basic pipeline: chunk, embed, retrieve, rerank, answer. This part is about the cases where it fails. The rule is simple. **Find out which step failed, then fix that step.** Every technique here costs time or money, so none of them is a default.' },
       { type: 'h', text: 'Start with the failure' },
       { type: 'list', items: [
         '**The answer is not in any document**: this is a content problem. No technique will help.',

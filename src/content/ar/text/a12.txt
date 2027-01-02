@@ -2,7 +2,7 @@
 صمّم وابني وقيس ودافع عن نظام AI واحد من الأول للآخر.
 تطلّع architecture diagram و eval report و cost sheet لنظام واحد
 تدافع عن اختياراتك في التصميم قدام reviewer ناقد
-الـ capstone بيجمّع Track A كله. اختار نظام واحد ليه قيمة حقيقية عندك: research assistant على أبحاث الـ PhD بتاعتك، أو review assistant لفريقك، أو teaching assistant للمادة اللي بتدرّسها. سلّم تلات حاجات وخلّي حد يراجعهم.
+الـ capstone بيجمّع كل الـ modules اللي فاتت. اختار نظام واحد ليه قيمة حقيقية عندك: research assistant على أبحاث الـ PhD بتاعتك، أو review assistant لفريقك، أو teaching assistant للمادة اللي بتدرّسها. سلّم تلات حاجات وخلّي حد يراجعهم.
 **الـ Architecture**: الـ components، ومسار الـ data، والـ tools، والـ trust boundaries، وفين الإنسان بيوافق.
 **الـ Eval report**: وصف الـ test set، ومقاييس لكل component، ونتايج بـ confidence intervals.
 **الـ Cost sheet**: لكل request ولكل شهر، مع الحمل المتوقع و 10 أضعافه، ومعاهم مفاتيح التوفير اللي طبقتها.

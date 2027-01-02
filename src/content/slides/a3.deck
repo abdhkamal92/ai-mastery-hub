@@ -17,9 +17,9 @@
 - `severity` is "high", then "High", then "critical" || الـ `severity` مرة "high" ومرة "High" ومرة "critical"
 *+ Schema enforced by the API || schema الـ API بيفرضها
 - Tokens that break the schema cannot be chosen || الـ tokens اللي بتكسر الـ schema مش بتتختار
-- Required fields are present || الخانات المطلوبة موجودة
+- Required fields are present, if the answer finishes normally || الخانات المطلوبة موجودة، لو الإجابة خلصت طبيعي
 - An enum allows only your words || الـ enum بيسمح بكلماتك بس
-!fact In module 1 you saw that the model gives a probability to each next token. Enforcement sets the forbidden ones to zero. || في Module 1 شفت إن الـ model بيدّي احتمال لكل token جاي. الـ enforcement بيخلي الممنوع صفر.
+!fact In Module 1 you saw that the model gives a probability to each next token. Enforcement sets the forbidden ones to zero. || في Module 1 شفت إن الـ model بيدّي احتمال لكل token جاي. الـ enforcement بيخلي الممنوع صفر.
 
 # Structured outputs || الـ structured outputs
 == code : Reading a JSON Schema || إزاي تقرا JSON Schema
@@ -29,14 +29,14 @@
   "properties": {
     "block":    { "type": "string",
                   "description": "Cell name, e.g. rx_ctle" },
+    "quote":    { "type": "string",
+                  "description": "Exact words that support this" },
     "severity": { "type": "string",
                   "enum": ["blocker", "fix", "note"] },
     "spacing_um": { "type": ["number", "null"],
-                  "description": "Only if written in the text" },
-    "quote":    { "type": "string",
-                  "description": "Exact words that support this" }
+                  "description": "Only if written in the text" }
   },
-  "required": ["block", "severity", "spacing_um", "quote"],
+  "required": ["block", "quote", "severity", "spacing_um"],
   "additionalProperties": false
 }
 >>>

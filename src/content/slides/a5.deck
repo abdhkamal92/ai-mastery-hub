@@ -126,7 +126,7 @@ e: m f
 - Are we over budget? || عدّينا الميزانية؟
 - Is the task **finished**? || المهمة **خلصت**؟
 !warn "LVS clean" written by a model is a sentence. Exit code 0 and a fresh report are evidence. || جملة "LVS clean" من الـ model مجرد كلام. الـ exit code 0 و report جديد هم الدليل.
-== code : A controlled loop in 15 lines || loop متحكم فيها في 15 سطر
+== code : A controlled loop in 13 lines || loop متحكم فيها في 13 سطر
 <<<
 while True:
     if state.exceeds(budget):

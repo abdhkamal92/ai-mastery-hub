@@ -9,5 +9,6 @@ Microsoft 365 Copilot
 **Teams**: ملخصات الاجتماعات، والـ action items، و"فاتني إيه".
 **Outlook**: ملخصات للـ threads ومسودات.
 **Word / PowerPoint / Excel**: مسودات من ملفات، وعمل decks، ومساعدة في الـ formulas والتحليل.
+**Copilot Cowork**: بتسلّم Copilot مهمة أطول تمشي على كذا خطوة وكذا تطبيق، وفي plans كتير بتتحاسب عليها بالاستخدام.
 **الـ Agents**: جاهزة أو مخصصة (بتتبني في Copilot Studio أو agent builders) للمهام المتكررة.
 في الشغل السري بتاع الشركة، Copilot معتمد جوه الـ tenant بتاعكم غالبًا هو الاختيار اللي ماشي مع السياسات، على عكس الاشتراك الشخصي.

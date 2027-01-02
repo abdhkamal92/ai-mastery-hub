@@ -275,7 +275,7 @@ export const trackA2: Chapter[] = [
     ],
     lab: {
       title: 'Build a 30-case eval for one of your prompts',
-      goal: 'Turn the prompt from lab A2 into a measured component.',
+      goal: 'Turn the prompt from the Module 2 lab into a measured component.',
       steps: [
         'Collect 30 inputs: 20 typical, 10 edge cases.',
         'Write a rubric of 3-5 criteria with pass/fail definitions.',

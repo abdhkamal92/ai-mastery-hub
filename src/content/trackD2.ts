@@ -349,7 +349,7 @@ export const trackD2: Chapter[] = [
       { type: 'list', items: [
         '**Network access**: None, Limited (package registries, GitHub and the addresses you add) or Full. Start with Limited. An agent that reads untrusted pages and can reach any address can leak data.',
         '**Environment variables**: normal settings such as `NODE_ENV`. Everyone who uses the environment can read them, so they are not a place for secrets.',
-        '**Network secrets**: for API keys. The key is stored outside the machine and added to the request after it leaves, so it does not appear in the session.',
+        '**Network secrets**: for API keys. The key is stored outside the machine and added to the request after it leaves, so the session does not hold it. A service could still repeat it in a response, so use a key with narrow rights.',
         '**Setup script**: installs what is missing. It runs before the session starts, and the result is normally reused for the next sessions.',
       ] },
       { type: 'callout', kind: 'warn', text: 'Your personal files do not travel to the cloud. `~/.claude/CLAUDE.md`, personal skills and personal settings stay on your computer. If a cloud session "forgot" your rules, put them in the repository.' },

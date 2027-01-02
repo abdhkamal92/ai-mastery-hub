@@ -468,7 +468,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     "term": "Gem",
-    "def": "A reusable configured assistant in Gemini.",
+    "def": "A saved assistant in Gemini. Removed from personal accounts in December 2026 and replaced by skills.",
     "chapter": "b3"
   },
   {

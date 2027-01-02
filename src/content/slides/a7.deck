@@ -164,14 +164,15 @@ for step in range(20):                    # step limit
         return reply.text                 # finished
 
     for call in reply.tool_calls:
-        if call.name in NEEDS_APPROVAL:
-            ask_human(call)
-        result = TOOLS[call.name](**call.args)
+        if call.name in NEEDS_APPROVAL and not ask_human(call):
+            result = "refused by the user"
+        else:
+            result = TOOLS[call.name](**call.args)
         messages.append(tool_result(call.id, result))
 
 raise RuntimeError("step limit reached")
 >>>
-- This is an agent, complete in 15 lines. || ده agent كامل في 15 سطر.
+- This is an agent, complete in 13 lines. || ده agent كامل في 13 سطر.
 - What happens if the program crashes in step 12? || إيه اللي يحصل لو البرنامج وقع في خطوة 12؟
 - What if the approval arrives on Sunday? || ولو الموافقة جات يوم الأحد؟
 - Those two questions are why frameworks exist. || السؤالين دول سبب وجود الـ frameworks.
@@ -329,7 +330,7 @@ e: o z
 - One model call summarises a report every morning. What do you need? | The SDK and a timer. || model call واحد بيلخص report كل يوم. محتاج إيه؟ | الـ SDK و timer.
 - "Never send without approval." Where does it go? | In middleware before the send tool. || "Never send without approval." تتحط فين؟ | في middleware قبل الـ send tool.
 - The payment step ran twice. What was missing? | A request number that is checked first. || خطوة الدفع اتعملت مرتين. كان ناقص إيه؟ | رقم طلب بيتراجع الأول.
-- Fixed code, one model step, two days of waiting. Which tool? | LangGraph with stored checkpoints. || كود ثابت وخطوة model واستنى يومين. أنهي أداة؟ | LangGraph بـ checkpoints محفوظة.
+- Fixed code, one model step, two days of waiting. Which tool? | LangGraph with stored checkpoints. || كود ثابت وخطوة model وانتظار يومين. أنهي أداة؟ | LangGraph بـ checkpoints محفوظة.
 == recap : What to remember || اللي تفتكره
 - Write the loop once before you use a framework. || اكتب الـ loop مرة قبل ما تستخدم framework.
 - Frameworks earn their place with state and approval. || الـ frameworks بتستاهل عشان الـ state والموافقات.

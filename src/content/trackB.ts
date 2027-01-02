@@ -96,7 +96,7 @@ export const trackB: Chapter[] = [
       title: 'Same task in ChatGPT and Claude',
       goal: 'Build evidence for your platform router.',
       steps: [
-        'Reuse the task from lab B1.',
+        'Reuse the task from the Claude lab in Module 3.',
         'Run it in ChatGPT with an equivalent project setup.',
         'Score both outputs on a 4-criterion rubric, swapping order when judging.',
         'Record the winner per criterion.',
@@ -264,7 +264,7 @@ export const trackB: Chapter[] = [
     ],
     blocks: [
       { type: 'callout', kind: 'fact', text: SNAP },
-      { type: 'p', text: 'After four weeks of side-by-side labs you have evidence. Turn it into a one-page **routing card**: for each recurring job, the default tool, the backup, and the rule for sensitive data. Revisit it each quarter or when the News page flags a major release.' },
+      { type: 'p', text: 'After the side-by-side labs in Modules 3 and 4 you have evidence. Turn it into a one-page **routing card**: for each recurring job, the default tool, the backup, and the rule for sensitive data. Revisit it each quarter or when the News page flags a major release.' },
       { type: 'interactive', id: 'platform-matrix' },
       { type: 'interactive', id: 'subscription-value' },
       { type: 'h', text: 'Data rules come first' },
@@ -285,7 +285,7 @@ export const trackB: Chapter[] = [
       goal: 'A durable decision aid you will actually use.',
       steps: [
         'List your 10 most frequent AI jobs.',
-        'For each, pick default and backup tools from your B1-B5 evidence.',
+        'For each, pick default and backup tools from your side-by-side lab evidence.',
         'Add the data-sensitivity rule.',
         'Pin it in your notes; set a quarterly review reminder.',
       ],

@@ -20,7 +20,7 @@
 
 # Projects || الـ projects
 == graph : What a project does to every chat || الـ project بيعمل إيه في كل chat
-> Instructions and files are placed in front of each new conversation. Chats in the same project share this base, and what you type in one chat does not automatically appear in another. || التعليمات والملفات بتتحط قدام كل محادثة جديدة. الـ chats في نفس الـ project بتشترك في الأساس ده، واللي بتكتبه في chat مش بيظهر لوحده في التاني.
+> Instructions and files are placed in front of each new conversation. Chats in the same project share this base. With memory on, Claude can also recall points from other chats in the project, so put anything important in the instructions. || التعليمات والملفات بتتحط قدام كل محادثة جديدة. الـ chats في نفس الـ project بتشترك في الأساس ده. ولو الـ memory شغالة، Claude ممكن يفتكر كمان حاجات من chats تانية في الـ project، فالمهم حطه في التعليمات.
 h: 330
 nh: 480
 n: i 14 25 0 | Instructions | who, what, how || تعليمات | مين وإيه وإزاي
